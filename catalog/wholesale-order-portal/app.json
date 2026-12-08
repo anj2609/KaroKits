@@ -1,0 +1,725 @@
+{
+ "id": "wholesale-order-portal",
+ "name": "Wholesale Order Portal",
+ "tagline": "Retailers order in bulk at tier prices and buy on credit",
+ "description": "Retailers place bulk orders with tiered pricing and a credit ledger. A distributor's ordering portal: shopkeepers see price slabs by quantity, place bulk orders and track their credit limit and dues. Field salesmen can order on a retailer's behalf, and the distributor controls tiers and credit.",
+ "category": "Commerce",
+ "platform": "mobile",
+ "icon": "🏭",
+ "tags": [
+  "wholesale",
+  "bulk order",
+  "tier pricing",
+  "credit ledger",
+  "retailers",
+  "distributor",
+  "b2b",
+  "moq"
+ ],
+ "keywords": [
+  "b2b ordering",
+  "distributor app",
+  "wholesaler",
+  "retailer orders",
+  "price slabs",
+  "minimum order",
+  "credit limit",
+  "udhaar ledger",
+  "bulk discount",
+  "salesman orders",
+  "fmcg distributor",
+  "stockist",
+  "mandi",
+  "reorder last invoice"
+ ],
+ "inspiredBy": [
+  "Udaan",
+  "Jumbotail"
+ ],
+ "idealFor": [
+  "FMCG distributors and stockists",
+  "Garment and hosiery wholesalers",
+  "Grocery and staples wholesalers",
+  "Pharma and stationery wholesalers"
+ ],
+ "channels": [
+  "Web",
+  "Android"
+ ],
+ "pricing": {
+  "tier": "Pro",
+  "oneTime": 100000,
+  "monthly": 10000,
+  "yearOne": 220000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#92400E",
+  "accent": "#FBBF24",
+  "mode": "light",
+  "font": "inter",
+  "radius": 8
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay",
+  "Tally export",
+  "Firebase Cloud Messaging"
+ ],
+ "roles": [
+  {
+   "id": "retailer",
+   "name": "Retailer",
+   "icon": "🏪",
+   "description": "Places bulk orders and checks credit dues"
+  },
+  {
+   "id": "salesman",
+   "name": "Salesman",
+   "icon": "🧑‍💼",
+   "description": "Takes orders on behalf of retailers"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Sets tiers, credit limits and dispatch",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "catalogue",
+   "name": "Bulk catalogue",
+   "icon": "📦",
+   "description": "Cartons and cases with minimum order quantities.",
+   "core": true
+  },
+  {
+   "id": "order",
+   "name": "Bulk cart & order",
+   "icon": "🛒",
+   "description": "Quick reorder from last invoice.",
+   "core": true
+  },
+  {
+   "id": "tiers",
+   "name": "Tiered pricing",
+   "icon": "🏷️",
+   "description": "Better rate at 10, 50 and 100 cartons."
+  },
+  {
+   "id": "ledger",
+   "name": "Credit ledger",
+   "icon": "📒",
+   "description": "Limit, dues, payments and statements.",
+   "screen": "ledger"
+  },
+  {
+   "id": "onbehalf",
+   "name": "Order on behalf",
+   "icon": "🧑‍💼",
+   "description": "Salesman visits a shop and places the order.",
+   "screen": "visit"
+  },
+  {
+   "id": "dispatch",
+   "name": "Dispatch & invoice",
+   "icon": "🚚",
+   "description": "Invoice, e-way bill and truck details."
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Order",
+   "icon": "📦",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Sri Balaji Traders",
+     "subtitle": "Credit left: ₹84,000",
+     "avatar": "🏪"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search brand or item"
+    },
+    {
+     "type": "countdown",
+     "label": "Slab price ends in",
+     "minutes": 300,
+     "sub": "Order before 6 PM today"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Biscuits",
+      "Soaps",
+      "Tea",
+      "Oil",
+      "Staples"
+     ]
+    },
+    {
+     "type": "carousel",
+     "items": [
+      {
+       "title": "Buy 50 cartons, save 8%",
+       "subtitle": "Atta and rice",
+       "emoji": "🌾",
+       "tag": "SLAB"
+      },
+      {
+       "title": "New stock: edible oil",
+       "subtitle": "Ex-godown rates",
+       "emoji": "🛢️",
+       "tag": "NEW"
+      },
+      {
+       "title": "Festive dry fruits",
+       "subtitle": "Credit up to 30 days",
+       "emoji": "🥜",
+       "tag": "CREDIT"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Parle-G carton",
+       "subtitle": "48 packs",
+       "emoji": "🍪",
+       "meta": "₹1,920"
+      },
+      {
+       "title": "Surf Excel 1kg",
+       "subtitle": "Case of 12",
+       "emoji": "🧼",
+       "meta": "₹1,440"
+      },
+      {
+       "title": "Tata Tea Gold",
+       "subtitle": "Case of 10",
+       "emoji": "🍵",
+       "meta": "₹2,350"
+      },
+      {
+       "title": "Fortune Oil 15L",
+       "subtitle": "Tin",
+       "emoji": "🛢️",
+       "meta": "₹2,180"
+      }
+     ],
+     "title": "Fast movers"
+    },
+    {
+     "type": "list",
+     "title": "Reorder",
+     "items": [
+      {
+       "title": "Parle-G carton",
+       "subtitle": "Last: 12 Dec",
+       "emoji": "🍪",
+       "meta": "₹1,920"
+      },
+      {
+       "title": "Surf Excel case",
+       "subtitle": "Last: 8 Dec",
+       "emoji": "🧼",
+       "meta": "₹1,440"
+      },
+      {
+       "title": "Tata Salt 25kg",
+       "subtitle": "Last: 2 Dec",
+       "emoji": "🧂",
+       "meta": "₹520"
+      },
+      {
+       "title": "Maggi case",
+       "subtitle": "Last: 28 Nov",
+       "emoji": "🍜",
+       "meta": "₹1,680"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Buy 50+ cartons and save 6%",
+     "emoji": "🏷️",
+     "feature": "tiers"
+    },
+    {
+     "type": "button",
+     "label": "Open Bulk cart"
+    }
+   ]
+  },
+  {
+   "id": "cart",
+   "name": "Bulk cart",
+   "icon": "🛒",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Bulk cart",
+     "subtitle": "3 lines"
+    },
+    {
+     "type": "ai",
+     "prompt": "What should I reorder?",
+     "answer": "Based on your last 3 orders, you are likely low on atta 10kg, sugar 50kg and Fortune oil. Reorder 20 bags of atta to hit the 8% slab.",
+     "suggestions": [
+      {
+       "q": "Show my usual order",
+       "a": "Atta 20 bags, sugar 10 bags, oil 15 cartons."
+      },
+      {
+       "q": "Any credit left?",
+       "a": "You have ₹1,24,000 credit available."
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Parle-G carton",
+       "subtitle": "x20",
+       "emoji": "🍪",
+       "meta": "₹38,400"
+      },
+      {
+       "title": "Surf Excel case",
+       "subtitle": "x10",
+       "emoji": "🧼",
+       "meta": "₹14,400"
+      },
+      {
+       "title": "Tata Tea Gold",
+       "subtitle": "x8",
+       "emoji": "🍵",
+       "meta": "₹18,800"
+      },
+      {
+       "title": "Fortune Oil 15L",
+       "subtitle": "x5",
+       "emoji": "🛢️",
+       "meta": "₹10,900"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "10+ cartons",
+       "subtitle": "3% off per carton",
+       "emoji": "🏷️",
+       "meta": "3%"
+      },
+      {
+       "title": "50+ cartons",
+       "subtitle": "6% off per carton",
+       "emoji": "🏷️",
+       "meta": "6%"
+      },
+      {
+       "title": "100+ cartons",
+       "subtitle": "8% off",
+       "emoji": "🏷️",
+       "meta": "8%"
+      },
+      {
+       "title": "Mixed case",
+       "subtitle": "2% off",
+       "emoji": "🏷️",
+       "meta": "2%"
+      }
+     ],
+     "title": "Price slabs",
+     "feature": "tiers"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Subtotal",
+       "value": "₹82,500"
+      },
+      {
+       "label": "Savings",
+       "value": "₹4,950"
+      },
+      {
+       "label": "GST",
+       "value": "₹9,200"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Pay with",
+     "items": [
+      {
+       "title": "Credit ledger",
+       "subtitle": "₹84,000 left",
+       "emoji": "📒",
+       "meta": "Default"
+      },
+      {
+       "title": "UPI",
+       "subtitle": "Pay now",
+       "emoji": "📲",
+       "meta": "Instant"
+      },
+      {
+       "title": "Cheque",
+       "subtitle": "On delivery",
+       "emoji": "🧾",
+       "meta": "7 days"
+      },
+      {
+       "title": "NEFT",
+       "subtitle": "Next day",
+       "emoji": "🏦",
+       "meta": "1 day"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Delivery tomorrow by 2 pm",
+     "emoji": "🚚"
+    },
+    {
+     "type": "button",
+     "label": "Place order · ₹52,800 and see Ledger"
+    }
+   ]
+  },
+  {
+   "id": "ledger",
+   "name": "Ledger",
+   "icon": "📒",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Credit ledger"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Limit",
+       "value": "₹1.5L"
+      },
+      {
+       "label": "Used",
+       "value": "₹66k"
+      },
+      {
+       "label": "Due",
+       "value": "₹22k"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Monthly purchases (₹k)",
+     "kind": "bar",
+     "values": [
+      120,
+      150,
+      138,
+      176,
+      160,
+      210,
+      190
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Invoice #4410",
+       "subtitle": "Due 20 Dec",
+       "emoji": "📄",
+       "meta": "₹22,000"
+      },
+      {
+       "title": "Payment UPI",
+       "subtitle": "12 Dec",
+       "emoji": "✅",
+       "meta": "-₹30,000"
+      },
+      {
+       "title": "Invoice #4396",
+       "subtitle": "Due 5 Dec",
+       "emoji": "📄",
+       "meta": "₹18,500"
+      },
+      {
+       "title": "Payment cheque",
+       "subtitle": "2 Dec",
+       "emoji": "✅",
+       "meta": "-₹25,000"
+      },
+      {
+       "title": "Invoice #4380",
+       "subtitle": "Paid",
+       "emoji": "✅",
+       "meta": "₹42,100"
+      }
+     ],
+     "title": "Statement"
+    },
+    {
+     "type": "banner",
+     "text": "Pay by 20 Dec to keep your 2% credit discount",
+     "emoji": "🏷️"
+    },
+    {
+     "type": "button",
+     "label": "Pay dues by UPI, back to Order"
+    }
+   ]
+  },
+  {
+   "id": "visit",
+   "name": "Visits",
+   "icon": "🧑‍💼",
+   "role": "salesman",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Today's visits",
+     "subtitle": "12 shops",
+     "avatar": "🧑‍💼"
+    },
+    {
+     "type": "checklist",
+     "title": "Beat visit checklist",
+     "items": [
+      "Check shelf stock",
+      "Take order on app",
+      "Collect payment",
+      "Log next visit"
+     ],
+     "done": [
+      0
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Visits",
+       "value": "12"
+      },
+      {
+       "label": "Orders taken",
+       "value": "7"
+      },
+      {
+       "label": "Collected",
+       "value": "₹38k"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Balaji Traders",
+       "subtitle": "Order pending",
+       "emoji": "📍",
+       "meta": "Visit"
+      },
+      {
+       "title": "Om Stores",
+       "subtitle": "Dues ₹9k",
+       "emoji": "📍",
+       "meta": "Visit"
+      },
+      {
+       "title": "Shree Kirana",
+       "subtitle": "Reorder due",
+       "emoji": "📍",
+       "meta": "Visit"
+      },
+      {
+       "title": "Lakshmi Stores",
+       "subtitle": "Dues ₹14k",
+       "emoji": "📍",
+       "meta": "Visit"
+      },
+      {
+       "title": "Ganesh Provision",
+       "subtitle": "New retailer",
+       "emoji": "📍",
+       "meta": "Visit"
+      }
+     ]
+    },
+    {
+     "type": "map",
+     "label": "Next: Om Stores · 1.2 km"
+    },
+    {
+     "type": "progress",
+     "label": "Today's visits done: 5 of 12",
+     "value": 42
+    },
+    {
+     "type": "button",
+     "label": "Take order for Balaji Traders"
+    }
+   ]
+  },
+  {
+   "id": "ops",
+   "name": "Distribution",
+   "icon": "🛠️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Distributor console"
+    },
+    {
+     "type": "kanban",
+     "columns": [
+      {
+       "title": "Packing",
+       "cards": [
+        "#W2210 Gupta Stores",
+        "#W2212 Jain Traders"
+       ]
+      },
+      {
+       "title": "Loaded",
+       "cards": [
+        "#W2208 Om Kirana"
+       ]
+      },
+      {
+       "title": "Delivered",
+       "cards": [
+        "#W2201 Shree Mart"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Orders",
+       "value": "86"
+      },
+      {
+       "label": "Retailers",
+       "value": "340"
+      },
+      {
+       "label": "Dues",
+       "value": "₹18L"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Orders per day",
+     "kind": "bar",
+     "values": [
+      40,
+      55,
+      62,
+      48,
+      70,
+      86,
+      74,
+      91
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Retailer",
+      "Tier",
+      "Credit"
+     ],
+     "rows": [
+      [
+       "Balaji Traders",
+       "Gold",
+       "₹1.5L"
+      ],
+      [
+       "Om Stores",
+       "Silver",
+       "₹60k"
+      ],
+      [
+       "Shree Kirana",
+       "Silver",
+       "₹60k"
+      ],
+      [
+       "Lakshmi Stores",
+       "Gold",
+       "₹1.2L"
+      ],
+      [
+       "Ganesh Provision",
+       "Bronze",
+       "₹25k"
+      ]
+     ],
+     "feature": "ledger"
+    },
+    {
+     "type": "list",
+     "title": "Dispatch today",
+     "items": [
+      {
+       "title": "Van 1 · Route North",
+       "subtitle": "24 orders",
+       "emoji": "🚚",
+       "meta": "8 am"
+      },
+      {
+       "title": "Van 2 · Route East",
+       "subtitle": "18 orders",
+       "emoji": "🚚",
+       "meta": "9 am"
+      },
+      {
+       "title": "Van 3 · Route South",
+       "subtitle": "21 orders",
+       "emoji": "🚚",
+       "meta": "10 am"
+      },
+      {
+       "title": "Van 4 · Route West",
+       "subtitle": "16 orders",
+       "emoji": "🚚",
+       "meta": "11 am"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "4 retailers crossed credit limit",
+     "emoji": "⚠️"
+    }
+   ]
+  }
+ ],
+ "highlight": "Bulk slab offers, smart reorder and dispatch board"
+}

@@ -1,0 +1,671 @@
+{
+ "id": "society-management-app",
+ "name": "Society Management App",
+ "tagline": "Visitor approvals, dues and complaints for your society",
+ "description": "Visitor approvals, maintenance dues, notices and complaints. Gate-to-home society management: residents approve visitors from their phone, guards log entries at the gate, and the committee collects maintenance and handles complaints. Residents pay dues and raise tickets, guards run the gate, and admins publish notices and see collections.",
+ "category": "Community & social",
+ "platform": "mobile",
+ "icon": "🏢",
+ "tags": [
+  "society",
+  "apartment",
+  "visitor",
+  "gate",
+  "maintenance",
+  "rwa",
+  "guard",
+  "complaints"
+ ],
+ "keywords": [
+  "visitor management",
+  "gate pass",
+  "maintenance dues",
+  "society app",
+  "rwa app",
+  "apartment app",
+  "security guard app",
+  "delivery approval",
+  "daily help",
+  "flat owners",
+  "committee",
+  "amenity booking",
+  "notice board",
+  "sos",
+  "resident app"
+ ],
+ "inspiredBy": [
+  "MyGate",
+  "NoBrokerHood"
+ ],
+ "idealFor": [
+  "Apartment societies and RWAs",
+  "Gated townships",
+  "Builders managing handover",
+  "Facility management companies"
+ ],
+ "channels": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "pricing": {
+  "tier": "Mobile Pro",
+  "oneTime": 150000,
+  "monthly": 10000,
+  "yearOne": 270000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#0EA5E9",
+  "accent": "#F59E0B",
+  "mode": "light",
+  "font": "inter",
+  "radius": 14
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Firebase Cloud Messaging",
+  "Razorpay"
+ ],
+ "roles": [
+  {
+   "id": "resident",
+   "name": "Resident",
+   "icon": "🏠",
+   "description": "Approves visitors, pays dues and raises complaints"
+  },
+  {
+   "id": "guard",
+   "name": "Guard",
+   "icon": "💂",
+   "description": "Logs entries and calls residents from the gate"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Manages notices, collections and complaints",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "visitors",
+   "name": "Visitor approvals",
+   "icon": "🚪",
+   "description": "Approve or deny guests and deliveries from your phone.",
+   "core": true
+  },
+  {
+   "id": "notices",
+   "name": "Notice board",
+   "icon": "📌",
+   "description": "Committee notices reach every flat instantly.",
+   "core": true
+  },
+  {
+   "id": "dues",
+   "name": "Maintenance dues",
+   "icon": "💰",
+   "description": "Pay monthly dues by UPI and download receipts.",
+   "screen": "dues"
+  },
+  {
+   "id": "complaints",
+   "name": "Complaint tickets",
+   "icon": "🛠️",
+   "description": "Raise, track and close issues like leakage or lift faults.",
+   "screen": "complaints"
+  },
+  {
+   "id": "gate-log",
+   "name": "Gate entry log",
+   "icon": "📒",
+   "description": "Guards record every visitor, vehicle and delivery.",
+   "screen": "gate"
+  },
+  {
+   "id": "daily-help",
+   "name": "Daily help passes",
+   "icon": "🧹",
+   "description": "Maids, cooks and drivers get a recurring pass."
+  },
+  {
+   "id": "sos",
+   "name": "SOS alert",
+   "icon": "🆘",
+   "description": "One tap alerts guards and neighbours."
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Home",
+   "icon": "🏠",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Flat B-402",
+     "subtitle": "Green Valley Residency",
+     "avatar": "🏠"
+    },
+    {
+     "type": "qr",
+     "label": "Visitor gate pass",
+     "code": "SOC-A304-2931",
+     "sub": "Valid till 6 pm · Flat A-304"
+    },
+    {
+     "type": "hero",
+     "title": "Zomato rider at gate",
+     "subtitle": "Delivery for B-402 · 2 min ago",
+     "cta": "Allow",
+     "emoji": "🛵"
+    },
+    {
+     "type": "poll",
+     "question": "Install CCTV at the car park?",
+     "options": [
+      "Yes, urgently",
+      "Yes, next quarter",
+      "Not needed"
+     ],
+     "votes": [
+      84,
+      37,
+      12
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Water supply off 2-4 pm on Saturday",
+     "emoji": "📌"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Pre-approve guest",
+      "Daily help",
+      "Amenities",
+      "🆘 SOS"
+     ],
+     "feature": "sos"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Swiggy · B-402",
+       "subtitle": "Allowed at 1:05 pm",
+       "emoji": "🛵",
+       "meta": "1:05"
+      },
+      {
+       "title": "Maid · Sunita",
+       "subtitle": "Daily help · in",
+       "emoji": "🧹",
+       "meta": "8:10"
+      },
+      {
+       "title": "Courier · B-402",
+       "subtitle": "Left at gate",
+       "emoji": "📦",
+       "meta": "11:20"
+      },
+      {
+       "title": "Guest · Mr. Rao",
+       "subtitle": "Pre-approved",
+       "emoji": "🧑",
+       "meta": "Soon"
+      }
+     ],
+     "title": "Today at the gate"
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Clubhouse",
+       "subtitle": "Open till 10 pm",
+       "emoji": "🏋️"
+      },
+      {
+       "title": "Swimming pool",
+       "subtitle": "6 am - 8 pm",
+       "emoji": "🏊"
+      },
+      {
+       "title": "Banquet hall",
+       "subtitle": "₹1,500",
+       "emoji": "🎉"
+      }
+     ],
+     "title": "Amenities"
+    },
+    {
+     "type": "button",
+     "label": "Go to Dues"
+    }
+   ]
+  },
+  {
+   "id": "dues",
+   "name": "Dues",
+   "icon": "💰",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Maintenance",
+     "subtitle": "Flat B-402"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Due",
+       "value": "₹3,200"
+      },
+      {
+       "label": "Paid FY",
+       "value": "₹25,600"
+      },
+      {
+       "label": "Next due",
+       "value": "10 Dec"
+      },
+      {
+       "label": "Late fee",
+       "value": "₹0"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "December 2026",
+       "subtitle": "Due 10 Dec",
+       "emoji": "🧾",
+       "meta": "₹3,200"
+      },
+      {
+       "title": "November 2026",
+       "subtitle": "Paid via UPI",
+       "emoji": "✅",
+       "meta": "₹3,200"
+      },
+      {
+       "title": "October 2026",
+       "subtitle": "Paid via UPI",
+       "emoji": "✅",
+       "meta": "₹3,200"
+      },
+      {
+       "title": "September 2026",
+       "subtitle": "Paid via UPI",
+       "emoji": "✅",
+       "meta": "₹3,200"
+      },
+      {
+       "title": "Parking charge",
+       "subtitle": "Q3 · slot B-12",
+       "emoji": "🅿️",
+       "meta": "₹600"
+      },
+      {
+       "title": "Water tanker",
+       "subtitle": "Nov extra",
+       "emoji": "💧",
+       "meta": "₹240"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "FY progress: 9 of 12 months paid",
+     "value": 75
+    },
+    {
+     "type": "banner",
+     "text": "Pay before 10 Dec to avoid a ₹100 fee",
+     "emoji": "⏰"
+    },
+    {
+     "type": "button",
+     "label": "Pay ₹3,200 by UPI"
+    }
+   ]
+  },
+  {
+   "id": "complaints",
+   "name": "Complaints",
+   "icon": "🛠️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "My complaints",
+     "subtitle": "2 open"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Open",
+       "value": "2"
+      },
+      {
+       "label": "Resolved",
+       "value": "14"
+      },
+      {
+       "label": "Avg fix",
+       "value": "2 days"
+      }
+     ]
+    },
+    {
+     "type": "tracker",
+     "title": "Lift repair complaint",
+     "steps": [
+      "Raised",
+      "Assigned",
+      "Technician on site",
+      "Resolved"
+     ],
+     "current": 1,
+     "eta": "Tomorrow, 11 am",
+     "mover": "🛠️"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Lift 2 not working",
+       "subtitle": "Raised yesterday",
+       "emoji": "🛗",
+       "meta": "Open"
+      },
+      {
+       "title": "Garden light fused",
+       "subtitle": "Assigned to electrician",
+       "emoji": "💡",
+       "meta": "Active"
+      },
+      {
+       "title": "Parking blocked",
+       "subtitle": "Resolved by committee",
+       "emoji": "🚗",
+       "meta": "Done"
+      },
+      {
+       "title": "Noise after 11 pm",
+       "subtitle": "B-501 warned",
+       "emoji": "🔊",
+       "meta": "Done"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Category",
+      "Describe the issue",
+      "Add photo"
+     ],
+     "submit": "Raise complaint"
+    },
+    {
+     "type": "banner",
+     "text": "Emergency? Use the SOS button at the gate",
+     "emoji": "🆘"
+    },
+    {
+     "type": "button",
+     "label": "Back to Home"
+    }
+   ]
+  },
+  {
+   "id": "gate",
+   "name": "Gate",
+   "icon": "💂",
+   "role": "guard",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Main gate",
+     "subtitle": "Guard: Mahesh Singh"
+    },
+    {
+     "type": "qr",
+     "label": "Guard scan pass",
+     "code": "GATE-SCAN",
+     "sub": "Scan visitor QR to log entry"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Inside now",
+       "value": "18"
+      },
+      {
+       "label": "Today",
+       "value": "64"
+      },
+      {
+       "label": "Pending",
+       "value": "3"
+      }
+     ]
+    },
+    {
+     "type": "search",
+     "placeholder": "Flat number or visitor name"
+    },
+    {
+     "type": "list",
+     "title": "Today's entries",
+     "items": [
+      {
+       "title": "Urban Company · B-402",
+       "subtitle": "Approved by resident",
+       "emoji": "🧰",
+       "meta": "10:42"
+      },
+      {
+       "title": "Courier · A-101",
+       "subtitle": "Waiting for approval",
+       "emoji": "📦",
+       "meta": "10:55"
+      },
+      {
+       "title": "Guest · C-203",
+       "subtitle": "Pre-approved · OTP 5821",
+       "emoji": "🧑",
+       "meta": "11:05"
+      },
+      {
+       "title": "Zomato delivery · A-301",
+       "subtitle": "Allowed by resident",
+       "emoji": "🛵",
+       "meta": "11:20"
+      },
+      {
+       "title": "Plumber · B-210",
+       "subtitle": "Pass #44 issued",
+       "emoji": "🔧",
+       "meta": "11:40"
+      },
+      {
+       "title": "Cab · C-104",
+       "subtitle": "Waiting for resident",
+       "emoji": "🚕",
+       "meta": "11:48"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Vehicle KA 01 AB 1234 is blacklisted",
+     "emoji": "🚫"
+    },
+    {
+     "type": "button",
+     "label": "Log new visitor"
+    }
+   ]
+  },
+  {
+   "id": "committee",
+   "name": "Committee",
+   "icon": "🛠️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Committee dashboard",
+     "subtitle": "Green Valley · 240 flats"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Dues collected",
+       "value": 1248000,
+       "prefix": "₹",
+       "live": true
+      },
+      {
+       "label": "Visitors today",
+       "value": 342,
+       "live": true
+      },
+      {
+       "label": "Open tickets",
+       "value": 14
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Collected",
+       "value": "₹6.1L"
+      },
+      {
+       "label": "Pending",
+       "value": "₹1.4L"
+      },
+      {
+       "label": "Open tickets",
+       "value": "11"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Monthly collection (₹L)",
+     "kind": "bar",
+     "values": [
+      5.2,
+      5.8,
+      6.1,
+      5.9,
+      6.4,
+      6.1,
+      6.6,
+      6.3
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Flat",
+      "Due",
+      "Months",
+      "Status"
+     ],
+     "rows": [
+      [
+       "A-203",
+       "₹6,400",
+       "2",
+       "Overdue"
+      ],
+      [
+       "C-110",
+       "₹3,200",
+       "1",
+       "Due"
+      ],
+      [
+       "B-305",
+       "₹3,200",
+       "1",
+       "Due"
+      ],
+      [
+       "D-401",
+       "₹9,600",
+       "3",
+       "Overdue"
+      ],
+      [
+       "A-105",
+       "₹3,200",
+       "1",
+       "Due"
+      ],
+      [
+       "B-207",
+       "₹3,200",
+       "1",
+       "Due"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Lift 2 not working",
+       "subtitle": "Block B · 2 days",
+       "emoji": "🛗",
+       "meta": "High"
+      },
+      {
+       "title": "Street light fused",
+       "subtitle": "Garden path",
+       "emoji": "💡",
+       "meta": "Low"
+      },
+      {
+       "title": "Seepage in A-203",
+       "subtitle": "Plumber assigned",
+       "emoji": "💧",
+       "meta": "Mid"
+      },
+      {
+       "title": "Gate camera offline",
+       "subtitle": "Main gate",
+       "emoji": "📷",
+       "meta": "High"
+      }
+     ],
+     "title": "Open tickets"
+    },
+    {
+     "type": "banner",
+     "text": "AGM scheduled for 21 Dec, 11 am",
+     "emoji": "🗳️"
+    }
+   ]
+  }
+ ],
+ "highlight": "QR visitor passes, gate approvals and live polls"
+}

@@ -1,0 +1,797 @@
+{
+ "id": "recipe-site",
+ "name": "Recipe Site",
+ "tagline": "A recipe website with search, collections and cooking videos",
+ "highlight": "Cooking reels, step timers and an AI what-to-cook helper",
+ "description": "Recipes with search, collections and videos. A food blogger or brand publishes recipes with ingredients and steps, and visitors search by dish or ingredient, scale servings, save collections and watch the cooking video.",
+ "category": "Media & events",
+ "platform": "web",
+ "icon": "🍲",
+ "tags": [
+  "recipe website",
+  "recipes",
+  "cooking videos",
+  "collections",
+  "food blog",
+  "ingredients",
+  "meal ideas",
+  "search"
+ ],
+ "keywords": [
+  "food blogger site",
+  "ghar ka khana recipes",
+  "veg recipes",
+  "jain recipes",
+  "tiffin ideas",
+  "south indian recipes",
+  "recipe search by ingredient",
+  "cooking channel website",
+  "masala brand recipes",
+  "healthy recipes",
+  "festival recipes",
+  "recipe cards",
+  "scale servings",
+  "save favourite recipes",
+  "kitchen shopping list"
+ ],
+ "inspiredBy": [
+  "Allrecipes",
+  "Cookpad"
+ ],
+ "idealFor": [
+  "Food bloggers and YouTube chefs",
+  "Masala and food brands",
+  "Home bakers with a recipe community",
+  "Nutritionists sharing meal plans"
+ ],
+ "channels": [
+  "Web"
+ ],
+ "pricing": {
+  "tier": "Starter",
+  "oneTime": 25000,
+  "monthly": 5000,
+  "yearOne": 85000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#C2410C",
+  "accent": "#65A30D",
+  "mode": "light",
+  "font": "serif",
+  "radius": 12
+ },
+ "stack": [
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Video embeds"
+ ],
+ "roles": [
+  {
+   "id": "visitor",
+   "name": "Visitor",
+   "icon": "🍴",
+   "description": "Searches recipes, saves collections and cooks along"
+  },
+  {
+   "id": "owner",
+   "name": "Owner",
+   "icon": "👩‍🍳",
+   "description": "Adds recipes, videos and collections"
+  }
+ ],
+ "features": [
+  {
+   "id": "search",
+   "name": "Recipe search",
+   "icon": "🔍",
+   "description": "Search by dish, ingredient, diet or cooking time.",
+   "core": true
+  },
+  {
+   "id": "recipes",
+   "name": "Recipe pages",
+   "icon": "📖",
+   "description": "Ingredients, steps, timings and nutrition.",
+   "core": true
+  },
+  {
+   "id": "collections",
+   "name": "Collections",
+   "icon": "🗂️",
+   "description": "Save favourites and curated sets like Navratri Vrat.",
+   "screen": "collections"
+  },
+  {
+   "id": "videos",
+   "name": "Cooking videos",
+   "icon": "▶️",
+   "description": "Step-by-step video on every recipe."
+  },
+  {
+   "id": "scale",
+   "name": "Servings scaler",
+   "icon": "⚖️",
+   "description": "Change servings and ingredient quantities update."
+  },
+  {
+   "id": "shopping",
+   "name": "Shopping list",
+   "icon": "🛒",
+   "description": "Add ingredients to a list and share on WhatsApp."
+  },
+  {
+   "id": "reviews",
+   "name": "Ratings & reviews",
+   "icon": "⭐",
+   "description": "Cooks rate and review each recipe."
+  },
+  {
+   "id": "add",
+   "name": "Recipe editor",
+   "icon": "✍️",
+   "description": "Owner adds recipes, photos and videos.",
+   "screen": "editor"
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Recipes",
+   "icon": "🍲",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "What's cooking today?",
+     "subtitle": "2,140 recipes"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search paneer, dal, under 20 min"
+    },
+    {
+     "type": "reels",
+     "items": [
+      {
+       "title": "Crispy dosa in 5 min",
+       "author": "Chef Lakshmi",
+       "emoji": "🥞",
+       "likes": "12.4K"
+      },
+      {
+       "title": "Paneer butter masala",
+       "author": "Meera's Kitchen",
+       "emoji": "🍛",
+       "likes": "8.9K"
+      },
+      {
+       "title": "Masala chai tips",
+       "author": "Kitchen Kaka",
+       "emoji": "☕",
+       "likes": "21K"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Veg",
+      "Under 30 min",
+      "Jain",
+      "Sweets",
+      "Tiffin"
+     ]
+    },
+    {
+     "type": "hero",
+     "title": "Recipe of the day: Kadhi Pakoda",
+     "subtitle": "40 min · Serves 4 · Punjabi",
+     "cta": "View recipe",
+     "emoji": "🥣"
+    },
+    {
+     "type": "cards",
+     "title": "Popular this week",
+     "layout": "grid",
+     "items": [
+      {
+       "title": "Dhaba Dal Tadka",
+       "subtitle": "35 min · Easy",
+       "emoji": "🍛",
+       "meta": "4.8"
+      },
+      {
+       "title": "Paneer Bhurji",
+       "subtitle": "20 min · Easy",
+       "emoji": "🧀",
+       "meta": "4.7"
+      },
+      {
+       "title": "Gajar Halwa",
+       "subtitle": "50 min · Medium",
+       "emoji": "🥕",
+       "meta": "4.9"
+      },
+      {
+       "emoji": "🍚",
+       "title": "Veg Biryani",
+       "subtitle": "45 min · Medium",
+       "meta": "4.6"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Quick, under 20 minutes",
+     "items": [
+      {
+       "emoji": "🥪",
+       "title": "Masala Toast",
+       "subtitle": "10 min · Easy",
+       "meta": "4.5"
+      },
+      {
+       "emoji": "🍳",
+       "title": "Egg Bhurji",
+       "subtitle": "12 min · Easy",
+       "meta": "4.6"
+      },
+      {
+       "emoji": "🍜",
+       "title": "Vegetable Poha",
+       "subtitle": "15 min · Easy",
+       "meta": "4.7"
+      },
+      {
+       "emoji": "🥗",
+       "title": "Sprout Chaat",
+       "subtitle": "10 min · Easy",
+       "meta": "4.4"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Get a free weekly meal plan on email",
+     "emoji": "📬"
+    },
+    {
+     "type": "button",
+     "label": "Open Collections"
+    }
+   ]
+  },
+  {
+   "id": "recipe",
+   "name": "Recipe",
+   "icon": "📖",
+   "blocks": [
+    {
+     "type": "hero",
+     "title": "Dhaba Dal Tadka",
+     "subtitle": "35 min · Serves 4 · 320 kcal",
+     "cta": "Watch video",
+     "emoji": "🍛"
+    },
+    {
+     "type": "timer",
+     "label": "Simmer the gravy",
+     "seconds": 600,
+     "kind": "cook"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Time",
+       "value": "35 min"
+      },
+      {
+       "label": "Serves",
+       "value": "4"
+      },
+      {
+       "label": "Calories",
+       "value": "320"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "2 servings",
+      "4 servings",
+      "6 servings"
+     ],
+     "feature": "scale"
+    },
+    {
+     "type": "checklist",
+     "title": "Ingredients",
+     "items": [
+      "250 g paneer",
+      "2 tomatoes, pureed",
+      "1 tbsp kasuri methi",
+      "Butter and cream"
+     ],
+     "done": [
+      0,
+      1
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Ingredients",
+     "items": [
+      {
+       "title": "Toor dal",
+       "subtitle": "1 cup, soaked",
+       "emoji": "🫘"
+      },
+      {
+       "title": "Ghee",
+       "subtitle": "2 tbsp",
+       "emoji": "🧈"
+      },
+      {
+       "title": "Garlic, cumin, red chilli",
+       "subtitle": "For the tadka",
+       "emoji": "🧄"
+      },
+      {
+       "emoji": "🥄",
+       "title": "Turmeric, salt",
+       "subtitle": "1 tsp each"
+      },
+      {
+       "emoji": "🍅",
+       "title": "Tomato, chopped",
+       "subtitle": "2 medium"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Method",
+     "items": [
+      {
+       "emoji": "1️⃣",
+       "title": "Pressure cook dal",
+       "subtitle": "3 whistles with turmeric",
+       "meta": "10 min"
+      },
+      {
+       "emoji": "2️⃣",
+       "title": "Mash and simmer",
+       "subtitle": "Add tomato and salt",
+       "meta": "8 min"
+      },
+      {
+       "emoji": "3️⃣",
+       "title": "Make the tadka",
+       "subtitle": "Ghee, cumin, garlic, chilli",
+       "meta": "3 min"
+      },
+      {
+       "emoji": "4️⃣",
+       "title": "Pour and serve",
+       "subtitle": "Garnish with coriander",
+       "meta": "1 min"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "More dal recipes",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "🍲",
+       "title": "Dal Makhani",
+       "subtitle": "60 min · Medium",
+       "meta": "4.8"
+      },
+      {
+       "emoji": "🍛",
+       "title": "Chana Dal Fry",
+       "subtitle": "40 min · Easy",
+       "meta": "4.6"
+      },
+      {
+       "emoji": "🥘",
+       "title": "Panchmel Dal",
+       "subtitle": "45 min · Medium",
+       "meta": "4.5"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Add to shopping list",
+     "feature": "shopping"
+    }
+   ]
+  },
+  {
+   "id": "collections",
+   "name": "Collections",
+   "icon": "🗂️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "My collections",
+     "subtitle": "3 lists"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search my collections"
+    },
+    {
+     "type": "ai",
+     "prompt": "I have paneer, tomato and capsicum",
+     "answer": "Make a quick kadai paneer: saute capsicum and onion, add tomato puree with kadai masala, then toss in paneer. Ready in 25 minutes with roti.",
+     "suggestions": [
+      {
+       "q": "Make it low oil",
+       "a": "Dry roast the paneer and use 1 tsp oil for the masala."
+      },
+      {
+       "q": "Side dish?",
+       "a": "Serve with jeera rice or tandoori roti and cucumber raita."
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "All",
+      "Dinner",
+      "Festive",
+      "Kids",
+      "Healthy"
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Weeknight dinners",
+       "subtitle": "12 recipes",
+       "emoji": "🌙",
+       "meta": "Open"
+      },
+      {
+       "title": "Navratri vrat food",
+       "subtitle": "9 recipes",
+       "emoji": "🪔",
+       "meta": "Open"
+      },
+      {
+       "title": "Kids tiffin",
+       "subtitle": "15 recipes",
+       "emoji": "🍱",
+       "meta": "Open"
+      },
+      {
+       "emoji": "🧘",
+       "title": "Healthy breakfasts",
+       "subtitle": "10 recipes",
+       "meta": "Open"
+      },
+      {
+       "emoji": "🎉",
+       "title": "Party starters",
+       "subtitle": "8 recipes",
+       "meta": "Open"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Lists",
+       "value": "5"
+      },
+      {
+       "label": "Recipes",
+       "value": "54"
+      },
+      {
+       "label": "Cooked",
+       "value": "14"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Featured collections",
+     "layout": "grid",
+     "items": [
+      {
+       "emoji": "🪔",
+       "title": "Diwali sweets",
+       "subtitle": "14 recipes",
+       "meta": "Open"
+      },
+      {
+       "emoji": "🍱",
+       "title": "Tiffin ideas",
+       "subtitle": "20 recipes",
+       "meta": "Open"
+      },
+      {
+       "emoji": "🥗",
+       "title": "Light dinners",
+       "subtitle": "11 recipes",
+       "meta": "Open"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "New collection"
+    }
+   ]
+  },
+  {
+   "id": "editor",
+   "name": "Add recipe",
+   "icon": "✍️",
+   "role": "owner",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Add recipe",
+     "subtitle": "Owner"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Recipes",
+       "value": "2,140"
+      },
+      {
+       "label": "Drafts",
+       "value": "6"
+      },
+      {
+       "label": "This week",
+       "value": "12"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Recipe name",
+      "Ingredients",
+      "Steps",
+      "Video link",
+      "Photo"
+     ],
+     "submit": "Publish recipe"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Recipe",
+      "Author",
+      "Status",
+      "Views"
+     ],
+     "rows": [
+      [
+       "Gajar Halwa",
+       "Owner",
+       "Live",
+       "18k"
+      ],
+      [
+       "Dhaba Dal Tadka",
+       "Owner",
+       "Live",
+       "14k"
+      ],
+      [
+       "Kadhi Pakoda",
+       "Owner",
+       "Draft",
+       "-"
+      ],
+      [
+       "Chole Bhature",
+       "Neha M",
+       "Scheduled",
+       "-"
+      ],
+      [
+       "Sattu Paratha",
+       "Owner",
+       "Live",
+       "3.2k"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Latest",
+     "items": [
+      {
+       "title": "Gajar Halwa",
+       "subtitle": "Published",
+       "emoji": "✅",
+       "meta": "Today"
+      },
+      {
+       "title": "Kadhi Pakoda",
+       "subtitle": "Draft",
+       "emoji": "📝",
+       "meta": "Mon"
+      },
+      {
+       "emoji": "🥣",
+       "title": "Kadhi Pakoda",
+       "subtitle": "Draft",
+       "meta": "Mon"
+      },
+      {
+       "emoji": "🍛",
+       "title": "Chole Bhature",
+       "subtitle": "Scheduled",
+       "meta": "Fri"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Recipes with video get 3x more views",
+     "emoji": "🎥"
+    }
+   ]
+  },
+  {
+   "id": "stats",
+   "name": "Site stats",
+   "icon": "📊",
+   "role": "owner",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "This month",
+     "subtitle": "Visitors and favourites"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Visitors today",
+       "value": 18420,
+       "live": true
+      },
+      {
+       "label": "Recipes saved",
+       "value": 3260,
+       "live": true
+      },
+      {
+       "label": "Video views",
+       "value": 9120,
+       "live": true
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Visitors",
+       "value": "1.8L"
+      },
+      {
+       "label": "Recipes saved",
+       "value": "24k"
+      },
+      {
+       "label": "Video views",
+       "value": "62k"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Visits per week (k)",
+     "kind": "bar",
+     "values": [
+      38,
+      42,
+      47,
+      53,
+      50,
+      58,
+      62,
+      70
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Search term",
+      "Searches",
+      "Results",
+      "Clicks"
+     ],
+     "rows": [
+      [
+       "paneer",
+       "8.2k",
+       "214",
+       "71%"
+      ],
+      [
+       "dal tadka",
+       "6.1k",
+       "42",
+       "80%"
+      ],
+      [
+       "jain recipes",
+       "4.4k",
+       "96",
+       "64%"
+      ],
+      [
+       "under 20 min",
+       "3.9k",
+       "310",
+       "58%"
+      ],
+      [
+       "vrat food",
+       "3.1k",
+       "74",
+       "69%"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Top recipes",
+     "items": [
+      {
+       "title": "Gajar Halwa",
+       "subtitle": "18k views",
+       "emoji": "🏆",
+       "meta": "4.9"
+      },
+      {
+       "title": "Dhaba Dal Tadka",
+       "subtitle": "14k views",
+       "emoji": "🏆",
+       "meta": "4.8"
+      },
+      {
+       "emoji": "🏆",
+       "title": "Kadhi Pakoda",
+       "subtitle": "11k views",
+       "meta": "4.7"
+      },
+      {
+       "emoji": "🏆",
+       "title": "Paneer Bhurji",
+       "subtitle": "9k views",
+       "meta": "4.7"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Navratri searches up 3x, add more vrat recipes",
+     "emoji": "🪔"
+    }
+   ]
+  }
+ ]
+}

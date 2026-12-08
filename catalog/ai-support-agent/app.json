@@ -1,0 +1,747 @@
+{
+ "id": "ai-support-agent",
+ "name": "AI Support Agent",
+ "tagline": "A website chatbot trained on your FAQs that hands over to a human",
+ "highlight": "AI replies, hands over to a human, tracks the ticket",
+ "description": "Website chatbot trained on your FAQs, with handoff to a human. Visitors get instant answers from the widget, and when the bot is unsure it passes the chat with full context to your team. The admin trains it on help pages and watches deflection rate and the monthly AI usage cap.",
+ "category": "AI",
+ "platform": "web",
+ "icon": "🛎️",
+ "tags": [
+  "support chatbot",
+  "website chat",
+  "faq bot",
+  "human handoff",
+  "customer support",
+  "helpdesk",
+  "deflection",
+  "chat widget"
+ ],
+ "keywords": [
+  "website chat widget",
+  "customer care bot",
+  "answer customer queries",
+  "ecommerce support bot",
+  "train on my faqs",
+  "live chat with ai",
+  "reduce support tickets",
+  "order status bot",
+  "after hours support",
+  "hindi support chatbot",
+  "saas help bot",
+  "refund policy bot",
+  "lead capture chat",
+  "support inbox",
+  "bot handover to agent"
+ ],
+ "inspiredBy": [
+  "Intercom Fin",
+  "Tidio"
+ ],
+ "idealFor": [
+  "D2C stores with repeat questions",
+  "SaaS and fintech support teams",
+  "Schools and colleges handling admissions queries",
+  "Service companies with a busy helpline"
+ ],
+ "channels": [
+  "Web"
+ ],
+ "pricing": {
+  "tier": "AI",
+  "oneTime": 75000,
+  "monthly": 10000,
+  "yearOne": 195000,
+  "trial": "1 day"
+ },
+ "theme": {
+  "primary": "#0284C7",
+  "accent": "#F97316",
+  "mode": "light",
+  "font": "inter",
+  "radius": 12
+ },
+ "stack": [
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Claude API",
+  "Vector search",
+  "Razorpay"
+ ],
+ "roles": [
+  {
+   "id": "customer",
+   "name": "Customer",
+   "icon": "🙋",
+   "description": "Chats with the website bot and reaches a human when needed"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Trains the bot, handles handoffs and watches the usage cap"
+  }
+ ],
+ "features": [
+  {
+   "id": "widget",
+   "name": "Website chat widget",
+   "icon": "💬",
+   "description": "One snippet adds the chat bubble to any site.",
+   "core": true
+  },
+  {
+   "id": "faq",
+   "name": "Answers from your FAQs",
+   "icon": "❓",
+   "description": "Learns from help pages, PDFs and past tickets.",
+   "core": true
+  },
+  {
+   "id": "handoff",
+   "name": "Human handoff",
+   "icon": "🙋",
+   "description": "Transfers to an agent with the full chat attached.",
+   "screen": "handoff"
+  },
+  {
+   "id": "order",
+   "name": "Order status lookup",
+   "icon": "📦",
+   "description": "Fetches order status by phone or order number."
+  },
+  {
+   "id": "lead",
+   "name": "Lead capture",
+   "icon": "📇",
+   "description": "Asks for name and number when no agent is online."
+  },
+  {
+   "id": "training",
+   "name": "Training & sources",
+   "icon": "📚",
+   "description": "Add pages and FAQs, and test answers before going live.",
+   "screen": "training"
+  },
+  {
+   "id": "languages",
+   "name": "Hindi & English replies",
+   "icon": "🌐",
+   "description": "Replies in the visitor's language."
+  },
+  {
+   "id": "usage",
+   "name": "Usage cap & reports",
+   "icon": "📊",
+   "description": "Monthly cap, deflection rate and unanswered questions.",
+   "screen": "usage"
+  }
+ ],
+ "screens": [
+  {
+   "id": "chat",
+   "name": "Chat",
+   "icon": "💬",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Kiara Support",
+     "subtitle": "Typically replies in seconds",
+     "avatar": "🛎️"
+    },
+    {
+     "type": "banner",
+     "text": "Average reply time: 8 seconds",
+     "emoji": "⚡"
+    },
+    {
+     "type": "ai",
+     "prompt": "How do I return my order?",
+     "answer": "You can return any item within 7 days of delivery. Open Orders, tap Return and choose a pickup slot; refunds reach your account in 3 to 5 working days.",
+     "suggestions": [
+      {
+       "q": "Refund status?",
+       "a": "Check Orders and tap Refund status; UPI refunds take 1 to 2 days."
+      },
+      {
+       "q": "Talk to a human",
+       "a": "Sure, connecting you to an agent now."
+      }
+     ]
+    },
+    {
+     "type": "chat",
+     "messages": [
+      {
+       "from": "me",
+       "text": "Mera order 4821 kab aayega?"
+      },
+      {
+       "from": "them",
+       "text": "Order #4821 is out for delivery and should reach you by 6 pm today."
+      },
+      {
+       "from": "me",
+       "text": "Wapas karna hai, refund kitne din mein?"
+      },
+      {
+       "from": "them",
+       "text": "Returns are accepted for 7 days. Refunds reach your UPI account in 3-5 working days."
+      }
+     ],
+     "feature": "order"
+    },
+    {
+     "type": "cards",
+     "title": "Help topics",
+     "layout": "grid",
+     "items": [
+      {
+       "emoji": "📦",
+       "title": "Orders",
+       "subtitle": "Track, change, cancel",
+       "meta": "12"
+      },
+      {
+       "emoji": "↩️",
+       "title": "Returns",
+       "subtitle": "7-day policy",
+       "meta": "8"
+      },
+      {
+       "emoji": "💳",
+       "title": "Payments",
+       "subtitle": "UPI, COD, refunds",
+       "meta": "9"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Popular questions",
+     "items": [
+      {
+       "emoji": "📦",
+       "title": "Where is my order?",
+       "subtitle": "Order tracking",
+       "meta": "Ask"
+      },
+      {
+       "emoji": "↩️",
+       "title": "How do I return an item?",
+       "subtitle": "Returns",
+       "meta": "Ask"
+      },
+      {
+       "emoji": "💸",
+       "title": "When will I get my refund?",
+       "subtitle": "Payments",
+       "meta": "Ask"
+      },
+      {
+       "emoji": "🚚",
+       "title": "Do you deliver to my pincode?",
+       "subtitle": "Shipping",
+       "meta": "Ask"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Track order",
+      "Return policy",
+      "Talk to a person"
+     ],
+     "feature": "handoff"
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Type your question"
+     ],
+     "submit": "Send"
+    },
+    {
+     "type": "button",
+     "label": "Go to Live agent"
+    }
+   ]
+  },
+  {
+   "id": "handoff",
+   "name": "Live agent",
+   "icon": "🙋",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Connecting to a person",
+     "subtitle": "Wait time: about 2 min"
+    },
+    {
+     "type": "tracker",
+     "title": "Your ticket #3092",
+     "steps": [
+      "Bot reply",
+      "Agent assigned",
+      "Investigating",
+      "Resolved"
+     ],
+     "current": 1,
+     "eta": "Reply in ~4 min",
+     "mover": "🎧"
+    },
+    {
+     "type": "progress",
+     "label": "Queue position: 2 of 5",
+     "value": 60
+    },
+    {
+     "type": "profile",
+     "name": "Imran S",
+     "subtitle": "Support lead · 4.8 rating",
+     "emoji": "🧑‍💼"
+    },
+    {
+     "type": "chat",
+     "messages": [
+      {
+       "from": "them",
+       "text": "Hi Riya, I'm Imran from the support team. I can see your return request."
+      },
+      {
+       "from": "me",
+       "text": "Thanks, the size was wrong."
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "The chat so far was shared with Imran",
+     "emoji": "📎"
+    },
+    {
+     "type": "list",
+     "title": "Your request",
+     "items": [
+      {
+       "emoji": "🧾",
+       "title": "Order #4821",
+       "subtitle": "Kurta set · Size M",
+       "meta": "Placed"
+      },
+      {
+       "emoji": "⚠️",
+       "title": "Issue",
+       "subtitle": "Wrong size received",
+       "meta": "Open"
+      },
+      {
+       "emoji": "🔁",
+       "title": "Preferred fix",
+       "subtitle": "Exchange for size L",
+       "meta": "Pick"
+      },
+      {
+       "emoji": "📅",
+       "title": "Pickup",
+       "subtitle": "Tomorrow 11 am",
+       "meta": "Booked"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Back to Chat"
+    }
+   ]
+  },
+  {
+   "id": "leave",
+   "name": "Message",
+   "icon": "📇",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "We're offline",
+     "subtitle": "Back at 10 am"
+    },
+    {
+     "type": "countdown",
+     "label": "Agent replies within",
+     "minutes": 45,
+     "sub": "Mon to Sat, 9 AM to 8 PM"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Reply time",
+       "value": "~4 hr"
+      },
+      {
+       "label": "Opens",
+       "value": "10 am"
+      },
+      {
+       "label": "Rating",
+       "value": "4.7"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Name",
+      "Phone",
+      "Your question"
+     ],
+     "submit": "Send message",
+     "feature": "lead"
+    },
+    {
+     "type": "banner",
+     "text": "We reply on WhatsApp within a working day",
+     "emoji": "💬"
+    },
+    {
+     "type": "list",
+     "title": "Our hours",
+     "items": [
+      {
+       "emoji": "🕙",
+       "title": "Monday to Friday",
+       "subtitle": "10 am - 7 pm",
+       "meta": "Open"
+      },
+      {
+       "emoji": "🕙",
+       "title": "Saturday",
+       "subtitle": "10 am - 4 pm",
+       "meta": "Open"
+      },
+      {
+       "emoji": "🚫",
+       "title": "Sunday",
+       "subtitle": "Closed",
+       "meta": "Off"
+      },
+      {
+       "emoji": "🎉",
+       "title": "Public holidays",
+       "subtitle": "Closed",
+       "meta": "Off"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Meanwhile, try",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "📦",
+       "title": "Track order",
+       "subtitle": "Self-serve",
+       "meta": "Open"
+      },
+      {
+       "emoji": "↩️",
+       "title": "Start a return",
+       "subtitle": "Self-serve",
+       "meta": "Open"
+      },
+      {
+       "emoji": "❓",
+       "title": "Read FAQs",
+       "subtitle": "120 answers",
+       "meta": "Open"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Back to Chat"
+    }
+   ]
+  },
+  {
+   "id": "training",
+   "name": "Training",
+   "icon": "📚",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Training",
+     "subtitle": "Kiara Store · 86 sources"
+    },
+    {
+     "type": "kanban",
+     "columns": [
+      {
+       "title": "Unanswered",
+       "cards": [
+        "Refund for gift cards",
+        "COD limit"
+       ]
+      },
+      {
+       "title": "Drafting",
+       "cards": [
+        "Exchange policy"
+       ]
+      },
+      {
+       "title": "Approved",
+       "cards": [
+        "Return window"
+       ]
+      },
+      {
+       "title": "Live",
+       "cards": [
+        "Delivery times"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Sources",
+       "value": "86"
+      },
+      {
+       "label": "Answered",
+       "value": "93%"
+      },
+      {
+       "label": "Unanswered",
+       "value": "14"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Sources",
+     "items": [
+      {
+       "title": "Help centre pages",
+       "subtitle": "42 pages",
+       "emoji": "🌐",
+       "meta": "Synced"
+      },
+      {
+       "title": "Returns and shipping PDF",
+       "subtitle": "3 files",
+       "emoji": "📄",
+       "meta": "Synced"
+      },
+      {
+       "title": "Past tickets",
+       "subtitle": "1,200",
+       "emoji": "🎫",
+       "meta": "Add"
+      },
+      {
+       "emoji": "💬",
+       "title": "Chat transcripts",
+       "subtitle": "480 chats",
+       "meta": "Add"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Question to test"
+     ],
+     "submit": "Test bot"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Question",
+      "Asked",
+      "Topic",
+      "Action"
+     ],
+     "rows": [
+      [
+       "Do you ship to Goa?",
+       "9",
+       "Shipping",
+       "Add"
+      ],
+      [
+       "Is COD available?",
+       "7",
+       "Payments",
+       "Add"
+      ],
+      [
+       "Can I change my size?",
+       "6",
+       "Orders",
+       "Add"
+      ],
+      [
+       "Bulk order discount?",
+       "4",
+       "Sales",
+       "Add"
+      ],
+      [
+       "Gift wrap price?",
+       "3",
+       "Products",
+       "Add"
+      ]
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "14 unanswered questions this week",
+     "emoji": "⚠️"
+    }
+   ]
+  },
+  {
+   "id": "usage",
+   "name": "Usage",
+   "icon": "📊",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Support overview",
+     "subtitle": "December"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Chats today",
+       "value": 1280,
+       "live": true
+      },
+      {
+       "label": "Resolved by AI",
+       "value": 82,
+       "suffix": "%"
+      },
+      {
+       "label": "Handoffs",
+       "value": 46,
+       "live": true
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Monthly cap: 7,400 of 10,000 chats",
+     "value": 74
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Chats",
+       "value": "7,400"
+      },
+      {
+       "label": "Solved by bot",
+       "value": "71%"
+      },
+      {
+       "label": "Handoffs",
+       "value": "2,146"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Chats per day",
+     "kind": "line",
+     "values": [
+      210,
+      240,
+      255,
+      270,
+      300,
+      280,
+      310
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Waiting",
+      "Topic",
+      "Wait"
+     ],
+     "rows": [
+      [
+       "Riya S",
+       "Return",
+       "2 min"
+      ],
+      [
+       "Manoj K",
+       "Payment failed",
+       "4 min"
+      ],
+      [
+       "Anil P",
+       "Size exchange",
+       "6 min"
+      ],
+      [
+       "Kavya D",
+       "Refund status",
+       "8 min"
+      ],
+      [
+       "Zubin M",
+       "Coupon issue",
+       "9 min"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Top intents",
+     "items": [
+      {
+       "emoji": "📦",
+       "title": "Order tracking",
+       "subtitle": "31% of chats",
+       "meta": "2,294"
+      },
+      {
+       "emoji": "↩️",
+       "title": "Returns and refunds",
+       "subtitle": "24% of chats",
+       "meta": "1,776"
+      },
+      {
+       "emoji": "💳",
+       "title": "Payment issues",
+       "subtitle": "13% of chats",
+       "meta": "962"
+      },
+      {
+       "emoji": "🚚",
+       "title": "Delivery time",
+       "subtitle": "11% of chats",
+       "meta": "814"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

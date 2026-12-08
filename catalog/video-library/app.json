@@ -1,0 +1,917 @@
+{
+ "id": "video-library",
+ "name": "Video Library",
+ "tagline": "Host your videos with playlists, a paywall and private access",
+ "highlight": "Playlists, paywalled player and a creator upload pipeline",
+ "description": "Host and stream your videos with playlists and a paywall. Creators upload videos and group them into playlists, viewers unlock content with one-time purchases or a membership, and the admin manages pricing, members and revenue.",
+ "category": "Media & events",
+ "platform": "mobile",
+ "icon": "📹",
+ "tags": [
+  "video library",
+  "video hosting",
+  "paywall",
+  "playlists",
+  "members only",
+  "course videos",
+  "pay per video",
+  "private videos"
+ ],
+ "keywords": [
+  "host my videos",
+  "sell videos online",
+  "video membership",
+  "private video links",
+  "yoga videos",
+  "cooking class videos",
+  "coaching recorded lectures",
+  "youtube alternative",
+  "vimeo alternative",
+  "video playlist",
+  "members area",
+  "no ads video",
+  "drm videos",
+  "upload and stream",
+  "paid video content"
+ ],
+ "inspiredBy": [
+  "YouTube",
+  "Vimeo"
+ ],
+ "idealFor": [
+  "Teachers selling recorded lectures",
+  "Yoga and fitness trainers",
+  "Chefs and craft teachers",
+  "Studios with a private video archive"
+ ],
+ "channels": [
+  "Web",
+  "Android"
+ ],
+ "pricing": {
+  "tier": "Pro",
+  "oneTime": 100000,
+  "monthly": 10000,
+  "yearOne": 220000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#2563EB",
+  "accent": "#F97316",
+  "mode": "light",
+  "font": "inter",
+  "radius": 10
+ },
+ "stack": [
+  "Flutter",
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "HLS video CDN",
+  "Razorpay"
+ ],
+ "roles": [
+  {
+   "id": "viewer",
+   "name": "Viewer",
+   "icon": "👀",
+   "description": "Watches free and paid videos and follows playlists"
+  },
+  {
+   "id": "creator",
+   "name": "Creator",
+   "icon": "🎥",
+   "description": "Uploads videos, builds playlists and sets what is free or paid",
+   "platform": "web"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Manages members, pricing and revenue",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "library",
+   "name": "Video library",
+   "icon": "📹",
+   "description": "Searchable library with thumbnails and categories.",
+   "core": true
+  },
+  {
+   "id": "playlists",
+   "name": "Playlists",
+   "icon": "🎼",
+   "description": "Group videos into ordered playlists and series.",
+   "core": true
+  },
+  {
+   "id": "paywall",
+   "name": "Paywall & unlocks",
+   "icon": "🔒",
+   "description": "Free previews, pay-per-video or monthly membership."
+  },
+  {
+   "id": "progress",
+   "name": "Watch progress",
+   "icon": "⏱️",
+   "description": "Resume and mark videos as completed."
+  },
+  {
+   "id": "private",
+   "name": "Private links",
+   "icon": "🔐",
+   "description": "Share unlisted videos with selected people."
+  },
+  {
+   "id": "upload",
+   "name": "Upload studio",
+   "icon": "⬆️",
+   "description": "Upload, add chapters and set thumbnails.",
+   "screen": "studio"
+  },
+  {
+   "id": "watermark",
+   "name": "Watermark & download block",
+   "icon": "🛡️",
+   "description": "Viewer name on screen and no downloads."
+  },
+  {
+   "id": "members",
+   "name": "Members & revenue",
+   "icon": "💰",
+   "description": "Active members, renewals and payouts.",
+   "screen": "members"
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Library",
+   "icon": "📹",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Namaste, Divya",
+     "subtitle": "Member · Renews 3 Jan",
+     "avatar": "👀"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search videos"
+    },
+    {
+     "type": "carousel",
+     "items": [
+      {
+       "title": "Cooking Masterclass",
+       "subtitle": "12 lessons · ₹499",
+       "emoji": "🍳",
+       "tag": "PREMIUM"
+      },
+      {
+       "title": "Yoga for Back Pain",
+       "subtitle": "Free · 8 videos",
+       "emoji": "🧘",
+       "tag": "FREE"
+      },
+      {
+       "title": "Photography Basics",
+       "subtitle": "New course",
+       "emoji": "📷",
+       "tag": "NEW"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "All",
+      "Beginner",
+      "Advanced",
+      "Free"
+     ]
+    },
+    {
+     "type": "hero",
+     "title": "Continue: Day 7 · Hip Openers",
+     "subtitle": "24 min · 30-Day Yoga Reset",
+     "cta": "Resume",
+     "emoji": "🧘"
+    },
+    {
+     "type": "cards",
+     "title": "Playlists",
+     "layout": "row",
+     "items": [
+      {
+       "title": "30-Day Yoga Reset",
+       "subtitle": "30 videos",
+       "emoji": "🧘",
+       "meta": "Member"
+      },
+      {
+       "title": "Sourdough Basics",
+       "subtitle": "12 videos",
+       "emoji": "🍞",
+       "meta": "₹499"
+      },
+      {
+       "title": "Free: Morning Flow",
+       "subtitle": "5 videos",
+       "emoji": "🌅",
+       "meta": "Free"
+      },
+      {
+       "emoji": "🥗",
+       "title": "Healthy Meal Prep",
+       "subtitle": "10 videos",
+       "meta": "₹299"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "New this week",
+     "items": [
+      {
+       "emoji": "🧘",
+       "title": "Day 8 · Core Strength",
+       "subtitle": "22 min",
+       "meta": "New"
+      },
+      {
+       "emoji": "🍞",
+       "title": "Sourdough Ep 3",
+       "subtitle": "31 min",
+       "meta": "New"
+      },
+      {
+       "emoji": "🌬️",
+       "title": "Pranayama Basics",
+       "subtitle": "14 min",
+       "meta": "Free"
+      },
+      {
+       "emoji": "🥗",
+       "title": "Meal Prep Sunday",
+       "subtitle": "27 min",
+       "meta": "New"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Join for ₹299/mo and unlock every video",
+     "emoji": "👑",
+     "feature": "paywall"
+    },
+    {
+     "type": "button",
+     "label": "Continue to Watch"
+    }
+   ]
+  },
+  {
+   "id": "watch",
+   "name": "Watch",
+   "icon": "▶️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "30-Day Yoga Reset",
+     "subtitle": "Meera Yoga · 30 videos",
+     "avatar": "🧘"
+    },
+    {
+     "type": "player",
+     "title": "Lesson 3 · Knife Skills",
+     "subtitle": "Cooking Masterclass · Chef Neha",
+     "emoji": "🍳",
+     "duration": "14:25",
+     "queue": [
+      {
+       "title": "Lesson 4 · Sauces",
+       "subtitle": "18 min",
+       "emoji": "🥣"
+      },
+      {
+       "title": "Lesson 5 · Baking",
+       "subtitle": "22 min",
+       "emoji": "🍞"
+      }
+     ]
+    },
+    {
+     "type": "hero",
+     "title": "Day 7 · Hip Openers",
+     "subtitle": "24 min · 30-Day Yoga Reset",
+     "cta": "Play",
+     "emoji": "🧘"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Episodes",
+      "Notes",
+      "Q&A"
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Playlist: 7 of 30 done",
+     "value": 23,
+     "feature": "progress"
+    },
+    {
+     "type": "banner",
+     "text": "Premium video · ₹149 or join for ₹299/mo",
+     "emoji": "🔒",
+     "feature": "paywall"
+    },
+    {
+     "type": "list",
+     "title": "Next up",
+     "items": [
+      {
+       "title": "Day 8 · Core Strength",
+       "subtitle": "22 min",
+       "emoji": "▶️",
+       "meta": "Locked"
+      },
+      {
+       "title": "Day 9 · Rest & Stretch",
+       "subtitle": "18 min",
+       "emoji": "▶️",
+       "meta": "Locked"
+      },
+      {
+       "emoji": "▶️",
+       "title": "Day 10 · Balance",
+       "subtitle": "20 min",
+       "meta": "Locked"
+      },
+      {
+       "emoji": "▶️",
+       "title": "Day 11 · Flow",
+       "subtitle": "25 min",
+       "meta": "Locked"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Related playlists",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "🌅",
+       "title": "Free: Morning Flow",
+       "subtitle": "5 videos",
+       "meta": "Free"
+      },
+      {
+       "emoji": "🌬️",
+       "title": "Pranayama Pack",
+       "subtitle": "8 videos",
+       "meta": "₹199"
+      },
+      {
+       "emoji": "🍞",
+       "title": "Sourdough Basics",
+       "subtitle": "12 videos",
+       "meta": "₹499"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Go to My access"
+    }
+   ]
+  },
+  {
+   "id": "account",
+   "name": "My access",
+   "icon": "🔐",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "My access",
+     "subtitle": "Divya Nair",
+     "avatar": "🙋"
+    },
+    {
+     "type": "profile",
+     "name": "Divya Nair",
+     "subtitle": "Monthly member · ₹299",
+     "emoji": "🙋"
+    },
+    {
+     "type": "list",
+     "title": "Purchases",
+     "items": [
+      {
+       "title": "Sourdough Basics",
+       "subtitle": "Lifetime access",
+       "emoji": "🍞",
+       "meta": "₹499"
+      },
+      {
+       "title": "Pranayama Pack",
+       "subtitle": "Lifetime access",
+       "emoji": "🌬️",
+       "meta": "₹199"
+      },
+      {
+       "emoji": "🧘",
+       "title": "30-Day Yoga Reset",
+       "subtitle": "Monthly member access",
+       "meta": "Active"
+      },
+      {
+       "emoji": "🌅",
+       "title": "Morning Flow",
+       "subtitle": "Free forever",
+       "meta": "Free"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Videos",
+       "value": "14"
+      },
+      {
+       "label": "Hours",
+       "value": "9.5"
+      },
+      {
+       "label": "Streak",
+       "value": "7 days"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Membership renews in 33 days",
+     "value": 64
+    },
+    {
+     "type": "cards",
+     "title": "Continue learning",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "🧘",
+       "title": "30-Day Yoga Reset",
+       "subtitle": "Day 7 of 30",
+       "meta": "23%"
+      },
+      {
+       "emoji": "🍞",
+       "title": "Sourdough Basics",
+       "subtitle": "Ep 4 of 12",
+       "meta": "33%"
+      },
+      {
+       "emoji": "🌬️",
+       "title": "Pranayama Pack",
+       "subtitle": "Ep 2 of 8",
+       "meta": "25%"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Manage membership"
+    }
+   ]
+  },
+  {
+   "id": "studio",
+   "name": "Studio",
+   "icon": "⬆️",
+   "role": "creator",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Upload studio",
+     "subtitle": "Creator: Meera Yoga"
+    },
+    {
+     "type": "kanban",
+     "columns": [
+      {
+       "title": "Uploading",
+       "cards": [
+        "Lesson 6.mp4"
+       ]
+      },
+      {
+       "title": "Processing",
+       "cards": [
+        "Lesson 5 · 720p"
+       ]
+      },
+      {
+       "title": "Draft",
+       "cards": [
+        "Trailer v2"
+       ]
+      },
+      {
+       "title": "Published",
+       "cards": [
+        "Lesson 4",
+        "Lesson 3"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Videos",
+       "value": "48"
+      },
+      {
+       "label": "Views",
+       "value": "48k"
+      },
+      {
+       "label": "Storage",
+       "value": "62%"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Video file",
+      "Title",
+      "Playlist",
+      "Free or paid"
+     ],
+     "submit": "Publish"
+    },
+    {
+     "type": "list",
+     "title": "Processing queue",
+     "items": [
+      {
+       "emoji": "⚙️",
+       "title": "Day 9 · Rest & Stretch",
+       "subtitle": "Encoding · 64%",
+       "meta": "Wait"
+      },
+      {
+       "emoji": "⚙️",
+       "title": "Sourdough Ep 4",
+       "subtitle": "Thumbnail pending",
+       "meta": "Wait"
+      },
+      {
+       "emoji": "✅",
+       "title": "Pranayama Basics",
+       "subtitle": "Ready to publish",
+       "meta": "Publish"
+      },
+      {
+       "emoji": "⚙️",
+       "title": "Meal Prep Sunday",
+       "subtitle": "Adding watermark",
+       "meta": "Wait"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Uploads per month",
+     "kind": "bar",
+     "values": [
+      4,
+      6,
+      5,
+      8,
+      7,
+      9,
+      6,
+      11
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Video",
+      "Views",
+      "Access"
+     ],
+     "rows": [
+      [
+       "Day 7 · Hip Openers",
+       "3.2k",
+       "Member"
+      ],
+      [
+       "Morning Flow 1",
+       "9.8k",
+       "Free"
+      ],
+      [
+       "Sourdough Ep 2",
+       "640",
+       "₹499"
+      ],
+      [
+       "Pranayama Basics",
+       "1.1k",
+       "Free"
+      ],
+      [
+       "Meal Prep Sunday",
+       "860",
+       "Member"
+      ],
+      [
+       "Day 8 · Core Strength",
+       "2.4k",
+       "Member"
+      ]
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Create private link",
+     "feature": "private"
+    }
+   ]
+  },
+  {
+   "id": "insights",
+   "name": "Insights",
+   "icon": "📊",
+   "role": "creator",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Video insights",
+     "subtitle": "Last 30 days"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Views",
+       "value": "48k"
+      },
+      {
+       "label": "Watch hrs",
+       "value": "6.1k"
+      },
+      {
+       "label": "Completion",
+       "value": "58%"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Views per week (k)",
+     "kind": "line",
+     "values": [
+      8,
+      10,
+      12,
+      18,
+      17,
+      21,
+      24,
+      28
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "City",
+      "Viewers",
+      "Watch hrs",
+      "Members"
+     ],
+     "rows": [
+      [
+       "Pune",
+       "8.4k",
+       "1,120",
+       "310"
+      ],
+      [
+       "Bengaluru",
+       "7.9k",
+       "1,040",
+       "290"
+      ],
+      [
+       "Mumbai",
+       "6.2k",
+       "860",
+       "240"
+      ],
+      [
+       "Delhi",
+       "5.1k",
+       "700",
+       "180"
+      ],
+      [
+       "Chennai",
+       "3.6k",
+       "480",
+       "120"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Top videos",
+     "items": [
+      {
+       "title": "Morning Flow 1",
+       "subtitle": "9.8k views",
+       "emoji": "🏆",
+       "meta": "92%"
+      },
+      {
+       "title": "Day 7 · Hip Openers",
+       "subtitle": "3.2k views",
+       "emoji": "🏆",
+       "meta": "71%"
+      },
+      {
+       "emoji": "🏆",
+       "title": "Sourdough Ep 2",
+       "subtitle": "640 views",
+       "meta": "64%"
+      },
+      {
+       "emoji": "🏆",
+       "title": "Pranayama Basics",
+       "subtitle": "1.1k views",
+       "meta": "78%"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Evening uploads get 2x more watch time",
+     "emoji": "🌙"
+    }
+   ]
+  },
+  {
+   "id": "members",
+   "name": "Members",
+   "icon": "💰",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Memberships",
+     "subtitle": "December"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Watching now",
+       "value": 284,
+       "live": true
+      },
+      {
+       "label": "Members",
+       "value": 4210
+      },
+      {
+       "label": "MRR",
+       "value": 182000,
+       "prefix": "₹",
+       "live": true
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Members",
+       "value": "1,420"
+      },
+      {
+       "label": "Renewals",
+       "value": "92%"
+      },
+      {
+       "label": "Revenue",
+       "value": "₹4.9L"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Plan",
+      "Price",
+      "Members"
+     ],
+     "rows": [
+      [
+       "Monthly",
+       "₹299",
+       "860"
+      ],
+      [
+       "Yearly",
+       "₹2,499",
+       "310"
+      ],
+      [
+       "Single video",
+       "₹149",
+       "250"
+      ],
+      [
+       "Quarterly",
+       "₹749",
+       "80"
+      ],
+      [
+       "Gift pass",
+       "₹999",
+       "20"
+      ],
+      [
+       "Student",
+       "₹199",
+       "40"
+      ]
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Members per month",
+     "kind": "line",
+     "values": [
+      820,
+      910,
+      990,
+      1080,
+      1160,
+      1260,
+      1340,
+      1420
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Payouts",
+     "items": [
+      {
+       "title": "Settlement to bank",
+       "subtitle": "Every Monday",
+       "emoji": "🏦",
+       "meta": "₹82k"
+      },
+      {
+       "emoji": "🔔",
+       "title": "Renewal reminders",
+       "subtitle": "Sent 3 days before",
+       "meta": "On"
+      },
+      {
+       "emoji": "🧾",
+       "title": "GST invoices",
+       "subtitle": "Auto-emailed",
+       "meta": "On"
+      },
+      {
+       "emoji": "⚠️",
+       "title": "Failed payments",
+       "subtitle": "12 retry tomorrow",
+       "meta": "Review"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "12 renewals fail tomorrow, send a UPI reminder",
+     "emoji": "⚠️"
+    }
+   ]
+  }
+ ]
+}

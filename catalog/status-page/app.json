@@ -1,0 +1,848 @@
+{
+  "id": "status-page",
+  "name": "Status Page",
+  "tagline": "Monitor uptime and show customers a public status page",
+  "description": "Uptime monitoring with a public status page. A founder or DevOps lead adds websites and APIs to monitor, gets alerts on downtime, and publishes incidents to a branded status page that customers can read.",
+  "category": "Productivity",
+  "platform": "web",
+  "icon": "🟢",
+  "tags": [
+    "status page",
+    "uptime monitor",
+    "downtime alerts",
+    "incident",
+    "api monitoring",
+    "website monitoring",
+    "ping",
+    "public status"
+  ],
+  "keywords": [
+    "uptimerobot alternative",
+    "is my site down",
+    "server monitoring",
+    "incident updates",
+    "sla uptime",
+    "ssl expiry",
+    "response time graph",
+    "whatsapp alert",
+    "sms alert",
+    "maintenance window",
+    "saas status",
+    "statuspage alternative",
+    "website down alert",
+    "health check"
+  ],
+  "inspiredBy": [
+    "Atlassian Statuspage",
+    "UptimeRobot"
+  ],
+  "idealFor": [
+    "SaaS and app startups",
+    "Web hosting resellers",
+    "Agencies hosting client sites",
+    "Ecommerce stores"
+  ],
+  "channels": [
+    "Web"
+  ],
+  "pricing": {
+    "tier": "Starter",
+    "oneTime": 25000,
+    "monthly": 5000,
+    "yearOne": 85000,
+    "trial": "2 days"
+  },
+  "theme": {
+    "primary": "#22C55E",
+    "accent": "#38BDF8",
+    "mode": "dark",
+    "font": "mono",
+    "radius": 8
+  },
+  "stack": [
+    "Next.js",
+    "Node.js",
+    "PostgreSQL",
+    "Redis",
+    "Cloudflare Workers"
+  ],
+  "roles": [
+    {
+      "id": "owner",
+      "name": "Owner",
+      "icon": "🛡️",
+      "description": "Adds monitors, posts incidents and sets alerts"
+    },
+    {
+      "id": "visitor",
+      "name": "Customer",
+      "icon": "👀",
+      "description": "Reads the public status page and subscribes"
+    }
+  ],
+  "features": [
+    {
+      "id": "monitors",
+      "name": "Uptime monitors",
+      "icon": "📡",
+      "description": "Check URLs and APIs every minute from India.",
+      "core": true
+    },
+    {
+      "id": "public-page",
+      "name": "Public status page",
+      "icon": "🌐",
+      "description": "Branded page on your own domain.",
+      "core": true
+    },
+    {
+      "id": "alerts",
+      "name": "Downtime alerts",
+      "icon": "🔔",
+      "description": "Email, SMS and WhatsApp the moment a check fails.",
+      "screen": "alerts"
+    },
+    {
+      "id": "incidents",
+      "name": "Incident updates",
+      "icon": "🚨",
+      "description": "Post investigating, identified and resolved updates.",
+      "screen": "incidents"
+    },
+    {
+      "id": "ssl",
+      "name": "SSL expiry checks",
+      "icon": "🔒",
+      "description": "Warns you 14 days before a certificate expires."
+    },
+    {
+      "id": "subscribe",
+      "name": "Customer subscribe",
+      "icon": "📩",
+      "description": "Visitors subscribe for incident emails."
+    }
+  ],
+  "screens": [
+    {
+      "id": "monitors",
+      "name": "Monitors",
+      "icon": "📡",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Monitors",
+          "subtitle": "12 up · 1 down"
+        },
+        {
+          "type": "counter",
+          "items": [
+            {
+              "label": "Monitors up",
+              "value": 18,
+              "live": true
+            },
+            {
+              "label": "Uptime 30 days",
+              "value": 99,
+              "suffix": ".9%"
+            },
+            {
+              "label": "Avg response",
+              "value": 212,
+              "suffix": " ms",
+              "live": true
+            }
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Uptime",
+              "value": "99.94%"
+            },
+            {
+              "label": "Avg resp",
+              "value": "210 ms"
+            },
+            {
+              "label": "Incidents",
+              "value": "2"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Monitor",
+            "Status",
+            "Resp",
+            "Uptime"
+          ],
+          "rows": [
+            [
+              "shop.brand.in",
+              "Up",
+              "180 ms",
+              "99.99%"
+            ],
+            [
+              "api.brand.in",
+              "Down",
+              "Timeout",
+              "98.7%"
+            ],
+            [
+              "brand.in",
+              "Up",
+              "240 ms",
+              "100%"
+            ],
+            [
+              "pay.brand.in",
+              "Up",
+              "310 ms",
+              "99.9%"
+            ],
+            [
+              "admin.brand.in",
+              "Up",
+              "205 ms",
+              "99.95%"
+            ],
+            [
+              "cdn.brand.in",
+              "Up",
+              "60 ms",
+              "100%"
+            ]
+          ],
+          "feature": "monitors"
+        },
+        {
+          "type": "chart",
+          "title": "Avg response (ms), last 12 hours",
+          "kind": "line",
+          "values": [
+            210,
+            190,
+            230,
+            220,
+            205,
+            240,
+            260,
+            310,
+            280,
+            230,
+            215,
+            210
+          ],
+          "feature": "monitors"
+        },
+        {
+          "type": "banner",
+          "text": "SSL for shop.brand.in expires in 9 days",
+          "emoji": "🔒",
+          "feature": "ssl"
+        },
+        {
+          "type": "list",
+          "title": "Checks from",
+          "items": [
+            {
+              "title": "Mumbai",
+              "subtitle": "Every 1 min",
+              "emoji": "📍",
+              "meta": "OK"
+            },
+            {
+              "title": "Bengaluru",
+              "subtitle": "Every 1 min",
+              "emoji": "📍",
+              "meta": "OK"
+            },
+            {
+              "title": "Singapore",
+              "subtitle": "Every 1 min",
+              "emoji": "📍",
+              "meta": "OK"
+            },
+            {
+              "title": "Frankfurt",
+              "subtitle": "Every 1 min",
+              "emoji": "📍",
+              "meta": "OK"
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "label": "Open Detail"
+        }
+      ]
+    },
+    {
+      "id": "detail",
+      "name": "Detail",
+      "icon": "📈",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "api.brand.in",
+          "subtitle": "Down since 2:14 pm"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Status",
+              "value": "Down"
+            },
+            {
+              "label": "Since",
+              "value": "2:14 pm"
+            },
+            {
+              "label": "Uptime 30d",
+              "value": "98.7%"
+            },
+            {
+              "label": "Alerts sent",
+              "value": "3"
+            }
+          ],
+          "feature": "alerts"
+        },
+        {
+          "type": "chart",
+          "title": "Response time (ms)",
+          "kind": "line",
+          "values": [
+            210,
+            190,
+            230,
+            220,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Recent checks",
+          "items": [
+            {
+              "title": "2:18 pm · Mumbai",
+              "subtitle": "Timeout",
+              "emoji": "🔴",
+              "meta": "—"
+            },
+            {
+              "title": "2:15 pm · Singapore",
+              "subtitle": "Connection refused",
+              "emoji": "🔴",
+              "meta": "—"
+            },
+            {
+              "title": "2:12 pm · Mumbai",
+              "subtitle": "200 OK",
+              "emoji": "🟢",
+              "meta": "212 ms"
+            },
+            {
+              "title": "2:09 pm · Bengaluru",
+              "subtitle": "200 OK",
+              "emoji": "🟢",
+              "meta": "198 ms"
+            },
+            {
+              "title": "2:06 pm · Mumbai",
+              "subtitle": "200 OK",
+              "emoji": "🟢",
+              "meta": "205 ms"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Time",
+            "Location",
+            "Result",
+            "Resp"
+          ],
+          "rows": [
+            [
+              "2:18 pm",
+              "Mumbai",
+              "Timeout",
+              "—"
+            ],
+            [
+              "2:15 pm",
+              "Singapore",
+              "Refused",
+              "—"
+            ],
+            [
+              "2:12 pm",
+              "Mumbai",
+              "200 OK",
+              "212 ms"
+            ],
+            [
+              "2:09 pm",
+              "Bengaluru",
+              "200 OK",
+              "198 ms"
+            ],
+            [
+              "2:06 pm",
+              "Frankfurt",
+              "200 OK",
+              "240 ms"
+            ]
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "On-call Rahul was alerted on WhatsApp at 2:16 pm",
+          "emoji": "💬",
+          "feature": "alerts"
+        },
+        {
+          "type": "button",
+          "label": "Post Incidents update"
+        }
+      ]
+    },
+    {
+      "id": "incidents",
+      "name": "Incidents",
+      "icon": "🚨",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Incidents",
+          "subtitle": "1 active"
+        },
+        {
+          "type": "tracker",
+          "steps": [
+            "Investigating",
+            "Identified",
+            "Fixing",
+            "Resolved"
+          ],
+          "current": 1,
+          "title": "Payments API slow",
+          "eta": "Update in 20 min",
+          "mover": "🛠️"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Active",
+              "value": "1"
+            },
+            {
+              "label": "This month",
+              "value": "3"
+            },
+            {
+              "label": "Avg fix",
+              "value": "38 min"
+            },
+            {
+              "label": "Subscribers",
+              "value": "412"
+            }
+          ],
+          "feature": "incidents"
+        },
+        {
+          "type": "form",
+          "fields": [
+            "Title",
+            "Status",
+            "Update message"
+          ],
+          "submit": "Post update"
+        },
+        {
+          "type": "list",
+          "title": "Timeline",
+          "items": [
+            {
+              "title": "API errors for payments",
+              "subtitle": "Investigating",
+              "emoji": "🔍",
+              "meta": "2:20 pm"
+            },
+            {
+              "title": "Slow dashboard",
+              "subtitle": "Fix deployed",
+              "emoji": "🛠️",
+              "meta": "Mon"
+            },
+            {
+              "title": "Email delay",
+              "subtitle": "Resolved",
+              "emoji": "✅",
+              "meta": "Fri"
+            },
+            {
+              "title": "Checkout 500 errors",
+              "subtitle": "Resolved",
+              "emoji": "✅",
+              "meta": "2 Nov"
+            },
+            {
+              "title": "DB maintenance",
+              "subtitle": "Completed",
+              "emoji": "🔧",
+              "meta": "28 Oct"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Incident",
+            "Impact",
+            "Duration",
+            "Status"
+          ],
+          "rows": [
+            [
+              "API errors for payments",
+              "Major",
+              "Ongoing",
+              "Investigating"
+            ],
+            [
+              "Slow dashboard",
+              "Minor",
+              "42 min",
+              "Resolved"
+            ],
+            [
+              "Email delay",
+              "Minor",
+              "1h 10m",
+              "Resolved"
+            ],
+            [
+              "Checkout 500 errors",
+              "Major",
+              "26 min",
+              "Resolved"
+            ],
+            [
+              "DB maintenance",
+              "Planned",
+              "30 min",
+              "Resolved"
+            ]
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Subscribers get an email or WhatsApp on every update",
+          "emoji": "📣",
+          "feature": "subscribe"
+        },
+        {
+          "type": "button",
+          "label": "Check Alerts"
+        }
+      ]
+    },
+    {
+      "id": "alerts",
+      "name": "Alerts",
+      "icon": "🔔",
+      "role": "owner",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Alert rules",
+          "subtitle": "Notify after 2 failed checks"
+        },
+        {
+          "type": "checklist",
+          "title": "On-call checklist",
+          "items": [
+            "Acknowledge alert",
+            "Check server logs",
+            "Post status update",
+            "Write post-mortem"
+          ],
+          "done": [
+            0
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Rules",
+              "value": "6"
+            },
+            {
+              "label": "Channels",
+              "value": "3"
+            },
+            {
+              "label": "Alerts (30d)",
+              "value": "14"
+            },
+            {
+              "label": "After",
+              "value": "2 fails"
+            }
+          ],
+          "feature": "alerts"
+        },
+        {
+          "type": "list",
+          "title": "Channels",
+          "items": [
+            {
+              "title": "WhatsApp +91 98xxx",
+              "subtitle": "On-call · Rahul",
+              "emoji": "💬",
+              "meta": "On"
+            },
+            {
+              "title": "Email ops@brand.in",
+              "subtitle": "Team",
+              "emoji": "✉️",
+              "meta": "On"
+            },
+            {
+              "title": "SMS +91 97xxx",
+              "subtitle": "Backup",
+              "emoji": "📱",
+              "meta": "Off"
+            },
+            {
+              "title": "Slack #incidents",
+              "subtitle": "Dev channel",
+              "emoji": "🔔",
+              "meta": "On"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Rule",
+            "Trigger",
+            "Notify",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Site down",
+              "2 failed checks",
+              "WhatsApp, Email",
+              "On"
+            ],
+            [
+              "Slow response",
+              "> 2 s for 5 min",
+              "Email",
+              "On"
+            ],
+            [
+              "SSL expiring",
+              "14 days left",
+              "Email",
+              "On"
+            ],
+            [
+              "Port closed",
+              "1 failed check",
+              "SMS",
+              "Off"
+            ],
+            [
+              "Keyword missing",
+              "3 failed checks",
+              "Email",
+              "On"
+            ]
+          ],
+          "feature": "ssl"
+        },
+        {
+          "type": "list",
+          "title": "Recent alerts",
+          "items": [
+            {
+              "title": "api.brand.in down",
+              "subtitle": "2:16 pm · WhatsApp",
+              "emoji": "🔴",
+              "meta": "Sent"
+            },
+            {
+              "title": "shop slow response",
+              "subtitle": "Mon · Email",
+              "emoji": "🟠",
+              "meta": "Sent"
+            },
+            {
+              "title": "SSL in 9 days",
+              "subtitle": "Sat · Email",
+              "emoji": "🟡",
+              "meta": "Sent"
+            },
+            {
+              "title": "pay.brand.in down",
+              "subtitle": "2 Nov · WhatsApp",
+              "emoji": "🔴",
+              "meta": "Sent"
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "label": "Send test alert"
+        },
+        {
+          "type": "banner",
+          "text": "Alerts wait for 2 failed checks to avoid false alarms",
+          "emoji": "🛡️"
+        }
+      ]
+    },
+    {
+      "id": "public",
+      "name": "Status",
+      "icon": "🌐",
+      "role": "visitor",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Brand Status",
+          "subtitle": "Some systems affected"
+        },
+        {
+          "type": "live",
+          "title": "Checking services now",
+          "viewers": 1240,
+          "emoji": "🟢",
+          "host": "Status bot"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Uptime 90d",
+              "value": "99.82%"
+            },
+            {
+              "label": "Components",
+              "value": "3"
+            },
+            {
+              "label": "Subscribers",
+              "value": "412"
+            },
+            {
+              "label": "Last update",
+              "value": "2:20 pm"
+            }
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Payments API is having issues. We are investigating.",
+          "emoji": "🟠"
+        },
+        {
+          "type": "list",
+          "title": "Components",
+          "items": [
+            {
+              "title": "Website",
+              "subtitle": "Operational",
+              "emoji": "🟢",
+              "meta": "100%"
+            },
+            {
+              "title": "Payments API",
+              "subtitle": "Degraded",
+              "emoji": "🟠",
+              "meta": "97%"
+            },
+            {
+              "title": "Dashboard",
+              "subtitle": "Operational",
+              "emoji": "🟢",
+              "meta": "100%"
+            },
+            {
+              "title": "Mobile app API",
+              "subtitle": "Operational",
+              "emoji": "🟢",
+              "meta": "99.9%"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Incident",
+            "Date",
+            "Duration",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Slow dashboard",
+              "Mon",
+              "42 min",
+              "Resolved"
+            ],
+            [
+              "Email delay",
+              "Fri",
+              "1h 10m",
+              "Resolved"
+            ],
+            [
+              "Checkout errors",
+              "2 Nov",
+              "26 min",
+              "Resolved"
+            ],
+            [
+              "DB maintenance",
+              "28 Oct",
+              "30 min",
+              "Resolved"
+            ],
+            [
+              "API latency",
+              "19 Oct",
+              "18 min",
+              "Resolved"
+            ]
+          ]
+        },
+        {
+          "type": "form",
+          "fields": [
+            "Email address"
+          ],
+          "submit": "Subscribe to updates",
+          "feature": "subscribe"
+        }
+      ]
+    }
+  ],
+  "highlight": "Live uptime tracker and incident timeline"
+}

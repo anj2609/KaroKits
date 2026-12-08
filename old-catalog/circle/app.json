@@ -1,0 +1,100 @@
+{
+  "id": "circle",
+  "name": "Circle",
+  "tagline": "A private, members-only space for your club or community",
+  "description": "Members join by invite, post updates, chat in interest groups and RSVP to meetups. Organisers approve members, collect yearly dues and finally move the club off a dozen scattered WhatsApp groups.",
+  "category": "Social & Community",
+  "platform": "mobile",
+  "icon": "🫂",
+  "tags": ["community", "social", "members", "club", "groups", "posts", "private", "invite-only"],
+  "keywords": ["alumni", "society", "rwa", "resident association", "running club", "book club", "association", "forum", "membership fees", "whatsapp group", "meetups", "hobby group", "volunteers", "creator community", "fan club", "ngo"],
+  "idealFor": ["Clubs & societies", "Alumni networks", "Resident associations", "Creator communities"],
+  "complexity": "starter",
+  "launchTime": "Launch in ~2 days",
+  "theme": { "primary": "#6D28D9", "accent": "#FB923C", "mode": "light", "font": "serif", "radius": 24 },
+  "stack": ["Flutter", "Firebase"],
+  "sample": true,
+  "features": [
+    { "id": "feed", "name": "Member feed", "icon": "📰", "description": "Posts, photos and polls from members only.", "core": true },
+    { "id": "groups", "name": "Interest groups", "icon": "👥", "description": "Sub-groups by interest, batch or neighbourhood.", "screen": "groups" },
+    { "id": "group-chat", "name": "Group chat", "icon": "💬", "description": "Real-time chat inside every group.", "screen": "chat" },
+    { "id": "meetups", "name": "Meetups & RSVPs", "icon": "📅", "description": "Plan meetups and see who's coming." },
+    { "id": "dues", "name": "Membership dues", "icon": "💳", "description": "Collect yearly fees with UPI and auto-reminders." },
+    { "id": "directory", "name": "Member directory", "icon": "📇", "description": "Find members by area, role or profession.", "screen": "members" }
+  ],
+  "screens": [
+    {
+      "id": "home",
+      "name": "Feed",
+      "icon": "🏠",
+      "blocks": [
+        { "type": "header", "title": "Bangalore Runners Club", "subtitle": "1,284 members · 36 online", "avatar": "🏃" },
+        { "type": "cards", "title": "Upcoming meetups", "layout": "row", "feature": "meetups", "items": [
+          { "title": "Sunday long run", "subtitle": "Cubbon Park · 6 AM", "emoji": "🏃", "meta": "86 going" },
+          { "title": "Trail run, Nandi Hills", "subtitle": "Sat 21 Dec · 5 AM", "emoji": "⛰️", "meta": "32 going" }
+        ] },
+        { "type": "chips", "items": ["All", "Announcements", "Wins", "Questions"] },
+        { "type": "list", "title": "Latest posts", "items": [
+          { "title": "New 10K PB: 48:12! 🎉", "subtitle": "Divya · 2h ago", "emoji": "👩", "meta": "❤️ 64" },
+          { "title": "Shoe recos for flat feet?", "subtitle": "Karthik · 5h ago", "emoji": "🧔", "meta": "💬 18" },
+          { "title": "Poll: Friday night runs?", "subtitle": "Admin · yesterday", "emoji": "📊", "meta": "42 votes" }
+        ] },
+        { "type": "button", "label": "Write a post" }
+      ]
+    },
+    {
+      "id": "groups",
+      "name": "Groups",
+      "icon": "👥",
+      "blocks": [
+        { "type": "header", "title": "Groups", "subtitle": "You're in 3 of 9" },
+        { "type": "search", "placeholder": "Find a group" },
+        { "type": "list", "items": [
+          { "title": "Beginners 5K", "subtitle": "312 members", "emoji": "🐢", "meta": "Joined" },
+          { "title": "Marathon training", "subtitle": "148 members", "emoji": "🏅", "meta": "3 new" },
+          { "title": "Whitefield crew", "subtitle": "96 members", "emoji": "📍", "meta": "Joined" },
+          { "title": "Gear & nutrition", "subtitle": "220 members", "emoji": "👟", "meta": "Join" }
+        ] }
+      ]
+    },
+    {
+      "id": "chat",
+      "name": "Chat",
+      "icon": "💬",
+      "blocks": [
+        { "type": "header", "title": "Marathon training", "subtitle": "148 members · 12 online", "avatar": "🏅" },
+        { "type": "chat", "messages": [
+          { "from": "them", "text": "Tempo run tomorrow, 5:30 at the bandstand?" },
+          { "from": "me", "text": "I'm in! Pacing 5:15/km?" },
+          { "from": "them", "text": "Perfect. Bring water, it's 22 km 💧" }
+        ] }
+      ]
+    },
+    {
+      "id": "members",
+      "name": "Members",
+      "icon": "📇",
+      "blocks": [
+        { "type": "header", "title": "Members", "subtitle": "1,284 people" },
+        { "type": "search", "placeholder": "Search by name, area or job" },
+        { "type": "chips", "items": ["Pacers", "Coaches", "New this month"] },
+        { "type": "list", "items": [
+          { "title": "Divya Nair", "subtitle": "Pacer · Indiranagar", "emoji": "👩", "meta": "Admin" },
+          { "title": "Karthik Reddy", "subtitle": "Physio · HSR Layout", "emoji": "🧔", "meta": "Member" },
+          { "title": "Farah Siddiqui", "subtitle": "Coach · Jayanagar", "emoji": "👩‍🦱", "meta": "Coach" }
+        ] }
+      ]
+    },
+    {
+      "id": "profile",
+      "name": "Me",
+      "icon": "👤",
+      "blocks": [
+        { "type": "profile", "name": "Divya Nair", "subtitle": "Member since 2021 · Pacer", "emoji": "👩" },
+        { "type": "stats", "items": [ { "label": "Posts", "value": "48" }, { "label": "Runs", "value": "112" }, { "label": "Meetups", "value": "23" } ] },
+        { "type": "banner", "feature": "dues", "text": "Annual dues ₹1,500 · due 31 Dec", "emoji": "💳" },
+        { "type": "button", "feature": "dues", "label": "Pay dues with UPI" }
+      ]
+    }
+  ]
+}

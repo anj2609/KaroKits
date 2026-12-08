@@ -1,0 +1,668 @@
+{
+ "id": "neighbourhood-delivery-app",
+ "name": "Neighbourhood Delivery App",
+ "tagline": "Your kirana's own delivery app: slots, khata and your riders",
+ "description": "Kirana delivery app with time slots and rider tracking for one store. For one trusted neighbourhood store: families order staples in a few taps, pick a time slot and follow the rider, with khata (udhaar) accounts for regulars. The shopkeeper packs orders and runs a few delivery boys; there is no dark store or multi-vendor listing.",
+ "category": "Commerce",
+ "platform": "mobile",
+ "icon": "🏘️",
+ "tags": [
+  "kirana delivery",
+  "neighbourhood store",
+  "time slots",
+  "rider tracking",
+  "khata",
+  "udhaar",
+  "one store",
+  "society delivery"
+ ],
+ "keywords": [
+  "kirana app",
+  "mohalla dukaan",
+  "local store delivery",
+  "society orders",
+  "apartment delivery",
+  "delivery boy",
+  "udhaar ledger",
+  "phone order",
+  "regular customers",
+  "evening slot",
+  "saman ghar pe",
+  "pay later",
+  "dukandar app",
+  "pincode delivery"
+ ],
+ "inspiredBy": [
+  "Blinkit",
+  "Swiggy Instamart"
+ ],
+ "idealFor": [
+  "Neighbourhood kirana owners with delivery boys",
+  "Supermarkets serving nearby societies",
+  "Sweet shops and bakeries with regulars",
+  "Chemists and pharmacies delivering locally"
+ ],
+ "channels": [
+  "Web",
+  "Android"
+ ],
+ "pricing": {
+  "tier": "Pro",
+  "oneTime": 100000,
+  "monthly": 10000,
+  "yearOne": 220000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#059669",
+  "accent": "#F97316",
+  "mode": "light",
+  "font": "jakarta",
+  "radius": 14
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay",
+  "Firebase Cloud Messaging",
+  "Google Maps"
+ ],
+ "roles": [
+  {
+   "id": "customer",
+   "name": "Customer",
+   "icon": "🙋",
+   "description": "Orders from the neighbourhood store and tracks the rider"
+  },
+  {
+   "id": "rider",
+   "name": "Rider",
+   "icon": "🛵",
+   "description": "Delivers orders and collects cash"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Owner packs orders, sets slots and manages khata",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "catalogue",
+   "name": "Store catalogue",
+   "icon": "🛒",
+   "description": "Staples, fresh items and brands the store stocks.",
+   "core": true
+  },
+  {
+   "id": "checkout",
+   "name": "UPI, cash or khata checkout",
+   "icon": "💳",
+   "description": "Pay now, on delivery or on account.",
+   "core": true
+  },
+  {
+   "id": "slots",
+   "name": "Delivery slots",
+   "icon": "🗓️",
+   "description": "Morning and evening slots per society.",
+   "screen": "slots"
+  },
+  {
+   "id": "tracking",
+   "name": "Rider tracking",
+   "icon": "🛰️",
+   "description": "Customers follow the shop's own rider.",
+   "screen": "track"
+  },
+  {
+   "id": "khata",
+   "name": "Khata (udhaar) accounts",
+   "icon": "📒",
+   "description": "Trusted regulars pay at month-end."
+  },
+  {
+   "id": "whatsapp",
+   "name": "Repeat order by message",
+   "icon": "💬",
+   "description": "Send a list and the shop converts it to a cart."
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Store",
+   "icon": "🏘️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Sharma Kirana",
+     "subtitle": "Open till 9 pm · Rohini",
+     "avatar": "🙋"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search atta, rice, snacks"
+    },
+    {
+     "type": "tracker",
+     "steps": [
+      "Order placed",
+      "Packing",
+      "Rider assigned",
+      "On the way",
+      "Delivered"
+     ],
+     "current": 1,
+     "eta": "25 min",
+     "mover": "🛵",
+     "title": "Order #N512 · Sharma Kirana"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Atta & rice",
+      "Dal",
+      "Oil",
+      "Snacks",
+      "Dairy",
+      "Cleaning"
+     ]
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Aashirvaad Atta 10kg",
+       "subtitle": "Last bought Mon",
+       "emoji": "🌾",
+       "meta": "₹520"
+      },
+      {
+       "title": "Amul Butter 500g",
+       "subtitle": "Salted",
+       "emoji": "🧈",
+       "meta": "₹285"
+      },
+      {
+       "title": "Maggi 12 pack",
+       "subtitle": "Masala",
+       "emoji": "🍜",
+       "meta": "₹168"
+      },
+      {
+       "title": "Tata Salt 1kg",
+       "subtitle": "Iodised",
+       "emoji": "🧂",
+       "meta": "₹28"
+      }
+     ],
+     "title": "Your usual"
+    },
+    {
+     "type": "banner",
+     "text": "Send a list on chat and we'll fill your cart",
+     "emoji": "💬",
+     "feature": "whatsapp"
+    },
+    {
+     "type": "list",
+     "title": "Weekly essentials",
+     "items": [
+      {
+       "title": "Toned Milk 1L",
+       "subtitle": "Daily",
+       "emoji": "🥛",
+       "meta": "₹56"
+      },
+      {
+       "title": "Eggs 12 pc",
+       "subtitle": "Farm",
+       "emoji": "🥚",
+       "meta": "₹84"
+      },
+      {
+       "title": "Onion 2kg",
+       "subtitle": "Nashik",
+       "emoji": "🧅",
+       "meta": "₹70"
+      },
+      {
+       "title": "Bread",
+       "subtitle": "Whole wheat",
+       "emoji": "🍞",
+       "meta": "₹45"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Choose Slots"
+    }
+   ]
+  },
+  {
+   "id": "slots",
+   "name": "Slots",
+   "icon": "🗓️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Choose delivery time",
+     "subtitle": "Tower B, Sector 7"
+    },
+    {
+     "type": "countdown",
+     "label": "Evening slot closes in",
+     "minutes": 60,
+     "sub": "Order by 5 PM for 6-8 PM"
+    },
+    {
+     "type": "hero",
+     "title": "Delivery in 30 minutes",
+     "subtitle": "Rider is at the shop right now",
+     "cta": "Deliver now",
+     "emoji": "🛵"
+    },
+    {
+     "type": "calendar",
+     "title": "Today",
+     "slots": [
+      "5 to 6 pm",
+      "6 to 7 pm",
+      "7 to 8 pm"
+     ]
+    },
+    {
+     "type": "calendar",
+     "title": "Tomorrow",
+     "slots": [
+      "9 to 11 am",
+      "5 to 7 pm"
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "UPI",
+      "Cash",
+      "Khata"
+     ],
+     "feature": "khata"
+    },
+    {
+     "type": "list",
+     "title": "Order summary",
+     "items": [
+      {
+       "title": "Aashirvaad Atta 10kg",
+       "subtitle": "x1",
+       "emoji": "🌾",
+       "meta": "₹520"
+      },
+      {
+       "title": "Amul Butter 500g",
+       "subtitle": "x1",
+       "emoji": "🧈",
+       "meta": "₹285"
+      },
+      {
+       "title": "Maggi 12 pack",
+       "subtitle": "x1",
+       "emoji": "🍜",
+       "meta": "₹168"
+      },
+      {
+       "title": "Delivery",
+       "subtitle": "Free above ₹500",
+       "emoji": "🛵",
+       "meta": "₹0"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Place order · ₹973 and Track"
+    }
+   ]
+  },
+  {
+   "id": "track",
+   "name": "Track",
+   "icon": "🛰️",
+   "blocks": [
+    {
+     "type": "map",
+     "label": "Deepak is 8 min away"
+    },
+    {
+     "type": "qr",
+     "label": "Delivery OTP pass",
+     "code": "NB-OTP-3092",
+     "sub": "Show this to the rider"
+    },
+    {
+     "type": "profile",
+     "name": "Deepak",
+     "subtitle": "Shop rider · ★ 4.7",
+     "emoji": "🛵"
+    },
+    {
+     "type": "progress",
+     "label": "Order packed and out for delivery",
+     "value": 70
+    },
+    {
+     "type": "list",
+     "title": "Order #5821",
+     "items": [
+      {
+       "title": "Accepted by shop",
+       "subtitle": "6:02 pm",
+       "emoji": "✅",
+       "meta": "Done"
+      },
+      {
+       "title": "Packed",
+       "subtitle": "6:12 pm",
+       "emoji": "📦",
+       "meta": "Done"
+      },
+      {
+       "title": "Out for delivery",
+       "subtitle": "6:20 pm",
+       "emoji": "🛵",
+       "meta": "Now"
+      },
+      {
+       "title": "Delivered",
+       "subtitle": "ETA 6:35 pm",
+       "emoji": "📍",
+       "meta": "8 min"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Your items",
+     "items": [
+      {
+       "title": "Atta 10kg",
+       "subtitle": "x1",
+       "emoji": "🌾",
+       "meta": "₹520"
+      },
+      {
+       "title": "Butter 500g",
+       "subtitle": "x1",
+       "emoji": "🧈",
+       "meta": "₹285"
+      },
+      {
+       "title": "Maggi 12 pack",
+       "subtitle": "x1",
+       "emoji": "🍜",
+       "meta": "₹168"
+      },
+      {
+       "title": "Bill",
+       "subtitle": "UPI · Paid",
+       "emoji": "🧾",
+       "meta": "₹973"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Call rider",
+      "Call shop"
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Back to Store"
+    }
+   ]
+  },
+  {
+   "id": "rounds",
+   "name": "Rounds",
+   "icon": "🛵",
+   "role": "rider",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Evening round",
+     "subtitle": "11 orders",
+     "avatar": "🛵"
+    },
+    {
+     "type": "checklist",
+     "title": "Evening round",
+     "items": [
+      "Collect 6 bags",
+      "Check change cash",
+      "Deliver Lane 2",
+      "Deliver Lane 5"
+     ],
+     "done": [
+      0
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Orders",
+       "value": "11"
+      },
+      {
+       "label": "Cash due",
+       "value": "₹2,340"
+      },
+      {
+       "label": "Distance",
+       "value": "14 km"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Tower B, 704",
+       "subtitle": "₹973 · Khata",
+       "emoji": "📍",
+       "meta": "Next"
+      },
+      {
+       "title": "Tower A, 201",
+       "subtitle": "₹340 · Cash",
+       "emoji": "📍",
+       "meta": "Cash"
+      },
+      {
+       "title": "Tower C, 1102",
+       "subtitle": "₹1,210 · UPI",
+       "emoji": "📍",
+       "meta": "Paid"
+      },
+      {
+       "title": "Tower D, 305",
+       "subtitle": "₹260 · UPI",
+       "emoji": "📍",
+       "meta": "Paid"
+      },
+      {
+       "title": "Tower B, 512",
+       "subtitle": "₹445 · Cash",
+       "emoji": "📍",
+       "meta": "Cash"
+      }
+     ]
+    },
+    {
+     "type": "map",
+     "label": "Next: Tower B, 704 · 0.4 km"
+    },
+    {
+     "type": "progress",
+     "label": "Round progress: 4 of 11",
+     "value": 36
+    },
+    {
+     "type": "button",
+     "label": "Mark delivered"
+    }
+   ]
+  },
+  {
+   "id": "shop",
+   "name": "Shop desk",
+   "icon": "🛠️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Today's orders",
+     "subtitle": "Sharma Kirana"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Orders today",
+       "value": 96,
+       "live": true
+      },
+      {
+       "label": "Sales",
+       "value": 21400,
+       "prefix": "₹",
+       "live": true
+      },
+      {
+       "label": "Khata due",
+       "value": 38200,
+       "prefix": "₹"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Orders",
+       "value": "42"
+      },
+      {
+       "label": "Sales",
+       "value": "₹28k"
+      },
+      {
+       "label": "Khata due",
+       "value": "₹12k"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Orders per hour",
+     "kind": "bar",
+     "values": [
+      4,
+      9,
+      14,
+      18,
+      12,
+      8,
+      15,
+      22,
+      17
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Customer",
+      "Khata due"
+     ],
+     "rows": [
+      [
+       "Mrs. Kapoor",
+       "₹1,820"
+      ],
+      [
+       "Mr. Bansal",
+       "₹640"
+      ],
+      [
+       "Mr. Joshi",
+       "₹2,150"
+      ],
+      [
+       "Mrs. Iyer",
+       "₹980"
+      ],
+      [
+       "Mr. Khan",
+       "₹450"
+      ],
+      [
+       "Mrs. Das",
+       "₹310"
+      ]
+     ],
+     "feature": "khata"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "#41 · Tower B, 704",
+       "subtitle": "14 items",
+       "emoji": "📦",
+       "meta": "Pack"
+      },
+      {
+       "title": "#42 · Tower A, 201",
+       "subtitle": "6 items",
+       "emoji": "📦",
+       "meta": "Pack"
+      },
+      {
+       "title": "#43 · Tower C, 1102",
+       "subtitle": "9 items",
+       "emoji": "📦",
+       "meta": "Pack"
+      },
+      {
+       "title": "#44 · Tower D, 305",
+       "subtitle": "4 items",
+       "emoji": "📦",
+       "meta": "Pack"
+      },
+      {
+       "title": "#45 · Tower A, 108",
+       "subtitle": "12 items",
+       "emoji": "📦",
+       "meta": "Pack"
+      }
+     ],
+     "title": "To pack"
+    },
+    {
+     "type": "banner",
+     "text": "Stock low: Amul Butter 500g (4 left)",
+     "emoji": "⚠️"
+    }
+   ]
+  }
+ ],
+ "highlight": "Kirana order tracker, slot timer and OTP handover"
+}

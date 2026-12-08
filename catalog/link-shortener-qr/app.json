@@ -1,0 +1,724 @@
+{
+  "id": "link-shortener-qr",
+  "name": "Link Shortener & QR",
+  "tagline": "Short links on your own domain, QR codes and click analytics",
+  "description": "Branded short links, QR codes and click analytics. A marketer shortens URLs on their own domain and prints QR codes for shops and flyers; the admin manages domains, link expiry and who can create links.",
+  "category": "Productivity",
+  "platform": "web",
+  "icon": "🔗",
+  "tags": [
+    "link shortener",
+    "qr code",
+    "short url",
+    "click analytics",
+    "branded link",
+    "utm",
+    "link in bio",
+    "campaign links"
+  ],
+  "keywords": [
+    "bitly alternative",
+    "custom domain short link",
+    "qr for menu",
+    "qr for payment",
+    "flyer qr",
+    "scan analytics",
+    "whatsapp link",
+    "instagram bio link",
+    "utm tracking",
+    "link expiry",
+    "bulk links",
+    "shop qr poster",
+    "offline to online",
+    "track clicks"
+  ],
+  "inspiredBy": [
+    "Bitly"
+  ],
+  "idealFor": [
+    "Marketing agencies",
+    "Restaurants and retail stores",
+    "Event organisers",
+    "Influencers and creators"
+  ],
+  "channels": [
+    "Web"
+  ],
+  "pricing": {
+    "tier": "Starter",
+    "oneTime": 25000,
+    "monthly": 5000,
+    "yearOne": 85000,
+    "trial": "2 days"
+  },
+  "theme": {
+    "primary": "#14B8A6",
+    "accent": "#F472B6",
+    "mode": "dark",
+    "font": "mono",
+    "radius": 8
+  },
+  "stack": [
+    "Next.js",
+    "Node.js",
+    "PostgreSQL",
+    "Redis"
+  ],
+  "roles": [
+    {
+      "id": "creator",
+      "name": "Link Owner",
+      "icon": "🔗",
+      "description": "Creates links and QR codes and reads clicks"
+    },
+    {
+      "id": "admin",
+      "name": "Admin",
+      "icon": "🛠️",
+      "description": "Connects domains and controls team access"
+    }
+  ],
+  "features": [
+    {
+      "id": "short",
+      "name": "Branded short links",
+      "icon": "🔗",
+      "description": "Short links on your own domain with custom slugs.",
+      "core": true
+    },
+    {
+      "id": "clicks",
+      "name": "Click tracking",
+      "icon": "📈",
+      "description": "Clicks over time, by city and by device.",
+      "core": true
+    },
+    {
+      "id": "qr",
+      "name": "QR codes",
+      "icon": "🔳",
+      "description": "Colour QR codes with logo, ready to print.",
+      "screen": "qr"
+    },
+    {
+      "id": "utm",
+      "name": "UTM builder",
+      "icon": "🏷️",
+      "description": "Add campaign tags without editing URLs."
+    },
+    {
+      "id": "expiry",
+      "name": "Expiry & limits",
+      "icon": "⏳",
+      "description": "Links stop working on a date or after N clicks."
+    },
+    {
+      "id": "domains",
+      "name": "Custom domains",
+      "icon": "🌐",
+      "description": "Connect your own short domain with HTTPS.",
+      "screen": "domains"
+    }
+  ],
+  "screens": [
+    {
+      "id": "links",
+      "name": "Links",
+      "icon": "🔗",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "My links",
+          "subtitle": "48 links · 12.4k clicks"
+        },
+        {
+          "type": "qr",
+          "label": "karo.in/diwali",
+          "code": "https://karo.in/diwali",
+          "sub": "Scan to open the offer page"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Links",
+              "value": "48"
+            },
+            {
+              "label": "Clicks",
+              "value": "12.4k"
+            },
+            {
+              "label": "Today",
+              "value": "312"
+            },
+            {
+              "label": "QR scans",
+              "value": "3.0k"
+            }
+          ],
+          "feature": "clicks"
+        },
+        {
+          "type": "counter",
+          "items": [
+            {
+              "label": "Clicks today",
+              "value": 2840,
+              "live": true
+            },
+            {
+              "label": "Links live",
+              "value": 126
+            },
+            {
+              "label": "QR scans",
+              "value": 612,
+              "live": true
+            }
+          ]
+        },
+        {
+          "type": "form",
+          "fields": [
+            "Paste long URL",
+            "Custom slug"
+          ],
+          "submit": "Shorten"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "utm_source",
+            "utm_medium",
+            "utm_campaign"
+          ],
+          "feature": "utm"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Link",
+            "Clicks",
+            "Created",
+            "Expires"
+          ],
+          "rows": [
+            [
+              "go.cafe.in/menu",
+              "4,210",
+              "12 Nov",
+              "Never"
+            ],
+            [
+              "go.cafe.in/offer",
+              "2,890",
+              "28 Nov",
+              "31 Dec"
+            ],
+            [
+              "go.cafe.in/book",
+              "1,104",
+              "3 Nov",
+              "Never"
+            ],
+            [
+              "go.cafe.in/diwali",
+              "980",
+              "18 Oct",
+              "15 Nov"
+            ],
+            [
+              "go.cafe.in/jobs",
+              "412",
+              "2 Oct",
+              "Never"
+            ],
+            [
+              "go.cafe.in/pay",
+              "1,860",
+              "21 Sep",
+              "Never"
+            ]
+          ],
+          "feature": "short"
+        },
+        {
+          "type": "chart",
+          "title": "Clicks this week",
+          "kind": "bar",
+          "values": [
+            320,
+            410,
+            380,
+            520,
+            610,
+            780,
+            540
+          ],
+          "feature": "clicks"
+        },
+        {
+          "type": "button",
+          "label": "Open Analytics"
+        }
+      ]
+    },
+    {
+      "id": "detail",
+      "name": "Analytics",
+      "icon": "📈",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "go.cafe.in/menu",
+          "subtitle": "4,210 clicks · 61% mobile"
+        },
+        {
+          "type": "poll",
+          "question": "Where do clicks come from?",
+          "options": [
+            "WhatsApp",
+            "Instagram",
+            "SMS"
+          ],
+          "votes": [
+            52,
+            31,
+            17
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Clicks",
+              "value": "4,210"
+            },
+            {
+              "label": "Unique",
+              "value": "3,180"
+            },
+            {
+              "label": "Mobile",
+              "value": "61%"
+            },
+            {
+              "label": "QR scans",
+              "value": "980"
+            }
+          ],
+          "feature": "clicks"
+        },
+        {
+          "type": "chart",
+          "title": "Clicks per day",
+          "kind": "line",
+          "values": [
+            120,
+            180,
+            150,
+            260,
+            310,
+            290,
+            420
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "City",
+            "Clicks",
+            "Share",
+            "Device"
+          ],
+          "rows": [
+            [
+              "Mumbai",
+              "1,420",
+              "34%",
+              "Mobile"
+            ],
+            [
+              "Pune",
+              "880",
+              "21%",
+              "Mobile"
+            ],
+            [
+              "Delhi",
+              "610",
+              "14%",
+              "Desktop"
+            ],
+            [
+              "Bengaluru",
+              "540",
+              "13%",
+              "Mobile"
+            ],
+            [
+              "Ahmedabad",
+              "380",
+              "9%",
+              "Mobile"
+            ]
+          ]
+        },
+        {
+          "type": "cards",
+          "title": "Top sources",
+          "layout": "row",
+          "items": [
+            {
+              "title": "Instagram",
+              "subtitle": "1,840 clicks",
+              "emoji": "📸",
+              "meta": "44%"
+            },
+            {
+              "title": "WhatsApp",
+              "subtitle": "1,320 clicks",
+              "emoji": "💬",
+              "meta": "31%"
+            },
+            {
+              "title": "Google",
+              "subtitle": "610 clicks",
+              "emoji": "🔍",
+              "meta": "14%"
+            },
+            {
+              "title": "Email",
+              "subtitle": "440 clicks",
+              "emoji": "✉️",
+              "meta": "11%"
+            }
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Expires 31 Dec or after 10,000 clicks",
+          "emoji": "⏳",
+          "feature": "expiry"
+        },
+        {
+          "type": "button",
+          "label": "View QR codes"
+        }
+      ]
+    },
+    {
+      "id": "qr",
+      "name": "QR codes",
+      "icon": "🔳",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "QR codes",
+          "subtitle": "Dynamic · can be edited later"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "QR codes",
+              "value": "8"
+            },
+            {
+              "label": "Scans",
+              "value": "3,032"
+            },
+            {
+              "label": "Today",
+              "value": "96"
+            },
+            {
+              "label": "Editable",
+              "value": "All"
+            }
+          ],
+          "feature": "qr"
+        },
+        {
+          "type": "cards",
+          "title": "Your codes",
+          "layout": "grid",
+          "items": [
+            {
+              "title": "Table menu",
+              "subtitle": "1,980 scans",
+              "emoji": "🔳",
+              "meta": "Live"
+            },
+            {
+              "title": "Pay at counter",
+              "subtitle": "740 scans",
+              "emoji": "🔳",
+              "meta": "Live"
+            },
+            {
+              "title": "Feedback",
+              "subtitle": "312 scans",
+              "emoji": "🔳",
+              "meta": "Live"
+            },
+            {
+              "title": "Hiring poster",
+              "subtitle": "98 scans",
+              "emoji": "🔳",
+              "meta": "Live"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "QR",
+            "Points to",
+            "Scans",
+            "Style"
+          ],
+          "rows": [
+            [
+              "Table menu",
+              "go.cafe.in/menu",
+              "1,980",
+              "Brand"
+            ],
+            [
+              "Pay at counter",
+              "go.cafe.in/pay",
+              "740",
+              "Brand"
+            ],
+            [
+              "Feedback",
+              "go.cafe.in/fb",
+              "312",
+              "Plain"
+            ],
+            [
+              "Hiring poster",
+              "go.cafe.in/jobs",
+              "98",
+              "Brand"
+            ],
+            [
+              "Wi-Fi",
+              "Guest network",
+              "42",
+              "Plain"
+            ]
+          ]
+        },
+        {
+          "type": "chart",
+          "title": "Scans per day",
+          "kind": "line",
+          "values": [
+            88,
+            102,
+            95,
+            120,
+            134,
+            160,
+            142,
+            96
+          ],
+          "feature": "qr"
+        },
+        {
+          "type": "list",
+          "title": "Print sizes",
+          "items": [
+            {
+              "title": "Table tent",
+              "subtitle": "5 × 5 cm",
+              "emoji": "🔳",
+              "meta": "PNG"
+            },
+            {
+              "title": "Poster",
+              "subtitle": "A4 · 300 dpi",
+              "emoji": "🖼️",
+              "meta": "PDF"
+            },
+            {
+              "title": "Standee",
+              "subtitle": "A3 · vector",
+              "emoji": "🪧",
+              "meta": "SVG"
+            },
+            {
+              "title": "Receipt footer",
+              "subtitle": "2 × 2 cm",
+              "emoji": "🧾",
+              "meta": "PNG"
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "label": "Back to Links"
+        }
+      ]
+    },
+    {
+      "id": "domains",
+      "name": "Domains",
+      "icon": "🌐",
+      "role": "admin",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Domains & team",
+          "subtitle": "2 domains · 5 members"
+        },
+        {
+          "type": "checklist",
+          "title": "Custom domain checklist",
+          "items": [
+            "Buy domain",
+            "Point CNAME",
+            "Issue SSL",
+            "Test redirect"
+          ],
+          "done": [
+            0
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Domains",
+              "value": "2"
+            },
+            {
+              "label": "Members",
+              "value": "5"
+            },
+            {
+              "label": "Links",
+              "value": "48"
+            },
+            {
+              "label": "Plan limit",
+              "value": "100"
+            }
+          ],
+          "feature": "domains"
+        },
+        {
+          "type": "list",
+          "title": "Domains",
+          "items": [
+            {
+              "title": "go.cafe.in",
+              "subtitle": "Active · HTTPS",
+              "emoji": "✅",
+              "meta": "Primary"
+            },
+            {
+              "title": "cafe.link",
+              "subtitle": "Pending DNS",
+              "emoji": "🕐",
+              "meta": "Check"
+            },
+            {
+              "title": "menu.cafe.in",
+              "subtitle": "Active · HTTPS",
+              "emoji": "✅",
+              "meta": "Alias"
+            },
+            {
+              "title": "old.cafe.in",
+              "subtitle": "Disabled",
+              "emoji": "🚫",
+              "meta": "Off"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Member",
+            "Role",
+            "Links",
+            "Last active"
+          ],
+          "rows": [
+            [
+              "Aman",
+              "Admin",
+              "22",
+              "Today"
+            ],
+            [
+              "Sneha",
+              "Creator",
+              "14",
+              "Today"
+            ],
+            [
+              "Dev",
+              "Viewer",
+              "0",
+              "3 days"
+            ],
+            [
+              "Pooja",
+              "Creator",
+              "9",
+              "1 week"
+            ],
+            [
+              "Rohit",
+              "Creator",
+              "3",
+              "2 weeks"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Link rules",
+          "items": [
+            {
+              "title": "Default expiry",
+              "subtitle": "90 days",
+              "emoji": "⏳",
+              "meta": "Edit"
+            },
+            {
+              "title": "UTM source",
+              "subtitle": "Auto add 'qr'",
+              "emoji": "🏷️",
+              "meta": "Edit"
+            },
+            {
+              "title": "Password links",
+              "subtitle": "Allowed",
+              "emoji": "🔒",
+              "meta": "On"
+            },
+            {
+              "title": "Blocked words",
+              "subtitle": "12 words",
+              "emoji": "🚫",
+              "meta": "Edit"
+            }
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Point your domain's CNAME to links.karo.app",
+          "emoji": "🌐",
+          "feature": "domains"
+        }
+      ]
+    }
+  ],
+  "highlight": "Short links with scannable QR and live clicks"
+}

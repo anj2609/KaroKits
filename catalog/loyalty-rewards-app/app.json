@@ -1,0 +1,769 @@
+{
+ "id": "loyalty-rewards-app",
+ "name": "Loyalty & Rewards App",
+ "tagline": "Points, cashback and stamp cards that bring customers back",
+ "description": "Points, cashback and digital stamp cards for a business. Works for one business or a small group of outlets: customers collect stamps and points, unlock rewards and get cashback, and the merchant scans a QR at the counter. Merchants see repeat-visit numbers in a web dashboard.",
+ "category": "Commerce",
+ "platform": "mobile",
+ "icon": "⭐",
+ "tags": [
+  "loyalty",
+  "rewards",
+  "points",
+  "stamp card",
+  "cashback",
+  "repeat customers",
+  "qr scan",
+  "coupons"
+ ],
+ "keywords": [
+  "loyalty program",
+  "digital stamp card",
+  "punch card",
+  "reward points",
+  "coffee stamp",
+  "customer retention",
+  "cashback app",
+  "scan and earn",
+  "membership tiers",
+  "birthday reward",
+  "refer a friend",
+  "salon loyalty",
+  "cafe rewards",
+  "repeat visits"
+ ],
+ "inspiredBy": [
+  "magicpin",
+  "Starbucks Rewards"
+ ],
+ "idealFor": [
+  "Cafes and bakeries",
+  "Salons and spas",
+  "Retail shops and boutiques",
+  "Restaurant groups"
+ ],
+ "channels": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "pricing": {
+  "tier": "Mobile Lite",
+  "oneTime": 100000,
+  "monthly": 7500,
+  "yearOne": 190000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#B45309",
+  "accent": "#FCD34D",
+  "mode": "light",
+  "font": "serif",
+  "radius": 18
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay",
+  "Firebase Cloud Messaging"
+ ],
+ "roles": [
+  {
+   "id": "customer",
+   "name": "Customer",
+   "icon": "🙋",
+   "description": "Collects points and stamps and redeems rewards"
+  },
+  {
+   "id": "merchant",
+   "name": "Merchant",
+   "icon": "🏪",
+   "description": "Scans customers, issues points and sees repeat visits",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "points",
+   "name": "Points & tiers",
+   "icon": "⭐",
+   "description": "Earn on every bill and climb Silver, Gold and Platinum.",
+   "core": true
+  },
+  {
+   "id": "scan",
+   "name": "QR scan at counter",
+   "icon": "📷",
+   "description": "Counter staff scan the customer's code to award points.",
+   "core": true
+  },
+  {
+   "id": "stamps",
+   "name": "Digital stamp cards",
+   "icon": "🎟️",
+   "description": "Buy 9 coffees, get the 10th free.",
+   "screen": "stamps"
+  },
+  {
+   "id": "cashback",
+   "name": "Wallet cashback",
+   "icon": "💸",
+   "description": "A percentage returns to the wallet to spend next time.",
+   "screen": "wallet"
+  },
+  {
+   "id": "birthday",
+   "name": "Birthday & milestone rewards",
+   "icon": "🎂",
+   "description": "Auto-send a treat on special days."
+  },
+  {
+   "id": "campaigns",
+   "name": "Merchant campaigns",
+   "icon": "📣",
+   "description": "Double points weekend, sent as a push message."
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Rewards",
+   "icon": "⭐",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Hi Ananya",
+     "subtitle": "Gold member · 1,240 points",
+     "avatar": "🙋"
+    },
+    {
+     "type": "streak",
+     "days": 3,
+     "label": "Weekly visit streak"
+    },
+    {
+     "type": "progress",
+     "label": "260 points to Platinum",
+     "value": 83
+    },
+    {
+     "type": "banner",
+     "text": "Double points this weekend",
+     "emoji": "📣",
+     "feature": "campaigns"
+    },
+    {
+     "type": "qr",
+     "label": "Your loyalty card",
+     "code": "KARO-CARD-5521",
+     "sub": "Scan at billing to earn points"
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Free cold coffee",
+       "subtitle": "400 pts",
+       "emoji": "🥤",
+       "meta": "Redeem"
+      },
+      {
+       "title": "₹100 off bill",
+       "subtitle": "600 pts",
+       "emoji": "🏷️",
+       "meta": "Redeem"
+      },
+      {
+       "title": "Free dessert",
+       "subtitle": "750 pts",
+       "emoji": "🍰",
+       "meta": "Redeem"
+      },
+      {
+       "title": "Free haircut",
+       "subtitle": "900 pts",
+       "emoji": "💇",
+       "meta": "Redeem"
+      }
+     ],
+     "title": "Rewards for you"
+    },
+    {
+     "type": "list",
+     "title": "Recent activity",
+     "items": [
+      {
+       "title": "Brew & Co.",
+       "subtitle": "Cold coffee + sandwich",
+       "emoji": "☕",
+       "meta": "+48"
+      },
+      {
+       "title": "Glow Salon",
+       "subtitle": "Haircut",
+       "emoji": "💇",
+       "meta": "+90"
+      },
+      {
+       "title": "Pizza Hub",
+       "subtitle": "Dinner for two",
+       "emoji": "🍕",
+       "meta": "+120"
+      },
+      {
+       "title": "Book Barn",
+       "subtitle": "2 books",
+       "emoji": "📚",
+       "meta": "+30"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Partners near you",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Brew & Co.",
+       "subtitle": "0.4 km",
+       "emoji": "☕",
+       "meta": "5% back"
+      },
+      {
+       "title": "Glow Salon",
+       "subtitle": "1.1 km",
+       "emoji": "💇",
+       "meta": "10% back"
+      },
+      {
+       "title": "Pizza Hub",
+       "subtitle": "1.6 km",
+       "emoji": "🍕",
+       "meta": "4% back"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Open Stamps"
+    }
+   ]
+  },
+  {
+   "id": "stamps",
+   "name": "Stamps",
+   "icon": "🎟️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Stamp cards",
+     "subtitle": "2 active"
+    },
+    {
+     "type": "carousel",
+     "items": [
+      {
+       "title": "Free coffee at 8 stamps",
+       "subtitle": "3 more to go",
+       "emoji": "☕",
+       "tag": "NEXT"
+      },
+      {
+       "title": "Free dessert at 15",
+       "subtitle": "Unlock soon",
+       "emoji": "🍰",
+       "tag": "LOCKED"
+      },
+      {
+       "title": "Birthday treat",
+       "subtitle": "Auto on your day",
+       "emoji": "🎂",
+       "tag": "GIFT"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Brew & Co.: 7 of 10 stamps",
+     "value": 70
+    },
+    {
+     "type": "progress",
+     "label": "Glow Salon: 3 of 8 stamps",
+     "value": 37
+    },
+    {
+     "type": "banner",
+     "text": "Show this QR at the counter",
+     "emoji": "📷"
+    },
+    {
+     "type": "cards",
+     "title": "Join a new card",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Book Barn",
+       "subtitle": "8 stamps = ₹150 off",
+       "emoji": "📚",
+       "meta": "Join"
+      },
+      {
+       "title": "Pizza Hub",
+       "subtitle": "10 stamps = free pizza",
+       "emoji": "🍕",
+       "meta": "Join"
+      },
+      {
+       "title": "Fit Studio",
+       "subtitle": "6 stamps = free class",
+       "emoji": "🧘",
+       "meta": "Join"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Completed cards",
+     "items": [
+      {
+       "title": "Chai Adda",
+       "subtitle": "Free chai claimed",
+       "emoji": "☕",
+       "meta": "10/10"
+      },
+      {
+       "title": "Cut & Style",
+       "subtitle": "Free trim claimed",
+       "emoji": "💇",
+       "meta": "8/8"
+      },
+      {
+       "title": "Fresh Bakes",
+       "subtitle": "Free cake slice",
+       "emoji": "🍰",
+       "meta": "10/10"
+      },
+      {
+       "title": "Wok Express",
+       "subtitle": "Free dessert",
+       "emoji": "🥡",
+       "meta": "10/10"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Show my QR or open Wallet"
+    }
+   ]
+  },
+  {
+   "id": "wallet",
+   "name": "Wallet",
+   "icon": "💸",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Wallet",
+     "subtitle": "Cashback balance"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Balance",
+       "value": "₹186"
+      },
+      {
+       "label": "Earned",
+       "value": "₹940"
+      },
+      {
+       "label": "Expiring",
+       "value": "₹40"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Cashback per month",
+     "kind": "bar",
+     "values": [
+      60,
+      95,
+      120,
+      80,
+      140,
+      186,
+      150
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Brew & Co.",
+       "subtitle": "5% cashback",
+       "emoji": "☕",
+       "meta": "+₹22"
+      },
+      {
+       "title": "Glow Salon",
+       "subtitle": "Redeemed",
+       "emoji": "💇",
+       "meta": "-₹100"
+      },
+      {
+       "title": "Birthday gift",
+       "subtitle": "Bonus",
+       "emoji": "🎂",
+       "meta": "+₹50"
+      },
+      {
+       "title": "Pizza Hub",
+       "subtitle": "4% cashback",
+       "emoji": "🍕",
+       "meta": "+₹38"
+      },
+      {
+       "title": "Fresh Bakes",
+       "subtitle": "Redeemed",
+       "emoji": "🍰",
+       "meta": "-₹60"
+      }
+     ],
+     "title": "Activity",
+     "feature": "birthday"
+    },
+    {
+     "type": "banner",
+     "text": "₹40 cashback expires on 31 Mar",
+     "emoji": "⏳"
+    },
+    {
+     "type": "list",
+     "title": "Ways to earn",
+     "items": [
+      {
+       "title": "Scan at counter",
+       "subtitle": "Every bill",
+       "emoji": "📷",
+       "meta": "+5%"
+      },
+      {
+       "title": "Refer a friend",
+       "subtitle": "Both get ₹50",
+       "emoji": "🤝",
+       "meta": "+₹50"
+      },
+      {
+       "title": "Write a review",
+       "subtitle": "Per partner",
+       "emoji": "⭐",
+       "meta": "+₹10"
+      },
+      {
+       "title": "Birthday month",
+       "subtitle": "Bonus points",
+       "emoji": "🎂",
+       "meta": "+₹50"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Use at next bill or open Rewards"
+    }
+   ]
+  },
+  {
+   "id": "counter",
+   "name": "Counter",
+   "icon": "📷",
+   "role": "merchant",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Counter scan",
+     "subtitle": "Brew & Co., Koregaon Park"
+    },
+    {
+     "type": "checklist",
+     "title": "Counter opening",
+     "items": [
+      "Print today's QR",
+      "Check stamp stock",
+      "Test scanner",
+      "Update offer board"
+     ],
+     "done": [
+      0
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Customer QR",
+      "Bill amount ₹"
+     ],
+     "submit": "Award points"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Today",
+       "value": "64"
+      },
+      {
+       "label": "Points given",
+       "value": "3,280"
+      },
+      {
+       "label": "Redeemed",
+       "value": "9"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Scans today",
+     "kind": "line",
+     "values": [
+      4,
+      9,
+      12,
+      15,
+      11,
+      8,
+      10,
+      14,
+      6
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Recent scans",
+     "items": [
+      {
+       "title": "Ananya R.",
+       "subtitle": "Bill ₹420",
+       "emoji": "📷",
+       "meta": "+42"
+      },
+      {
+       "title": "Karan M.",
+       "subtitle": "Bill ₹260",
+       "emoji": "📷",
+       "meta": "+26"
+      },
+      {
+       "title": "Divya S.",
+       "subtitle": "Bill ₹610",
+       "emoji": "📷",
+       "meta": "+61"
+      },
+      {
+       "title": "Imran Q.",
+       "subtitle": "Redeemed coffee",
+       "emoji": "🎁",
+       "meta": "-400"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Birthday today: Ananya R. gets 2x points",
+     "emoji": "🎂"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Customer",
+      "Bill",
+      "Points",
+      "Tier"
+     ],
+     "rows": [
+      [
+       "Ananya R.",
+       "₹420",
+       "42",
+       "Gold"
+      ],
+      [
+       "Karan M.",
+       "₹260",
+       "26",
+       "Silver"
+      ],
+      [
+       "Divya S.",
+       "₹610",
+       "61",
+       "Silver"
+      ],
+      [
+       "Imran Q.",
+       "₹180",
+       "18",
+       "Bronze"
+      ],
+      [
+       "Neha P.",
+       "₹340",
+       "34",
+       "Gold"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "insights",
+   "name": "Insights",
+   "icon": "📊",
+   "role": "merchant",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Repeat visits",
+     "subtitle": "This month"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Visits today",
+       "value": 214,
+       "live": true
+      },
+      {
+       "label": "Points issued",
+       "value": 8420,
+       "live": true
+      },
+      {
+       "label": "Repeat rate",
+       "value": 62,
+       "suffix": "%"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Members",
+       "value": "1,820"
+      },
+      {
+       "label": "Repeat",
+       "value": "46%"
+      },
+      {
+       "label": "Cashback",
+       "value": "₹14k"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Visits per week",
+     "kind": "bar",
+     "values": [
+      210,
+      240,
+      260,
+      310,
+      290,
+      340,
+      360,
+      380
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Customer",
+      "Visits",
+      "Spend",
+      "Tier"
+     ],
+     "rows": [
+      [
+       "Ananya R.",
+       "14",
+       "₹5,880",
+       "Gold"
+      ],
+      [
+       "Karan M.",
+       "11",
+       "₹3,420",
+       "Silver"
+      ],
+      [
+       "Divya S.",
+       "9",
+       "₹4,100",
+       "Silver"
+      ],
+      [
+       "Imran Q.",
+       "8",
+       "₹2,640",
+       "Silver"
+      ],
+      [
+       "Neha P.",
+       "6",
+       "₹1,980",
+       "Bronze"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Double points weekend",
+       "subtitle": "Sent to 1,540",
+       "emoji": "📣",
+       "meta": "Edit"
+      },
+      {
+       "title": "Win-back offer",
+       "subtitle": "Sent to 380",
+       "emoji": "💌",
+       "meta": "Edit"
+      },
+      {
+       "title": "Birthday wish",
+       "subtitle": "Sent to 64",
+       "emoji": "🎂",
+       "meta": "Edit"
+      },
+      {
+       "title": "Weekday lunch 2x",
+       "subtitle": "Draft",
+       "emoji": "🍱",
+       "meta": "Edit"
+      }
+     ],
+     "title": "Campaign",
+     "feature": "campaigns"
+    },
+    {
+     "type": "banner",
+     "text": "38 members have not visited in 30 days",
+     "emoji": "💤"
+    }
+   ]
+  }
+ ],
+ "highlight": "Digital stamp card with QR and weekly streak"
+}

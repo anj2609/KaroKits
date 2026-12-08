@@ -1,0 +1,88 @@
+{
+  "id": "pennywise",
+  "name": "Pennywise",
+  "tagline": "Budgets, expenses and savings goals, logged in two taps",
+  "description": "Log an expense in two taps, set monthly budgets per category and see exactly where your salary goes. Bill reminders, savings goals and split expenses keep the whole month under control.",
+  "category": "Finance",
+  "platform": "mobile",
+  "icon": "💰",
+  "tags": ["budget", "expenses", "money", "finance", "savings", "spending", "personal", "tracker"],
+  "keywords": ["expense tracker", "budget planner", "salary", "household budget", "bills", "emi", "upi spends", "split bills", "roommates", "savings goal", "money manager", "wallet", "personal finance", "credit card", "monthly budget"],
+  "idealFor": ["Personal finance creators", "Salaried professionals", "Students & roommates"],
+  "complexity": "starter",
+  "launchTime": "Launch in ~2 days",
+  "theme": { "primary": "#16A34A", "accent": "#FACC15", "mode": "dark", "font": "mono", "radius": 10 },
+  "stack": ["Flutter", "SQLite", "Firebase"],
+  "sample": true,
+  "features": [
+    { "id": "expenses", "name": "Expense log", "icon": "🧾", "description": "Add an expense in two taps with smart categories.", "core": true },
+    { "id": "budgets", "name": "Category budgets", "icon": "🎯", "description": "Monthly limits per category with alerts.", "core": true, "screen": "budgets" },
+    { "id": "insights", "name": "Spending insights", "icon": "📊", "description": "Charts that show where the money really goes.", "screen": "insights" },
+    { "id": "goals", "name": "Savings goals", "icon": "🐷", "description": "Save towards a trip, a phone or an emergency fund." },
+    { "id": "bills", "name": "Bill reminders", "icon": "🔔", "description": "Rent, EMIs and subscriptions before they're due." },
+    { "id": "split", "name": "Split with friends", "icon": "🤝", "description": "Split bills with roommates and settle up by UPI.", "screen": "split" }
+  ],
+  "screens": [
+    {
+      "id": "home",
+      "name": "Home",
+      "icon": "🏠",
+      "blocks": [
+        { "type": "header", "title": "December", "subtitle": "₹18,420 left to spend", "avatar": "🧑" },
+        { "type": "stats", "items": [ { "label": "Spent", "value": "₹31.6k" }, { "label": "Budget", "value": "₹50k" }, { "label": "Saved", "value": "₹8k" } ] },
+        { "type": "banner", "feature": "bills", "text": "Rent ₹15,000 due in 3 days", "emoji": "🔔" },
+        { "type": "progress", "feature": "goals", "label": "Goa trip fund · ₹24k of ₹40k", "value": 60 },
+        { "type": "list", "title": "Today", "items": [
+          { "title": "Lunch", "subtitle": "Food · Office canteen", "emoji": "🍛", "meta": "−₹180" },
+          { "title": "Metro recharge", "subtitle": "Transport · UPI", "emoji": "🚇", "meta": "−₹500" },
+          { "title": "Cab to airport", "subtitle": "Travel · Card", "emoji": "🚕", "meta": "−₹640" },
+          { "title": "Salary", "subtitle": "Income · Bank", "emoji": "💼", "meta": "+₹85,000" }
+        ] },
+        { "type": "button", "label": "+ Add expense" }
+      ]
+    },
+    {
+      "id": "budgets",
+      "name": "Budgets",
+      "icon": "🎯",
+      "blocks": [
+        { "type": "header", "title": "Budgets", "subtitle": "December · 9 days left" },
+        { "type": "progress", "label": "Food · ₹7,200 of ₹9,000", "value": 80 },
+        { "type": "progress", "label": "Shopping · ₹4,100 of ₹5,000", "value": 82 },
+        { "type": "progress", "label": "Transport · ₹1,900 of ₹4,000", "value": 48 },
+        { "type": "progress", "label": "Fun · ₹2,600 of ₹3,000", "value": 87 },
+        { "type": "banner", "text": "87% of your fun budget is gone", "emoji": "⚠️" }
+      ]
+    },
+    {
+      "id": "insights",
+      "name": "Insights",
+      "icon": "📊",
+      "blocks": [
+        { "type": "header", "title": "Insights", "subtitle": "Last 6 months" },
+        { "type": "chart", "title": "Monthly spend (₹k)", "kind": "bar", "values": [38, 42, 35, 47, 40, 32] },
+        { "type": "chips", "items": ["Rent 30%", "Food 24%", "Travel 14%", "Other 32%"] },
+        { "type": "list", "title": "Top categories", "items": [
+          { "title": "Food & dining", "subtitle": "64 transactions", "emoji": "🍕", "meta": "₹10.8k" },
+          { "title": "Shopping", "subtitle": "12 transactions", "emoji": "🛍️", "meta": "₹6.2k" },
+          { "title": "Subscriptions", "subtitle": "5 active", "emoji": "📺", "meta": "₹1.9k" }
+        ] }
+      ]
+    },
+    {
+      "id": "split",
+      "name": "Split",
+      "icon": "🤝",
+      "blocks": [
+        { "type": "header", "title": "Flat 302", "subtitle": "3 roommates · Dec expenses" },
+        { "type": "stats", "items": [ { "label": "You're owed", "value": "₹1,240" }, { "label": "You owe", "value": "₹620" } ] },
+        { "type": "list", "items": [
+          { "title": "Aman owes you", "subtitle": "Groceries, Wi-Fi", "emoji": "🧑", "meta": "+₹1,240" },
+          { "title": "You owe Zoya", "subtitle": "Electricity bill", "emoji": "👩", "meta": "−₹620" },
+          { "title": "Maid salary", "subtitle": "Split 3 ways · settled", "emoji": "🧹", "meta": "₹0" }
+        ] },
+        { "type": "button", "label": "Settle up via UPI" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,914 @@
+{
+ "id": "cohort-bootcamp-platform",
+ "name": "Cohort Bootcamp Platform",
+ "tagline": "Run cohort bootcamps: assignments, peer review and leaderboards",
+ "highlight": "Assignment board, live office hours, leaderboard counters",
+ "description": "A web platform for live, cohort-based programmes. Each cohort moves through weekly modules with assignments, peer review and a leaderboard; mentors give feedback, and the admin handles applications, cohorts and payments.",
+ "category": "Education",
+ "platform": "web",
+ "icon": "🧑‍💻",
+ "tags": [
+  "cohort",
+  "bootcamp",
+  "assignments",
+  "peer review",
+  "leaderboard",
+  "mentors",
+  "weekly modules",
+  "community"
+ ],
+ "keywords": [
+  "coding bootcamp",
+  "data science bootcamp",
+  "product management cohort",
+  "design cohort",
+  "career bootcamp",
+  "tech upskilling cohort",
+  "job ready program",
+  "capstone project",
+  "batch starts",
+  "mentor feedback",
+  "placement support",
+  "cohort based course",
+  "upskilling program",
+  "weekend bootcamp"
+ ],
+ "inspiredBy": [
+  "Maven",
+  "Scaler"
+ ],
+ "idealFor": [
+  "Coding and data bootcamps",
+  "Product and design programmes",
+  "Founder and operator communities",
+  "Corporate upskilling teams"
+ ],
+ "channels": [
+  "Web"
+ ],
+ "pricing": {
+  "tier": "Pro",
+  "oneTime": 100000,
+  "monthly": 10000,
+  "yearOne": 220000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#22D3EE",
+  "accent": "#A78BFA",
+  "mode": "dark",
+  "font": "mono",
+  "radius": 8
+ },
+ "stack": [
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay",
+  "Meet links"
+ ],
+ "roles": [
+  {
+   "id": "student",
+   "name": "Student",
+   "icon": "🧑‍🎓",
+   "description": "Follows the weekly plan, submits work and reviews peers"
+  },
+  {
+   "id": "mentor",
+   "name": "Mentor",
+   "icon": "🧠",
+   "description": "Reviews submissions and gives feedback",
+   "platform": "web"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Runs applications, cohorts and payments",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "cohorts",
+   "name": "Cohorts & weekly plan",
+   "icon": "🗓️",
+   "description": "Modules, live sessions and deadlines by week.",
+   "core": true
+  },
+  {
+   "id": "assignments",
+   "name": "Assignments",
+   "icon": "📝",
+   "description": "Submit links, files or code for each week.",
+   "core": true
+  },
+  {
+   "id": "peer",
+   "name": "Peer review",
+   "icon": "🔁",
+   "description": "Students review each other with a rubric.",
+   "screen": "peer"
+  },
+  {
+   "id": "leaderboard",
+   "name": "Leaderboard",
+   "icon": "🏆",
+   "description": "Points for submissions and reviews."
+  },
+  {
+   "id": "community",
+   "name": "Cohort chat",
+   "icon": "💬",
+   "description": "A channel per cohort for help and nudges."
+  },
+  {
+   "id": "mentors",
+   "name": "Mentor feedback",
+   "icon": "🧠",
+   "description": "Written feedback and grades on every task."
+  },
+  {
+   "id": "applications",
+   "name": "Applications & fees",
+   "icon": "💳",
+   "description": "Apply, get shortlisted and pay in instalments.",
+   "screen": "apps"
+  },
+  {
+   "id": "certs",
+   "name": "Capstone & certificate",
+   "icon": "🏅",
+   "description": "Final project demo and certificate."
+  }
+ ],
+ "screens": [
+  {
+   "id": "week",
+   "name": "This week",
+   "icon": "🗓️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Data Analyst Cohort 7",
+     "subtitle": "Week 3 of 10",
+     "avatar": "🧑‍🎓"
+    },
+    {
+     "type": "progress",
+     "label": "Cohort progress 30%",
+     "value": 30
+    },
+    {
+     "columns": [
+      {
+       "title": "To do",
+       "cards": [
+        "SQL join set",
+        "Dashboard draft"
+       ]
+      },
+      {
+       "title": "In review",
+       "cards": [
+        "Cleaning notebook"
+       ]
+      },
+      {
+       "title": "Done",
+       "cards": [
+        "Excel basics"
+       ]
+      }
+     ],
+     "feature": "assignments",
+     "type": "kanban"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Streak",
+       "value": "3 wks"
+      },
+      {
+       "label": "Points",
+       "value": "310"
+      },
+      {
+       "label": "Rank",
+       "value": "7"
+      },
+      {
+       "label": "Due",
+       "value": "2"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "This week",
+     "items": [
+      {
+       "title": "Live: SQL joins",
+       "subtitle": "Tue 8 pm",
+       "emoji": "🎥",
+       "meta": "Join"
+      },
+      {
+       "title": "Assignment 3",
+       "subtitle": "Due Sun",
+       "emoji": "📝",
+       "meta": "Open"
+      },
+      {
+       "title": "Review 2 peers",
+       "subtitle": "Due Mon",
+       "emoji": "🔁",
+       "meta": "Open"
+      },
+      {
+       "title": "Office hours",
+       "subtitle": "Thu 7 pm",
+       "emoji": "🎤",
+       "meta": "Book"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Week",
+      "Topic",
+      "Status",
+      "Points"
+     ],
+     "rows": [
+      [
+       "1",
+       "Excel and basics",
+       "Done",
+       "120"
+      ],
+      [
+       "2",
+       "SQL basics",
+       "Done",
+       "110"
+      ],
+      [
+       "3",
+       "SQL joins",
+       "Now",
+       "80"
+      ],
+      [
+       "4",
+       "Python intro",
+       "Locked",
+       "-"
+      ],
+      [
+       "5",
+       "Pandas",
+       "Locked",
+       "-"
+      ]
+     ]
+    },
+    {
+     "type": "chat",
+     "messages": [
+      {
+       "from": "them",
+       "text": "Anyone free to pair on joins?"
+      },
+      {
+       "from": "me",
+       "text": "I am, DM me"
+      }
+     ],
+     "feature": "community"
+    },
+    {
+     "label": "Live session starts in",
+     "minutes": 300,
+     "sub": "Window functions · 7 pm",
+     "type": "countdown"
+    }
+   ]
+  },
+  {
+   "id": "submit",
+   "name": "Assignment",
+   "icon": "📝",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Assignment 3: SQL joins",
+     "subtitle": "Due Sun 11:59 pm",
+     "avatar": "📝"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Submitted",
+       "value": "31 of 42"
+      },
+      {
+       "label": "Avg score",
+       "value": "78"
+      },
+      {
+       "label": "Your score",
+       "value": "-"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Repository link",
+      "What I learned"
+     ],
+     "submit": "Submit"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Rank",
+      "Student",
+      "Points",
+      "Streak"
+     ],
+     "rows": [
+      [
+       "1",
+       "Ananya R",
+       "480",
+       "10"
+      ],
+      [
+       "2",
+       "Karthik S",
+       "455",
+       "9"
+      ],
+      [
+       "3",
+       "Meghna P",
+       "430",
+       "8"
+      ],
+      [
+       "4",
+       "Dev J",
+       "410",
+       "7"
+      ],
+      [
+       "5",
+       "Isha M",
+       "398",
+       "7"
+      ]
+     ],
+     "feature": "leaderboard"
+    },
+    {
+     "title": "Before you submit",
+     "items": [
+      "Query runs without errors",
+      "Added comments",
+      "Screenshot of output",
+      "Pushed to GitHub"
+     ],
+     "done": [
+      0,
+      1
+     ],
+     "feature": "assignments",
+     "type": "checklist"
+    },
+    {
+     "type": "banner",
+     "text": "Mentor Neha: great start, add indexes",
+     "emoji": "🧠",
+     "feature": "mentors"
+    },
+    {
+     "type": "button",
+     "label": "Start Peer review"
+    }
+   ]
+  },
+  {
+   "id": "peer",
+   "name": "Peer review",
+   "icon": "🔁",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Review a classmate",
+     "subtitle": "Assignment 2",
+     "avatar": "🔁"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "To review",
+       "value": "2"
+      },
+      {
+       "label": "Done",
+       "value": "1"
+      },
+      {
+       "label": "Received",
+       "value": "3"
+      },
+      {
+       "label": "Avg",
+       "value": "4.2"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Rubric",
+     "items": [
+      {
+       "title": "Query design",
+       "subtitle": "1 to 5",
+       "emoji": "⭐",
+       "meta": "4"
+      },
+      {
+       "title": "Readability",
+       "subtitle": "1 to 5",
+       "emoji": "⭐",
+       "meta": "5"
+      },
+      {
+       "title": "Edge cases",
+       "subtitle": "1 to 5",
+       "emoji": "⭐",
+       "meta": "3"
+      },
+      {
+       "title": "Explanation",
+       "subtitle": "1 to 5",
+       "emoji": "⭐",
+       "meta": "4"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Reviewer",
+      "Score",
+      "Feedback",
+      "Date"
+     ],
+     "rows": [
+      [
+       "Karthik S",
+       "4.5",
+       "Clean joins",
+       "30 Oct"
+      ],
+      [
+       "Meghna P",
+       "4.0",
+       "Add indexes",
+       "30 Oct"
+      ],
+      [
+       "Dev J",
+       "4.2",
+       "Good README",
+       "31 Oct"
+      ],
+      [
+       "Isha M",
+       "4.4",
+       "Test edge cases",
+       "31 Oct"
+      ],
+      [
+       "Rahul T",
+       "4.1",
+       "Nice naming",
+       "1 Nov"
+      ]
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Comment"
+     ],
+     "submit": "Submit review"
+    },
+    {
+     "type": "banner",
+     "text": "Be kind, be specific, suggest one fix",
+     "emoji": "🤝"
+    },
+    {
+     "type": "button",
+     "label": "Back to This week"
+    }
+   ]
+  },
+  {
+   "id": "review",
+   "name": "Review queue",
+   "icon": "🧠",
+   "role": "mentor",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "To review",
+     "subtitle": "14 submissions",
+     "avatar": "🧠"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Pending",
+       "value": "14"
+      },
+      {
+       "label": "Graded",
+       "value": "28"
+      },
+      {
+       "label": "Avg score",
+       "value": "78"
+      },
+      {
+       "label": "Mentees",
+       "value": "8"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Student",
+      "Task",
+      "Status",
+      "Due"
+     ],
+     "rows": [
+      [
+       "Karthik S",
+       "Assignment 3",
+       "New",
+       "Sun"
+      ],
+      [
+       "Meghna P",
+       "Assignment 3",
+       "New",
+       "Sun"
+      ],
+      [
+       "Dev J",
+       "Assignment 2",
+       "Graded",
+       "Done"
+      ],
+      [
+       "Isha M",
+       "Assignment 3",
+       "New",
+       "Sun"
+      ],
+      [
+       "Rahul T",
+       "Assignment 2",
+       "Graded",
+       "Done"
+      ],
+      [
+       "Sneha K",
+       "Assignment 3",
+       "New",
+       "Sun"
+      ]
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Scores this cohort",
+     "kind": "bar",
+     "values": [
+      62,
+      70,
+      74,
+      78,
+      81,
+      85,
+      88
+     ]
+    },
+    {
+     "type": "chat",
+     "messages": [
+      {
+       "from": "me",
+       "text": "Nice joins. Add indexes next time"
+      },
+      {
+       "from": "them",
+       "text": "Will do, thanks"
+      }
+     ],
+     "feature": "community"
+    },
+    {
+     "title": "Office hours: SQL joins",
+     "viewers": 24,
+     "emoji": "🧑‍🏫",
+     "host": "Mentor Neha",
+     "feature": "mentors",
+     "type": "live"
+    },
+    {
+     "type": "button",
+     "label": "Grade next"
+    }
+   ]
+  },
+  {
+   "id": "apps",
+   "name": "Applications",
+   "icon": "💳",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Cohort 8",
+     "subtitle": "120 applicants",
+     "avatar": "💳"
+    },
+    {
+     "items": [
+      {
+       "label": "Applications",
+       "value": 318,
+       "live": true
+      },
+      {
+       "label": "Shortlisted",
+       "value": 64
+      },
+      {
+       "label": "Seats left",
+       "value": 9,
+       "live": true
+      }
+     ],
+     "feature": "applications",
+     "type": "counter"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Applied",
+       "value": "120"
+      },
+      {
+       "label": "Shortlisted",
+       "value": "48"
+      },
+      {
+       "label": "Paid",
+       "value": "31"
+      },
+      {
+       "label": "Seats",
+       "value": "60"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Applications by week",
+     "kind": "line",
+     "values": [
+      12,
+      24,
+      38,
+      52,
+      90,
+      120,
+      140
+     ],
+     "feature": "applications"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Name",
+      "Stage",
+      "City",
+      "Fee"
+     ],
+     "rows": [
+      [
+       "Isha M",
+       "Shortlisted",
+       "Pune",
+       "Pending"
+      ],
+      [
+       "Rahul T",
+       "Paid",
+       "Delhi",
+       "₹45,000"
+      ],
+      [
+       "Sneha K",
+       "Interview",
+       "Chennai",
+       "Pending"
+      ],
+      [
+       "Karan P",
+       "Paid",
+       "Mumbai",
+       "₹45,000"
+      ],
+      [
+       "Divya R",
+       "Shortlisted",
+       "Kochi",
+       "Pending"
+      ],
+      [
+       "Imran S",
+       "Applied",
+       "Lucknow",
+       "-"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Fee plans",
+     "items": [
+      {
+       "title": "Full payment",
+       "subtitle": "₹45,000",
+       "emoji": "💳",
+       "meta": "10% off"
+      },
+      {
+       "title": "3 instalments",
+       "subtitle": "₹16,000 each",
+       "emoji": "📆",
+       "meta": "EMI"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Send offers"
+    }
+   ]
+  },
+  {
+   "id": "cohorts",
+   "name": "Cohorts",
+   "icon": "🗓️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Cohorts",
+     "subtitle": "3 running or open",
+     "avatar": "🗓️"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Active",
+       "value": "1"
+      },
+      {
+       "label": "Open",
+       "value": "1"
+      },
+      {
+       "label": "Alumni",
+       "value": "220"
+      },
+      {
+       "label": "Revenue",
+       "value": "₹28L"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "All cohorts",
+     "items": [
+      {
+       "title": "Cohort 7",
+       "subtitle": "Week 3 · 42 students",
+       "emoji": "🟢",
+       "meta": "Live"
+      },
+      {
+       "title": "Cohort 8",
+       "subtitle": "Starts 5 Jan",
+       "emoji": "🕑",
+       "meta": "Open"
+      },
+      {
+       "title": "Cohort 6",
+       "subtitle": "Ended 20 Oct",
+       "emoji": "✅",
+       "meta": "Done"
+      },
+      {
+       "title": "Cohort 5",
+       "subtitle": "Ended 15 Jul",
+       "emoji": "✅",
+       "meta": "Done"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Cohort",
+      "Students",
+      "Completion",
+      "Revenue"
+     ],
+     "rows": [
+      [
+       "Cohort 7",
+       "42",
+       "30%",
+       "₹18.9L"
+      ],
+      [
+       "Cohort 6",
+       "40",
+       "88%",
+       "₹18L"
+      ],
+      [
+       "Cohort 5",
+       "38",
+       "91%",
+       "₹17.1L"
+      ],
+      [
+       "Cohort 4",
+       "36",
+       "86%",
+       "₹16.2L"
+      ],
+      [
+       "Cohort 3",
+       "32",
+       "84%",
+       "₹14.4L"
+      ]
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Students per cohort",
+     "kind": "bar",
+     "values": [
+      24,
+      28,
+      32,
+      36,
+      38,
+      40,
+      42
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Create cohort"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,753 @@
+{
+  "id": "group-scheduling-poll",
+  "name": "Group Scheduling Poll",
+  "tagline": "Pick a date and time that works for everyone in the group",
+  "description": "Find a time that works for everyone in a group. An organiser proposes slots and shares one link; participants tick the times they can make, and the best slot is highlighted without a long group chat.",
+  "category": "Productivity",
+  "platform": "web",
+  "icon": "🗳️",
+  "tags": [
+    "scheduling poll",
+    "find a time",
+    "meeting poll",
+    "group availability",
+    "date poll",
+    "slots",
+    "organiser",
+    "rsvp"
+  ],
+  "keywords": [
+    "doodle alternative",
+    "when is everyone free",
+    "family function date",
+    "society meeting",
+    "team meeting time",
+    "availability grid",
+    "vote on timing",
+    "pooja date",
+    "reunion planning",
+    "committee meeting",
+    "group call timing",
+    "shaadi planning",
+    "best time slot",
+    "no login vote"
+  ],
+  "inspiredBy": [
+    "Doodle",
+    "When2meet"
+  ],
+  "idealFor": [
+    "Housing society committees",
+    "Event and wedding planners",
+    "Clubs and sports groups",
+    "Remote teams across time zones"
+  ],
+  "channels": [
+    "Web"
+  ],
+  "pricing": {
+    "tier": "Starter",
+    "oneTime": 25000,
+    "monthly": 5000,
+    "yearOne": 85000,
+    "trial": "2 days"
+  },
+  "theme": {
+    "primary": "#059669",
+    "accent": "#F59E0B",
+    "mode": "light",
+    "font": "rounded",
+    "radius": 20
+  },
+  "stack": [
+    "Next.js",
+    "Node.js",
+    "PostgreSQL"
+  ],
+  "roles": [
+    {
+      "id": "organiser",
+      "name": "Organiser",
+      "icon": "🧑‍💼",
+      "description": "Creates polls, shares the link and locks the final slot"
+    },
+    {
+      "id": "participant",
+      "name": "Participant",
+      "icon": "🙋",
+      "description": "Marks free slots without needing an account"
+    }
+  ],
+  "features": [
+    {
+      "id": "slots",
+      "name": "Slot proposal",
+      "icon": "🗓️",
+      "description": "Add several dates and time ranges to a poll.",
+      "core": true
+    },
+    {
+      "id": "voting",
+      "name": "Availability voting",
+      "icon": "✅",
+      "description": "Participants tick yes, maybe or no for each slot.",
+      "core": true
+    },
+    {
+      "id": "best-time",
+      "name": "Best-time highlight",
+      "icon": "⭐",
+      "description": "The slot with most yes votes is ranked on top."
+    },
+    {
+      "id": "reminders",
+      "name": "Nudge non-voters",
+      "icon": "🔔",
+      "description": "Send a WhatsApp or email reminder to who has not voted."
+    },
+    {
+      "id": "finalise",
+      "name": "Lock & invite",
+      "icon": "🔒",
+      "description": "Pick the final slot and send calendar invites.",
+      "screen": "final"
+    },
+    {
+      "id": "timezones",
+      "name": "Time zones",
+      "icon": "🌍",
+      "description": "Each person sees slots in their own time zone."
+    }
+  ],
+  "screens": [
+    {
+      "id": "poll",
+      "name": "My polls",
+      "icon": "🗳️",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Society Meeting",
+          "subtitle": "Poll · 9 of 14 voted"
+        },
+        {
+          "type": "poll",
+          "question": "Pick a slot for team dinner",
+          "options": [
+            "Fri 7:30 pm",
+            "Sat 8:00 pm",
+            "Sun 1:00 pm"
+          ],
+          "votes": [
+            9,
+            14,
+            6
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Invited",
+              "value": "14"
+            },
+            {
+              "label": "Voted",
+              "value": "9"
+            },
+            {
+              "label": "Best slot",
+              "value": "11/14"
+            },
+            {
+              "label": "Closes",
+              "value": "6 Dec"
+            }
+          ]
+        },
+        {
+          "type": "calendar",
+          "title": "Proposed slots",
+          "slots": [
+            "Sat 7 Dec · 6 pm",
+            "Sun 8 Dec · 11 am",
+            "Sun 8 Dec · 7 pm"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Best time",
+          "items": [
+            {
+              "title": "Sun 8 Dec · 11 am",
+              "subtitle": "11 yes · 2 maybe",
+              "emoji": "⭐",
+              "meta": "11/14"
+            },
+            {
+              "title": "Sat 7 Dec · 6 pm",
+              "subtitle": "8 yes · 3 maybe",
+              "emoji": "✅",
+              "meta": "8/14"
+            },
+            {
+              "title": "Sun 8 Dec · 7 pm",
+              "subtitle": "7 yes · 2 maybe",
+              "emoji": "🕖",
+              "meta": "7/14"
+            },
+            {
+              "title": "Mon 9 Dec · 8 pm",
+              "subtitle": "4 yes · 1 maybe",
+              "emoji": "🕗",
+              "meta": "4/14"
+            }
+          ],
+          "feature": "best-time"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Name",
+            "Sat 6pm",
+            "Sun 11am",
+            "Sun 7pm"
+          ],
+          "rows": [
+            [
+              "Anil G",
+              "Yes",
+              "Yes",
+              "Maybe"
+            ],
+            [
+              "Sunita R",
+              "No",
+              "Yes",
+              "Yes"
+            ],
+            [
+              "Ketan M",
+              "Yes",
+              "Maybe",
+              "No"
+            ],
+            [
+              "Farida S",
+              "Yes",
+              "Yes",
+              "Yes"
+            ],
+            [
+              "Manoj P",
+              "No",
+              "Yes",
+              "No"
+            ]
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "5 people have not voted yet",
+          "emoji": "⏳",
+          "feature": "reminders"
+        },
+        {
+          "type": "button",
+          "label": "Remind 5 people",
+          "feature": "reminders"
+        }
+      ]
+    },
+    {
+      "id": "new",
+      "name": "New poll",
+      "icon": "➕",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Create poll",
+          "subtitle": "Step 1 of 2"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Slots",
+              "value": "3"
+            },
+            {
+              "label": "Duration",
+              "value": "90 min"
+            },
+            {
+              "label": "Invitees",
+              "value": "14"
+            },
+            {
+              "label": "Step",
+              "value": "1 of 2"
+            }
+          ]
+        },
+        {
+          "type": "form",
+          "fields": [
+            "Event name",
+            "Add dates",
+            "Duration"
+          ],
+          "submit": "Add time slots"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "IST",
+            "GMT",
+            "GST (Dubai)"
+          ],
+          "feature": "timezones"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Invitee",
+            "Phone",
+            "City",
+            "Zone"
+          ],
+          "rows": [
+            [
+              "Anil Gupta",
+              "98xxx 11204",
+              "Mumbai",
+              "IST"
+            ],
+            [
+              "Sunita Rao",
+              "98xxx 77310",
+              "Pune",
+              "IST"
+            ],
+            [
+              "Ketan Mehta",
+              "99xxx 40218",
+              "Dubai",
+              "GST"
+            ],
+            [
+              "Farida Shaikh",
+              "97xxx 55021",
+              "Mumbai",
+              "IST"
+            ],
+            [
+              "Manoj Patil",
+              "98xxx 90326",
+              "Nashik",
+              "IST"
+            ]
+          ],
+          "feature": "timezones"
+        },
+        {
+          "type": "list",
+          "title": "Quick templates",
+          "items": [
+            {
+              "title": "Society meeting",
+              "subtitle": "90 min · evening",
+              "emoji": "🏢",
+              "meta": "Use"
+            },
+            {
+              "title": "Birthday plan",
+              "subtitle": "3 hrs · weekend",
+              "emoji": "🎂",
+              "meta": "Use"
+            },
+            {
+              "title": "Team catch-up",
+              "subtitle": "30 min · weekday",
+              "emoji": "💼",
+              "meta": "Use"
+            },
+            {
+              "title": "Cricket match",
+              "subtitle": "2 hrs · Sunday",
+              "emoji": "🏏",
+              "meta": "Use"
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "label": "See Results"
+        }
+      ]
+    },
+    {
+      "id": "results",
+      "name": "Results",
+      "icon": "📊",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Results",
+          "subtitle": "Society Meeting"
+        },
+        {
+          "type": "countdown",
+          "label": "Voting closes",
+          "minutes": 360,
+          "sub": "Final slot locked at 8 pm"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Voted",
+              "value": "9 of 14"
+            },
+            {
+              "label": "Top slot",
+              "value": "Sun 11am"
+            },
+            {
+              "label": "Yes",
+              "value": "11"
+            },
+            {
+              "label": "Maybe",
+              "value": "2"
+            }
+          ],
+          "feature": "best-time"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Name",
+            "Sat 6pm",
+            "Sun 11am",
+            "Sun 7pm"
+          ],
+          "rows": [
+            [
+              "Anil G",
+              "Yes",
+              "Yes",
+              "Maybe"
+            ],
+            [
+              "Sunita R",
+              "No",
+              "Yes",
+              "Yes"
+            ],
+            [
+              "Ketan M",
+              "Yes",
+              "Maybe",
+              "No"
+            ],
+            [
+              "Farida S",
+              "Yes",
+              "Yes",
+              "Yes"
+            ],
+            [
+              "Manoj P",
+              "No",
+              "Yes",
+              "No"
+            ]
+          ]
+        },
+        {
+          "type": "chart",
+          "title": "Yes votes per slot",
+          "kind": "bar",
+          "values": [
+            8,
+            11,
+            7,
+            4,
+            6,
+            9,
+            5
+          ]
+        },
+        {
+          "type": "chart",
+          "title": "Votes per hour of day (yes)",
+          "kind": "line",
+          "values": [
+            1,
+            2,
+            4,
+            8,
+            11,
+            9,
+            7,
+            6
+          ],
+          "feature": "best-time"
+        },
+        {
+          "type": "list",
+          "title": "Who can't make it",
+          "items": [
+            {
+              "title": "Ketan M",
+              "subtitle": "Sat 6 pm · No",
+              "emoji": "🙅",
+              "meta": "Sun 7 pm"
+            },
+            {
+              "title": "Manoj P",
+              "subtitle": "Sun 7 pm · No",
+              "emoji": "🙅",
+              "meta": "Sat 6 pm"
+            },
+            {
+              "title": "Anil G",
+              "subtitle": "Away on Sunday",
+              "emoji": "🙅",
+              "meta": "Maybe"
+            },
+            {
+              "title": "Reena K",
+              "subtitle": "Not voted",
+              "emoji": "⏳",
+              "meta": "Remind"
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "label": "Go to Finalise"
+        }
+      ]
+    },
+    {
+      "id": "final",
+      "name": "Finalise",
+      "icon": "🔒",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Lock final slot",
+          "subtitle": "Sun 8 Dec · 11 am"
+        },
+        {
+          "type": "qr",
+          "label": "Calendar invite",
+          "code": "CAL-DINNER-SAT",
+          "sub": "Scan to add to your calendar"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Attending",
+              "value": "11"
+            },
+            {
+              "label": "Maybe",
+              "value": "2"
+            },
+            {
+              "label": "Declined",
+              "value": "1"
+            },
+            {
+              "label": "Pending",
+              "value": "0"
+            }
+          ],
+          "feature": "finalise"
+        },
+        {
+          "type": "banner",
+          "text": "11 of 14 can attend",
+          "emoji": "✅"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Guest",
+            "Reply",
+            "Time zone",
+            "Reminder"
+          ],
+          "rows": [
+            [
+              "Anil G",
+              "Yes",
+              "IST",
+              "Sent"
+            ],
+            [
+              "Sunita R",
+              "Yes",
+              "IST",
+              "Sent"
+            ],
+            [
+              "Farida S",
+              "Yes",
+              "IST",
+              "Sent"
+            ],
+            [
+              "Ketan M",
+              "Maybe",
+              "GST",
+              "Sent"
+            ],
+            [
+              "Manoj P",
+              "Yes",
+              "IST",
+              "Queued"
+            ]
+          ],
+          "feature": "timezones"
+        },
+        {
+          "type": "form",
+          "fields": [
+            "Venue or meeting link",
+            "Message"
+          ],
+          "submit": "Send invites"
+        },
+        {
+          "type": "banner",
+          "text": "Reminders go out 1 day and 2 hours before",
+          "emoji": "🔔",
+          "feature": "reminders"
+        },
+        {
+          "type": "button",
+          "label": "Back to My polls"
+        }
+      ]
+    },
+    {
+      "id": "vote",
+      "name": "Vote",
+      "icon": "🙋",
+      "role": "participant",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Society Meeting",
+          "subtitle": "Invited by Anil Gupta"
+        },
+        {
+          "type": "checklist",
+          "title": "Before you vote",
+          "items": [
+            "Check your calendar",
+            "Pick all slots that work",
+            "Confirm timezone"
+          ],
+          "done": [
+            1
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Slots",
+              "value": "3"
+            },
+            {
+              "label": "Voted",
+              "value": "9 of 14"
+            },
+            {
+              "label": "Closes",
+              "value": "6 Dec"
+            },
+            {
+              "label": "Time zone",
+              "value": "IST"
+            }
+          ]
+        },
+        {
+          "type": "form",
+          "fields": [
+            "Your name"
+          ],
+          "submit": "Continue"
+        },
+        {
+          "type": "calendar",
+          "title": "Tick when you are free",
+          "slots": [
+            "Sat 7 Dec · 6 pm",
+            "Sun 8 Dec · 11 am",
+            "Sun 8 Dec · 7 pm"
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Slot",
+            "Yes",
+            "Maybe",
+            "No"
+          ],
+          "rows": [
+            [
+              "Sat 7 Dec · 6 pm",
+              "8",
+              "3",
+              "3"
+            ],
+            [
+              "Sun 8 Dec · 11 am",
+              "11",
+              "2",
+              "1"
+            ],
+            [
+              "Sun 8 Dec · 7 pm",
+              "7",
+              "2",
+              "5"
+            ],
+            [
+              "Mon 9 Dec · 8 pm",
+              "4",
+              "1",
+              "9"
+            ],
+            [
+              "Sat 14 Dec · 6 pm",
+              "6",
+              "4",
+              "4"
+            ]
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "You can change your vote until 6 Dec",
+          "emoji": "✏️"
+        },
+        {
+          "type": "button",
+          "label": "Submit availability"
+        }
+      ]
+    }
+  ],
+  "highlight": "Vote on time slots and watch the best one win"
+}

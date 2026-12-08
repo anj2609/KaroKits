@@ -1,0 +1,813 @@
+{
+  "id": "forms-surveys",
+  "name": "Forms & Surveys",
+  "tagline": "Build forms, collect responses and payments, export to CSV",
+  "description": "Build forms, collect responses and payments, export to CSV. A coaching centre, event organiser or shop builds a form in minutes, shares the link, and downloads every response, with optional UPI payment on submit.",
+  "category": "Productivity",
+  "platform": "web",
+  "icon": "📝",
+  "tags": [
+    "forms",
+    "survey",
+    "questionnaire",
+    "registration form",
+    "responses",
+    "csv export",
+    "payment form",
+    "feedback"
+  ],
+  "keywords": [
+    "google forms alternative",
+    "event registration",
+    "admission form",
+    "feedback form",
+    "quiz form",
+    "order form",
+    "lead capture form",
+    "collect payment",
+    "online enquiry",
+    "typeform style",
+    "poll responses",
+    "customer feedback",
+    "excel export",
+    "shareable link"
+  ],
+  "inspiredBy": [
+    "Google Forms",
+    "Typeform"
+  ],
+  "idealFor": [
+    "Coaching institutes",
+    "Event and workshop organisers",
+    "Schools and societies",
+    "Small shops taking orders"
+  ],
+  "channels": [
+    "Web"
+  ],
+  "pricing": {
+    "tier": "Starter",
+    "oneTime": 25000,
+    "monthly": 5000,
+    "yearOne": 85000,
+    "trial": "2 days"
+  },
+  "theme": {
+    "primary": "#7C3AED",
+    "accent": "#EC4899",
+    "mode": "light",
+    "font": "rounded",
+    "radius": 18
+  },
+  "stack": [
+    "Next.js",
+    "Node.js",
+    "PostgreSQL",
+    "Razorpay"
+  ],
+  "roles": [
+    {
+      "id": "builder",
+      "name": "Form Owner",
+      "icon": "🧑‍🏫",
+      "description": "Builds forms, reads responses and exports data"
+    },
+    {
+      "id": "respondent",
+      "name": "Respondent",
+      "icon": "🙋",
+      "description": "Fills the shared form on any phone or browser"
+    }
+  ],
+  "features": [
+    {
+      "id": "builder",
+      "name": "Drag-and-drop builder",
+      "icon": "🧩",
+      "description": "Short answer, choice, rating, file and date fields.",
+      "core": true
+    },
+    {
+      "id": "responses",
+      "name": "Response collection",
+      "icon": "📥",
+      "description": "Every submission saved in a live table.",
+      "core": true
+    },
+    {
+      "id": "payments",
+      "name": "Payment on submit",
+      "icon": "💸",
+      "description": "Collect fees by UPI or card with the form."
+    },
+    {
+      "id": "csv",
+      "name": "CSV export",
+      "icon": "📤",
+      "description": "Download all responses for Excel in one click.",
+      "screen": "export"
+    },
+    {
+      "id": "logic",
+      "name": "Conditional questions",
+      "icon": "🔀",
+      "description": "Show follow-up questions based on earlier answers."
+    },
+    {
+      "id": "insights",
+      "name": "Summary charts",
+      "icon": "📊",
+      "description": "Auto charts for ratings and choice questions.",
+      "screen": "insights"
+    }
+  ],
+  "screens": [
+    {
+      "id": "build",
+      "name": "Builder",
+      "icon": "🧩",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Workshop Registration",
+          "subtitle": "Draft · 6 questions"
+        },
+        {
+          "type": "poll",
+          "question": "Which workshop date suits you?",
+          "options": [
+            "Sat 14 Dec",
+            "Sun 15 Dec",
+            "Sat 21 Dec"
+          ],
+          "votes": [
+            42,
+            28,
+            19
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Questions",
+              "value": "6"
+            },
+            {
+              "label": "Required",
+              "value": "4"
+            },
+            {
+              "label": "Est. time",
+              "value": "1 min"
+            },
+            {
+              "label": "Price",
+              "value": "₹499"
+            }
+          ],
+          "feature": "builder"
+        },
+        {
+          "type": "list",
+          "title": "Questions",
+          "items": [
+            {
+              "title": "Full name",
+              "subtitle": "Short answer · required",
+              "emoji": "🔤",
+              "meta": "Req"
+            },
+            {
+              "title": "Mobile number",
+              "subtitle": "Phone · required",
+              "emoji": "📱",
+              "meta": "Req"
+            },
+            {
+              "title": "City",
+              "subtitle": "Dropdown · 12 cities",
+              "emoji": "📍",
+              "meta": "Req"
+            },
+            {
+              "title": "Batch",
+              "subtitle": "Sat or Sun · limits seats",
+              "emoji": "🗓️",
+              "meta": "Req"
+            },
+            {
+              "title": "T-shirt size",
+              "subtitle": "Multiple choice",
+              "emoji": "👕",
+              "meta": "Opt"
+            }
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Collect ₹499 via UPI on submit",
+          "emoji": "💸",
+          "feature": "payments"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Question",
+            "Type",
+            "Required",
+            "Logic"
+          ],
+          "rows": [
+            [
+              "Full name",
+              "Short answer",
+              "Yes",
+              "None"
+            ],
+            [
+              "Mobile number",
+              "Phone",
+              "Yes",
+              "None"
+            ],
+            [
+              "City",
+              "Dropdown",
+              "Yes",
+              "None"
+            ],
+            [
+              "Batch",
+              "Choice",
+              "Yes",
+              "Sets seats"
+            ],
+            [
+              "T-shirt size",
+              "Choice",
+              "No",
+              "Show if Sat"
+            ],
+            [
+              "Dietary needs",
+              "Paragraph",
+              "No",
+              "None"
+            ]
+          ],
+          "feature": "logic"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Short answer",
+            "Choice",
+            "Dropdown",
+            "Rating",
+            "File upload"
+          ]
+        },
+        {
+          "type": "button",
+          "label": "Publish and copy link"
+        }
+      ]
+    },
+    {
+      "id": "responses",
+      "name": "Responses",
+      "icon": "📥",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Responses",
+          "subtitle": "128 received · 4 today"
+        },
+        {
+          "type": "counter",
+          "items": [
+            {
+              "label": "Responses",
+              "value": 1284,
+              "live": true
+            },
+            {
+              "label": "Completion",
+              "value": 86,
+              "suffix": "%"
+            },
+            {
+              "label": "Paid via UPI",
+              "value": 92400,
+              "prefix": "₹",
+              "live": true
+            }
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Total",
+              "value": "128"
+            },
+            {
+              "label": "Paid",
+              "value": "₹63.9k"
+            },
+            {
+              "label": "Completion",
+              "value": "91%"
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "title": "Responses per day",
+          "kind": "bar",
+          "values": [
+            6,
+            12,
+            18,
+            25,
+            14,
+            22,
+            31,
+            19,
+            24,
+            28
+          ],
+          "feature": "responses"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Name",
+            "City",
+            "Batch",
+            "Paid"
+          ],
+          "rows": [
+            [
+              "Riya Shah",
+              "Surat",
+              "Sat",
+              "Yes"
+            ],
+            [
+              "Mohit Jain",
+              "Indore",
+              "Sun",
+              "Yes"
+            ],
+            [
+              "Pooja Rao",
+              "Pune",
+              "Sat",
+              "No"
+            ],
+            [
+              "Kiran Nair",
+              "Kochi",
+              "Sun",
+              "Yes"
+            ],
+            [
+              "Sana Qureshi",
+              "Hyderabad",
+              "Sat",
+              "Yes"
+            ],
+            [
+              "Vivek Iyer",
+              "Chennai",
+              "Sun",
+              "No"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Latest",
+          "items": [
+            {
+              "title": "Riya Shah · Surat",
+              "subtitle": "Sat batch · UPI",
+              "emoji": "✅",
+              "meta": "₹499"
+            },
+            {
+              "title": "Mohit Jain · Indore",
+              "subtitle": "Sun batch · UPI",
+              "emoji": "✅",
+              "meta": "₹499"
+            },
+            {
+              "title": "Pooja Rao · Pune",
+              "subtitle": "Sat batch · unpaid",
+              "emoji": "⏳",
+              "meta": "₹0"
+            },
+            {
+              "title": "Kiran Nair · Kochi",
+              "subtitle": "Sun batch · UPI",
+              "emoji": "✅",
+              "meta": "₹499"
+            }
+          ],
+          "feature": "payments"
+        },
+        {
+          "type": "banner",
+          "text": "Seats left: Sat 14, Sun 31",
+          "emoji": "🪑"
+        },
+        {
+          "type": "button",
+          "label": "View Insights"
+        }
+      ]
+    },
+    {
+      "id": "insights",
+      "name": "Insights",
+      "icon": "📊",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Summary",
+          "subtitle": "Workshop Registration"
+        },
+        {
+          "type": "ai",
+          "prompt": "Summarise feedback",
+          "answer": "Most respondents liked the trainer and venue, while 31% wanted a longer lunch break. Mumbai attendees rated it 4.6, higher than Delhi at 4.1.",
+          "suggestions": [
+            {
+              "q": "Top complaint?",
+              "a": "Parking and the long registration queue came up in 23 responses."
+            },
+            {
+              "q": "Best city?",
+              "a": "Pune gave the highest score of 4.7 out of 5."
+            }
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Responses",
+              "value": "128"
+            },
+            {
+              "label": "Avg time",
+              "value": "58 sec"
+            },
+            {
+              "label": "Paid",
+              "value": "₹63.9k"
+            },
+            {
+              "label": "Drop-off",
+              "value": "9%"
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "title": "Responses per day",
+          "kind": "line",
+          "values": [
+            6,
+            12,
+            18,
+            25,
+            14,
+            22,
+            31
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Question",
+            "Top answer",
+            "Share",
+            "Skipped"
+          ],
+          "rows": [
+            [
+              "Batch",
+              "Saturday",
+              "64%",
+              "0"
+            ],
+            [
+              "City",
+              "Pune",
+              "28%",
+              "2"
+            ],
+            [
+              "T-shirt size",
+              "M",
+              "41%",
+              "11"
+            ],
+            [
+              "Rating",
+              "5 stars",
+              "52%",
+              "4"
+            ],
+            [
+              "Source",
+              "Instagram",
+              "47%",
+              "6"
+            ]
+          ],
+          "feature": "insights"
+        },
+        {
+          "type": "progress",
+          "label": "Batch Saturday · 64%",
+          "value": 64
+        },
+        {
+          "type": "chart",
+          "title": "Responses by city",
+          "kind": "bar",
+          "values": [
+            36,
+            24,
+            18,
+            15,
+            12,
+            10,
+            8,
+            5
+          ],
+          "feature": "insights"
+        },
+        {
+          "type": "button",
+          "label": "Go to Export"
+        }
+      ]
+    },
+    {
+      "id": "export",
+      "name": "Export",
+      "icon": "📤",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Export data",
+          "subtitle": "Download all responses"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Responses",
+              "value": "128"
+            },
+            {
+              "label": "Columns",
+              "value": "9"
+            },
+            {
+              "label": "Exports",
+              "value": "6"
+            },
+            {
+              "label": "Last export",
+              "value": "25 Nov"
+            }
+          ],
+          "feature": "csv"
+        },
+        {
+          "type": "form",
+          "fields": [
+            "Date range",
+            "Columns"
+          ],
+          "submit": "Download CSV"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "File",
+            "Rows",
+            "Date",
+            "By"
+          ],
+          "rows": [
+            [
+              "workshop-nov.csv",
+              "128",
+              "25 Nov",
+              "Anita"
+            ],
+            [
+              "workshop-oct.csv",
+              "96",
+              "28 Oct",
+              "Anita"
+            ],
+            [
+              "feedback-sep.csv",
+              "210",
+              "30 Sep",
+              "Rohan"
+            ],
+            [
+              "quiz-aug.csv",
+              "64",
+              "31 Aug",
+              "Rohan"
+            ],
+            [
+              "survey-jul.csv",
+              "340",
+              "28 Jul",
+              "Anita"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Send to",
+          "items": [
+            {
+              "title": "Download CSV",
+              "subtitle": "Opens in Excel",
+              "emoji": "📄",
+              "meta": "Ready"
+            },
+            {
+              "title": "Google Sheets",
+              "subtitle": "Sync every hour",
+              "emoji": "📊",
+              "meta": "Link"
+            },
+            {
+              "title": "Email me daily",
+              "subtitle": "At 9 am",
+              "emoji": "📧",
+              "meta": "Off"
+            },
+            {
+              "title": "WhatsApp summary",
+              "subtitle": "Daily count",
+              "emoji": "💬",
+              "meta": "Off"
+            }
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Payment columns include UPI ref and status",
+          "emoji": "💸",
+          "feature": "payments"
+        }
+      ]
+    },
+    {
+      "id": "fill",
+      "name": "Fill form",
+      "icon": "🙋",
+      "role": "respondent",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Workshop Registration",
+          "subtitle": "Takes 1 minute"
+        },
+        {
+          "type": "qr",
+          "label": "Share this form",
+          "code": "https://forms.karo.in/f/ws24",
+          "sub": "Scan to open on a phone"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Questions",
+              "value": "6"
+            },
+            {
+              "label": "Time",
+              "value": "1 min"
+            },
+            {
+              "label": "Fee",
+              "value": "₹499"
+            },
+            {
+              "label": "Seats left",
+              "value": "45"
+            }
+          ]
+        },
+        {
+          "type": "form",
+          "fields": [
+            "Full name",
+            "Mobile number",
+            "City",
+            "Batch"
+          ],
+          "submit": "Pay ₹499 and register"
+        },
+        {
+          "type": "list",
+          "title": "What you get",
+          "items": [
+            {
+              "title": "6-hour workshop",
+              "subtitle": "Sat or Sun",
+              "emoji": "🎓",
+              "meta": "Included"
+            },
+            {
+              "title": "Certificate",
+              "subtitle": "Digital copy",
+              "emoji": "📜",
+              "meta": "Included"
+            },
+            {
+              "title": "Lunch and tea",
+              "subtitle": "Veg meal",
+              "emoji": "🍱",
+              "meta": "Included"
+            },
+            {
+              "title": "Workbook",
+              "subtitle": "PDF download",
+              "emoji": "📚",
+              "meta": "Included"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Batch",
+            "Date",
+            "Venue",
+            "Seats"
+          ],
+          "rows": [
+            [
+              "Saturday",
+              "14 Dec",
+              "Pune",
+              "14"
+            ],
+            [
+              "Sunday",
+              "15 Dec",
+              "Pune",
+              "31"
+            ],
+            [
+              "Saturday",
+              "21 Dec",
+              "Mumbai",
+              "22"
+            ],
+            [
+              "Sunday",
+              "22 Dec",
+              "Mumbai",
+              "40"
+            ],
+            [
+              "Saturday",
+              "28 Dec",
+              "Nashik",
+              "18"
+            ]
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Secure UPI checkout",
+          "emoji": "🔒"
+        },
+        {
+          "type": "banner",
+          "text": "Questions: help@workshop.in",
+          "emoji": "❓"
+        }
+      ]
+    }
+  ],
+  "highlight": "Live poll results and forms that take payment"
+}

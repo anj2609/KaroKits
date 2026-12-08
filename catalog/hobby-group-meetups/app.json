@@ -1,0 +1,656 @@
+{
+ "id": "hobby-group-meetups",
+ "name": "Hobby Group Meetups",
+ "tagline": "Event listings, RSVPs and reminders for your hobby group",
+ "description": "Event listings, RSVPs and reminders for a hobby group. A simple meetup app for a running club, book circle, photography walk or board-game group: organisers post events, members RSVP in one tap, and everyone gets reminders. Members find and join events nearby; organisers manage the guest list and attendance.",
+ "category": "Community & social",
+ "platform": "mobile",
+ "icon": "🎲",
+ "tags": [
+  "meetups",
+  "hobby group",
+  "rsvp",
+  "events",
+  "reminders",
+  "club events",
+  "local group",
+  "weekend plans"
+ ],
+ "keywords": [
+  "meetup alternative",
+  "running club",
+  "book club",
+  "trekking group",
+  "photography walk",
+  "board games",
+  "cycling group",
+  "chess club",
+  "weekend events",
+  "join event",
+  "attendance list",
+  "event reminders",
+  "waitlist",
+  "ticketed meetup",
+  "find people with same hobby"
+ ],
+ "inspiredBy": [
+  "Meetup"
+ ],
+ "idealFor": [
+  "Running, cycling and trekking clubs",
+  "Book and film clubs",
+  "Board-game and chess groups",
+  "Photography and art communities"
+ ],
+ "channels": [
+  "Web",
+  "Android"
+ ],
+ "pricing": {
+  "tier": "Growth",
+  "oneTime": 50000,
+  "monthly": 7500,
+  "yearOne": 140000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#F97316",
+  "accent": "#2563EB",
+  "mode": "light",
+  "font": "rounded",
+  "radius": 20
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay",
+  "Firebase Cloud Messaging"
+ ],
+ "roles": [
+  {
+   "id": "member",
+   "name": "Member",
+   "icon": "🙋",
+   "description": "Finds events, RSVPs and gets reminders"
+  },
+  {
+   "id": "organiser",
+   "name": "Organiser",
+   "icon": "📣",
+   "description": "Creates events and manages the guest list"
+  }
+ ],
+ "features": [
+  {
+   "id": "events",
+   "name": "Event listings",
+   "icon": "📅",
+   "description": "Upcoming meetups with place, time and host.",
+   "core": true
+  },
+  {
+   "id": "rsvp",
+   "name": "One-tap RSVP",
+   "icon": "✅",
+   "description": "Going, maybe or can't make it, with a guest count.",
+   "core": true
+  },
+  {
+   "id": "reminders",
+   "name": "Reminders",
+   "icon": "🔔",
+   "description": "Push alerts a day and an hour before the event."
+  },
+  {
+   "id": "waitlist",
+   "name": "Capacity & waitlist",
+   "icon": "⏳",
+   "description": "Seat limits with an automatic waitlist."
+  },
+  {
+   "id": "paid-tickets",
+   "name": "Paid events by UPI",
+   "icon": "💸",
+   "description": "Charge a small fee for workshops and trips."
+  },
+  {
+   "id": "past",
+   "name": "Past events & photos",
+   "icon": "🖼️",
+   "description": "Gallery and recap of previous meetups.",
+   "screen": "past"
+  },
+  {
+   "id": "guest-list",
+   "name": "Guest list & check-in",
+   "icon": "📋",
+   "description": "Organisers see RSVPs and mark attendance.",
+   "screen": "guests"
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Events",
+   "icon": "📅",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Hi Varun",
+     "subtitle": "Pune Weekend Cyclists",
+     "avatar": "🚴"
+    },
+    {
+     "type": "countdown",
+     "label": "Sinhagad trek starts in",
+     "minutes": 1260,
+     "sub": "Sat 5:30 am · Pune"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Joined",
+       "value": "9"
+      },
+      {
+       "label": "Going",
+       "value": "2"
+      },
+      {
+       "label": "Saved",
+       "value": "5"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "This week",
+      "Rides",
+      "Social",
+      "Workshops"
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Upcoming",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Sunday Sinhagad ride",
+       "subtitle": "8 Dec · 5:30 am",
+       "emoji": "🚴",
+       "meta": "28 going"
+      },
+      {
+       "title": "Bike repair workshop",
+       "subtitle": "14 Dec · 4 pm",
+       "emoji": "🔧",
+       "meta": "₹200"
+      },
+      {
+       "title": "Lonavala night ride",
+       "subtitle": "21 Dec · 9 pm",
+       "emoji": "🌙",
+       "meta": "34 going"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Reminder: Sinhagad ride tomorrow at 5:30 am",
+     "emoji": "🔔",
+     "feature": "reminders"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Morning ride · Baner",
+       "subtitle": "Tue · 6 am",
+       "emoji": "🚴",
+       "meta": "12 going"
+      },
+      {
+       "title": "Coffee catch-up",
+       "subtitle": "Thu · 7 pm",
+       "emoji": "☕",
+       "meta": "18 going"
+      },
+      {
+       "title": "Bike servicing tips",
+       "subtitle": "Sat · 4 pm",
+       "emoji": "🔧",
+       "meta": "₹200"
+      },
+      {
+       "title": "Photo ride · Mulshi",
+       "subtitle": "Sun · 6 am",
+       "emoji": "📸",
+       "meta": "22 going"
+      }
+     ],
+     "title": "Near you this week"
+    },
+    {
+     "type": "button",
+     "label": "View Event details"
+    }
+   ]
+  },
+  {
+   "id": "detail",
+   "name": "Event",
+   "icon": "🎟️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Sunday Sinhagad ride",
+     "subtitle": "Hosted by Anjali"
+    },
+    {
+     "type": "qr",
+     "label": "RSVP pass",
+     "code": "TREK-SG-3318",
+     "sub": "Show to the organiser at the meetup point"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Going",
+       "value": "28"
+      },
+      {
+       "label": "Spots left",
+       "value": "7"
+      },
+      {
+       "label": "Distance",
+       "value": "42 km"
+      }
+     ]
+    },
+    {
+     "type": "poll",
+     "question": "Breakfast stop after the trek?",
+     "options": [
+      "Misal at Khadakwasla",
+      "Poha at base",
+      "Carry our own"
+     ],
+     "votes": [
+      18,
+      12,
+      7
+     ]
+    },
+    {
+     "type": "map",
+     "label": "Meet: Swargate Chowk"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Going",
+      "Maybe",
+      "Can't go",
+      "Join waitlist"
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Anjali · Host",
+       "subtitle": "Ride captain",
+       "emoji": "🧑‍✈️",
+       "meta": "Host"
+      },
+      {
+       "title": "Pooja R",
+       "subtitle": "2 guests",
+       "emoji": "🚴‍♀️",
+       "meta": "Going"
+      },
+      {
+       "title": "Imran K",
+       "subtitle": "Maybe",
+       "emoji": "🚴",
+       "meta": "Maybe"
+      },
+      {
+       "title": "Varun S",
+       "subtitle": "Going",
+       "emoji": "🚴",
+       "meta": "Going"
+      }
+     ],
+     "title": "Who's going"
+    },
+    {
+     "type": "banner",
+     "text": "Helmets are mandatory. Bring 1 L of water.",
+     "emoji": "⛑️"
+    },
+    {
+     "type": "button",
+     "label": "Back to Events"
+    }
+   ]
+  },
+  {
+   "id": "past",
+   "name": "Past",
+   "icon": "🖼️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Past get-togethers",
+     "subtitle": "You attended 9"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "All",
+      "Rides",
+      "Social"
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Lonavala night ride",
+       "subtitle": "23 Nov · 34 riders",
+       "emoji": "🌙",
+       "meta": "Photos"
+      },
+      {
+       "title": "Diwali breakfast ride",
+       "subtitle": "2 Nov · 41 riders",
+       "emoji": "🪔",
+       "meta": "Photos"
+      },
+      {
+       "title": "Mulshi photo ride",
+       "subtitle": "19 Oct · 22 riders",
+       "emoji": "📸",
+       "meta": "Photos"
+      },
+      {
+       "title": "Pune to Goa tour",
+       "subtitle": "Sep · 18 riders",
+       "emoji": "🏖️",
+       "meta": "Photos"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Rides",
+       "value": "9"
+      },
+      {
+       "label": "Km",
+       "value": "412"
+      },
+      {
+       "label": "Streak",
+       "value": "4 months"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Lonavala night",
+       "subtitle": "34 photos",
+       "emoji": "🌙"
+      },
+      {
+       "title": "Diwali ride",
+       "subtitle": "52 photos",
+       "emoji": "🪔"
+      },
+      {
+       "title": "Mulshi dawn",
+       "subtitle": "41 photos",
+       "emoji": "🌄"
+      }
+     ],
+     "title": "Photo albums"
+    },
+    {
+     "type": "button",
+     "label": "Share photos from a ride"
+    }
+   ]
+  },
+  {
+   "id": "guests",
+   "name": "Guest list",
+   "icon": "📋",
+   "role": "organiser",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Sunday Sinhagad ride",
+     "subtitle": "Organiser view · 28 going"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "RSVPs",
+       "value": 64,
+       "live": true
+      },
+      {
+       "label": "Waitlist",
+       "value": 12
+      },
+      {
+       "label": "Checked in",
+       "value": 0,
+       "live": true
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Going",
+       "value": "28"
+      },
+      {
+       "label": "Maybe",
+       "value": "6"
+      },
+      {
+       "label": "Checked in",
+       "value": "0"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Name",
+      "RSVP",
+      "Guests",
+      "Check-in"
+     ],
+     "rows": [
+      [
+       "Varun S",
+       "Going",
+       "1",
+       "—"
+      ],
+      [
+       "Pooja R",
+       "Going",
+       "2",
+       "—"
+      ],
+      [
+       "Imran K",
+       "Maybe",
+       "1",
+       "—"
+      ],
+      [
+       "Anjali D",
+       "Going",
+       "1",
+       "—"
+      ],
+      [
+       "Rohit P",
+       "Going",
+       "2",
+       "—"
+      ],
+      [
+       "Neha S",
+       "Maybe",
+       "1",
+       "—"
+      ]
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "RSVPs per day",
+     "kind": "bar",
+     "values": [
+      2,
+      4,
+      6,
+      3,
+      5,
+      8,
+      4,
+      6
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Tushar G",
+       "subtitle": "Joined 2h ago",
+       "emoji": "⏳",
+       "meta": "#1"
+      },
+      {
+       "title": "Preeti A",
+       "subtitle": "Joined 5h ago",
+       "emoji": "⏳",
+       "meta": "#2"
+      },
+      {
+       "title": "Sandeep R",
+       "subtitle": "Joined yesterday",
+       "emoji": "⏳",
+       "meta": "#3"
+      },
+      {
+       "title": "Kavya L",
+       "subtitle": "Joined yesterday",
+       "emoji": "⏳",
+       "meta": "#4"
+      }
+     ],
+     "title": "Waitlist"
+    },
+    {
+     "type": "button",
+     "label": "Send reminder to all"
+    }
+   ]
+  },
+  {
+   "id": "create",
+   "name": "Create",
+   "icon": "➕",
+   "role": "organiser",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "New event",
+     "subtitle": "Pune Weekend Cyclists"
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Title",
+      "Date and time",
+      "Meeting point",
+      "Seats",
+      "Fee (optional)"
+     ],
+     "submit": "Publish event"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Free",
+      "Paid by UPI",
+      "Waitlist on"
+     ],
+     "feature": "paid-tickets"
+    },
+    {
+     "type": "banner",
+     "text": "Members get a reminder a day before",
+     "emoji": "🔔",
+     "feature": "reminders"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Sunday Sinhagad ride",
+       "subtitle": "28 going",
+       "emoji": "🚴",
+       "meta": "Live"
+      },
+      {
+       "title": "Bike repair workshop",
+       "subtitle": "14 going",
+       "emoji": "🔧",
+       "meta": "Live"
+      },
+      {
+       "title": "Lonavala night ride",
+       "subtitle": "34 came",
+       "emoji": "🌙",
+       "meta": "Done"
+      },
+      {
+       "title": "Diwali breakfast ride",
+       "subtitle": "41 came",
+       "emoji": "🪔",
+       "meta": "Done"
+      }
+     ],
+     "title": "Your recent events"
+    },
+    {
+     "type": "button",
+     "label": "Open Guest list"
+    }
+   ]
+  }
+ ],
+ "highlight": "RSVP pass QR, trek countdown and route polls"
+}

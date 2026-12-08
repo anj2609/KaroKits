@@ -1,0 +1,737 @@
+{
+ "id": "ngo-volunteer-manager",
+ "name": "NGO & Volunteer Manager",
+ "tagline": "Volunteer sign-ups, shifts and donation receipts for your NGO",
+ "description": "Volunteer sign-ups, shifts and donation receipts. A web tool for NGOs and charitable trusts to recruit volunteers, publish drives with shifts, record attendance and issue 80G donation receipts. Volunteers sign up and track their hours; the coordinator plans shifts, sends reminders and sees donations and impact.",
+ "category": "Community & social",
+ "platform": "web",
+ "icon": "🤲",
+ "tags": [
+  "ngo",
+  "volunteer",
+  "shifts",
+  "donation receipt",
+  "80g",
+  "charity",
+  "trust",
+  "drives"
+ ],
+ "keywords": [
+  "volunteer management",
+  "ngo software",
+  "donation tracking",
+  "80g receipt",
+  "12a",
+  "blood donation camp",
+  "food drive",
+  "shift roster",
+  "volunteer hours certificate",
+  "fundraising",
+  "charitable trust",
+  "impact report",
+  "teach for community",
+  "cleanliness drive",
+  "csr partners"
+ ],
+ "inspiredBy": [
+  "Givebutter",
+  "Galaxy Digital"
+ ],
+ "idealFor": [
+  "NGOs and charitable trusts",
+  "School and college social cells",
+  "Blood bank and food bank groups",
+  "Religious and community service organisations"
+ ],
+ "channels": [
+  "Web"
+ ],
+ "pricing": {
+  "tier": "Growth",
+  "oneTime": 50000,
+  "monthly": 7500,
+  "yearOne": 140000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#059669",
+  "accent": "#F97316",
+  "mode": "light",
+  "font": "rounded",
+  "radius": 14
+ },
+ "stack": [
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay"
+ ],
+ "roles": [
+  {
+   "id": "volunteer",
+   "name": "Volunteer",
+   "icon": "🙋",
+   "description": "Signs up for drives and shifts and tracks hours"
+  },
+  {
+   "id": "coordinator",
+   "name": "Coordinator",
+   "icon": "🧑‍💼",
+   "description": "Plans drives, shifts, donations and receipts"
+  }
+ ],
+ "features": [
+  {
+   "id": "drives",
+   "name": "Drives & events",
+   "icon": "📣",
+   "description": "Public drives with date, place and roles needed.",
+   "core": true
+  },
+  {
+   "id": "signup",
+   "name": "Volunteer sign-up",
+   "icon": "✍️",
+   "description": "Quick registration with skills and availability.",
+   "core": true
+  },
+  {
+   "id": "shifts",
+   "name": "Shift booking",
+   "icon": "📅",
+   "description": "Volunteers pick shifts; slots fill up automatically.",
+   "screen": "shifts"
+  },
+  {
+   "id": "hours",
+   "name": "Hours & certificates",
+   "icon": "🏅",
+   "description": "Track hours and download participation certificates."
+  },
+  {
+   "id": "donations",
+   "name": "Donations & 80G receipts",
+   "icon": "🧾",
+   "description": "UPI donations with instant PDF receipts.",
+   "screen": "donate"
+  },
+  {
+   "id": "attendance",
+   "name": "Attendance check-in",
+   "icon": "✅",
+   "description": "Coordinators mark who showed up at each shift."
+  },
+  {
+   "id": "impact",
+   "name": "Impact dashboard",
+   "icon": "📊",
+   "description": "Meals served, hours given and funds raised.",
+   "screen": "impact"
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Drives",
+   "icon": "📣",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Seva Foundation",
+     "subtitle": "Hi Neha, 3 drives need you"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Volunteers",
+       "value": 1280,
+       "live": true
+      },
+      {
+       "label": "Meals served",
+       "value": 48200,
+       "live": true
+      },
+      {
+       "label": "Hours given",
+       "value": 9640
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Drives",
+       "value": "3"
+      },
+      {
+       "label": "Volunteers",
+       "value": "186"
+      },
+      {
+       "label": "Hours",
+       "value": "2,400"
+      }
+     ]
+    },
+    {
+     "type": "hero",
+     "title": "Sunday Meal Drive",
+     "subtitle": "Dadar · 8 Dec · 24 of 40 spots filled",
+     "cta": "Sign up",
+     "emoji": "🍛"
+    },
+    {
+     "type": "list",
+     "title": "More drives",
+     "items": [
+      {
+       "title": "Blood donation camp",
+       "subtitle": "15 Dec · Andheri",
+       "emoji": "🩸",
+       "meta": "12 left"
+      },
+      {
+       "title": "Winter blanket drive",
+       "subtitle": "21 Dec · Thane",
+       "emoji": "🧣",
+       "meta": "30 left"
+      },
+      {
+       "title": "Tree plantation",
+       "subtitle": "22 Dec · Aarey",
+       "emoji": "🌳",
+       "meta": "20 left"
+      },
+      {
+       "title": "Book collection",
+       "subtitle": "28 Dec · Kurla",
+       "emoji": "📚",
+       "meta": "15 left"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Food",
+       "subtitle": "42 drives",
+       "emoji": "🍛"
+      },
+      {
+       "title": "Health",
+       "subtitle": "18 camps",
+       "emoji": "🩺"
+      },
+      {
+       "title": "Education",
+       "subtitle": "26 drives",
+       "emoji": "📚"
+      }
+     ],
+     "title": "Our causes"
+    },
+    {
+     "type": "banner",
+     "text": "Your 46 hours helped feed 1,380 people",
+     "emoji": "💛"
+    },
+    {
+     "type": "button",
+     "label": "Go to Shifts"
+    }
+   ]
+  },
+  {
+   "id": "shifts",
+   "name": "Shifts",
+   "icon": "📅",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Pick your shift",
+     "subtitle": "Sunday Meal Drive"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Open spots",
+       "value": "16"
+      },
+      {
+       "label": "Registered",
+       "value": "24"
+      },
+      {
+       "label": "Shifts",
+       "value": "3"
+      }
+     ]
+    },
+    {
+     "type": "qr",
+     "label": "Shift check-in",
+     "code": "VOL-SH-5521",
+     "sub": "Show at the drive desk · Sun 8 am"
+    },
+    {
+     "type": "calendar",
+     "title": "8 Dec",
+     "slots": [
+      "7-9 am Cooking",
+      "9-11 am Packing",
+      "11-1 pm Serving"
+     ]
+    },
+    {
+     "type": "checklist",
+     "title": "Bring to the drive",
+     "items": [
+      "ID card",
+      "Water bottle",
+      "Cap and gloves",
+      "Volunteer t-shirt"
+     ],
+     "done": [
+      1
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Full name",
+      "Phone",
+      "Skills",
+      "Any dietary note"
+     ],
+     "submit": "Confirm shift"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Meal drive · Dadar",
+       "subtitle": "8 Dec · 9-11 am",
+       "emoji": "🍛",
+       "meta": "Booked"
+      },
+      {
+       "title": "Blood camp · Andheri",
+       "subtitle": "15 Dec · 10 am",
+       "emoji": "🩸",
+       "meta": "Booked"
+      },
+      {
+       "title": "Blanket drive · Thane",
+       "subtitle": "21 Dec · 4 pm",
+       "emoji": "🧣",
+       "meta": "Waitlist"
+      },
+      {
+       "title": "Book collection · Kurla",
+       "subtitle": "28 Dec",
+       "emoji": "📚",
+       "meta": "Open"
+      }
+     ],
+     "title": "Your upcoming shifts"
+    },
+    {
+     "type": "banner",
+     "text": "Bring your ID card and a water bottle",
+     "emoji": "🎒"
+    },
+    {
+     "type": "button",
+     "label": "View My hours"
+    }
+   ]
+  },
+  {
+   "id": "profile",
+   "name": "My hours",
+   "icon": "🏅",
+   "blocks": [
+    {
+     "type": "profile",
+     "name": "Neha Kulkarni",
+     "subtitle": "Volunteer since Jun 2026",
+     "emoji": "🙋"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Hours",
+       "value": "46"
+      },
+      {
+       "label": "Drives",
+       "value": "9"
+      },
+      {
+       "label": "Streak",
+       "value": "6 weeks"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "50 hours for the Gold certificate",
+     "value": 92,
+     "feature": "hours"
+    },
+    {
+     "type": "chart",
+     "title": "Hours per month",
+     "kind": "bar",
+     "values": [
+      4,
+      6,
+      5,
+      8,
+      7,
+      9,
+      5,
+      2
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Meal drive · Dadar",
+       "subtitle": "4 hours · Serving",
+       "emoji": "🍛",
+       "meta": "Done"
+      },
+      {
+       "title": "Blood camp · Andheri",
+       "subtitle": "5 hours · Desk",
+       "emoji": "🩸",
+       "meta": "Done"
+      },
+      {
+       "title": "Beach cleanup · Juhu",
+       "subtitle": "3 hours",
+       "emoji": "🌊",
+       "meta": "Done"
+      },
+      {
+       "title": "Winter blankets",
+       "subtitle": "4 hours",
+       "emoji": "🧣",
+       "meta": "Done"
+      }
+     ],
+     "title": "Recent drives"
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Bronze",
+       "subtitle": "10 hours",
+       "emoji": "🥉"
+      },
+      {
+       "title": "Silver",
+       "subtitle": "25 hours",
+       "emoji": "🥈"
+      },
+      {
+       "title": "Gold",
+       "subtitle": "50 hours",
+       "emoji": "🥇"
+      }
+     ],
+     "title": "Certificates"
+    },
+    {
+     "type": "button",
+     "label": "Back to Drives"
+    }
+   ]
+  },
+  {
+   "id": "donate",
+   "name": "Donations",
+   "icon": "🧾",
+   "role": "coordinator",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Donations",
+     "subtitle": "December"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Raised",
+       "value": "₹3.4L"
+      },
+      {
+       "label": "Donors",
+       "value": "212"
+      },
+      {
+       "label": "Receipts sent",
+       "value": "198"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Donor",
+      "Amount",
+      "Mode",
+      "Receipt"
+     ],
+     "rows": [
+      [
+       "Rahul Mehta",
+       "₹5,000",
+       "UPI",
+       "Sent"
+      ],
+      [
+       "Anita Shah",
+       "₹1,100",
+       "UPI",
+       "Sent"
+      ],
+      [
+       "Patel Traders",
+       "₹25,000",
+       "Bank",
+       "Pending"
+      ],
+      [
+       "Sunita Rao",
+       "₹2,100",
+       "UPI",
+       "Sent"
+      ],
+      [
+       "Karan Traders",
+       "₹11,000",
+       "Bank",
+       "Sent"
+      ],
+      [
+       "Dr. Menon",
+       "₹3,000",
+       "UPI",
+       "Pending"
+      ]
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Donations per week (₹k)",
+     "kind": "bar",
+     "values": [
+      42,
+      55,
+      38,
+      70,
+      64,
+      88,
+      76,
+      92
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Winter blankets",
+       "subtitle": "₹1.2L of ₹2L",
+       "emoji": "🧣",
+       "meta": "60%"
+      },
+      {
+       "title": "School kits",
+       "subtitle": "₹86k of ₹1L",
+       "emoji": "🎒",
+       "meta": "86%"
+      },
+      {
+       "title": "Meal fund",
+       "subtitle": "₹2.1L of ₹3L",
+       "emoji": "🍛",
+       "meta": "70%"
+      },
+      {
+       "title": "Medical aid",
+       "subtitle": "₹40k of ₹1.5L",
+       "emoji": "🩺",
+       "meta": "27%"
+      }
+     ],
+     "title": "Campaigns"
+    },
+    {
+     "type": "banner",
+     "text": "198 donation receipts sent this month",
+     "emoji": "🧾"
+    }
+   ]
+  },
+  {
+   "id": "impact",
+   "name": "Roster & impact",
+   "icon": "📊",
+   "role": "coordinator",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Sunday Meal Drive",
+     "subtitle": "24 of 40 filled"
+    },
+    {
+     "type": "kanban",
+     "columns": [
+      {
+       "title": "Planned",
+       "cards": [
+        "Blood donation camp",
+        "School kit drive"
+       ]
+      },
+      {
+       "title": "Running",
+       "cards": [
+        "Winter blanket drive"
+       ]
+      },
+      {
+       "title": "Done",
+       "cards": [
+        "Tree plantation"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Filled",
+       "value": "24"
+      },
+      {
+       "label": "Open",
+       "value": "16"
+      },
+      {
+       "label": "Checked in",
+       "value": "9"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Volunteer",
+      "Shift",
+      "Role",
+      "Check-in"
+     ],
+     "rows": [
+      [
+       "Neha K",
+       "7-9",
+       "Cooking",
+       "✓"
+      ],
+      [
+       "Arjun P",
+       "9-11",
+       "Packing",
+       "—"
+      ],
+      [
+       "Sara D",
+       "11-1",
+       "Serving",
+       "—"
+      ],
+      [
+       "Kiran M",
+       "9-11",
+       "Packing",
+       "✓"
+      ],
+      [
+       "Rahul S",
+       "11-1",
+       "Serving",
+       "—"
+      ],
+      [
+       "Anita T",
+       "7-9",
+       "Cooking",
+       "✓"
+      ]
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Meals served per drive",
+     "kind": "bar",
+     "values": [
+      320,
+      410,
+      380,
+      520,
+      610,
+      540,
+      680,
+      720
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Meals served",
+       "subtitle": "12,480 this year",
+       "emoji": "🍛",
+       "meta": "12k"
+      },
+      {
+       "title": "Blood units",
+       "subtitle": "412 collected",
+       "emoji": "🩸",
+       "meta": "412"
+      },
+      {
+       "title": "Blankets given",
+       "subtitle": "860 families",
+       "emoji": "🧣",
+       "meta": "860"
+      },
+      {
+       "title": "Trees planted",
+       "subtitle": "1,200 saplings",
+       "emoji": "🌳",
+       "meta": "1.2k"
+      }
+     ],
+     "title": "Impact so far"
+    }
+   ]
+  }
+ ],
+ "highlight": "Live impact counters and shift check-in QR"
+}

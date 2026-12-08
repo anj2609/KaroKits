@@ -1,0 +1,806 @@
+{
+  "id": "live-chat-widget",
+  "name": "Live Chat Widget",
+  "tagline": "Chat with website visitors from a shared team inbox",
+  "description": "Website chat widget with a shared team inbox. Visitors get a small chat bubble on your site; your team replies from one inbox, sees who is browsing, and turns chats into leads when nobody is online.",
+  "category": "Productivity",
+  "platform": "web",
+  "icon": "💭",
+  "tags": [
+    "live chat",
+    "website widget",
+    "chat inbox",
+    "visitor chat",
+    "team inbox",
+    "chat bubble",
+    "offline form",
+    "canned replies"
+  ],
+  "keywords": [
+    "tawk alternative",
+    "intercom alternative",
+    "chat on website",
+    "embed chat code",
+    "visitor tracking",
+    "pre-chat form",
+    "sales chat",
+    "chat transcript",
+    "lead from chat",
+    "online now",
+    "shopify chat",
+    "wordpress chat",
+    "auto greeting",
+    "chat agents"
+  ],
+  "inspiredBy": [
+    "Intercom",
+    "Tawk.to"
+  ],
+  "idealFor": [
+    "Ecommerce stores",
+    "Real estate and education websites",
+    "Agencies with a sales team",
+    "Clinics and service sites"
+  ],
+  "channels": [
+    "Web"
+  ],
+  "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+  },
+  "theme": {
+    "primary": "#0891B2",
+    "accent": "#FB7185",
+    "mode": "light",
+    "font": "rounded",
+    "radius": 20
+  },
+  "stack": [
+    "Next.js",
+    "Node.js",
+    "PostgreSQL",
+    "WebSocket",
+    "Redis"
+  ],
+  "roles": [
+    {
+      "id": "agent",
+      "name": "Chat Agent",
+      "icon": "🧑‍💬",
+      "description": "Answers visitors from the shared inbox"
+    },
+    {
+      "id": "admin",
+      "name": "Admin",
+      "icon": "🛠️",
+      "description": "Styles the widget, sets hours and manages agents"
+    }
+  ],
+  "features": [
+    {
+      "id": "widget",
+      "name": "Embeddable widget",
+      "icon": "💭",
+      "description": "Add one script tag and the bubble goes live.",
+      "core": true
+    },
+    {
+      "id": "inbox",
+      "name": "Shared team inbox",
+      "icon": "📥",
+      "description": "All chats in one place with assignment.",
+      "core": true
+    },
+    {
+      "id": "visitors",
+      "name": "Live visitors",
+      "icon": "👀",
+      "description": "See who is on your site and which page.",
+      "screen": "visitors"
+    },
+    {
+      "id": "prechat",
+      "name": "Pre-chat form",
+      "icon": "📝",
+      "description": "Capture name and phone before the chat starts."
+    },
+    {
+      "id": "offline",
+      "name": "Offline lead form",
+      "icon": "🌙",
+      "description": "After hours, chats become leads in your inbox."
+    },
+    {
+      "id": "widget-style",
+      "name": "Widget styling",
+      "icon": "🎨",
+      "description": "Match colours, greeting and working hours.",
+      "screen": "style"
+    }
+  ],
+  "screens": [
+    {
+      "id": "inbox",
+      "name": "Inbox",
+      "icon": "📥",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Inbox",
+          "subtitle": "3 waiting · 5 active"
+        },
+        {
+          "type": "counter",
+          "items": [
+            {
+              "label": "Visitors online",
+              "value": 64,
+              "live": true
+            },
+            {
+              "label": "Open chats",
+              "value": 9,
+              "live": true
+            },
+            {
+              "label": "Avg reply",
+              "value": 32,
+              "suffix": " sec"
+            }
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Waiting",
+              "value": "3"
+            },
+            {
+              "label": "Active",
+              "value": "5"
+            },
+            {
+              "label": "Avg reply",
+              "value": "38s"
+            },
+            {
+              "label": "Today",
+              "value": "86"
+            }
+          ],
+          "feature": "inbox"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "All",
+            "Mine",
+            "Waiting",
+            "Offline leads"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Chats",
+          "items": [
+            {
+              "title": "Visitor from Surat",
+              "subtitle": "Pricing of the premium plan?",
+              "emoji": "🟢",
+              "meta": "Now"
+            },
+            {
+              "title": "Anjali · +91 99xxx",
+              "subtitle": "Is COD available?",
+              "emoji": "🟡",
+              "meta": "2m"
+            },
+            {
+              "title": "Mohit · +91 98xxx",
+              "subtitle": "Need GST invoice",
+              "emoji": "🟡",
+              "meta": "4m"
+            },
+            {
+              "title": "Visitor from Pune",
+              "subtitle": "Thanks, will check",
+              "emoji": "⚪",
+              "meta": "1h"
+            },
+            {
+              "title": "Visitor from Jaipur",
+              "subtitle": "Where is my order?",
+              "emoji": "⚪",
+              "meta": "2h"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Visitor",
+            "Page",
+            "Wait",
+            "Agent"
+          ],
+          "rows": [
+            [
+              "Surat visitor",
+              "/pricing",
+              "0:20",
+              "Divya"
+            ],
+            [
+              "Anjali · 99xxx",
+              "/checkout",
+              "2:10",
+              "—"
+            ],
+            [
+              "Pune visitor",
+              "/products",
+              "1:05",
+              "Faisal"
+            ],
+            [
+              "Mohit · 98xxx",
+              "/contact",
+              "0:45",
+              "—"
+            ],
+            [
+              "Jaipur visitor",
+              "/blog",
+              "3:30",
+              "Mohan"
+            ]
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Pre-chat captured name and phone",
+          "emoji": "📝",
+          "feature": "prechat"
+        },
+        {
+          "type": "button",
+          "label": "Open Chat"
+        }
+      ]
+    },
+    {
+      "id": "chat",
+      "name": "Chat",
+      "icon": "💬",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Visitor from Surat",
+          "subtitle": "On /pricing · 4 min"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "On site",
+              "value": "4 min"
+            },
+            {
+              "label": "Pages",
+              "value": "3"
+            },
+            {
+              "label": "Visits",
+              "value": "2"
+            },
+            {
+              "label": "Lead score",
+              "value": "82"
+            }
+          ]
+        },
+        {
+          "type": "ai",
+          "prompt": "Suggest a reply",
+          "answer": "Thanks for waiting, Priya! Your order #4521 shipped today and will reach Pune by Thursday. Here is the tracking link.",
+          "suggestions": [
+            {
+              "q": "Make it shorter",
+              "a": "Hi Priya, order #4521 ships today and arrives Thursday."
+            },
+            {
+              "q": "Reply in Hindi",
+              "a": "नमस्ते प्रिया, आपका ऑर्डर आज भेजा गया है और गुरुवार तक पहुँचेगा।"
+            }
+          ]
+        },
+        {
+          "type": "chat",
+          "messages": [
+            {
+              "from": "them",
+              "text": "Pricing of the premium plan?"
+            },
+            {
+              "from": "me",
+              "text": "Hi! It is ₹1,499 a month, billed yearly"
+            },
+            {
+              "from": "them",
+              "text": "Can I get a demo today?"
+            }
+          ]
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Book demo",
+            "Send pricing PDF",
+            "Transfer"
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Visitor detail",
+            "Value",
+            "Source",
+            "When"
+          ],
+          "rows": [
+            [
+              "Name",
+              "Rohit Agarwal",
+              "Pre-chat",
+              "Now"
+            ],
+            [
+              "Phone",
+              "98xxx 20418",
+              "Pre-chat",
+              "Now"
+            ],
+            [
+              "City",
+              "Surat",
+              "IP",
+              "Now"
+            ],
+            [
+              "Last page",
+              "/pricing",
+              "Site",
+              "4 min"
+            ],
+            [
+              "Came from",
+              "Google Ads",
+              "UTM",
+              "Today"
+            ]
+          ],
+          "feature": "prechat"
+        },
+        {
+          "type": "list",
+          "title": "Past chats",
+          "items": [
+            {
+              "title": "Asked about COD",
+              "subtitle": "Closed by Divya",
+              "emoji": "💬",
+              "meta": "3 Nov"
+            },
+            {
+              "title": "Pricing question",
+              "subtitle": "Closed by Faisal",
+              "emoji": "💬",
+              "meta": "28 Oct"
+            },
+            {
+              "title": "Downloaded brochure",
+              "subtitle": "Auto-reply",
+              "emoji": "📄",
+              "meta": "20 Oct"
+            },
+            {
+              "title": "Cart left with 2 items",
+              "subtitle": "₹2,340",
+              "emoji": "🛒",
+              "meta": "18 Oct"
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "label": "See Visitors"
+        }
+      ]
+    },
+    {
+      "id": "visitors",
+      "name": "Visitors",
+      "icon": "👀",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Live visitors",
+          "subtitle": "24 on site now"
+        },
+        {
+          "type": "live",
+          "title": "Visitors on site now",
+          "viewers": 64,
+          "emoji": "🌐",
+          "host": "Live from website"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Live now",
+              "value": "24"
+            },
+            {
+              "label": "Chatting",
+              "value": "5"
+            },
+            {
+              "label": "Today",
+              "value": "412"
+            },
+            {
+              "label": "Returning",
+              "value": "38%"
+            }
+          ],
+          "feature": "visitors"
+        },
+        {
+          "type": "map",
+          "label": "Top cities: Mumbai, Delhi, Surat"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Visitor",
+            "Page",
+            "Time",
+            "Device"
+          ],
+          "rows": [
+            [
+              "Mumbai",
+              "/pricing",
+              "4:10",
+              "Mobile"
+            ],
+            [
+              "Jaipur",
+              "/products",
+              "1:45",
+              "Desktop"
+            ],
+            [
+              "Delhi",
+              "/contact",
+              "0:50",
+              "Mobile"
+            ],
+            [
+              "Surat",
+              "/products",
+              "6:20",
+              "Mobile"
+            ],
+            [
+              "Pune",
+              "/blog",
+              "2:05",
+              "Tablet"
+            ]
+          ]
+        },
+        {
+          "type": "chart",
+          "title": "Visitors per hour",
+          "kind": "line",
+          "values": [
+            6,
+            9,
+            14,
+            22,
+            31,
+            27,
+            24,
+            29,
+            33,
+            24
+          ],
+          "feature": "visitors"
+        },
+        {
+          "type": "list",
+          "title": "Top pages now",
+          "items": [
+            {
+              "title": "/pricing",
+              "subtitle": "9 visitors",
+              "emoji": "💰",
+              "meta": "9"
+            },
+            {
+              "title": "/products",
+              "subtitle": "7 visitors",
+              "emoji": "🛍️",
+              "meta": "7"
+            },
+            {
+              "title": "/contact",
+              "subtitle": "4 visitors",
+              "emoji": "📞",
+              "meta": "4"
+            },
+            {
+              "title": "/blog/gst-tips",
+              "subtitle": "4 visitors",
+              "emoji": "📝",
+              "meta": "4"
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "label": "Open Inbox"
+        }
+      ]
+    },
+    {
+      "id": "style",
+      "name": "Widget",
+      "icon": "🎨",
+      "role": "admin",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Widget settings",
+          "subtitle": "Live on 2 sites"
+        },
+        {
+          "type": "qr",
+          "label": "Chat on WhatsApp",
+          "code": "https://wa.me/919800000000",
+          "sub": "Offline? Visitors scan to continue"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Sites",
+              "value": "2"
+            },
+            {
+              "label": "Languages",
+              "value": "3"
+            },
+            {
+              "label": "Offline leads",
+              "value": "12"
+            },
+            {
+              "label": "Open now",
+              "value": "Yes"
+            }
+          ],
+          "feature": "widget-style"
+        },
+        {
+          "type": "form",
+          "fields": [
+            "Greeting message",
+            "Brand colour",
+            "Working hours"
+          ],
+          "submit": "Save and publish"
+        },
+        {
+          "type": "list",
+          "title": "Offline leads",
+          "items": [
+            {
+              "title": "Rohit · 98xxx 20418",
+              "subtitle": "Wants a quote",
+              "emoji": "🌙",
+              "meta": "Night"
+            },
+            {
+              "title": "Seema · 99xxx 18823",
+              "subtitle": "Asked about demo",
+              "emoji": "🌙",
+              "meta": "Night"
+            },
+            {
+              "title": "Imran · 97xxx 66101",
+              "subtitle": "Bulk order query",
+              "emoji": "🌙",
+              "meta": "Sunday"
+            },
+            {
+              "title": "Kavita · 98xxx 33920",
+              "subtitle": "Needs invoice",
+              "emoji": "🌙",
+              "meta": "Sunday"
+            }
+          ],
+          "feature": "offline"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Site",
+            "Widget",
+            "Greeting",
+            "Status"
+          ],
+          "rows": [
+            [
+              "brand.in",
+              "Bottom right",
+              "Hi! Need help?",
+              "Live"
+            ],
+            [
+              "shop.brand.in",
+              "Bottom left",
+              "Chat on WhatsApp",
+              "Live"
+            ],
+            [
+              "blog.brand.in",
+              "Bottom right",
+              "Ask us anything",
+              "Off"
+            ],
+            [
+              "brand.in/app",
+              "Bottom right",
+              "Need a hand?",
+              "Live"
+            ],
+            [
+              "pay.brand.in",
+              "Hidden",
+              "None",
+              "Off"
+            ]
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Offline: visitors can leave name and phone",
+          "emoji": "🌙",
+          "feature": "offline"
+        },
+        {
+          "type": "button",
+          "label": "Manage Agents"
+        }
+      ]
+    },
+    {
+      "id": "team",
+      "name": "Agents",
+      "icon": "🧑‍🤝‍🧑",
+      "role": "admin",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Agents",
+          "subtitle": "4 online"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Agents",
+              "value": "6"
+            },
+            {
+              "label": "Online",
+              "value": "4"
+            },
+            {
+              "label": "Chats today",
+              "value": "86"
+            },
+            {
+              "label": "CSAT",
+              "value": "4.6"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Agent",
+            "Chats",
+            "Avg reply",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Divya",
+              "34",
+              "38s",
+              "Online"
+            ],
+            [
+              "Faisal",
+              "28",
+              "52s",
+              "Online"
+            ],
+            [
+              "Mohan",
+              "19",
+              "1m",
+              "Away"
+            ],
+            [
+              "Sneha",
+              "16",
+              "45s",
+              "Online"
+            ],
+            [
+              "Karthik",
+              "9",
+              "1m 10s",
+              "Offline"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Working hours",
+          "items": [
+            {
+              "title": "Mon – Fri",
+              "subtitle": "9 am – 8 pm",
+              "emoji": "🕘",
+              "meta": "Live"
+            },
+            {
+              "title": "Saturday",
+              "subtitle": "10 am – 6 pm",
+              "emoji": "🕙",
+              "meta": "Live"
+            },
+            {
+              "title": "Sunday",
+              "subtitle": "Offline form only",
+              "emoji": "😴",
+              "meta": "Off"
+            },
+            {
+              "title": "Diwali break",
+              "subtitle": "31 Oct – 3 Nov",
+              "emoji": "🪔",
+              "meta": "Set"
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "label": "Edit Widget"
+        }
+      ]
+    }
+  ],
+  "highlight": "Live visitor count and a chat that replies"
+}

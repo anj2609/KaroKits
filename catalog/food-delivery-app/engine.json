@@ -1,0 +1,42 @@
+{
+  "module": "orders",
+  "roles": { "customer": "buyer", "restaurant": "seller", "rider": "courier", "admin": "admin" },
+  "capabilities": { "tracking": "timeline", "offers": "coupons", "commission": "commission", "menu-control": "menu-control" },
+  "deliveryFee": 30,
+  "courierFee": 45,
+  "commissionPct": 18,
+  "coupons": [ { "code": "WELCOME50", "percent": 50, "max": 120 }, { "code": "TASTY20", "percent": 20, "max": 80 } ],
+  "vendors": [
+    {
+      "id": "spice-garden", "name": "Spice Garden", "emoji": "🍛", "tagline": "North Indian · Thalis", "eta": "25–30 min",
+      "items": [
+        { "id": "dal-baati", "name": "Dal Baati Churma", "price": 220, "emoji": "🥘", "category": "Rajasthani specials", "veg": true },
+        { "id": "gatte", "name": "Gatte ki Sabzi", "price": 190, "emoji": "🍲", "category": "Rajasthani specials", "veg": true },
+        { "id": "paneer-tikka", "name": "Paneer Tikka", "price": 240, "emoji": "🧀", "category": "Starters", "veg": true },
+        { "id": "butter-chicken", "name": "Butter Chicken", "price": 320, "emoji": "🍗", "category": "Mains", "veg": false },
+        { "id": "thali", "name": "Royal Veg Thali", "price": 299, "emoji": "🍱", "category": "Mains", "veg": true },
+        { "id": "lassi", "name": "Sweet Lassi", "price": 80, "emoji": "🥛", "category": "Drinks", "veg": true }
+      ]
+    },
+    {
+      "id": "pizza-point", "name": "Pizza Point", "emoji": "🍕", "tagline": "Pizzas · Garlic bread", "eta": "30–35 min",
+      "items": [
+        { "id": "margherita", "name": "Margherita (Medium)", "price": 249, "emoji": "🍕", "category": "Pizzas", "veg": true },
+        { "id": "farmhouse", "name": "Farmhouse (Medium)", "price": 349, "emoji": "🫑", "category": "Pizzas", "veg": true },
+        { "id": "chicken-tikka-pizza", "name": "Chicken Tikka Pizza", "price": 399, "emoji": "🍗", "category": "Pizzas", "veg": false },
+        { "id": "garlic-bread", "name": "Cheesy Garlic Bread", "price": 129, "emoji": "🥖", "category": "Sides", "veg": true },
+        { "id": "cola", "name": "Cola (500 ml)", "price": 60, "emoji": "🥤", "category": "Drinks", "veg": true }
+      ]
+    },
+    {
+      "id": "chai-adda", "name": "Chai Adda", "emoji": "☕", "tagline": "Chai · Snacks · Maggi", "eta": "15–20 min",
+      "items": [
+        { "id": "masala-chai", "name": "Masala Chai", "price": 30, "emoji": "☕", "category": "Chai", "veg": true },
+        { "id": "kulhad-chai", "name": "Kulhad Chai", "price": 45, "emoji": "🫖", "category": "Chai", "veg": true },
+        { "id": "samosa", "name": "Samosa (2 pcs)", "price": 40, "emoji": "🥟", "category": "Snacks", "veg": true },
+        { "id": "pyaaz-kachori", "name": "Pyaaz Kachori", "price": 35, "emoji": "🧅", "category": "Snacks", "veg": true },
+        { "id": "maggi", "name": "Cheese Maggi", "price": 90, "emoji": "🍜", "category": "Snacks", "veg": true }
+      ]
+    }
+  ]
+}

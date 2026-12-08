@@ -1,0 +1,95 @@
+{
+  "id": "hirehub",
+  "name": "HireHub",
+  "tagline": "Job board and applicant tracking for growing teams",
+  "description": "Post jobs to a branded careers page, collect applications and move candidates through every hiring stage. Recruiters schedule interviews, share scorecards and see exactly where each hire is stuck.",
+  "category": "Jobs & Hiring",
+  "platform": "web",
+  "icon": "💼",
+  "tags": ["jobs", "hiring", "recruitment", "ats", "careers", "candidates", "interviews", "resumes"],
+  "keywords": ["job portal", "job board", "recruiter", "staffing agency", "placement", "hr", "talent acquisition", "applicant tracking", "internships", "freshers", "campus hiring", "naukri", "resume screening", "job posting", "walk-in interview", "vacancies"],
+  "idealFor": ["Startups hiring fast", "Staffing & placement agencies", "HR teams", "College placement cells"],
+  "complexity": "advanced",
+  "launchTime": "Launch in ~1 week",
+  "theme": { "primary": "#047857", "accent": "#6366F1", "mode": "light", "font": "grotesk", "radius": 10 },
+  "stack": ["Next.js", "PostgreSQL", "Prisma", "Resend"],
+  "sample": true,
+  "features": [
+    { "id": "job-posts", "name": "Job posts", "icon": "📢", "description": "Publish roles to your careers page and job boards.", "core": true, "screen": "jobs" },
+    { "id": "pipeline", "name": "Candidate pipeline", "icon": "🧲", "description": "Move applicants through every stage in one view.", "core": true, "screen": "pipeline" },
+    { "id": "interviews", "name": "Interview scheduling", "icon": "📅", "description": "Share slots and send calendar invites automatically.", "screen": "interviews" },
+    { "id": "scorecards", "name": "Scorecards", "icon": "📝", "description": "Structured feedback from every interviewer." },
+    { "id": "analytics", "name": "Hiring analytics", "icon": "📊", "description": "Time-to-hire, best sources and funnel drop-off." },
+    { "id": "careers-page", "name": "Careers page", "icon": "🌐", "description": "A branded page listing all your open roles." }
+  ],
+  "screens": [
+    {
+      "id": "home",
+      "name": "Overview",
+      "icon": "🏠",
+      "blocks": [
+        { "type": "header", "title": "Hiring overview", "subtitle": "Bengaluru · 9 open roles", "avatar": "👩‍💼" },
+        { "type": "stats", "items": [ { "label": "Open roles", "value": "9" }, { "label": "Applicants", "value": "486" }, { "label": "Interviews", "value": "34" }, { "label": "Offers", "value": "5" } ] },
+        { "type": "chart", "title": "Applications per week", "kind": "bar", "feature": "analytics", "values": [42, 58, 51, 73, 66, 88, 79, 94] },
+        { "type": "stats", "feature": "analytics", "items": [ { "label": "Time to hire", "value": "23 days" }, { "label": "Top source", "value": "Referrals" }, { "label": "Offer accept", "value": "82%" } ] },
+        { "type": "list", "title": "Needs your action", "items": [
+          { "title": "Review 18 new applicants", "subtitle": "Backend Engineer", "emoji": "📥", "meta": "Today" },
+          { "title": "Feedback pending", "subtitle": "Priya S. · Product Designer", "emoji": "📝", "meta": "2 days" },
+          { "title": "Approve offer", "subtitle": "Rahul K. · Sales Lead", "emoji": "✍️", "meta": "Urgent" }
+        ] }
+      ]
+    },
+    {
+      "id": "jobs",
+      "name": "Jobs",
+      "icon": "📢",
+      "blocks": [
+        { "type": "header", "title": "Open roles", "subtitle": "9 active · 2 drafts" },
+        { "type": "banner", "feature": "careers-page", "text": "Careers page is live · 1.2k views this week", "emoji": "🌐" },
+        { "type": "table", "columns": ["Role", "Location", "Applicants", "Status"], "rows": [
+          ["Backend Engineer", "Bengaluru", "142", "Active"],
+          ["Product Designer", "Remote", "96", "Active"],
+          ["Sales Lead", "Mumbai", "58", "Interviewing"],
+          ["Data Analyst", "Pune", "121", "Active"],
+          ["HR Intern", "Bengaluru", "69", "Draft"]
+        ] },
+        { "type": "button", "label": "+ Post a job" }
+      ]
+    },
+    {
+      "id": "pipeline",
+      "name": "Pipeline",
+      "icon": "🧲",
+      "blocks": [
+        { "type": "header", "title": "Backend Engineer", "subtitle": "142 applicants · 5 stages" },
+        { "type": "chips", "items": ["Applied 98", "Screen 26", "Interview 14", "Offer 3", "Hired 1"] },
+        { "type": "table", "columns": ["Candidate", "Stage", "Score", "Source"], "rows": [
+          ["Farah Ali", "Offer", "4.7", "Careers page"],
+          ["Ananya Rao", "Interview", "4.5", "Referral"],
+          ["Vikram Shah", "Screen", "3.8", "LinkedIn"],
+          ["Rohit Jain", "Applied", "—", "Job board"]
+        ] },
+        { "type": "list", "title": "Latest scorecards", "feature": "scorecards", "items": [
+          { "title": "Farah Ali · System design", "subtitle": "Strong hire · Meera", "emoji": "⭐", "meta": "4.7" },
+          { "title": "Ananya Rao · Coding round", "subtitle": "Hire · Sandeep", "emoji": "👍", "meta": "4.5" }
+        ] },
+        { "type": "button", "label": "Move to next stage" }
+      ]
+    },
+    {
+      "id": "interviews",
+      "name": "Interviews",
+      "icon": "📅",
+      "blocks": [
+        { "type": "header", "title": "Interviews", "subtitle": "This week · 12 scheduled" },
+        { "type": "calendar", "title": "Wed, 10 Dec", "slots": ["10:00", "11:30", "14:00", "16:30", "18:00"] },
+        { "type": "list", "title": "Today", "items": [
+          { "title": "Ananya Rao", "subtitle": "Tech round · Video call", "emoji": "👩‍💻", "meta": "10:00" },
+          { "title": "Vikram Shah", "subtitle": "HR screen · Phone", "emoji": "🧑", "meta": "11:30" },
+          { "title": "Farah Ali", "subtitle": "Culture fit · Office", "emoji": "👩", "meta": "14:00" }
+        ] },
+        { "type": "button", "label": "Send invites" }
+      ]
+    }
+  ]
+}

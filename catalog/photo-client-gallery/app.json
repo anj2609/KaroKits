@@ -1,0 +1,733 @@
+{
+ "id": "photo-client-gallery",
+ "name": "Photo Client Gallery",
+ "tagline": "Private client galleries with photo picking and downloads",
+ "highlight": "Swipe to shortlist photos, proof vs final slider",
+ "description": "Password-protected galleries where a photographer shares a shoot, clients heart their favourites and download the finals. The photographer uploads, organises and tracks selections from a dashboard.",
+ "category": "Websites & creators",
+ "platform": "web",
+ "icon": "📸",
+ "tags": [
+  "photo gallery",
+  "client proofing",
+  "photographer",
+  "wedding photos",
+  "password protected",
+  "favourites",
+  "downloads",
+  "shoot delivery"
+ ],
+ "keywords": [
+  "photo delivery",
+  "wedding album",
+  "album selection",
+  "pre-wedding shoot",
+  "photo proofing",
+  "client photo delivery",
+  "private gallery",
+  "heart photos",
+  "high res download",
+  "candid photographer",
+  "photo studio",
+  "event photos",
+  "share album link",
+  "watermark"
+ ],
+ "inspiredBy": [
+  "Pixieset",
+  "SmugMug"
+ ],
+ "idealFor": [
+  "Wedding photographers",
+  "Portrait and family studios",
+  "Event and college photographers",
+  "Product shoot freelancers"
+ ],
+ "channels": [
+  "Web"
+ ],
+ "pricing": {
+  "tier": "Starter",
+  "oneTime": 25000,
+  "monthly": 5000,
+  "yearOne": 85000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#1F2937",
+  "accent": "#D4A373",
+  "mode": "dark",
+  "font": "serif",
+  "radius": 4
+ },
+ "stack": [
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Amazon S3"
+ ],
+ "roles": [
+  {
+   "id": "visitor",
+   "name": "Client",
+   "icon": "📱",
+   "description": "Opens the gallery with a password, picks favourites and downloads",
+   "platform": "mobile"
+  },
+  {
+   "id": "photographer",
+   "name": "Photographer",
+   "icon": "📷",
+   "description": "Uploads shoots, shares galleries and tracks selections",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "gallery",
+   "name": "Private galleries",
+   "icon": "🔐",
+   "description": "Password-protected link per client.",
+   "core": true
+  },
+  {
+   "id": "favourites",
+   "name": "Photo selection",
+   "icon": "❤️",
+   "description": "Clients heart photos for the album.",
+   "core": true
+  },
+  {
+   "id": "downloads",
+   "name": "Download finals",
+   "icon": "⬇️",
+   "description": "High-res zip, with size options.",
+   "screen": "downloads"
+  },
+  {
+   "id": "watermark",
+   "name": "Watermarked proofs",
+   "icon": "💧",
+   "description": "Proofs carry your mark until paid."
+  },
+  {
+   "id": "comments",
+   "name": "Photo comments",
+   "icon": "💬",
+   "description": "Clients leave notes on individual photos."
+  },
+  {
+   "id": "expiry",
+   "name": "Link expiry",
+   "icon": "⏳",
+   "description": "Galleries close on a date you set."
+  },
+  {
+   "id": "uploads",
+   "name": "Bulk upload",
+   "icon": "⬆️",
+   "description": "Drag in hundreds of photos at once.",
+   "screen": "upload"
+  },
+  {
+   "id": "selections",
+   "name": "Selection tracker",
+   "icon": "📋",
+   "description": "See which photos each client picked.",
+   "screen": "picks"
+  }
+ ],
+ "screens": [
+  {
+   "id": "unlock",
+   "name": "Gallery",
+   "icon": "🔐",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Riya & Aman",
+     "subtitle": "Wedding · 12 Nov · 486 photos",
+     "avatar": "💍"
+    },
+    {
+     "items": [
+      {
+       "title": "Haldi",
+       "subtitle": "86 photos",
+       "emoji": "🌼",
+       "tag": "Preview"
+      },
+      {
+       "title": "Sangeet night",
+       "subtitle": "214 photos",
+       "emoji": "💃",
+       "tag": "Preview"
+      },
+      {
+       "title": "Wedding",
+       "subtitle": "420 photos",
+       "emoji": "💍",
+       "tag": "Preview"
+      }
+     ],
+     "type": "carousel"
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Gallery password"
+     ],
+     "submit": "Open gallery"
+    },
+    {
+     "type": "banner",
+     "text": "Gallery expires 30 Dec",
+     "emoji": "⏳",
+     "feature": "expiry"
+    },
+    {
+     "type": "banner",
+     "text": "Proofs are watermarked",
+     "emoji": "💧",
+     "feature": "watermark"
+    },
+    {
+     "type": "list",
+     "title": "Your photographer",
+     "items": [
+      {
+       "title": "Lens & Light Studio",
+       "subtitle": "Pune · 9 yrs",
+       "emoji": "📷",
+       "meta": "★ 4.9"
+      },
+      {
+       "title": "Questions?",
+       "subtitle": "Reply in a day",
+       "emoji": "📞",
+       "meta": "Chat"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Go to Photos"
+    }
+   ]
+  },
+  {
+   "id": "photos",
+   "name": "Photos",
+   "icon": "🖼️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Sangeet night",
+     "subtitle": "148 photos",
+     "avatar": "🖼️"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Haldi",
+      "Mehendi",
+      "Sangeet",
+      "Wedding",
+      "Reception"
+     ]
+    },
+    {
+     "title": "Shortlist your favourites",
+     "items": [
+      {
+       "title": "Varmala moment",
+       "subtitle": "Pic 118",
+       "emoji": "💐",
+       "meta": "Wed"
+      },
+      {
+       "title": "Couple on the ghat",
+       "subtitle": "Pic 203",
+       "emoji": "🌅",
+       "meta": "Wed"
+      },
+      {
+       "title": "Family group",
+       "subtitle": "Pic 077",
+       "emoji": "👨‍👩‍👧",
+       "meta": "Wed"
+      },
+      {
+       "title": "Sangeet dance",
+       "subtitle": "Pic 141",
+       "emoji": "💃",
+       "meta": "Sang"
+      }
+     ],
+     "left": "Skip",
+     "right": "Favourite",
+     "feature": "favourites",
+     "type": "swipe"
+    },
+    {
+     "type": "cards",
+     "title": "Highlights",
+     "layout": "grid",
+     "items": [
+      {
+       "title": "Entry",
+       "emoji": "🌸",
+       "meta": "❤️"
+      },
+      {
+       "title": "Dance",
+       "emoji": "💃",
+       "meta": "❤️"
+      },
+      {
+       "title": "Family",
+       "emoji": "👪",
+       "meta": "3"
+      },
+      {
+       "title": "Toast",
+       "emoji": "🥂",
+       "meta": "❤️"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Album picks: 62 of 80",
+     "value": 78,
+     "feature": "selections"
+    },
+    {
+     "type": "list",
+     "title": "Favourites",
+     "items": [
+      {
+       "title": "Couple dance",
+       "subtitle": "Photo 214",
+       "emoji": "❤️",
+       "meta": "Picked"
+      },
+      {
+       "title": "Mom and Riya",
+       "subtitle": "Photo 188",
+       "emoji": "❤️",
+       "meta": "Picked"
+      },
+      {
+       "title": "Mandap entry",
+       "subtitle": "Photo 31",
+       "emoji": "❤️",
+       "meta": "Picked"
+      },
+      {
+       "title": "Group on stage",
+       "subtitle": "Photo 233",
+       "emoji": "🤍",
+       "meta": "Pick"
+      }
+     ],
+     "feature": "favourites"
+    },
+    {
+     "type": "chat",
+     "messages": [
+      {
+       "from": "me",
+       "text": "Can we crop this one?"
+      },
+      {
+       "from": "them",
+       "text": "Sure, will edit it"
+      }
+     ],
+     "feature": "comments"
+    },
+    {
+     "type": "button",
+     "label": "Open Download"
+    }
+   ]
+  },
+  {
+   "id": "downloads",
+   "name": "Download",
+   "icon": "⬇️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Download finals",
+     "subtitle": "Ready from 20 Nov",
+     "avatar": "⬇️"
+    },
+    {
+     "label": "Proof vs final edit",
+     "before": "Watermarked proof",
+     "after": "Final colour graded",
+     "beforeEmoji": "🖼️",
+     "afterEmoji": "✨",
+     "type": "compare"
+    },
+    {
+     "type": "list",
+     "title": "Packs",
+     "items": [
+      {
+       "title": "Web size",
+       "subtitle": "2048 px · 180 MB",
+       "emoji": "🖼️",
+       "meta": "Get"
+      },
+      {
+       "title": "Full resolution",
+       "subtitle": "4.2 GB zip",
+       "emoji": "📦",
+       "meta": "Get"
+      },
+      {
+       "title": "Highlight reel",
+       "subtitle": "2 min · 380 MB",
+       "emoji": "🎞️",
+       "meta": "Get"
+      },
+      {
+       "title": "Album PDF",
+       "subtitle": "40 pages · 62 MB",
+       "emoji": "📖",
+       "meta": "Get"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Finals delivered: 312 of 486",
+     "value": 64
+    },
+    {
+     "type": "banner",
+     "text": "Downloads open till 30 Dec",
+     "emoji": "⏳",
+     "feature": "expiry"
+    },
+    {
+     "type": "list",
+     "title": "Past downloads",
+     "items": [
+      {
+       "title": "Web size",
+       "subtitle": "12 Nov",
+       "emoji": "✅",
+       "meta": "Done"
+      },
+      {
+       "title": "Proofs",
+       "subtitle": "10 Nov",
+       "emoji": "✅",
+       "meta": "Done"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "All",
+      "Haldi",
+      "Sangeet",
+      "Wedding",
+      "Reception"
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Download all"
+    }
+   ]
+  },
+  {
+   "id": "upload",
+   "name": "Upload",
+   "icon": "⬆️",
+   "role": "photographer",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "New gallery",
+     "subtitle": "Draft",
+     "avatar": "⬆️"
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Client name",
+      "Shoot date",
+      "Password",
+      "Expiry date"
+     ],
+     "submit": "Create gallery"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Galleries",
+       "value": "14"
+      },
+      {
+       "label": "Live",
+       "value": "9"
+      },
+      {
+       "label": "Photos",
+       "value": "6.2k"
+      },
+      {
+       "label": "Storage",
+       "value": "48 GB"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Recent galleries",
+     "items": [
+      {
+       "title": "Riya & Aman",
+       "subtitle": "486 photos",
+       "emoji": "💍",
+       "meta": "Live"
+      },
+      {
+       "title": "Pooja baby shoot",
+       "subtitle": "92 photos",
+       "emoji": "👶",
+       "meta": "Draft"
+      },
+      {
+       "title": "Dev's 1st birthday",
+       "subtitle": "204 photos",
+       "emoji": "🎂",
+       "meta": "Live"
+      },
+      {
+       "title": "Zeta Labs offsite",
+       "subtitle": "318 photos",
+       "emoji": "🏢",
+       "meta": "Live"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Gallery",
+      "Photos",
+      "Views",
+      "Expires"
+     ],
+     "rows": [
+      [
+       "Riya & Aman",
+       "486",
+       "1,240",
+       "30 Dec"
+      ],
+      [
+       "Pooja baby shoot",
+       "92",
+       "0",
+       "Draft"
+      ],
+      [
+       "Dev's birthday",
+       "204",
+       "310",
+       "15 Dec"
+      ],
+      [
+       "Zeta offsite",
+       "318",
+       "520",
+       "20 Dec"
+      ],
+      [
+       "Sharma family",
+       "150",
+       "88",
+       "5 Jan"
+      ]
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Upload photos"
+    }
+   ]
+  },
+  {
+   "id": "picks",
+   "name": "Selections",
+   "icon": "📋",
+   "role": "photographer",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Client selections",
+     "subtitle": "This month",
+     "avatar": "📋"
+    },
+    {
+     "items": [
+      {
+       "label": "Photos picked",
+       "value": 148,
+       "live": true
+      },
+      {
+       "label": "Clients viewing",
+       "value": 6,
+       "live": true
+      },
+      {
+       "label": "Galleries",
+       "value": 23
+      }
+     ],
+     "type": "counter"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Favourites",
+       "value": "212"
+      },
+      {
+       "label": "Albums",
+       "value": "3"
+      },
+      {
+       "label": "Pending",
+       "value": "1"
+      },
+      {
+       "label": "Comments",
+       "value": "18"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Client",
+      "Picked",
+      "Status",
+      "Updated"
+     ],
+     "rows": [
+      [
+       "Riya & Aman",
+       "62/80",
+       "Selecting",
+       "Today"
+      ],
+      [
+       "Pooja",
+       "40/40",
+       "Done",
+       "3 Nov"
+      ],
+      [
+       "Sharma family",
+       "0/30",
+       "Not opened",
+       "-"
+      ],
+      [
+       "Dev's birthday",
+       "28/50",
+       "Selecting",
+       "2 Nov"
+      ],
+      [
+       "Zeta Labs",
+       "60/60",
+       "Done",
+       "30 Oct"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      {
+       "title": "Shooting",
+       "cards": [
+        "Kapoor engagement"
+       ]
+      },
+      {
+       "title": "Editing",
+       "cards": [
+        "Riya & Aman",
+        "Sharma baby shoot"
+       ]
+      },
+      {
+       "title": "Delivered",
+       "cards": [
+        "Menon wedding"
+       ]
+      }
+     ],
+     "type": "kanban"
+    },
+    {
+     "type": "chart",
+     "title": "Picks per day",
+     "kind": "bar",
+     "values": [
+      8,
+      14,
+      22,
+      30,
+      18,
+      26,
+      34
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Comments",
+     "items": [
+      {
+       "title": "Riya",
+       "subtitle": "Please brighten photo 214",
+       "emoji": "💬",
+       "meta": "New"
+      },
+      {
+       "title": "Aman",
+       "subtitle": "Remove the pole in 31",
+       "emoji": "💬",
+       "meta": "New"
+      },
+      {
+       "title": "Pooja",
+       "subtitle": "Love all of them",
+       "emoji": "💬",
+       "meta": "Seen"
+      }
+     ],
+     "feature": "comments"
+    },
+    {
+     "type": "button",
+     "label": "Send reminder"
+    }
+   ]
+  }
+ ]
+}

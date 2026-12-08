@@ -1,0 +1,784 @@
+{
+  "id": "bike-taxi-auto-app",
+  "name": "Bike Taxi & Auto App",
+  "tagline": "Bike taxi and auto rides for your city with OTP pickup",
+  "description": "Two-wheeler and auto rides for one city with OTP pickup. Two-wheeler and auto rides for one city, aimed at short commutes. Riders book in seconds, drivers see only nearby rides and the admin sets fares, zones and driver sign-ups.",
+  "category": "Mobility & delivery",
+  "platform": "mobile",
+  "icon": "🏍️",
+  "tags": [
+    "bike taxi",
+    "auto rickshaw",
+    "two wheeler",
+    "otp pickup",
+    "short rides",
+    "driver",
+    "commute",
+    "city"
+  ],
+  "keywords": [
+    "bike ride",
+    "auto booking",
+    "rickshaw app",
+    "moto taxi",
+    "metro last mile",
+    "low fare rides",
+    "low fare ride",
+    "no surge",
+    "driver kyc",
+    "helmet",
+    "pillion",
+    "auto fare meter",
+    "station to home",
+    "ride in my town"
+  ],
+  "inspiredBy": [
+    "Rapido",
+    "Namma Yatri"
+  ],
+  "idealFor": [
+    "City bike-taxi startups",
+    "Auto-rickshaw unions and associations",
+    "Metro last-mile operators",
+    "College town commuters"
+  ],
+  "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+  ],
+  "pricing": {
+    "tier": "Mobile Pro",
+    "oneTime": 150000,
+    "monthly": 10000,
+    "yearOne": 270000,
+    "trial": "2 days"
+  },
+  "theme": {
+    "primary": "#F59E0B",
+    "accent": "#111827",
+    "mode": "light",
+    "font": "grotesk",
+    "radius": 12
+  },
+  "stack": [
+    "Flutter",
+    "Node.js",
+    "PostgreSQL",
+    "Google Maps",
+    "Razorpay",
+    "Firebase Cloud Messaging"
+  ],
+  "roles": [
+    {
+      "id": "rider",
+      "name": "Rider",
+      "icon": "🙋",
+      "description": "Books a bike or auto and rides with OTP"
+    },
+    {
+      "id": "driver",
+      "name": "Driver",
+      "icon": "🏍️",
+      "description": "Accepts rides, collects cash or UPI"
+    },
+    {
+      "id": "admin",
+      "name": "Admin",
+      "icon": "🛠️",
+      "description": "Verifies drivers and sets fares",
+      "platform": "web"
+    }
+  ],
+  "features": [
+    {
+      "id": "booking",
+      "name": "Bike & auto booking",
+      "icon": "📍",
+      "description": "Pick pickup, drop and vehicle type.",
+      "core": true
+    },
+    {
+      "id": "fares",
+      "name": "Low-fare estimates",
+      "icon": "🧾",
+      "description": "Per-km price shown before booking.",
+      "core": true
+    },
+    {
+      "id": "otp",
+      "name": "OTP pickup",
+      "icon": "🔢",
+      "description": "4-digit code starts the ride.",
+      "screen": "ride"
+    },
+    {
+      "id": "pay",
+      "name": "Cash & UPI payments",
+      "icon": "💸",
+      "description": "Pay the driver directly or by UPI."
+    },
+    {
+      "id": "kyc",
+      "name": "Driver KYC & vehicle docs",
+      "icon": "🪪",
+      "description": "Licence, RC and helmet photo before going live.",
+      "screen": "onboarding"
+    },
+    {
+      "id": "sos",
+      "name": "SOS & trip share",
+      "icon": "🆘",
+      "description": "Share the ride with family and alert them."
+    }
+  ],
+  "screens": [
+    {
+      "id": "home",
+      "name": "Ride",
+      "icon": "🏍️",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Where to?",
+          "subtitle": "Pickup: Gachibowli",
+          "avatar": "🙋"
+        },
+        {
+          "type": "search",
+          "placeholder": "Enter drop location"
+        },
+        {
+          "type": "tracker",
+          "steps": [
+            "Driver assigned",
+            "Arriving",
+            "Picked up",
+            "On the ride",
+            "Dropped"
+          ],
+          "current": 1,
+          "eta": "3 min",
+          "mover": "🏍️",
+          "title": "Ride to Vaishali Nagar"
+        },
+        {
+          "type": "map",
+          "label": "8 bikes and 5 autos nearby"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Bike",
+            "Auto",
+            "Pink auto",
+            "Parcel"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Saved places",
+          "items": [
+            {
+              "title": "Home",
+              "subtitle": "Gachibowli, Flat 302",
+              "emoji": "🏠",
+              "meta": "2.1 km"
+            },
+            {
+              "title": "Work",
+              "subtitle": "Hitec City, Mindspace",
+              "emoji": "🏢",
+              "meta": "6.4 km"
+            },
+            {
+              "title": "Gym",
+              "subtitle": "Madhapur",
+              "emoji": "🏋️",
+              "meta": "4.0 km"
+            },
+            {
+              "title": "Station",
+              "subtitle": "Pune Railway",
+              "emoji": "🚉",
+              "meta": "3.2 km"
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "title": "Today's offers",
+          "layout": "row",
+          "items": [
+            {
+              "title": "Bike ride",
+              "subtitle": "20% off first 3",
+              "emoji": "🏍️",
+              "meta": "WELCOME"
+            },
+            {
+              "title": "Auto ride",
+              "subtitle": "₹15 off via UPI",
+              "emoji": "🛺",
+              "meta": "UPI15"
+            },
+            {
+              "title": "Airport",
+              "subtitle": "Flat ₹499",
+              "emoji": "✈️",
+              "meta": "FLY499"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Recent rides",
+          "items": [
+            {
+              "title": "Hitec City",
+              "subtitle": "Yesterday · 6:40 pm",
+              "emoji": "🕐",
+              "meta": "₹62"
+            },
+            {
+              "title": "Kondapur",
+              "subtitle": "Mon · 9:10 am",
+              "emoji": "🕐",
+              "meta": "₹48"
+            },
+            {
+              "title": "Airport",
+              "subtitle": "Last Sunday",
+              "emoji": "🕐",
+              "meta": "₹380"
+            },
+            {
+              "title": "Home",
+              "subtitle": "Last Friday",
+              "emoji": "🕐",
+              "meta": "₹55"
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "label": "See Fare"
+        }
+      ]
+    },
+    {
+      "id": "fare",
+      "name": "Fare",
+      "icon": "🧾",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Gachibowli to Hitec City",
+          "subtitle": "6.4 km"
+        },
+        {
+          "type": "banner",
+          "text": "Fastest: Bike reaches you in 2 min",
+          "emoji": "⚡"
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "title": "Bike",
+              "subtitle": "2 min away",
+              "emoji": "🏍️",
+              "meta": "₹62"
+            },
+            {
+              "title": "Auto",
+              "subtitle": "4 min away",
+              "emoji": "🛺",
+              "meta": "₹94"
+            },
+            {
+              "title": "Pink auto",
+              "subtitle": "7 min away",
+              "emoji": "🛺",
+              "meta": "₹96"
+            },
+            {
+              "title": "Auto XL",
+              "subtitle": "4 seats · 8 min",
+              "emoji": "🛺",
+              "meta": "₹140"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "title": "Bike",
+              "subtitle": "2 min away",
+              "emoji": "🏍️",
+              "meta": "₹62"
+            },
+            {
+              "title": "Auto",
+              "subtitle": "4 min away",
+              "emoji": "🛺",
+              "meta": "₹94"
+            },
+            {
+              "title": "Pink auto",
+              "subtitle": "7 min away",
+              "emoji": "🛺",
+              "meta": "₹96"
+            },
+            {
+              "title": "Auto XL",
+              "subtitle": "6 seats · 8 min",
+              "emoji": "🛺",
+              "meta": "₹140"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Pay with",
+          "items": [
+            {
+              "title": "UPI",
+              "subtitle": "PhonePe · Rahul",
+              "emoji": "📲",
+              "meta": "Default"
+            },
+            {
+              "title": "Cash",
+              "subtitle": "Pay driver",
+              "emoji": "💵",
+              "meta": "Cash"
+            },
+            {
+              "title": "Card",
+              "subtitle": "HDFC ••4412",
+              "emoji": "💳",
+              "meta": "Saved"
+            },
+            {
+              "title": "Wallet",
+              "subtitle": "₹120 balance",
+              "emoji": "👛",
+              "meta": "Wallet"
+            }
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Pay by UPI, no extra fee",
+          "emoji": "💸",
+          "feature": "pay"
+        },
+        {
+          "type": "button",
+          "label": "Book bike and see Ride"
+        }
+      ]
+    },
+    {
+      "id": "ride",
+      "name": "Trip",
+      "icon": "🔢",
+      "blocks": [
+        {
+          "type": "map",
+          "label": "Mahesh arrives in 2 min"
+        },
+        {
+          "type": "qr",
+          "label": "Ride OTP pass",
+          "code": "RIDE-OTP-4817",
+          "sub": "Tell the driver 4817 to start"
+        },
+        {
+          "type": "profile",
+          "name": "Mahesh G",
+          "subtitle": "Honda Shine · TS 09 · ★ 4.9",
+          "emoji": "🏍️"
+        },
+        {
+          "type": "banner",
+          "text": "Your ride OTP is 3917",
+          "emoji": "🔢",
+          "feature": "otp"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Call",
+            "Share",
+            "SOS"
+          ],
+          "feature": "sos"
+        },
+        {
+          "type": "list",
+          "title": "Trip details",
+          "items": [
+            {
+              "title": "Pickup",
+              "subtitle": "Gachibowli, Pillar 14",
+              "emoji": "📍",
+              "meta": "Now"
+            },
+            {
+              "title": "Drop",
+              "subtitle": "Hitec City, Mindspace",
+              "emoji": "🏁",
+              "meta": "6.4 km"
+            },
+            {
+              "title": "Fare",
+              "subtitle": "Pay by UPI",
+              "emoji": "💸",
+              "meta": "₹62"
+            },
+            {
+              "title": "Payment",
+              "subtitle": "UPI",
+              "emoji": "📲",
+              "meta": "Paid"
+            }
+          ]
+        },
+        {
+          "type": "progress",
+          "label": "Driver is arriving",
+          "value": 70
+        },
+        {
+          "type": "button",
+          "label": "Back to Ride"
+        }
+      ]
+    },
+    {
+      "id": "requests",
+      "name": "Requests",
+      "icon": "🔔",
+      "role": "driver",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "You're online",
+          "subtitle": "Gachibowli zone",
+          "avatar": "🟢"
+        },
+        {
+          "type": "countdown",
+          "label": "Peak surge ends in",
+          "minutes": 25,
+          "sub": "1.4x fares near MI Road"
+        },
+        {
+          "type": "hero",
+          "title": "Ride request · 0.9 km",
+          "subtitle": "Gachibowli to Hitec City · ₹62",
+          "cta": "Accept",
+          "emoji": "🏍️"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Today",
+              "value": "₹880"
+            },
+            {
+              "label": "Rides",
+              "value": "17"
+            },
+            {
+              "label": "Online",
+              "value": "6h"
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "title": "Earnings this week",
+          "kind": "bar",
+          "values": [
+            640,
+            720,
+            880,
+            760,
+            910,
+            1020,
+            880
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Nearby requests",
+          "items": [
+            {
+              "title": "Gachibowli to Kondapur",
+              "subtitle": "3.1 km · 1.2 km away",
+              "emoji": "🏍️",
+              "meta": "₹54"
+            },
+            {
+              "title": "Madhapur to Jubilee Hills",
+              "subtitle": "5.6 km · 0.6 km away",
+              "emoji": "🛺",
+              "meta": "₹96"
+            },
+            {
+              "title": "Hitec City to Raidurg",
+              "subtitle": "2.2 km · 0.9 km away",
+              "emoji": "🏍️",
+              "meta": "₹38"
+            },
+            {
+              "title": "Kondapur to Manikonda",
+              "subtitle": "4.4 km · 1.1 km away",
+              "emoji": "🏍️",
+              "meta": "₹68"
+            }
+          ]
+        },
+        {
+          "type": "progress",
+          "label": "4 more rides for ₹200 bonus",
+          "value": 80
+        },
+        {
+          "type": "button",
+          "label": "Go online"
+        }
+      ]
+    },
+    {
+      "id": "onboarding",
+      "name": "Sign-up",
+      "icon": "🪪",
+      "role": "driver",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Become a driver"
+        },
+        {
+          "type": "checklist",
+          "title": "KYC documents",
+          "items": [
+            "Aadhaar card",
+            "Driving licence",
+            "RC book",
+            "Selfie with vehicle"
+          ],
+          "done": [
+            0,
+            1
+          ]
+        },
+        {
+          "type": "form",
+          "fields": [
+            "Driving licence",
+            "RC photo",
+            "Aadhaar last 4"
+          ],
+          "submit": "Submit for check"
+        },
+        {
+          "type": "progress",
+          "label": "Documents verified: 2 of 3",
+          "value": 66
+        },
+        {
+          "type": "list",
+          "title": "Checklist",
+          "items": [
+            {
+              "title": "Driving licence",
+              "subtitle": "Verified",
+              "emoji": "✅",
+              "meta": "Done"
+            },
+            {
+              "title": "RC photo",
+              "subtitle": "Verified",
+              "emoji": "✅",
+              "meta": "Done"
+            },
+            {
+              "title": "Aadhaar last 4",
+              "subtitle": "Awaiting upload",
+              "emoji": "⏳",
+              "meta": "Pending"
+            },
+            {
+              "title": "Vehicle photo",
+              "subtitle": "Needs front view",
+              "emoji": "📷",
+              "meta": "Todo"
+            }
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Checks finish in 24 hours",
+          "emoji": "🕐"
+        },
+        {
+          "type": "profile",
+          "name": "Mahesh G",
+          "subtitle": "Gachibowli · Bike + Auto",
+          "emoji": "🏍️"
+        }
+      ]
+    },
+    {
+      "id": "ops",
+      "name": "Control",
+      "icon": "🛠️",
+      "role": "admin",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "City control",
+          "subtitle": "Hyderabad"
+        },
+        {
+          "type": "counter",
+          "items": [
+            {
+              "label": "Rides today",
+              "value": 4820,
+              "live": true
+            },
+            {
+              "label": "Drivers online",
+              "value": 612,
+              "live": true
+            },
+            {
+              "label": "Avg pickup",
+              "value": 4,
+              "suffix": " min"
+            }
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Rides",
+              "value": "2,140"
+            },
+            {
+              "label": "Drivers",
+              "value": "380"
+            },
+            {
+              "label": "Pending KYC",
+              "value": "14"
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "title": "Rides per hour",
+          "kind": "line",
+          "values": [
+            40,
+            90,
+            160,
+            120,
+            70,
+            60,
+            110,
+            150,
+            170,
+            130
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Driver",
+            "Rides",
+            "Rating",
+            "KYC"
+          ],
+          "rows": [
+            [
+              "Mahesh G",
+              "17",
+              "4.9",
+              "Done"
+            ],
+            [
+              "Srinu K",
+              "14",
+              "4.8",
+              "Done"
+            ],
+            [
+              "Ravi T",
+              "12",
+              "4.6",
+              "Pending"
+            ],
+            [
+              "Anwar S",
+              "11",
+              "4.7",
+              "Done"
+            ],
+            [
+              "Lokesh P",
+              "9",
+              "4.5",
+              "Pending"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "title": "Bike base",
+              "subtitle": "₹20 + ₹7/km",
+              "emoji": "🏍️",
+              "meta": "Edit"
+            },
+            {
+              "title": "Auto base",
+              "subtitle": "₹30 + ₹13/km",
+              "emoji": "🛺",
+              "meta": "Edit"
+            },
+            {
+              "title": "Pink auto base",
+              "subtitle": "₹30 + ₹13/km",
+              "emoji": "🛺",
+              "meta": "Edit"
+            },
+            {
+              "title": "Night charge",
+              "subtitle": "After 10 pm",
+              "emoji": "🌙",
+              "meta": "1.2x"
+            }
+          ],
+          "title": "Fares"
+        },
+        {
+          "type": "banner",
+          "text": "14 drivers waiting for KYC review",
+          "emoji": "🪪"
+        }
+      ]
+    }
+  ],
+  "highlight": "Bike or auto in seconds with OTP pickup"
+}

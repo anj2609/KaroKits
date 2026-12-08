@@ -1,0 +1,694 @@
+{
+ "id": "club-team-chat",
+ "name": "Club & Team Chat",
+ "tagline": "Channels, DMs and file sharing for a closed group",
+ "description": "Channels, DMs and file sharing for a closed group. A private Slack-style workspace for a club, coaching class or small team, with topic channels, direct messages, threads and shared files that stay out of crowded WhatsApp groups. Members chat in channels; admins create channels, set who can post and manage membership.",
+ "category": "Community & social",
+ "platform": "mobile",
+ "icon": "💼",
+ "tags": [
+  "team chat",
+  "channels",
+  "club chat",
+  "dm",
+  "file sharing",
+  "closed group",
+  "workspace",
+  "threads"
+ ],
+ "keywords": [
+  "slack alternative",
+  "discord for team",
+  "office chat",
+  "club channels",
+  "topic wise groups",
+  "pinned messages",
+  "shared files",
+  "sports club chat",
+  "coaching class group",
+  "startup team",
+  "volunteers group",
+  "announcement channel",
+  "internal communication",
+  "private workspace",
+  "thread replies"
+ ],
+ "inspiredBy": [
+  "Slack",
+  "Discord"
+ ],
+ "idealFor": [
+  "Sports and cultural clubs",
+  "Coaching classes and mentors",
+  "Small startups and agencies",
+  "Volunteer and student groups"
+ ],
+ "channels": [
+  "Web",
+  "Android"
+ ],
+ "pricing": {
+  "tier": "Growth",
+  "oneTime": 50000,
+  "monthly": 7500,
+  "yearOne": 140000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#7C3AED",
+  "accent": "#06B6D4",
+  "mode": "dark",
+  "font": "mono",
+  "radius": 10
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "WebSocket",
+  "Firebase Cloud Messaging"
+ ],
+ "roles": [
+  {
+   "id": "member",
+   "name": "Member",
+   "icon": "🙋",
+   "description": "Chats in channels, DMs and shares files"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Creates channels, manages members and permissions",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "channels",
+   "name": "Topic channels",
+   "icon": "#️⃣",
+   "description": "Separate channels for each team, event or subject.",
+   "core": true
+  },
+  {
+   "id": "dms",
+   "name": "Direct messages",
+   "icon": "💬",
+   "description": "Private chats between two or more members.",
+   "core": true
+  },
+  {
+   "id": "threads",
+   "name": "Threaded replies",
+   "icon": "🧵",
+   "description": "Reply to a message without clogging the channel."
+  },
+  {
+   "id": "files",
+   "name": "File library",
+   "icon": "📁",
+   "description": "Every shared file searchable in one place.",
+   "screen": "files"
+  },
+  {
+   "id": "pins",
+   "name": "Pinned messages",
+   "icon": "📌",
+   "description": "Keep rules, links and schedules at the top."
+  },
+  {
+   "id": "search",
+   "name": "Search everything",
+   "icon": "🔍",
+   "description": "Find old messages, files and people."
+  },
+  {
+   "id": "permissions",
+   "name": "Channel permissions",
+   "icon": "🔐",
+   "description": "Admin-only channels and read-only announcements.",
+   "screen": "admin"
+  }
+ ],
+ "screens": [
+  {
+   "id": "channels",
+   "name": "Channels",
+   "icon": "#️⃣",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Sunrise Runners Club",
+     "subtitle": "86 members · 14 online",
+     "avatar": "🏃"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "All",
+      "Unread",
+      "Mentions"
+     ]
+    },
+    {
+     "type": "live",
+     "title": "Sunday run voice room",
+     "viewers": 18,
+     "emoji": "🎧",
+     "host": "Coach Vivek"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search messages, files, people",
+     "feature": "search"
+    },
+    {
+     "type": "poll",
+     "question": "Sunday run: which route?",
+     "options": [
+      "Marine Drive",
+      "Bandra Fort",
+      "Aarey"
+     ],
+     "votes": [
+      22,
+      14,
+      9
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Channels",
+     "items": [
+      {
+       "title": "# announcements",
+       "subtitle": "Sunday run moved to 6 am",
+       "emoji": "📢",
+       "meta": "2"
+      },
+      {
+       "title": "# route-planning",
+       "subtitle": "Kavya: Lodhi Garden loop?",
+       "emoji": "🗺️",
+       "meta": "9"
+      },
+      {
+       "title": "# nutrition",
+       "subtitle": "Best pre-run snacks",
+       "emoji": "🍌",
+       "meta": "3"
+      },
+      {
+       "title": "# general",
+       "subtitle": "Welcome Priya to the club",
+       "emoji": "👋",
+       "meta": "5"
+      },
+      {
+       "title": "# events",
+       "subtitle": "Delhi Half Marathon signups",
+       "emoji": "🎽",
+       "meta": "1"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Direct messages",
+     "items": [
+      {
+       "title": "Coach Vikram",
+       "subtitle": "Send your split times",
+       "emoji": "🧑‍🏫",
+       "meta": "1"
+      },
+      {
+       "title": "Kavya R",
+       "subtitle": "Thanks for the route map",
+       "emoji": "👩",
+       "meta": "Yest"
+      },
+      {
+       "title": "Arjun M",
+       "subtitle": "Shoe recommendations?",
+       "emoji": "👟",
+       "meta": "Mon"
+      },
+      {
+       "title": "Sneha P",
+       "subtitle": "See you Sunday",
+       "emoji": "🏃‍♀️",
+       "meta": "Sun"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Sunday run: 62 members have said yes",
+     "emoji": "✅"
+    },
+    {
+     "type": "button",
+     "label": "Open Files"
+    }
+   ]
+  },
+  {
+   "id": "thread",
+   "name": "# route-planning",
+   "icon": "💬",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "# route-planning",
+     "subtitle": "41 members · 📌 2 pinned"
+    },
+    {
+     "type": "ai",
+     "prompt": "Catch me up on this channel",
+     "answer": "The group agreed to meet at the main gate at 5:45 am. Coach Vivek shared a 10 km plan, and 62 members have confirmed.",
+     "suggestions": [
+      {
+       "q": "Who is coming?",
+       "a": "62 confirmed, 11 maybe. Ananya is bringing water."
+      },
+      {
+       "q": "Any changes?",
+       "a": "The route is shifted to avoid the metro work near Dadar."
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Lodhi_loop_map.pdf",
+       "subtitle": "Pinned by Coach Vikram",
+       "emoji": "📌",
+       "meta": "1.2 MB"
+      },
+      {
+       "title": "Meeting point note",
+       "subtitle": "Gate 1 at 5:45 am",
+       "emoji": "📍",
+       "meta": "Pinned"
+      },
+      {
+       "title": "Water stops",
+       "subtitle": "Every 2 km",
+       "emoji": "💧",
+       "meta": "Pinned"
+      },
+      {
+       "title": "Route elevation",
+       "subtitle": "Mostly flat",
+       "emoji": "⛰️",
+       "meta": "Info"
+      }
+     ],
+     "title": "Pinned and files"
+    },
+    {
+     "type": "chat",
+     "messages": [
+      {
+       "from": "them",
+       "text": "Lodhi Garden loop this Sunday?"
+      },
+      {
+       "from": "me",
+       "text": "Yes! 8 km works for me"
+      },
+      {
+       "from": "them",
+       "text": "Map PDF added to files 📎"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "↩ 3 replies in thread"
+     ],
+     "feature": "threads"
+    },
+    {
+     "type": "banner",
+     "text": "Pinned: Meet at gate 1 at 5:45 am",
+     "emoji": "📌",
+     "feature": "pins"
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Message # route-planning"
+     ],
+     "submit": "Send"
+    },
+    {
+     "type": "button",
+     "label": "Browse Files"
+    }
+   ]
+  },
+  {
+   "id": "files",
+   "name": "Files",
+   "icon": "📁",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Files",
+     "subtitle": "412 shared",
+     "avatar": "📁"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search files"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Lodhi_loop_map.pdf",
+       "subtitle": "Kavya · # route-planning",
+       "emoji": "📄",
+       "meta": "1.2 MB"
+      },
+      {
+       "title": "Race_calendar_2027.xlsx",
+       "subtitle": "Coach Vikram",
+       "emoji": "📊",
+       "meta": "84 KB"
+      },
+      {
+       "title": "Group_photo.jpg",
+       "subtitle": "Arjun · # general",
+       "emoji": "🖼️",
+       "meta": "3.4 MB"
+      },
+      {
+       "title": "Training_plan_Dec.pdf",
+       "subtitle": "Coach Vikram",
+       "emoji": "📋",
+       "meta": "640 KB"
+      },
+      {
+       "title": "Kit_order_form.xlsx",
+       "subtitle": "Sneha P",
+       "emoji": "🧾",
+       "meta": "52 KB"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "All",
+      "PDFs",
+      "Images",
+      "Sheets"
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Total",
+       "value": "412"
+      },
+      {
+       "label": "This week",
+       "value": "18"
+      },
+      {
+       "label": "Storage",
+       "value": "2.3 GB"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Workspace storage: 46% of 5 GB",
+     "value": 46
+    },
+    {
+     "type": "button",
+     "label": "Upload a file"
+    }
+   ]
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Workspace settings",
+     "subtitle": "Sunrise Runners Club"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Members online",
+       "value": 214,
+       "live": true
+      },
+      {
+       "label": "Messages today",
+       "value": 3480,
+       "live": true
+      },
+      {
+       "label": "Files shared",
+       "value": 96
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Members",
+       "value": "86"
+      },
+      {
+       "label": "Channels",
+       "value": "9"
+      },
+      {
+       "label": "Files",
+       "value": "412"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Channel",
+      "Members",
+      "Who can post",
+      "Edit"
+     ],
+     "rows": [
+      [
+       "# announcements",
+       "86",
+       "Admins",
+       "Edit"
+      ],
+      [
+       "# route-planning",
+       "41",
+       "Everyone",
+       "Edit"
+      ],
+      [
+       "# core-team",
+       "7",
+       "Private",
+       "Edit"
+      ],
+      [
+       "# nutrition",
+       "52",
+       "Everyone",
+       "Edit"
+      ],
+      [
+       "# events",
+       "86",
+       "Admins",
+       "Edit"
+      ]
+     ],
+     "feature": "permissions"
+    },
+    {
+     "type": "chart",
+     "title": "Messages per day",
+     "kind": "bar",
+     "values": [
+      220,
+      310,
+      280,
+      340,
+      390,
+      260,
+      410,
+      360
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Who can create channels",
+       "subtitle": "Admins only",
+       "emoji": "🔒",
+       "meta": "Edit"
+      },
+      {
+       "title": "File uploads",
+       "subtitle": "Everyone · 25 MB",
+       "emoji": "📎",
+       "meta": "Edit"
+      },
+      {
+       "title": "Mention @everyone",
+       "subtitle": "Admins only",
+       "emoji": "📢",
+       "meta": "Edit"
+      },
+      {
+       "title": "Message history",
+       "subtitle": "Kept forever",
+       "emoji": "🗂️",
+       "meta": "Edit"
+      }
+     ],
+     "title": "Permission rules"
+    },
+    {
+     "type": "button",
+     "label": "Open Members"
+    }
+   ]
+  },
+  {
+   "id": "members",
+   "name": "Members",
+   "icon": "👥",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Members",
+     "subtitle": "86 active · 3 invited"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Active",
+       "value": "86"
+      },
+      {
+       "label": "Invited",
+       "value": "3"
+      },
+      {
+       "label": "Admins",
+       "value": "4"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Name",
+      "Role",
+      "Channels",
+      "Action"
+     ],
+     "rows": [
+      [
+       "Kavya R",
+       "Member",
+       "5",
+       "Edit"
+      ],
+      [
+       "Coach Vikram",
+       "Admin",
+       "9",
+       "Edit"
+      ],
+      [
+       "Arjun M",
+       "Member",
+       "4",
+       "Edit"
+      ],
+      [
+       "Sneha P",
+       "Member",
+       "6",
+       "Edit"
+      ],
+      [
+       "Imran K",
+       "Member",
+       "3",
+       "Edit"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Rahul T",
+       "subtitle": "Invited 2 days ago",
+       "emoji": "✉️",
+       "meta": "Resend"
+      },
+      {
+       "title": "Pooja M",
+       "subtitle": "Invited 3 days ago",
+       "emoji": "✉️",
+       "meta": "Resend"
+      },
+      {
+       "title": "Nikhil D",
+       "subtitle": "Invited today",
+       "emoji": "✉️",
+       "meta": "Resend"
+      },
+      {
+       "title": "Isha B",
+       "subtitle": "Invited today",
+       "emoji": "✉️",
+       "meta": "Resend"
+      }
+     ],
+     "title": "Pending invites"
+    },
+    {
+     "type": "banner",
+     "text": "86 members joined this year",
+     "emoji": "🎉"
+    },
+    {
+     "type": "button",
+     "label": "Invite by link"
+    }
+   ]
+  }
+ ],
+ "highlight": "Live voice room, quick polls and AI channel recap"
+}

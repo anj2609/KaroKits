@@ -1,0 +1,700 @@
+{
+ "id": "property-rentals-app",
+ "name": "Property Rentals App",
+ "tagline": "Rental listings, owner chat and site-visit booking",
+ "description": "Rental listings, chat with owners and site-visit booking. A rentals marketplace for flats, PGs and rooms in your city: tenants browse verified listings, chat with owners and book a visit slot; owners list properties and manage enquiries; admins verify listings and track leads. Built for local brokers and rental startups.",
+ "category": "Property & travel",
+ "platform": "mobile",
+ "icon": "🏘️",
+ "tags": [
+  "rental",
+  "flat for rent",
+  "pg",
+  "tenant",
+  "owner",
+  "site visit",
+  "property",
+  "house hunting"
+ ],
+ "keywords": [
+  "rent a flat",
+  "room for rent",
+  "pg near me",
+  "bachelor flat",
+  "1bhk",
+  "2bhk",
+  "no brokerage",
+  "owner listing",
+  "furnished flat",
+  "tenant verification",
+  "rent agreement",
+  "property app",
+  "roommate",
+  "landlord",
+  "to-let"
+ ],
+ "inspiredBy": [
+  "NoBroker",
+  "Housing.com"
+ ],
+ "idealFor": [
+  "Local rental brokers",
+  "PG and co-living operators",
+  "Rental startups in a city",
+  "Property managers with many flats"
+ ],
+ "channels": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "pricing": {
+  "tier": "Mobile Pro",
+  "oneTime": 150000,
+  "monthly": 10000,
+  "yearOne": 270000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#7C3AED",
+  "accent": "#10B981",
+  "mode": "light",
+  "font": "grotesk",
+  "radius": 12
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Google Maps",
+  "Firebase Cloud Messaging",
+  "Razorpay"
+ ],
+ "roles": [
+  {
+   "id": "tenant",
+   "name": "Tenant",
+   "icon": "🙋",
+   "description": "Searches rentals, chats with owners and books visits"
+  },
+  {
+   "id": "owner",
+   "name": "Owner",
+   "icon": "🏠",
+   "description": "Lists properties and handles enquiries"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Verifies listings and tracks leads",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "search",
+   "name": "Rental search & filters",
+   "icon": "🔍",
+   "description": "Filter by BHK, rent, furnishing and locality.",
+   "core": true
+  },
+  {
+   "id": "listings",
+   "name": "Photo-rich listings",
+   "icon": "🖼️",
+   "description": "Photos, rent, deposit and amenities on every listing.",
+   "core": true
+  },
+  {
+   "id": "owner-chat",
+   "name": "Chat with owners",
+   "icon": "💬",
+   "description": "Ask questions before visiting, no broker needed."
+  },
+  {
+   "id": "site-visit",
+   "name": "Site-visit booking",
+   "icon": "📅",
+   "description": "Pick a slot and the owner confirms.",
+   "screen": "visit"
+  },
+  {
+   "id": "map",
+   "name": "Map view",
+   "icon": "🗺️",
+   "description": "See listings near your office or college."
+  },
+  {
+   "id": "verified",
+   "name": "Verified listings",
+   "icon": "✅",
+   "description": "Admin-checked photos and ownership."
+  },
+  {
+   "id": "owner-dash",
+   "name": "Owner dashboard",
+   "icon": "📊",
+   "description": "Views, enquiries and visit requests per property.",
+   "screen": "my-listings"
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Explore",
+   "icon": "🏘️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Find a home",
+     "subtitle": "Bengaluru · 1,820 listings",
+     "avatar": "🏠"
+    },
+    {
+     "type": "search",
+     "placeholder": "Locality, college or office"
+    },
+    {
+     "type": "carousel",
+     "items": [
+      {
+       "title": "2 BHK in Whitefield",
+       "subtitle": "₹24,000 · semi-furnished",
+       "emoji": "🏢",
+       "tag": "New"
+      },
+      {
+       "title": "1 BHK in Baner",
+       "subtitle": "₹16,500 · 5 min to metro",
+       "emoji": "🏠",
+       "tag": "Verified"
+      },
+      {
+       "title": "Studio in Indiranagar",
+       "subtitle": "₹19,000 · bachelor-friendly",
+       "emoji": "🛋️",
+       "tag": "Hot"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "1 BHK",
+      "2 BHK",
+      "PG",
+      "Furnished",
+      "Under ₹20k"
+     ]
+    },
+    {
+     "type": "map",
+     "label": "42 rentals in Indiranagar",
+     "feature": "map"
+    },
+    {
+     "type": "cards",
+     "title": "Featured",
+     "layout": "row",
+     "items": [
+      {
+       "title": "2 BHK · HAL 2nd Stage",
+       "subtitle": "Semi-furnished",
+       "emoji": "🛋️",
+       "meta": "₹32k"
+      },
+      {
+       "title": "1 BHK · Koramangala",
+       "subtitle": "Near Forum Mall",
+       "emoji": "🏙️",
+       "meta": "₹22k"
+      },
+      {
+       "title": "3 BHK · Whitefield",
+       "subtitle": "Gated society",
+       "emoji": "🏘️",
+       "meta": "₹45k"
+      },
+      {
+       "title": "PG · Marathahalli",
+       "subtitle": "Meals included",
+       "emoji": "🛏️",
+       "meta": "₹9k"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "1 BHK · HSR Layout",
+       "subtitle": "Unfurnished · 600 sqft",
+       "emoji": "🏢",
+       "meta": "₹18k"
+      },
+      {
+       "title": "2 BHK · Jayanagar",
+       "subtitle": "Semi-furnished · Pets OK",
+       "emoji": "🛋️",
+       "meta": "₹28k"
+      },
+      {
+       "title": "Studio · Indiranagar",
+       "subtitle": "Furnished · AC",
+       "emoji": "🏙️",
+       "meta": "₹24k"
+      },
+      {
+       "title": "1 RK · BTM Layout",
+       "subtitle": "Bachelors OK",
+       "emoji": "🔑",
+       "meta": "₹11k"
+      }
+     ],
+     "title": "New today"
+    },
+    {
+     "type": "banner",
+     "text": "Zero brokerage on owner-listed homes",
+     "emoji": "🏷️"
+    },
+    {
+     "type": "button",
+     "label": "View Listing details"
+    }
+   ]
+  },
+  {
+   "id": "detail",
+   "name": "Listing",
+   "icon": "🏠",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "2 BHK · HAL 2nd Stage",
+     "subtitle": "₹32,000/mo · Deposit ₹1.6L"
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Living room",
+       "subtitle": "Sunlit, 12x14 ft",
+       "emoji": "🛋️"
+      },
+      {
+       "title": "Bedroom",
+       "subtitle": "Wardrobe + AC",
+       "emoji": "🛏️"
+      },
+      {
+       "title": "Balcony",
+       "subtitle": "Garden view",
+       "emoji": "🌿"
+      }
+     ],
+     "title": "Photos"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Area",
+       "value": "1,050 sqft"
+      },
+      {
+       "label": "Floor",
+       "value": "3 of 5"
+      },
+      {
+       "label": "Pets",
+       "value": "Yes"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Verified by our team",
+     "emoji": "✅",
+     "feature": "verified"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "💬 Chat",
+      "📅 Book visit",
+      "♡ Save"
+     ]
+    },
+    {
+     "type": "chat",
+     "messages": [
+      {
+       "from": "me",
+       "text": "Is parking included?"
+      },
+      {
+       "from": "them",
+       "text": "Yes, one covered car slot"
+      }
+     ],
+     "feature": "owner-chat"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Power backup",
+       "subtitle": "24x7",
+       "emoji": "🔋",
+       "meta": "Yes"
+      },
+      {
+       "title": "Gym and clubhouse",
+       "subtitle": "Block A",
+       "emoji": "🏋️",
+       "meta": "Yes"
+      },
+      {
+       "title": "Covered parking",
+       "subtitle": "1 car + 1 bike",
+       "emoji": "🚗",
+       "meta": "Yes"
+      },
+      {
+       "title": "Security",
+       "subtitle": "CCTV + guards",
+       "emoji": "💂",
+       "meta": "Yes"
+      }
+     ],
+     "title": "Amenities"
+    },
+    {
+     "type": "button",
+     "label": "Book a site visit"
+    }
+   ]
+  },
+  {
+   "id": "visit",
+   "name": "Visit",
+   "icon": "📅",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Book a site visit",
+     "subtitle": "Owner: Mr. Suresh Nair"
+    },
+    {
+     "type": "profile",
+     "name": "Suresh Nair",
+     "subtitle": "Owner · Replies in 10 min · ★ 4.8",
+     "emoji": "👨‍💼"
+    },
+    {
+     "type": "tracker",
+     "title": "Your site visit",
+     "steps": [
+      "Requested",
+      "Owner confirmed",
+      "Visit day",
+      "Feedback"
+     ],
+     "current": 1,
+     "eta": "Sat, 11:00 am",
+     "mover": "🚶"
+    },
+    {
+     "type": "calendar",
+     "title": "Saturday, 7 Dec",
+     "slots": [
+      "10:00",
+      "11:30",
+      "1:00",
+      "4:30",
+      "6:00"
+     ]
+    },
+    {
+     "type": "qr",
+     "label": "Visit pass",
+     "code": "VISIT-RB-4472",
+     "sub": "Show to the owner or watchman"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "2 BHK · HAL 2nd Stage",
+       "subtitle": "Sat 7 Dec",
+       "emoji": "🏠",
+       "meta": "Pending"
+      },
+      {
+       "title": "Documents",
+       "subtitle": "ID proof needed at visit",
+       "emoji": "🪪",
+       "meta": "Carry"
+      },
+      {
+       "title": "Meeting point",
+       "subtitle": "Society gate 2",
+       "emoji": "📍",
+       "meta": "HAL"
+      },
+      {
+       "title": "Phone",
+       "subtitle": "Owner shares after approval",
+       "emoji": "📞",
+       "meta": "Locked"
+      }
+     ],
+     "title": "Your request"
+    },
+    {
+     "type": "banner",
+     "text": "Free cancellation up to 2 hours before",
+     "emoji": "✅"
+    },
+    {
+     "type": "button",
+     "label": "Back to Explore"
+    },
+    {
+     "type": "button",
+     "label": "Request visit"
+    }
+   ]
+  },
+  {
+   "id": "my-listings",
+   "name": "My flats",
+   "icon": "📊",
+   "role": "owner",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "My properties",
+     "subtitle": "3 listed"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Views this week",
+       "value": 1840,
+       "live": true
+      },
+      {
+       "label": "Enquiries",
+       "value": 64,
+       "live": true
+      },
+      {
+       "label": "Visits booked",
+       "value": 12
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Views",
+       "value": "1,240"
+      },
+      {
+       "label": "Enquiries",
+       "value": "38"
+      },
+      {
+       "label": "Visits",
+       "value": "9"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "2 BHK · HAL",
+       "subtitle": "6 visit requests",
+       "emoji": "🏠",
+       "meta": "Live"
+      },
+      {
+       "title": "1 BHK · Domlur",
+       "subtitle": "Rented out",
+       "emoji": "🔑",
+       "meta": "Closed"
+      },
+      {
+       "title": "3 BHK · Whitefield",
+       "subtitle": "2 visit requests",
+       "emoji": "🏘️",
+       "meta": "Live"
+      },
+      {
+       "title": "PG · Marathahalli",
+       "subtitle": "Under review",
+       "emoji": "🛏️",
+       "meta": "Review"
+      },
+      {
+       "title": "Shop · Koramangala",
+       "subtitle": "Draft listing",
+       "emoji": "🏪",
+       "meta": "Draft"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Views per day",
+     "kind": "line",
+     "values": [
+      120,
+      150,
+      130,
+      180,
+      210,
+      190,
+      240,
+      260
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Add 5 photos to get 2x more enquiries",
+     "emoji": "📸"
+    }
+   ]
+  },
+  {
+   "id": "leads",
+   "name": "Admin",
+   "icon": "🛠️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Marketplace admin",
+     "subtitle": "Bengaluru"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Listings",
+       "value": "3,420"
+      },
+      {
+       "label": "Pending",
+       "value": "28"
+      },
+      {
+       "label": "Visits/wk",
+       "value": "410"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Listing",
+      "Owner",
+      "Docs",
+      "Action"
+     ],
+     "rows": [
+      [
+       "2 BHK HAL",
+       "S. Nair",
+       "OK",
+       "Approve"
+      ],
+      [
+       "PG Marathahalli",
+       "V. Rao",
+       "Missing",
+       "Hold"
+      ],
+      [
+       "3 BHK Whitefield",
+       "R. Gupta",
+       "OK",
+       "Approve"
+      ],
+      [
+       "1 BHK HSR",
+       "M. Iyer",
+       "OK",
+       "Approve"
+      ],
+      [
+       "Studio Indiranagar",
+       "T. Das",
+       "Missing",
+       "Hold"
+      ],
+      [
+       "PG BTM",
+       "L. Rao",
+       "OK",
+       "Approve"
+      ]
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Visits per week",
+     "kind": "bar",
+     "values": [
+      320,
+      360,
+      410,
+      390,
+      450,
+      480,
+      430,
+      510
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "2 BHK Jayanagar",
+       "subtitle": "Fake photos",
+       "emoji": "🚩",
+       "meta": "Review"
+      },
+      {
+       "title": "1 BHK HSR",
+       "subtitle": "Wrong rent",
+       "emoji": "⚠️",
+       "meta": "Review"
+      },
+      {
+       "title": "PG Koramangala",
+       "subtitle": "Already rented",
+       "emoji": "🔑",
+       "meta": "Remove"
+      },
+      {
+       "title": "Studio MG Road",
+       "subtitle": "Duplicate",
+       "emoji": "📋",
+       "meta": "Merge"
+      }
+     ],
+     "title": "Reported listings"
+    }
+   ]
+  }
+ ],
+ "highlight": "Rental highlights carousel, visit tracker and pass"
+}

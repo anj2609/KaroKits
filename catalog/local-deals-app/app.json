@@ -1,0 +1,914 @@
+{
+ "id": "local-deals-app",
+ "name": "Local Deals App",
+ "tagline": "Nearby shop deals with coupons you redeem in-store",
+ "description": "Nearby merchant offers with redeemable coupons. A city or neighbourhood deal platform: shoppers browse offers from nearby cafes, salons and shops, claim a coupon and redeem it at the till. Merchants post offers and verify codes; you earn from listing fees.",
+ "category": "Commerce",
+ "platform": "mobile",
+ "icon": "🏷️",
+ "tags": [
+  "deals",
+  "coupons",
+  "nearby offers",
+  "discount",
+  "merchants",
+  "redeem",
+  "local shops",
+  "city guide"
+ ],
+ "keywords": [
+  "local offers",
+  "discount coupons",
+  "nearby deals",
+  "deal coupons",
+  "salon deals",
+  "restaurant discounts",
+  "coupon code redeem",
+  "shop listing",
+  "mall offers",
+  "happy hour",
+  "buy one get one",
+  "city deals",
+  "merchant onboarding",
+  "dukaan offers"
+ ],
+ "inspiredBy": [
+  "magicpin",
+  "Groupon"
+ ],
+ "idealFor": [
+  "City deal platforms",
+  "Mall and market associations",
+  "Local media and community brands",
+  "Neighbourhood business groups"
+ ],
+ "channels": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "pricing": {
+  "tier": "Mobile Lite",
+  "oneTime": 100000,
+  "monthly": 7500,
+  "yearOne": 190000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#F97316",
+  "accent": "#22D3EE",
+  "mode": "dark",
+  "font": "jakarta",
+  "radius": 16
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Google Maps",
+  "Razorpay",
+  "Firebase Cloud Messaging"
+ ],
+ "roles": [
+  {
+   "id": "customer",
+   "name": "Customer",
+   "icon": "🙋",
+   "description": "Finds nearby deals and claims coupons"
+  },
+  {
+   "id": "merchant",
+   "name": "Merchant",
+   "icon": "🏪",
+   "description": "Posts offers and verifies coupon codes",
+   "platform": "web"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Approves merchants and tracks listing revenue",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "browse",
+   "name": "Nearby deals",
+   "icon": "📍",
+   "description": "Offers sorted by distance and category.",
+   "core": true
+  },
+  {
+   "id": "coupons",
+   "name": "Coupon wallet & codes",
+   "icon": "🎫",
+   "description": "Claim a coupon and show its code at the shop.",
+   "core": true
+  },
+  {
+   "id": "map",
+   "name": "Deals map",
+   "icon": "🗺️",
+   "description": "See shops with live offers on the map.",
+   "screen": "map"
+  },
+  {
+   "id": "flash",
+   "name": "Flash deals",
+   "icon": "⚡",
+   "description": "Limited-time offers with a countdown."
+  },
+  {
+   "id": "verify",
+   "name": "Merchant code check",
+   "icon": "✅",
+   "description": "Merchant enters the code to mark it used.",
+   "screen": "verify"
+  },
+  {
+   "id": "featured",
+   "name": "Featured listings",
+   "icon": "⭐",
+   "description": "Merchants pay to appear at the top."
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Deals",
+   "icon": "🏷️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Deals near you",
+     "subtitle": "Indiranagar, Bengaluru",
+     "avatar": "🙋"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search cafes, salons, gyms"
+    },
+    {
+     "type": "countdown",
+     "label": "Flash deal ends in",
+     "minutes": 75,
+     "sub": "Lunch buffet at ₹199"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Food",
+      "Salon",
+      "Fitness",
+      "Shopping",
+      "Events"
+     ]
+    },
+    {
+     "type": "carousel",
+     "items": [
+      {
+       "title": "Cafe Aroma · 30% off",
+       "subtitle": "Near C-Scheme",
+       "emoji": "☕",
+       "tag": "1.2 km"
+      },
+      {
+       "title": "Salon Glow · ₹299 facial",
+       "subtitle": "Vaishali Nagar",
+       "emoji": "💆",
+       "tag": "2 km"
+      },
+      {
+       "title": "Fit Zone · 1 month free",
+       "subtitle": "Mansarovar",
+       "emoji": "🏋️",
+       "tag": "3 km"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Third Wave Cafe",
+       "subtitle": "Buy 1 Get 1 on lattes",
+       "emoji": "☕",
+       "meta": "0.4 km"
+      },
+      {
+       "title": "Style Studio",
+       "subtitle": "30% off haircut",
+       "emoji": "💇",
+       "meta": "0.9 km"
+      },
+      {
+       "title": "Fit Hub",
+       "subtitle": "First week free",
+       "emoji": "🏋️",
+       "meta": "1.2 km"
+      },
+      {
+       "title": "Pizza Corner",
+       "subtitle": "Flat ₹150 off",
+       "emoji": "🍕",
+       "meta": "0.7 km"
+      }
+     ],
+     "title": "Hot right now"
+    },
+    {
+     "type": "list",
+     "title": "Ending soon",
+     "items": [
+      {
+       "title": "Chai Point",
+       "subtitle": "Free snack with chai",
+       "emoji": "🫖",
+       "meta": "2 hrs"
+      },
+      {
+       "title": "Glow Spa",
+       "subtitle": "40% off facial",
+       "emoji": "💆",
+       "meta": "5 hrs"
+      },
+      {
+       "title": "Game Zone",
+       "subtitle": "2 hrs for ₹199",
+       "emoji": "🎮",
+       "meta": "Today"
+      },
+      {
+       "title": "Bookworm",
+       "subtitle": "Buy 2 get 1",
+       "emoji": "📚",
+       "meta": "Tomorrow"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Flash: 50% off pizza till 9 pm",
+     "emoji": "⚡",
+     "feature": "flash"
+    },
+    {
+     "type": "button",
+     "label": "Open Map"
+    }
+   ]
+  },
+  {
+   "id": "map",
+   "name": "Map",
+   "icon": "🗺️",
+   "blocks": [
+    {
+     "type": "map",
+     "label": "14 deals within 2 km"
+    },
+    {
+     "type": "swipe",
+     "title": "Deals near you",
+     "items": [
+      {
+       "title": "Pizza Hub",
+       "subtitle": "Buy 1 get 1",
+       "emoji": "🍕",
+       "meta": "0.8 km"
+      },
+      {
+       "title": "Style Studio",
+       "subtitle": "Haircut ₹149",
+       "emoji": "✂️",
+       "meta": "1.5 km"
+      },
+      {
+       "title": "Book Barn",
+       "subtitle": "20% off",
+       "emoji": "📚",
+       "meta": "2 km"
+      },
+      {
+       "title": "Spa Zen",
+       "subtitle": "Massage ₹499",
+       "emoji": "🧖",
+       "meta": "2.4 km"
+      }
+     ],
+     "left": "Skip",
+     "right": "Save deal"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Open now",
+      "Under 1 km"
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Third Wave Cafe",
+       "subtitle": "BOGO lattes",
+       "emoji": "☕",
+       "meta": "0.4 km"
+      },
+      {
+       "title": "Pizza Corner",
+       "subtitle": "Flat ₹150 off",
+       "emoji": "🍕",
+       "meta": "0.7 km"
+      },
+      {
+       "title": "Style Studio",
+       "subtitle": "30% off haircut",
+       "emoji": "💇",
+       "meta": "0.9 km"
+      },
+      {
+       "title": "Fit Hub",
+       "subtitle": "First week free",
+       "emoji": "🏋️",
+       "meta": "1.2 km"
+      },
+      {
+       "title": "Chai Point",
+       "subtitle": "Free snack",
+       "emoji": "🫖",
+       "meta": "1.4 km"
+      },
+      {
+       "title": "Bookworm",
+       "subtitle": "Buy 2 get 1",
+       "emoji": "📚",
+       "meta": "1.8 km"
+      }
+     ],
+     "title": "Closest"
+    },
+    {
+     "type": "cards",
+     "title": "Trending near you",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Dosa Camp",
+       "subtitle": "20% off",
+       "emoji": "🥞",
+       "meta": "0.5 km"
+      },
+      {
+       "title": "Pet Pals",
+       "subtitle": "Free grooming",
+       "emoji": "🐕",
+       "meta": "1.3 km"
+      },
+      {
+       "title": "Yoga Loft",
+       "subtitle": "Trial class",
+       "emoji": "🧘",
+       "meta": "1.6 km"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Tap a pin to claim a coupon",
+     "emoji": "📍"
+    },
+    {
+     "type": "button",
+     "label": "Claim and open My coupons"
+    }
+   ]
+  },
+  {
+   "id": "wallet",
+   "name": "My coupons",
+   "icon": "🎫",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "My coupons",
+     "subtitle": "3 active"
+    },
+    {
+     "type": "qr",
+     "label": "Coupon: CAFE30",
+     "code": "KARO-CPN-CAFE30",
+     "sub": "Show to the cashier before billing"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Active",
+      "Used",
+      "Expired"
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Style Studio",
+       "subtitle": "30% off · expires Sun",
+       "emoji": "💇",
+       "meta": "STY30"
+      },
+      {
+       "title": "Pizza Corner",
+       "subtitle": "₹150 off · expires today",
+       "emoji": "🍕",
+       "meta": "PIZ150"
+      },
+      {
+       "title": "Third Wave Cafe",
+       "subtitle": "BOGO lattes · 5 days",
+       "emoji": "☕",
+       "meta": "LAT2X"
+      },
+      {
+       "title": "Fit Hub",
+       "subtitle": "First week free",
+       "emoji": "🏋️",
+       "meta": "FIT7"
+      },
+      {
+       "title": "Game Zone",
+       "subtitle": "2 hrs for ₹199",
+       "emoji": "🎮",
+       "meta": "GZ199"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Active",
+       "value": "5"
+      },
+      {
+       "label": "Saved so far",
+       "value": "₹1,240"
+      },
+      {
+       "label": "Used",
+       "value": "12"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Show code at the till",
+     "emoji": "🎫"
+    },
+    {
+     "type": "list",
+     "title": "Used recently",
+     "items": [
+      {
+       "title": "Chai Point",
+       "subtitle": "Free snack",
+       "emoji": "✅",
+       "meta": "Used"
+      },
+      {
+       "title": "Bookworm",
+       "subtitle": "Buy 2 get 1",
+       "emoji": "✅",
+       "meta": "Used"
+      },
+      {
+       "title": "Game Zone",
+       "subtitle": "2 hrs for ₹199",
+       "emoji": "✅",
+       "meta": "Used"
+      },
+      {
+       "title": "Dosa Camp",
+       "subtitle": "20% off",
+       "emoji": "✅",
+       "meta": "Used"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Browse Deals"
+    }
+   ]
+  },
+  {
+   "id": "verify",
+   "name": "Verify",
+   "icon": "✅",
+   "role": "merchant",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Check a code",
+     "subtitle": "Third Wave Cafe"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Redeemed today",
+       "value": 58,
+       "live": true
+      },
+      {
+       "label": "Revenue via app",
+       "value": 14600,
+       "prefix": "₹",
+       "live": true
+      },
+      {
+       "label": "New customers",
+       "value": 21
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Coupon code"
+     ],
+     "submit": "Verify and redeem"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Today",
+      "This week",
+      "Month"
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Redeemed",
+       "value": "41"
+      },
+      {
+       "label": "Claimed",
+       "value": "96"
+      },
+      {
+       "label": "Revenue",
+       "value": "₹7.9k"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "LAT-882",
+       "subtitle": "Redeemed 4:10 pm",
+       "emoji": "✅",
+       "meta": "₹140"
+      },
+      {
+       "title": "LAT-883",
+       "subtitle": "Redeemed 4:42 pm",
+       "emoji": "✅",
+       "meta": "₹180"
+      },
+      {
+       "title": "LAT-884",
+       "subtitle": "Redeemed 5:05 pm",
+       "emoji": "✅",
+       "meta": "₹220"
+      },
+      {
+       "title": "LAT-887",
+       "subtitle": "Invalid code",
+       "emoji": "⚠️",
+       "meta": "Failed"
+      },
+      {
+       "title": "LAT-890",
+       "subtitle": "Redeemed 5:30 pm",
+       "emoji": "✅",
+       "meta": "₹160"
+      }
+     ],
+     "title": "Recent"
+    },
+    {
+     "type": "chart",
+     "title": "Redemptions per hour",
+     "kind": "bar",
+     "values": [
+      2,
+      5,
+      8,
+      6,
+      9,
+      12,
+      7,
+      4
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Code",
+      "Offer",
+      "Time",
+      "Status"
+     ],
+     "rows": [
+      [
+       "LAT-883",
+       "BOGO lattes",
+       "4:42 pm",
+       "Done"
+      ],
+      [
+       "LAT-884",
+       "BOGO lattes",
+       "5:05 pm",
+       "Done"
+      ],
+      [
+       "LAT-887",
+       "Brunch 20%",
+       "5:12 pm",
+       "Failed"
+      ],
+      [
+       "LAT-890",
+       "BOGO lattes",
+       "5:30 pm",
+       "Done"
+      ],
+      [
+       "LAT-891",
+       "Brunch 20%",
+       "5:41 pm",
+       "Done"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "offers",
+   "name": "My offers",
+   "icon": "📢",
+   "role": "merchant",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "My offers"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "BOGO lattes",
+       "subtitle": "Live · till 30 Nov",
+       "emoji": "☕",
+       "meta": "Edit"
+      },
+      {
+       "title": "Weekday brunch 20%",
+       "subtitle": "Scheduled",
+       "emoji": "🥐",
+       "meta": "Edit"
+      },
+      {
+       "title": "Sunday brunch combo",
+       "subtitle": "Live · till 15 Dec",
+       "emoji": "🥐",
+       "meta": "Edit"
+      },
+      {
+       "title": "Happy hour 4 to 6 pm",
+       "subtitle": "Draft",
+       "emoji": "🍹",
+       "meta": "Edit"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Live",
+       "value": "3"
+      },
+      {
+       "label": "Claims",
+       "value": "96"
+      },
+      {
+       "label": "Redeemed",
+       "value": "41"
+      },
+      {
+       "label": "Views",
+       "value": "2.4k"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Claims per day",
+     "kind": "line",
+     "values": [
+      8,
+      12,
+      9,
+      15,
+      18,
+      14,
+      20
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Offer",
+      "Claimed",
+      "Used",
+      "Ends"
+     ],
+     "rows": [
+      [
+       "BOGO lattes",
+       "96",
+       "41",
+       "30 Nov"
+      ],
+      [
+       "Brunch 20%",
+       "54",
+       "22",
+       "15 Dec"
+      ],
+      [
+       "Happy hour",
+       "31",
+       "12",
+       "Draft"
+      ],
+      [
+       "Combo meal",
+       "28",
+       "19",
+       "10 Dec"
+      ],
+      [
+       "Students 10%",
+       "77",
+       "60",
+       "Ongoing"
+      ]
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Pay ₹1,500 to feature for a week",
+     "emoji": "⭐",
+     "feature": "featured"
+    },
+    {
+     "type": "button",
+     "label": "Create offer"
+    }
+   ]
+  },
+  {
+   "id": "ops",
+   "name": "Marketplace",
+   "icon": "🛠️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Marketplace",
+     "subtitle": "Bengaluru"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Merchants",
+       "value": "420"
+      },
+      {
+       "label": "Coupons used",
+       "value": "9,310"
+      },
+      {
+       "label": "Revenue",
+       "value": "₹2.1L"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Redemptions",
+     "kind": "line",
+     "values": [
+      200,
+      260,
+      300,
+      280,
+      350,
+      420,
+      390,
+      460
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Merchant",
+      "Area",
+      "Status",
+      "Plan"
+     ],
+     "rows": [
+      [
+       "Style Studio",
+       "Indiranagar",
+       "Approved",
+       "Featured"
+      ],
+      [
+       "Fit Hub",
+       "Koramangala",
+       "Pending",
+       "Free"
+      ],
+      [
+       "Third Wave Cafe",
+       "Indiranagar",
+       "Approved",
+       "Featured"
+      ],
+      [
+       "Game Zone",
+       "HSR",
+       "Approved",
+       "Free"
+      ],
+      [
+       "Yoga Loft",
+       "Jayanagar",
+       "Pending",
+       "Free"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Pending reviews",
+     "items": [
+      {
+       "title": "Fit Hub",
+       "subtitle": "New offer · 60% off",
+       "emoji": "🏋️",
+       "meta": "Review"
+      },
+      {
+       "title": "Yoga Loft",
+       "subtitle": "New merchant",
+       "emoji": "🧘",
+       "meta": "Approve"
+      },
+      {
+       "title": "Third Wave Cafe",
+       "subtitle": "Featured renewal",
+       "emoji": "☕",
+       "meta": "Review"
+      },
+      {
+       "title": "Game Zone",
+       "subtitle": "New offer",
+       "emoji": "🎮",
+       "meta": "Review"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Flash deals earn ₹1,500 per feature slot",
+     "emoji": "⚡"
+    }
+   ]
+  }
+ ],
+ "highlight": "Swipe nearby deals, redeem with a QR coupon"
+}

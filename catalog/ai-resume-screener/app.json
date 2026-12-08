@@ -1,0 +1,837 @@
+{
+ "id": "ai-resume-screener",
+ "name": "AI Resume Screener",
+ "tagline": "Upload resumes, paste a job description and get applicants ranked",
+ "highlight": "Swipe ranked candidates into a hiring pipeline",
+ "description": "Ranks applicants against a job description. Recruiters upload a pile of resumes or connect a job post and get a ranked list with a plain-language reason for each score, while the admin sets the screening criteria and the monthly AI usage cap.",
+ "category": "AI",
+ "platform": "web",
+ "icon": "📑",
+ "tags": [
+  "resume screening",
+  "ai hiring",
+  "candidate ranking",
+  "job description",
+  "shortlist",
+  "recruiter",
+  "cv parser",
+  "hr"
+ ],
+ "keywords": [
+  "screen resumes automatically",
+  "cv shortlisting",
+  "bulk resume upload",
+  "staffing agency tool",
+  "hr tool for small business",
+  "ranking applicants",
+  "interview questions",
+  "skills match score",
+  "naukri resumes",
+  "duplicate resumes",
+  "hiring for retail",
+  "campus hiring",
+  "recruitment consultancy",
+  "applicant tracking light",
+  "resume to job match"
+ ],
+ "inspiredBy": [
+  "Manatal",
+  "HireVue"
+ ],
+ "idealFor": [
+  "Staffing and recruitment agencies",
+  "HR teams in growing companies",
+  "Retail and BPO bulk hirers",
+  "Startups hiring without an HR team"
+ ],
+ "channels": [
+  "Web"
+ ],
+ "pricing": {
+  "tier": "AI",
+  "oneTime": 75000,
+  "monthly": 10000,
+  "yearOne": 195000,
+  "trial": "1 day"
+ },
+ "theme": {
+  "primary": "#7E22CE",
+  "accent": "#22C55E",
+  "mode": "light",
+  "font": "mono",
+  "radius": 8
+ },
+ "stack": [
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Claude API",
+  "Document parser",
+  "Razorpay"
+ ],
+ "roles": [
+  {
+   "id": "recruiter",
+   "name": "Recruiter",
+   "icon": "🧑‍💼",
+   "description": "Uploads resumes, reviews ranked candidates and shortlists"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Sets screening criteria and watches the monthly usage cap"
+  }
+ ],
+ "features": [
+  {
+   "id": "ranking",
+   "name": "JD-based ranking",
+   "icon": "🏅",
+   "description": "Scores every resume against the job description.",
+   "core": true
+  },
+  {
+   "id": "parse",
+   "name": "Resume parsing",
+   "icon": "📄",
+   "description": "Reads PDF, Word and scanned CVs into clean profiles.",
+   "core": true
+  },
+  {
+   "id": "why",
+   "name": "Why this score",
+   "icon": "💡",
+   "description": "A short reason, with matched and missing skills."
+  },
+  {
+   "id": "shortlist",
+   "name": "Shortlist & export",
+   "icon": "✅",
+   "description": "Move candidates to shortlist and export to Excel.",
+   "screen": "shortlist"
+  },
+  {
+   "id": "questions",
+   "name": "Interview questions",
+   "icon": "❓",
+   "description": "Suggested questions based on each candidate's gaps."
+  },
+  {
+   "id": "duplicates",
+   "name": "Duplicate detection",
+   "icon": "🧬",
+   "description": "Flags the same person applying twice."
+  },
+  {
+   "id": "criteria",
+   "name": "Screening criteria",
+   "icon": "🎚️",
+   "description": "Must-have skills, experience range and location.",
+   "screen": "criteria"
+  },
+  {
+   "id": "usage",
+   "name": "Usage cap & audit",
+   "icon": "📊",
+   "description": "Monthly resume cap and a log of AI decisions.",
+   "screen": "usage"
+  }
+ ],
+ "screens": [
+  {
+   "id": "ranking",
+   "name": "Ranking",
+   "icon": "🏅",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Sales Manager · Pune",
+     "subtitle": "148 resumes screened"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search by skill or name"
+    },
+    {
+     "type": "swipe",
+     "title": "Top matches for Backend Dev",
+     "items": [
+      {
+       "title": "Aarav Mehta",
+       "subtitle": "5 yrs · Python, AWS",
+       "emoji": "👨‍💻",
+       "meta": "92%"
+      },
+      {
+       "title": "Sneha Iyer",
+       "subtitle": "4 yrs · Java, Kafka",
+       "emoji": "👩‍💻",
+       "meta": "88%"
+      },
+      {
+       "title": "Rohit Nair",
+       "subtitle": "3 yrs · Node, Mongo",
+       "emoji": "🧑‍💻",
+       "meta": "81%"
+      },
+      {
+       "title": "Priya Singh",
+       "subtitle": "6 yrs · Go, K8s",
+       "emoji": "👩‍💼",
+       "meta": "79%"
+      }
+     ],
+     "left": "Reject",
+     "right": "Shortlist"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Screened",
+       "value": "148"
+      },
+      {
+       "label": "Top 20",
+       "value": "20"
+      },
+      {
+       "label": "Shortlisted",
+       "value": "5"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "All",
+      "Top 20",
+      "Shortlisted",
+      "Rejected"
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Candidate",
+      "Score",
+      "Exp"
+     ],
+     "rows": [
+      [
+       "Ananya Iyer",
+       "92",
+       "6 yrs"
+      ],
+      [
+       "Rohit Deshmukh",
+       "88",
+       "7 yrs"
+      ],
+      [
+       "Zoya Khan",
+       "81",
+       "4 yrs"
+      ],
+      [
+       "Suresh Naik",
+       "64",
+       "2 yrs"
+      ],
+      [
+       "Priya Nambiar",
+       "79",
+       "5 yrs"
+      ],
+      [
+       "Vikas Joshi",
+       "74",
+       "8 yrs"
+      ]
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Score distribution",
+     "kind": "bar",
+     "values": [
+      4,
+      9,
+      16,
+      28,
+      35,
+      30,
+      18,
+      8
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Newest uploads",
+     "items": [
+      {
+       "emoji": "📄",
+       "title": "Ananya_Iyer.pdf",
+       "subtitle": "Today 9:10",
+       "meta": "92"
+      },
+      {
+       "emoji": "📄",
+       "title": "Kavita_Rao.docx",
+       "subtitle": "Today 9:12",
+       "meta": "71"
+      },
+      {
+       "emoji": "📄",
+       "title": "Imran_Shaikh.pdf",
+       "subtitle": "Today 9:15",
+       "meta": "68"
+      },
+      {
+       "emoji": "📄",
+       "title": "Neeraj_Gupta.pdf",
+       "subtitle": "Today 9:20",
+       "meta": "55"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Upload more resumes"
+    }
+   ]
+  },
+  {
+   "id": "candidate",
+   "name": "Candidate",
+   "icon": "👤",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Candidate profile",
+     "subtitle": "Applied 3 days ago",
+     "avatar": "👩‍💼"
+    },
+    {
+     "type": "profile",
+     "name": "Ananya Iyer",
+     "subtitle": "Sales lead · 6 yrs · Pune · notice 30 days",
+     "emoji": "👩‍💼"
+    },
+    {
+     "type": "ai",
+     "prompt": "Summarise this candidate",
+     "answer": "Aarav has 5 years of Python and AWS experience, led a team of 4 and cut API latency by 40%. Strong match for the role; verify his system design depth in the interview.",
+     "suggestions": [
+      {
+       "q": "Gaps?",
+       "a": "No Kubernetes experience listed; 3 month gap in 2023."
+      },
+      {
+       "q": "Interview questions",
+       "a": "Ask about scaling a queue and a recent production outage."
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Match",
+       "value": "92"
+      },
+      {
+       "label": "Skills",
+       "value": "9/10"
+      },
+      {
+       "label": "Exp",
+       "value": "6 yrs"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Role match: strong",
+     "value": 92
+    },
+    {
+     "type": "list",
+     "title": "Why this score",
+     "items": [
+      {
+       "title": "Matched: B2B sales, CRM, Hindi",
+       "emoji": "✅"
+      },
+      {
+       "title": "Missing: team of 10+",
+       "subtitle": "Led a team of 5",
+       "emoji": "⚠️"
+      },
+      {
+       "emoji": "✅",
+       "title": "Matched: Excel, forecasting",
+       "subtitle": "Used daily"
+      },
+      {
+       "emoji": "✅",
+       "title": "Matched: Marathi, Hindi, English"
+      }
+     ],
+     "feature": "why"
+    },
+    {
+     "type": "list",
+     "title": "Ask in interview",
+     "items": [
+      {
+       "title": "Describe your biggest deal",
+       "emoji": "❓"
+      },
+      {
+       "title": "How did you manage a team of 5?",
+       "emoji": "❓"
+      },
+      {
+       "emoji": "❓",
+       "title": "Walk me through a lost deal"
+      },
+      {
+       "emoji": "❓",
+       "title": "How do you handle targets?"
+      }
+     ],
+     "feature": "questions"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Company",
+      "Role",
+      "Years",
+      "Region"
+     ],
+     "rows": [
+      [
+       "Zenith Foods",
+       "Sales lead",
+       "2.5",
+       "Pune"
+      ],
+      [
+       "Gokul Dairy",
+       "Area manager",
+       "2",
+       "Mumbai"
+      ],
+      [
+       "Pune FMCG",
+       "Sales exec",
+       "1.5",
+       "Pune"
+      ]
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Add to Shortlist"
+    }
+   ]
+  },
+  {
+   "id": "shortlist",
+   "name": "Shortlist",
+   "icon": "✅",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Shortlist",
+     "subtitle": "5 candidates"
+    },
+    {
+     "type": "kanban",
+     "columns": [
+      {
+       "title": "Shortlisted",
+       "cards": [
+        "Aarav Mehta",
+        "Sneha Iyer"
+       ]
+      },
+      {
+       "title": "Interview",
+       "cards": [
+        "Rohit Nair"
+       ]
+      },
+      {
+       "title": "Offer",
+       "cards": [
+        "Priya Singh"
+       ]
+      },
+      {
+       "title": "Hired",
+       "cards": [
+        "Kabir Shah"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Shortlisted",
+       "value": "5"
+      },
+      {
+       "label": "Interviews",
+       "value": "2"
+      },
+      {
+       "label": "Offers",
+       "value": "0"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "All",
+      "Interview",
+      "Call pending",
+      "Waiting"
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Ananya Iyer",
+       "subtitle": "Interview Thu 11 am",
+       "emoji": "✅",
+       "meta": "92"
+      },
+      {
+       "title": "Rohit Deshmukh",
+       "subtitle": "Call pending",
+       "emoji": "📞",
+       "meta": "88"
+      },
+      {
+       "title": "Zoya Khan",
+       "subtitle": "Waiting for reply",
+       "emoji": "⏳",
+       "meta": "81"
+      },
+      {
+       "emoji": "📞",
+       "title": "Priya Nambiar",
+       "subtitle": "Interview Fri 3 pm",
+       "meta": "79"
+      },
+      {
+       "emoji": "⏳",
+       "title": "Vikas Joshi",
+       "subtitle": "Offer discussion",
+       "meta": "74"
+      }
+     ]
+    },
+    {
+     "type": "calendar",
+     "title": "Interviews this week",
+     "slots": [
+      "Thu 11:00 Ananya",
+      "Fri 15:00 Priya",
+      "Mon 10:30 Rohit"
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Export to Excel"
+    },
+    {
+     "type": "banner",
+     "text": "Duplicate: Rohit D. applied via 2 portals",
+     "emoji": "🧬",
+     "feature": "duplicates"
+    },
+    {
+     "type": "button",
+     "label": "Open Ranking"
+    }
+   ]
+  },
+  {
+   "id": "criteria",
+   "name": "Criteria",
+   "icon": "🎚️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Screening criteria",
+     "subtitle": "Sales Manager"
+    },
+    {
+     "type": "checklist",
+     "title": "Screening setup",
+     "items": [
+      "Add job description",
+      "Set must-have skills",
+      "Set minimum experience",
+      "Connect careers inbox"
+     ],
+     "done": [
+      0,
+      1
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Active roles",
+       "value": "14"
+      },
+      {
+       "label": "Must-haves",
+       "value": "6"
+      },
+      {
+       "label": "Bias checks",
+       "value": "On"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Must-have skills",
+      "Experience (years)",
+      "Location",
+      "Notice period"
+     ],
+     "submit": "Save criteria"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Role",
+      "Must-have",
+      "Experience",
+      "Location"
+     ],
+     "rows": [
+      [
+       "Sales Manager",
+       "B2B sales, CRM",
+       "5+ yrs",
+       "Pune"
+      ],
+      [
+       "Accountant",
+       "Tally, GST",
+       "3+ yrs",
+       "Nashik"
+      ],
+      [
+       "Store Manager",
+       "Retail ops",
+       "4+ yrs",
+       "Mumbai"
+      ],
+      [
+       "Support Lead",
+       "Hindi, tickets",
+       "3+ yrs",
+       "Remote"
+      ],
+      [
+       "Developer",
+       "Node, SQL",
+       "2+ yrs",
+       "Pune"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Score weights",
+     "items": [
+      {
+       "emoji": "🧠",
+       "title": "Skills match",
+       "subtitle": "40%",
+       "meta": "Edit"
+      },
+      {
+       "emoji": "💼",
+       "title": "Experience",
+       "subtitle": "30%",
+       "meta": "Edit"
+      },
+      {
+       "emoji": "📍",
+       "title": "Location",
+       "subtitle": "15%",
+       "meta": "Edit"
+      },
+      {
+       "emoji": "⏱️",
+       "title": "Notice period",
+       "subtitle": "15%",
+       "meta": "Edit"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "The AI never uses name, age or gender",
+     "emoji": "⚖️"
+    }
+   ]
+  },
+  {
+   "id": "usage",
+   "name": "Usage",
+   "icon": "📊",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "AI usage",
+     "subtitle": "December"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Resumes scored",
+       "value": 3240,
+       "live": true
+      },
+      {
+       "label": "Hours saved",
+       "value": 412
+      },
+      {
+       "label": "Active jobs",
+       "value": 9
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Monthly cap: 3,600 of 5,000 resumes",
+     "value": 72
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Jobs",
+       "value": "14"
+      },
+      {
+       "label": "Screened",
+       "value": "3,600"
+      },
+      {
+       "label": "Shortlisted",
+       "value": "212"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Resumes per day",
+     "kind": "bar",
+     "values": [
+      90,
+      120,
+      160,
+      110,
+      180,
+      140,
+      100
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Audit log",
+     "items": [
+      {
+       "title": "Ananya Iyer scored 92",
+       "subtitle": "Today · Sales Manager",
+       "emoji": "📜",
+       "meta": "View"
+      },
+      {
+       "title": "Suresh Naik scored 64",
+       "subtitle": "Today · Sales Manager",
+       "emoji": "📜",
+       "meta": "View"
+      },
+      {
+       "emoji": "🔐",
+       "title": "Data retention",
+       "subtitle": "180 days",
+       "meta": "Edit"
+      },
+      {
+       "emoji": "⚖️",
+       "title": "Bias checks",
+       "subtitle": "Every run",
+       "meta": "On"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Job",
+      "Applicants",
+      "Screened",
+      "Shortlisted"
+     ],
+     "rows": [
+      [
+       "Sales Manager",
+       "148",
+       "148",
+       "5"
+      ],
+      [
+       "Accountant",
+       "96",
+       "96",
+       "4"
+      ],
+      [
+       "Store Manager",
+       "210",
+       "210",
+       "9"
+      ],
+      [
+       "Support Lead",
+       "132",
+       "132",
+       "6"
+      ],
+      [
+       "Developer",
+       "74",
+       "74",
+       "3"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

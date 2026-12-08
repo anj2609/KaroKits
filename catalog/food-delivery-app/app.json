@@ -1,0 +1,1077 @@
+{
+ "id": "food-delivery-app",
+ "name": "Food Delivery App",
+ "tagline": "Order from every restaurant in your town, tracked to the door",
+ "description": "Multi-restaurant ordering for a town with cart, offers and live order tracking. Run it as the local delivery platform for your town: customers order from many restaurants, restaurants manage their own menus and orders, riders deliver, and you take a commission from the admin panel.",
+ "category": "Mobility & delivery",
+ "platform": "mobile",
+ "icon": "🍽️",
+ "tags": [
+  "food delivery",
+  "multi restaurant",
+  "restaurants",
+  "order food",
+  "delivery boy",
+  "rider",
+  "commission",
+  "local town"
+ ],
+ "keywords": [
+  "online food order",
+  "food aggregator",
+  "town food app",
+  "many restaurants one app",
+  "khana order",
+  "hotel delivery",
+  "restaurant partners",
+  "delivery partner",
+  "order tracking",
+  "coupons",
+  "dhaba",
+  "biryani delivery",
+  "aggregator commission",
+  "local food app"
+ ],
+ "inspiredBy": [
+  "Swiggy",
+  "Zomato"
+ ],
+ "idealFor": [
+  "Small-town food aggregators",
+  "Local delivery startups",
+  "Restaurant associations",
+  "Tier-2 city entrepreneurs"
+ ],
+ "channels": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "pricing": {
+  "tier": "Mobile Pro",
+  "oneTime": 150000,
+  "monthly": 10000,
+  "yearOne": 270000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#E23744",
+  "accent": "#FFB703",
+  "mode": "light",
+  "font": "jakarta",
+  "radius": 14
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Google Maps",
+  "Razorpay",
+  "Firebase Cloud Messaging"
+ ],
+ "roles": [
+  {
+   "id": "customer",
+   "name": "Customer",
+   "icon": "🙋",
+   "description": "Browses restaurants, orders and tracks delivery"
+  },
+  {
+   "id": "restaurant",
+   "name": "Restaurant",
+   "icon": "👨‍🍳",
+   "description": "Accepts orders and manages its menu"
+  },
+  {
+   "id": "rider",
+   "name": "Rider",
+   "icon": "🛵",
+   "description": "Picks up and delivers orders, sees earnings"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Onboards restaurants, sets commission and zones",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "browse",
+   "name": "Restaurant discovery",
+   "icon": "🍽️",
+   "description": "Search by cuisine, rating and delivery time.",
+   "core": true
+  },
+  {
+   "id": "cart",
+   "name": "Cart & UPI checkout",
+   "icon": "🛒",
+   "description": "Items from one restaurant, pay by UPI or cash.",
+   "core": true
+  },
+  {
+   "id": "tracking",
+   "name": "Live order tracking",
+   "icon": "🛰️",
+   "description": "Customers follow the rider from kitchen to door.",
+   "screen": "track"
+  },
+  {
+   "id": "offers",
+   "name": "Offers & coupons",
+   "icon": "🏷️",
+   "description": "Restaurant and platform-wide discounts."
+  },
+  {
+   "id": "menu-control",
+   "name": "Restaurant menu control",
+   "icon": "📋",
+   "description": "Restaurants mark dishes out of stock and edit prices.",
+   "screen": "menu"
+  },
+  {
+   "id": "commission",
+   "name": "Commission & payouts",
+   "icon": "💰",
+   "description": "Set a cut per restaurant and settle weekly."
+  },
+  {
+   "id": "zones",
+   "name": "Delivery zones",
+   "icon": "📍",
+   "description": "Draw areas and delivery charges by distance."
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Explore",
+   "icon": "🍽️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Hungry, Aarav?",
+     "subtitle": "Delivering to Civil Lines, Jaipur",
+     "avatar": "🙋"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search restaurants or dishes"
+    },
+    {
+     "type": "countdown",
+     "label": "Free dessert offer ends",
+     "minutes": 45,
+     "sub": "Gulab jamun on orders above ₹299"
+    },
+    {
+     "type": "tracker",
+     "steps": [
+      "Confirmed",
+      "Cooking",
+      "Rider picked up",
+      "On the way",
+      "Delivered"
+     ],
+     "current": 2,
+     "eta": "12 min",
+     "mover": "🛵",
+     "title": "Order #4821 · Spice Garden"
+    },
+    {
+     "type": "hero",
+     "title": "Free dessert on first order",
+     "subtitle": "Gulab jamun with orders above ₹299",
+     "cta": "Claim offer",
+     "emoji": "🍮"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Biryani",
+      "Pizza",
+      "Thali",
+      "Chinese",
+      "Desserts"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Order again",
+     "items": [
+      {
+       "title": "Chicken Biryani",
+       "subtitle": "Spice Garden · ₹240",
+       "emoji": "🍗",
+       "meta": "₹240"
+      },
+      {
+       "title": "Veg Thali",
+       "subtitle": "Rajasthani Rasoi",
+       "emoji": "🍱",
+       "meta": "₹180"
+      },
+      {
+       "title": "Masala Dosa",
+       "subtitle": "Madras Cafe",
+       "emoji": "🥞",
+       "meta": "₹120"
+      },
+      {
+       "title": "Veg Pizza",
+       "subtitle": "Pizza Point",
+       "emoji": "🍕",
+       "meta": "₹260"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Spice Garden",
+       "subtitle": "North Indian · 25 min",
+       "emoji": "🍛",
+       "meta": "★ 4.4"
+      },
+      {
+       "title": "Pizza Point",
+       "subtitle": "Pizza · 30 min",
+       "emoji": "🍕",
+       "meta": "★ 4.2"
+      },
+      {
+       "title": "Sharma Sweets",
+       "subtitle": "Mithai · 20 min",
+       "emoji": "🍬",
+       "meta": "★ 4.6"
+      },
+      {
+       "title": "Rajasthani Rasoi",
+       "subtitle": "Thali · 28 min",
+       "emoji": "🍱",
+       "meta": "★ 4.5"
+      }
+     ],
+     "title": "Popular near you"
+    },
+    {
+     "type": "button",
+     "label": "View cart"
+    }
+   ]
+  },
+  {
+   "id": "cart",
+   "name": "Cart",
+   "icon": "🛒",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Your cart",
+     "subtitle": "Spice Garden · 2 items"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Paneer Butter Masala",
+       "subtitle": "Half · 1 qty",
+       "emoji": "🍛",
+       "meta": "₹220"
+      },
+      {
+       "title": "Butter Naan",
+       "subtitle": "2 qty",
+       "emoji": "🫓",
+       "meta": "₹80"
+      },
+      {
+       "title": "Delivery fee",
+       "subtitle": "1.8 km",
+       "emoji": "🛵",
+       "meta": "₹30"
+      },
+      {
+       "title": "Gulab Jamun",
+       "subtitle": "2 pcs",
+       "emoji": "🍮",
+       "meta": "₹60"
+      },
+      {
+       "title": "Packaging",
+       "subtitle": "Eco box",
+       "emoji": "📦",
+       "meta": "₹10"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Delivery address",
+      "Coupon code"
+     ],
+     "submit": "Apply"
+    },
+    {
+     "type": "progress",
+     "label": "Add ₹69 for free delivery",
+     "value": 72
+    },
+    {
+     "type": "list",
+     "title": "Pay with",
+     "items": [
+      {
+       "title": "UPI",
+       "subtitle": "Google Pay · Aarav",
+       "emoji": "📲",
+       "meta": "Default"
+      },
+      {
+       "title": "Cash",
+       "subtitle": "Pay at door",
+       "emoji": "💵",
+       "meta": "COD"
+      },
+      {
+       "title": "Card",
+       "subtitle": "HDFC ••4412",
+       "emoji": "💳",
+       "meta": "Saved"
+      },
+      {
+       "title": "Wallet",
+       "subtitle": "Aarav · ₹140",
+       "emoji": "👛",
+       "meta": "Use"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Tip your rider ₹20 for fast delivery",
+     "emoji": "🙏"
+    },
+    {
+     "type": "button",
+     "label": "Pay ₹330 and Track order"
+    }
+   ]
+  },
+  {
+   "id": "track",
+   "name": "Track",
+   "icon": "🛰️",
+   "blocks": [
+    {
+     "type": "profile",
+     "name": "Raju Meena",
+     "subtitle": "Bike RJ 14 · ★ 4.8",
+     "emoji": "🛵"
+    },
+    {
+     "type": "progress",
+     "label": "Order status: out for delivery",
+     "value": 75
+    },
+    {
+     "type": "map",
+     "label": "Raju is 6 min away"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Call rider",
+      "Help"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Order #2041",
+     "items": [
+      {
+       "title": "Order placed",
+       "subtitle": "7:12 pm",
+       "emoji": "✅",
+       "meta": "Done"
+      },
+      {
+       "title": "Restaurant preparing",
+       "subtitle": "7:16 pm",
+       "emoji": "👨‍🍳",
+       "meta": "Done"
+      },
+      {
+       "title": "Picked up",
+       "subtitle": "7:34 pm",
+       "emoji": "🛵",
+       "meta": "Done"
+      },
+      {
+       "title": "Arriving",
+       "subtitle": "7:46 pm",
+       "emoji": "📍",
+       "meta": "6 min"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Your items",
+     "items": [
+      {
+       "title": "Paneer Butter Masala",
+       "subtitle": "Half · 1",
+       "emoji": "🍛",
+       "meta": "₹220"
+      },
+      {
+       "title": "Butter Naan",
+       "subtitle": "2 pcs",
+       "emoji": "🫓",
+       "meta": "₹80"
+      },
+      {
+       "title": "Raita",
+       "subtitle": "1 cup",
+       "emoji": "🥣",
+       "meta": "₹40"
+      },
+      {
+       "title": "Gulab Jamun",
+       "subtitle": "2 pcs",
+       "emoji": "🍮",
+       "meta": "₹60"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Share OTP 4172 with your rider",
+     "emoji": "🔢"
+    },
+    {
+     "type": "button",
+     "label": "Back to Explore"
+    }
+   ]
+  },
+  {
+   "id": "orders",
+   "name": "Orders",
+   "icon": "🔔",
+   "role": "restaurant",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Spice Garden",
+     "subtitle": "Kitchen open",
+     "avatar": "🟢"
+    },
+    {
+     "type": "kanban",
+     "columns": [
+      {
+       "title": "New",
+       "cards": [
+        "#4823 Veg Thali x2",
+        "#4824 Paneer Tikka"
+       ]
+      },
+      {
+       "title": "Preparing",
+       "cards": [
+        "#4821 Chicken Biryani"
+       ]
+      },
+      {
+       "title": "Ready",
+       "cards": [
+        "#4819 Masala Dosa x3"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "New",
+       "value": "4"
+      },
+      {
+       "label": "Cooking",
+       "value": "6"
+      },
+      {
+       "label": "Ready",
+       "value": "2"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "#2041 · Biryani x2",
+       "subtitle": "Paid by UPI",
+       "emoji": "🍚",
+       "meta": "₹520"
+      },
+      {
+       "title": "#2042 · Thali x1",
+       "subtitle": "Cash",
+       "emoji": "🍱",
+       "meta": "₹180"
+      },
+      {
+       "title": "#2043 · Dal Makhani",
+       "subtitle": "UPI · Table 3",
+       "emoji": "🥘",
+       "meta": "₹260"
+      },
+      {
+       "title": "#2044 · Biryani x1",
+       "subtitle": "Paid by UPI",
+       "emoji": "🍚",
+       "meta": "₹240"
+      }
+     ],
+     "title": "Incoming"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "#2041 · Biryani x2",
+       "subtitle": "Paid by UPI",
+       "emoji": "🍚",
+       "meta": "₹520"
+      },
+      {
+       "title": "#2042 · Thali x1",
+       "subtitle": "Cash",
+       "emoji": "🍱",
+       "meta": "₹180"
+      },
+      {
+       "title": "#2043 · Dal Makhani",
+       "subtitle": "UPI · Table pickup",
+       "emoji": "🥘",
+       "meta": "₹260"
+      },
+      {
+       "title": "#2044 · Biryani x1",
+       "subtitle": "Paid by UPI",
+       "emoji": "🍚",
+       "meta": "₹240"
+      },
+      {
+       "title": "#2045 · Thali x3",
+       "subtitle": "Cash",
+       "emoji": "🍱",
+       "meta": "₹540"
+      }
+     ],
+     "title": "Incoming"
+    },
+    {
+     "type": "chart",
+     "title": "Orders today",
+     "kind": "bar",
+     "values": [
+      4,
+      9,
+      14,
+      22,
+      18,
+      12,
+      16,
+      24,
+      20
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Ready for pickup",
+     "items": [
+      {
+       "title": "#2039 · Rider Raju",
+       "subtitle": "Arriving in 3 min",
+       "emoji": "🛵",
+       "meta": "Ready"
+      },
+      {
+       "title": "#2040 · Rider Imran",
+       "subtitle": "Arriving in 6 min",
+       "emoji": "🛵",
+       "meta": "Ready"
+      },
+      {
+       "title": "#2041 · Rider Amit",
+       "subtitle": "Arriving in 8 min",
+       "emoji": "🛵",
+       "meta": "Ready"
+      },
+      {
+       "title": "#2042 · Rider Salim",
+       "subtitle": "Arriving in 10 min",
+       "emoji": "🛵",
+       "meta": "Ready"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "#2041 · Biryani x2",
+       "subtitle": "Paid by UPI",
+       "emoji": "🍚",
+       "meta": "₹520"
+      },
+      {
+       "title": "#2042 · Thali x1",
+       "subtitle": "Cash",
+       "emoji": "🍱",
+       "meta": "₹180"
+      },
+      {
+       "title": "#2043 · Dal Makhani",
+       "subtitle": "UPI · Table pickup",
+       "emoji": "🥘",
+       "meta": "₹260"
+      },
+      {
+       "title": "#2044 · Biryani x1",
+       "subtitle": "Paid by UPI",
+       "emoji": "🍚",
+       "meta": "₹240"
+      },
+      {
+       "title": "#2045 · Thali x3",
+       "subtitle": "Cash",
+       "emoji": "🍱",
+       "meta": "₹540"
+      }
+     ],
+     "title": "Incoming"
+    }
+   ]
+  },
+  {
+   "id": "menu",
+   "name": "Menu",
+   "icon": "📋",
+   "role": "restaurant",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Menu",
+     "subtitle": "42 dishes"
+    },
+    {
+     "type": "banner",
+     "text": "Paneer Tikka is out of stock",
+     "emoji": "⚠️"
+    },
+    {
+     "type": "banner",
+     "text": "Paneer Tikka is out of stock",
+     "emoji": "⚠️"
+    },
+    {
+     "type": "banner",
+     "text": "Paneer Tikka is out of stock",
+     "emoji": "⚠️",
+     "items": [
+      {
+       "title": "Veg Thali",
+       "subtitle": "In stock",
+       "emoji": "🍱",
+       "meta": "₹180"
+      },
+      {
+       "title": "Butter Naan",
+       "subtitle": "In stock",
+       "emoji": "🫓",
+       "meta": "₹40"
+      },
+      {
+       "title": "Masala Chaas",
+       "subtitle": "In stock",
+       "emoji": "🥛",
+       "meta": "₹30"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Dishes",
+       "value": "42"
+      },
+      {
+       "label": "Out of stock",
+       "value": "3"
+      },
+      {
+       "label": "Avg prep",
+       "value": "18 min"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "All",
+      "Starters",
+      "Mains",
+      "Breads",
+      "Desserts"
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Chicken Biryani",
+       "subtitle": "In stock",
+       "emoji": "🍗",
+       "meta": "₹240"
+      },
+      {
+       "title": "Paneer Tikka",
+       "subtitle": "Out of stock",
+       "emoji": "🧀",
+       "meta": "₹210"
+      },
+      {
+       "title": "Gulab Jamun",
+       "subtitle": "In stock",
+       "emoji": "🍮",
+       "meta": "₹60"
+      },
+      {
+       "title": "Veg Thali",
+       "subtitle": "In stock",
+       "emoji": "🍱",
+       "meta": "₹180"
+      },
+      {
+       "title": "Butter Naan",
+       "subtitle": "In stock",
+       "emoji": "🫓",
+       "meta": "₹40"
+      },
+      {
+       "title": "Masala Chaas",
+       "subtitle": "In stock",
+       "emoji": "🥛",
+       "meta": "₹30"
+      }
+     ],
+     "feature": "menu-control"
+    }
+   ]
+  },
+  {
+   "id": "deliveries",
+   "name": "Deliveries",
+   "icon": "🛵",
+   "role": "rider",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "You are online",
+     "subtitle": "Shift till 11 pm",
+     "avatar": "🟢"
+    },
+    {
+     "type": "hero",
+     "title": "New pickup · 0.8 km",
+     "subtitle": "Spice Garden to Vaishali Nagar",
+     "cta": "Accept",
+     "emoji": "🛵"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Today",
+       "value": "₹640"
+      },
+      {
+       "label": "Trips",
+       "value": "14"
+      },
+      {
+       "label": "Online",
+       "value": "6h"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "#2038",
+       "subtitle": "Delivered 7:42 pm",
+       "emoji": "✅",
+       "meta": "₹45"
+      },
+      {
+       "title": "#2036",
+       "subtitle": "Delivered 7:10 pm",
+       "emoji": "✅",
+       "meta": "₹52"
+      },
+      {
+       "title": "#2034",
+       "subtitle": "Delivered 6:48 pm",
+       "emoji": "✅",
+       "meta": "₹48"
+      },
+      {
+       "title": "#2031",
+       "subtitle": "Delivered 6:20 pm",
+       "emoji": "✅",
+       "meta": "₹50"
+      }
+     ],
+     "title": "Completed"
+    },
+    {
+     "type": "chart",
+     "title": "Earnings this week",
+     "kind": "bar",
+     "values": [
+      480,
+      520,
+      610,
+      590,
+      720,
+      840,
+      640
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Upcoming pickups",
+     "items": [
+      {
+       "title": "Pizza Point",
+       "subtitle": "Malviya Nagar · 2.1 km",
+       "emoji": "🍕",
+       "meta": "₹55"
+      },
+      {
+       "title": "Sharma Sweets",
+       "subtitle": "C-Scheme · 1.4 km",
+       "emoji": "🍬",
+       "meta": "₹40"
+      },
+      {
+       "title": "Madras Cafe",
+       "subtitle": "Bani Park · 1.9 km",
+       "emoji": "🥞",
+       "meta": "₹50"
+      },
+      {
+       "title": "Rajasthani Rasoi",
+       "subtitle": "Mansarovar · 3.2 km",
+       "emoji": "🍱",
+       "meta": "₹65"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "6 more trips for ₹300 bonus",
+     "value": 70
+    }
+   ]
+  },
+  {
+   "id": "ops",
+   "name": "Operations",
+   "icon": "🛠️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Town operations",
+     "subtitle": "Jaipur · live"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Orders today",
+       "value": 1284,
+       "live": true
+      },
+      {
+       "label": "Revenue",
+       "value": 86450,
+       "prefix": "₹",
+       "live": true
+      },
+      {
+       "label": "Riders online",
+       "value": 42
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Orders",
+       "value": "812"
+      },
+      {
+       "label": "Restaurants",
+       "value": "64"
+      },
+      {
+       "label": "Riders",
+       "value": "38"
+      },
+      {
+       "label": "GMV",
+       "value": "₹3.1L"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Orders per hour",
+     "kind": "line",
+     "values": [
+      10,
+      24,
+      60,
+      90,
+      70,
+      50,
+      80,
+      110,
+      95,
+      40
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Restaurant",
+      "Orders",
+      "Rating",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Spice Garden",
+       "86",
+       "4.4",
+       "Open"
+      ],
+      [
+       "Pizza Point",
+       "61",
+       "4.2",
+       "Open"
+      ],
+      [
+       "Sharma Sweets",
+       "54",
+       "4.6",
+       "Busy"
+      ],
+      [
+       "Madras Cafe",
+       "47",
+       "4.5",
+       "Open"
+      ],
+      [
+       "Rajasthani Rasoi",
+       "39",
+       "4.3",
+       "Closed"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Default cut",
+       "subtitle": "On every order",
+       "emoji": "💰",
+       "meta": "18%"
+      },
+      {
+       "title": "Delivery fee",
+       "subtitle": "Per km after 3 km",
+       "emoji": "🛵",
+       "meta": "₹8"
+      },
+      {
+       "title": "Packaging",
+       "subtitle": "Per order",
+       "emoji": "📦",
+       "meta": "₹10"
+      },
+      {
+       "title": "Cancellation",
+       "subtitle": "After 5 min",
+       "emoji": "❌",
+       "meta": "₹40"
+      }
+     ],
+     "title": "Commission",
+     "feature": "commission"
+    },
+    {
+     "type": "list",
+     "title": "Active zones",
+     "items": [
+      {
+       "title": "Civil Lines",
+       "subtitle": "Radius 5 km",
+       "emoji": "📍",
+       "meta": "On"
+      },
+      {
+       "title": "Vaishali Nagar",
+       "subtitle": "Radius 4 km",
+       "emoji": "📍",
+       "meta": "On"
+      },
+      {
+       "title": "Mansarovar",
+       "subtitle": "Radius 6 km",
+       "emoji": "📍",
+       "meta": "Off"
+      },
+      {
+       "title": "Malviya Nagar",
+       "subtitle": "Radius 5 km",
+       "emoji": "📍",
+       "meta": "On"
+      }
+     ],
+     "feature": "zones"
+    }
+   ]
+  }
+ ],
+ "highlight": "Live rider tracker from kitchen to your door"
+}

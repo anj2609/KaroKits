@@ -1,0 +1,743 @@
+{
+ "id": "learning-app",
+ "name": "Learning App",
+ "tagline": "Your own classes app: video courses, live classes and quizzes",
+ "highlight": "Live classes with chat, quick quizzes and study streaks",
+ "description": "An educator's branded app with video lessons, topic quizzes, live classes and offline downloads. Students learn and ask doubts on their phones; the educator or institute runs content, batches and revenue from a web admin.",
+ "category": "Education",
+ "platform": "mobile",
+ "icon": "🎓",
+ "tags": [
+  "learning app",
+  "video lectures",
+  "live classes",
+  "quizzes",
+  "offline download",
+  "educator",
+  "batches",
+  "study app"
+ ],
+ "keywords": [
+  "coaching app",
+  "teacher app",
+  "own app for classes",
+  "jee neet app",
+  "upsc app",
+  "board exam prep",
+  "youtube teacher",
+  "recorded lectures",
+  "doubt solving",
+  "notes pdf",
+  "study material",
+  "online tuition",
+  "coaching institute app",
+  "class 10 12"
+ ],
+ "inspiredBy": [
+  "Physics Wallah",
+  "Unacademy"
+ ],
+ "idealFor": [
+  "Coaching institutes and star teachers",
+  "YouTube educators",
+  "Skill and exam-prep academies",
+  "School tuition chains"
+ ],
+ "channels": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "pricing": {
+  "tier": "Mobile Lite",
+  "oneTime": 100000,
+  "monthly": 7500,
+  "yearOne": 190000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#2563EB",
+  "accent": "#F59E0B",
+  "mode": "light",
+  "font": "jakarta",
+  "radius": 14
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Firebase Cloud Messaging",
+  "Razorpay",
+  "Video streaming"
+ ],
+ "roles": [
+  {
+   "id": "learner",
+   "name": "Learner",
+   "icon": "🧑‍🎓",
+   "description": "Watches lectures, takes quizzes and joins live classes"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Uploads content, schedules classes and tracks revenue",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "lectures",
+   "name": "Video lectures",
+   "icon": "▶️",
+   "description": "Chapter-wise videos with speed control.",
+   "core": true
+  },
+  {
+   "id": "quizzes",
+   "name": "Quizzes",
+   "icon": "📝",
+   "description": "Topic quizzes with instant answers.",
+   "core": true
+  },
+  {
+   "id": "live",
+   "name": "Live classes",
+   "icon": "📡",
+   "description": "Join scheduled classes with chat.",
+   "screen": "live"
+  },
+  {
+   "id": "offline",
+   "name": "Offline downloads",
+   "icon": "⬇️",
+   "description": "Download lectures and notes for travel."
+  },
+  {
+   "id": "doubts",
+   "name": "Doubt solving",
+   "icon": "💬",
+   "description": "Post a doubt and get a teacher's reply."
+  },
+  {
+   "id": "notes",
+   "name": "Notes & PDFs",
+   "icon": "📄",
+   "description": "Handwritten notes with every chapter."
+  },
+  {
+   "id": "reports",
+   "name": "Revenue & progress",
+   "icon": "📊",
+   "description": "Enrolments, revenue and student progress.",
+   "screen": "reports"
+  },
+  {
+   "id": "push",
+   "name": "Class reminders",
+   "icon": "🔔",
+   "description": "Push alerts 10 minutes before class."
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Learn",
+   "icon": "🎓",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Hi Aditi, Class 12",
+     "subtitle": "Physics · Chapter 5",
+     "avatar": "🧑‍🎓"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search lectures, notes, tests"
+    },
+    {
+     "type": "hero",
+     "title": "Continue: Electrostatics",
+     "subtitle": "Lecture 4 of 12 · 38 min left",
+     "cta": "Resume",
+     "emoji": "▶️",
+     "feature": "lectures"
+    },
+    {
+     "title": "Electric potential, live",
+     "viewers": 482,
+     "emoji": "📡",
+     "host": "Prof. Sharma",
+     "feature": "live",
+     "type": "live"
+    },
+    {
+     "type": "progress",
+     "label": "Chapter 5: 32% done",
+     "value": 32
+    },
+    {
+     "days": 6,
+     "label": "Study streak",
+     "type": "streak"
+    },
+    {
+     "type": "cards",
+     "title": "My subjects",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Physics",
+       "subtitle": "24 chapters",
+       "emoji": "⚛️",
+       "meta": "68%"
+      },
+      {
+       "title": "Chemistry",
+       "subtitle": "20 chapters",
+       "emoji": "🧪",
+       "meta": "41%"
+      },
+      {
+       "title": "Maths",
+       "subtitle": "22 chapters",
+       "emoji": "📐",
+       "meta": "55%"
+      },
+      {
+       "title": "Biology",
+       "subtitle": "18 chapters",
+       "emoji": "🧬",
+       "meta": "20%"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Up next",
+     "items": [
+      {
+       "title": "Chapter test: Optics",
+       "subtitle": "25 questions · 40 min",
+       "emoji": "📝",
+       "meta": "Tomorrow"
+      },
+      {
+       "title": "DPP: Capacitors",
+       "subtitle": "15 problems",
+       "emoji": "📄",
+       "meta": "Today"
+      },
+      {
+       "title": "JEE mock 6",
+       "subtitle": "3 hrs · Sunday",
+       "emoji": "🎯",
+       "meta": "Sun"
+      }
+     ],
+     "feature": "quizzes"
+    },
+    {
+     "type": "button",
+     "label": "Go to Lecture"
+    }
+   ]
+  },
+  {
+   "id": "lecture",
+   "name": "Lecture",
+   "icon": "▶️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Gauss's Law",
+     "subtitle": "Lecture 4 · 42 min · Prof. Menon",
+     "avatar": "🎬"
+    },
+    {
+     "type": "progress",
+     "label": "Watched 18:20 of 42:10",
+     "value": 44
+    },
+    {
+     "question": "Gauss's law relates flux to…",
+     "options": [
+      "Enclosed charge",
+      "Surface area",
+      "Distance",
+      "Voltage"
+     ],
+     "answer": 0,
+     "explain": "Net flux = enclosed charge divided by ε₀.",
+     "feature": "quizzes",
+     "type": "quiz"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Notes",
+      "Doubts",
+      "Download",
+      "1.5x",
+      "Bookmark"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "In this lecture",
+     "items": [
+      {
+       "title": "Electric flux",
+       "subtitle": "00:00 · 8 min",
+       "emoji": "🕑",
+       "meta": "Done"
+      },
+      {
+       "title": "Gauss's law statement",
+       "subtitle": "08:10 · 11 min",
+       "emoji": "🕑",
+       "meta": "Done"
+      },
+      {
+       "title": "Sphere and cylinder",
+       "subtitle": "19:20 · 14 min",
+       "emoji": "🕑",
+       "meta": "Now"
+      },
+      {
+       "title": "Solved examples",
+       "subtitle": "33:40 · 9 min",
+       "emoji": "🕑",
+       "meta": "Next"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Study material",
+     "items": [
+      {
+       "title": "Lecture notes",
+       "subtitle": "PDF · 12 pages",
+       "emoji": "📄",
+       "meta": "Open"
+      },
+      {
+       "title": "Practice sheet",
+       "subtitle": "20 questions",
+       "emoji": "📝",
+       "meta": "Start"
+      },
+      {
+       "title": "Ask a doubt",
+       "subtitle": "Reply in 2 hrs",
+       "emoji": "💬",
+       "meta": "Ask"
+      }
+     ],
+     "feature": "doubts"
+    },
+    {
+     "type": "chat",
+     "messages": [
+      {
+       "from": "them",
+       "text": "Sir, why is flux zero inside?"
+      },
+      {
+       "from": "me",
+       "text": "No enclosed charge. See 21:05"
+      }
+     ],
+     "feature": "doubts"
+    },
+    {
+     "type": "button",
+     "label": "Download for offline",
+     "feature": "offline"
+    }
+   ]
+  },
+  {
+   "id": "live",
+   "name": "Live",
+   "icon": "📡",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Live classes",
+     "subtitle": "This week · 4 sessions",
+     "avatar": "📡"
+    },
+    {
+     "type": "hero",
+     "title": "Electric potential",
+     "subtitle": "Today 5:00 pm · Prof. Menon",
+     "cta": "Join now",
+     "emoji": "📡",
+     "feature": "live"
+    },
+    {
+     "type": "list",
+     "title": "Schedule",
+     "items": [
+      {
+       "title": "Electric potential",
+       "subtitle": "Today 5:00 pm",
+       "emoji": "📡",
+       "meta": "Join"
+      },
+      {
+       "title": "Doubt session",
+       "subtitle": "Wed 6:30 pm",
+       "emoji": "💬",
+       "meta": "Join"
+      },
+      {
+       "title": "Weekly test",
+       "subtitle": "Sat 10:00 am",
+       "emoji": "📝",
+       "meta": "Join"
+      },
+      {
+       "title": "Organic basics",
+       "subtitle": "Sun 4:00 pm",
+       "emoji": "🧪",
+       "meta": "Join"
+      }
+     ]
+    },
+    {
+     "type": "calendar",
+     "title": "Set a reminder",
+     "slots": [
+      "Today 5 pm",
+      "Wed 6:30 pm",
+      "Sat 10 am",
+      "Sun 4 pm"
+     ],
+     "feature": "push"
+    },
+    {
+     "type": "chat",
+     "messages": [
+      {
+       "from": "them",
+       "text": "Sir, can you repeat the last step?"
+      },
+      {
+       "from": "me",
+       "text": "Yes, one minute"
+      },
+      {
+       "from": "them",
+       "text": "Thank you sir"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Recorded earlier",
+     "items": [
+      {
+       "title": "Capacitance",
+       "subtitle": "58 min",
+       "emoji": "▶️",
+       "meta": "Watch"
+      },
+      {
+       "title": "Coulomb's law",
+       "subtitle": "44 min",
+       "emoji": "▶️",
+       "meta": "Watch"
+      },
+      {
+       "title": "Electric field",
+       "subtitle": "51 min",
+       "emoji": "▶️",
+       "meta": "Watch"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Set reminder",
+     "feature": "push"
+    },
+    {
+     "type": "button",
+     "label": "Back to Learn"
+    }
+   ]
+  },
+  {
+   "id": "studio",
+   "name": "Content",
+   "icon": "🛠️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Content studio",
+     "subtitle": "Class 12 Physics · 24 chapters",
+     "avatar": "🛠️"
+    },
+    {
+     "items": [
+      {
+       "label": "Learners online",
+       "value": 1284,
+       "live": true
+      },
+      {
+       "label": "Lectures",
+       "value": 214
+      },
+      {
+       "label": "Revenue",
+       "value": 86400,
+       "prefix": "₹",
+       "live": true
+      }
+     ],
+     "type": "counter"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Videos",
+       "value": "214"
+      },
+      {
+       "label": "Notes",
+       "value": "96"
+      },
+      {
+       "label": "Drafts",
+       "value": "7"
+      },
+      {
+       "label": "Storage",
+       "value": "38 GB"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Chapters",
+     "items": [
+      {
+       "title": "Electrostatics",
+       "subtitle": "12 videos",
+       "emoji": "▶️",
+       "meta": "Live"
+      },
+      {
+       "title": "Current electricity",
+       "subtitle": "9 videos",
+       "emoji": "▶️",
+       "meta": "Draft"
+      },
+      {
+       "title": "Magnetism",
+       "subtitle": "11 videos",
+       "emoji": "▶️",
+       "meta": "Live"
+      },
+      {
+       "title": "Optics",
+       "subtitle": "14 videos",
+       "emoji": "▶️",
+       "meta": "Live"
+      },
+      {
+       "title": "Modern physics",
+       "subtitle": "8 videos",
+       "emoji": "▶️",
+       "meta": "Draft"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Lecture",
+      "Teacher",
+      "Views",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Gauss's law",
+       "Prof. Menon",
+       "1,240",
+       "Live"
+      ],
+      [
+       "Capacitors",
+       "Prof. Menon",
+       "980",
+       "Live"
+      ],
+      [
+       "Kirchhoff rules",
+       "Ms. Iyer",
+       "0",
+       "Draft"
+      ],
+      [
+       "Lens formula",
+       "Mr. Das",
+       "760",
+       "Live"
+      ],
+      [
+       "Atoms and nuclei",
+       "Ms. Iyer",
+       "0",
+       "Review"
+      ]
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Views this week",
+     "kind": "bar",
+     "values": [
+      820,
+      940,
+      1100,
+      1250,
+      980,
+      1420,
+      1680
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Upload lecture"
+    }
+   ]
+  },
+  {
+   "id": "reports",
+   "name": "Reports",
+   "icon": "📊",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "This month",
+     "subtitle": "All batches · Nov",
+     "avatar": "📊"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Students",
+       "value": "1,840"
+      },
+      {
+       "label": "Revenue",
+       "value": "₹6.2L"
+      },
+      {
+       "label": "Watch time",
+       "value": "12k h"
+      },
+      {
+       "label": "Doubts",
+       "value": "312"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "New students",
+     "kind": "line",
+     "values": [
+      210,
+      260,
+      310,
+      280,
+      360,
+      420,
+      390,
+      450
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Batch",
+      "Students",
+      "Fee",
+      "Status"
+     ],
+     "rows": [
+      [
+       "JEE 2027",
+       "420",
+       "₹24,999",
+       "Open"
+      ],
+      [
+       "Class 12",
+       "610",
+       "₹14,999",
+       "Open"
+      ],
+      [
+       "NEET 2027",
+       "390",
+       "₹29,999",
+       "Open"
+      ],
+      [
+       "Class 11",
+       "280",
+       "₹12,999",
+       "Open"
+      ],
+      [
+       "Foundation 10",
+       "140",
+       "₹8,999",
+       "Closed"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Top lectures",
+     "items": [
+      {
+       "title": "Gauss's law",
+       "subtitle": "1,240 views",
+       "emoji": "🏆",
+       "meta": "4.9"
+      },
+      {
+       "title": "Capacitors",
+       "subtitle": "980 views",
+       "emoji": "🏆",
+       "meta": "4.8"
+      },
+      {
+       "title": "Lens formula",
+       "subtitle": "760 views",
+       "emoji": "🏆",
+       "meta": "4.7"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Download report"
+    }
+   ]
+  }
+ ]
+}

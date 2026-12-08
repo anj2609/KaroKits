@@ -1,0 +1,149 @@
+{
+  "id": "probe-kit",
+  "name": "Probe Kit",
+  "tagline": "TODO: one short line about what it does",
+  "description": "TODO: two or three sentences. Who uses it and what they get.",
+  "category": "TODO: e.g. Booking & Services, Finance, Education (see src/catalog/categories.ts)",
+  "platform": "mobile",
+  "icon": "✨",
+  "tags": [
+    "todo",
+    "five",
+    "to",
+    "ten",
+    "words"
+  ],
+  "keywords": [
+    "synonyms",
+    "business types",
+    "what people would type"
+  ],
+  "idealFor": [
+    "TODO: who it suits"
+  ],
+  "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+  ],
+  "pricing": {
+    "tier": "Pro",
+    "oneTime": 100000,
+    "monthly": 10000,
+    "yearOne": 220000,
+    "trial": "2 days"
+  },
+  "inspiredBy": [],
+  "theme": {
+    "primary": "#6C5CE7",
+    "accent": "#FFB86B",
+    "mode": "light",
+    "font": "jakarta",
+    "radius": 16
+  },
+  "stack": [],
+  "roles": [
+    {
+      "id": "customer",
+      "name": "Customer",
+      "icon": "🙋",
+      "description": "TODO: what the main user does"
+    },
+    {
+      "id": "admin",
+      "name": "Admin",
+      "icon": "🛠️",
+      "description": "TODO: what the owner manages",
+      "platform": "web"
+    }
+  ],
+  "features": [
+    {
+      "id": "main",
+      "name": "TODO main feature",
+      "icon": "⭐",
+      "description": "TODO: what the user gets.",
+      "core": true
+    },
+    {
+      "id": "extra",
+      "name": "TODO optional feature",
+      "icon": "🎁",
+      "description": "TODO: switching this off hides the Extra screen.",
+      "screen": "extra"
+    }
+  ],
+  "screens": [
+    {
+      "id": "home",
+      "name": "Home",
+      "icon": "🏠",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Welcome to Probe Kit",
+          "subtitle": "TODO subtitle"
+        },
+        {
+          "type": "hero",
+          "title": "TODO headline",
+          "subtitle": "TODO",
+          "cta": "Get started",
+          "emoji": "✨"
+        },
+        {
+          "type": "list",
+          "title": "TODO section",
+          "items": [
+            {
+              "title": "Item one",
+              "subtitle": "Detail",
+              "emoji": "📌",
+              "meta": "₹99"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra",
+      "name": "Extra",
+      "icon": "🎁",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "TODO"
+        },
+        {
+          "type": "button",
+          "label": "TODO"
+        }
+      ]
+    },
+    {
+      "id": "admin-home",
+      "name": "Dashboard",
+      "icon": "📊",
+      "role": "admin",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "TODO admin dashboard"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Orders",
+              "value": "128"
+            },
+            {
+              "label": "Revenue",
+              "value": "₹42k"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

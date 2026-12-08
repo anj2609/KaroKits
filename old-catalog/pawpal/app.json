@@ -1,0 +1,94 @@
+{
+  "id": "pawpal",
+  "name": "PawPal",
+  "tagline": "Vet visits, walks and health records for every pet",
+  "description": "Pet parents keep vaccinations, vet visits and medicines in one profile, book walkers and get a nudge before anything is due. Vets, groomers and pet shops offer their services right inside the app.",
+  "category": "Lifestyle",
+  "platform": "mobile",
+  "icon": "🐾",
+  "tags": ["pets", "dogs", "cats", "vet", "grooming", "walks", "pet care", "vaccinations"],
+  "keywords": ["veterinary clinic", "dog walker", "pet sitter", "pet boarding", "pet shop", "puppy", "kitten", "pet grooming", "pet food", "adoption", "pet parent", "dog training", "pet daycare", "pet insurance"],
+  "idealFor": ["Vet clinics", "Pet groomers & walkers", "Pet shops", "Pet boarding & daycare"],
+  "complexity": "starter",
+  "launchTime": "Launch in ~2 days",
+  "theme": { "primary": "#DB2777", "accent": "#F59E0B", "mode": "light", "font": "rounded", "radius": 24 },
+  "stack": ["Flutter", "Firebase"],
+  "sample": true,
+  "features": [
+    { "id": "pet-profiles", "name": "Pet profiles", "icon": "🐶", "description": "Breed, age, weight and photos for each pet.", "core": true, "screen": "pet" },
+    { "id": "vaccinations", "name": "Vaccination tracker", "icon": "💉", "description": "Every shot, deworming and booster on one timeline." },
+    { "id": "vet-booking", "name": "Vet booking", "icon": "🩺", "description": "Book clinic, home or video vet visits.", "screen": "vet" },
+    { "id": "walks", "name": "Walks & sitters", "icon": "🦮", "description": "Book verified walkers and follow every walk live.", "screen": "walks" },
+    { "id": "reminders", "name": "Reminders", "icon": "⏰", "description": "Vaccines, meds and grooming, right on time." },
+    { "id": "shop", "name": "Pet shop", "icon": "🛒", "description": "Food, treats and toys delivered to your door." }
+  ],
+  "screens": [
+    {
+      "id": "home",
+      "name": "Home",
+      "icon": "🏠",
+      "blocks": [
+        { "type": "header", "title": "Hi Sneha 🐾", "subtitle": "Bruno & Mochi say hello", "avatar": "👩" },
+        { "type": "banner", "feature": "reminders", "text": "Bruno's rabies booster is due Saturday", "emoji": "💉" },
+        { "type": "cards", "title": "Your pets", "layout": "row", "items": [
+          { "title": "Bruno", "subtitle": "Indie · 3 yrs", "emoji": "🐕", "meta": "18 kg" },
+          { "title": "Mochi", "subtitle": "Persian · 2 yrs", "emoji": "🐈", "meta": "4 kg" }
+        ] },
+        { "type": "list", "title": "Today", "items": [
+          { "title": "Evening walk with Ravi", "subtitle": "6:00 PM · 30 min", "emoji": "🦮", "meta": "Booked" },
+          { "title": "Mochi's eye drops", "subtitle": "2 drops · 9 PM", "emoji": "💧", "meta": "Pending" }
+        ] },
+        { "type": "cards", "title": "Running low?", "layout": "row", "feature": "shop", "items": [
+          { "title": "Adult dog food", "subtitle": "Chicken & rice · 3 kg", "emoji": "🦴", "meta": "₹899" },
+          { "title": "Clumping cat litter", "subtitle": "5 kg", "emoji": "🐈", "meta": "₹449" },
+          { "title": "Rope chew toy", "subtitle": "Large", "emoji": "🧸", "meta": "₹299" }
+        ] }
+      ]
+    },
+    {
+      "id": "pet",
+      "name": "Bruno",
+      "icon": "🐕",
+      "blocks": [
+        { "type": "profile", "name": "Bruno", "subtitle": "Indie · Male · 3 yrs", "emoji": "🐕" },
+        { "type": "stats", "items": [ { "label": "Weight", "value": "18 kg" }, { "label": "Walks", "value": "46" }, { "label": "Vet visits", "value": "4" } ] },
+        { "type": "list", "title": "Vaccinations", "feature": "vaccinations", "items": [
+          { "title": "Rabies booster", "subtitle": "Due Sat, 14 Dec", "emoji": "💉", "meta": "Due" },
+          { "title": "DHPPi", "subtitle": "Given 2 Aug", "emoji": "✅", "meta": "Done" },
+          { "title": "Deworming", "subtitle": "Every 3 months", "emoji": "💊", "meta": "12 Jan" }
+        ] },
+        { "type": "chart", "title": "Weight (kg)", "kind": "line", "values": [12.5, 14.2, 15.8, 16.9, 17.4, 17.8, 18.1] }
+      ]
+    },
+    {
+      "id": "vet",
+      "name": "Vet",
+      "icon": "🩺",
+      "blocks": [
+        { "type": "header", "title": "Book a vet", "subtitle": "Near Koramangala" },
+        { "type": "chips", "items": ["Clinic visit", "Home visit", "Video call"] },
+        { "type": "list", "items": [
+          { "title": "Dr. Meera Pillai", "subtitle": "Small animals · 1.2 km", "emoji": "👩‍⚕️", "meta": "★ 4.9" },
+          { "title": "Paws & Claws Clinic", "subtitle": "Open till 9 PM · 2 km", "emoji": "🏥", "meta": "★ 4.7" }
+        ] },
+        { "type": "calendar", "title": "Sat, 14 Dec", "slots": ["10:00", "11:30", "13:00", "17:00"] },
+        { "type": "button", "label": "Book for Bruno" }
+      ]
+    },
+    {
+      "id": "walks",
+      "name": "Walks",
+      "icon": "🦮",
+      "blocks": [
+        { "type": "header", "title": "Walk in progress", "subtitle": "Ravi is walking Bruno" },
+        { "type": "map", "label": "Live · Koramangala 5th Block" },
+        { "type": "stats", "items": [ { "label": "Distance", "value": "2.4 km" }, { "label": "Time", "value": "28 min" }, { "label": "Potty", "value": "✓" } ] },
+        { "type": "progress", "label": "Weekly goal · 5 of 7 walks", "value": 71 },
+        { "type": "list", "title": "Walkers nearby", "items": [
+          { "title": "Ravi Kumar", "subtitle": "Verified · 120 walks", "emoji": "🧑", "meta": "₹250" },
+          { "title": "Ishita Das", "subtitle": "Verified · 64 walks", "emoji": "👩", "meta": "₹220" }
+        ] }
+      ]
+    }
+  ]
+}

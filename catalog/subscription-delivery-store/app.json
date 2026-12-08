@@ -1,0 +1,671 @@
+{
+ "id": "subscription-delivery-store",
+ "name": "Subscription Delivery Store",
+ "tagline": "Milk, flowers and snacks delivered on your schedule, pause anytime",
+ "description": "Recurring orders (milk, flowers, snacks) with delivery schedules and pause/skip. Recurring home delivery for daily essentials: customers set quantity per day, skip a morning or pause while travelling, and pay from a prepaid wallet. Delivery staff get a sorted route; the admin sees subscribers, wallet balances and stock needs.",
+ "category": "Commerce",
+ "platform": "mobile",
+ "icon": "🥛",
+ "tags": [
+  "subscription",
+  "milk delivery",
+  "daily delivery",
+  "pause skip",
+  "wallet",
+  "flowers",
+  "schedule",
+  "recurring orders"
+ ],
+ "keywords": [
+  "milkman app",
+  "doodh delivery",
+  "dairy subscription",
+  "daily milk",
+  "pooja flowers",
+  "newspaper delivery",
+  "morning delivery",
+  "prepaid wallet",
+  "vacation hold",
+  "every day order",
+  "bottled water",
+  "bread eggs subscription",
+  "route sheet",
+  "monthly billing"
+ ],
+ "inspiredBy": [
+  "Country Delight",
+  "Milkbasket"
+ ],
+ "idealFor": [
+  "Dairy and milk vendors",
+  "Flower and pooja-samagri suppliers",
+  "Water can and bakery suppliers",
+  "Farm-to-home produce startups"
+ ],
+ "channels": [
+  "Web",
+  "Android"
+ ],
+ "pricing": {
+  "tier": "Pro",
+  "oneTime": 100000,
+  "monthly": 10000,
+  "yearOne": 220000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#0284C7",
+  "accent": "#BEF264",
+  "mode": "light",
+  "font": "rounded",
+  "radius": 18
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay",
+  "Firebase Cloud Messaging",
+  "Google Maps"
+ ],
+ "roles": [
+  {
+   "id": "customer",
+   "name": "Customer",
+   "icon": "🙋",
+   "description": "Sets a daily schedule, tops up wallet and pauses"
+  },
+  {
+   "id": "delivery",
+   "name": "Delivery staff",
+   "icon": "🛵",
+   "description": "Follows a morning route and marks drops"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Plans stock, bills and wallets",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "schedule",
+   "name": "Delivery schedule",
+   "icon": "📅",
+   "description": "Daily, alternate days or weekdays.",
+   "core": true
+  },
+  {
+   "id": "wallet",
+   "name": "Prepaid wallet",
+   "icon": "👛",
+   "description": "Top up by UPI; each delivery deducts automatically.",
+   "core": true
+  },
+  {
+   "id": "pause",
+   "name": "Pause & skip",
+   "icon": "⏸️",
+   "description": "Skip a day or hold for a vacation.",
+   "screen": "calendar"
+  },
+  {
+   "id": "addons",
+   "name": "One-time add-ons",
+   "icon": "➕",
+   "description": "Add curd, bread or eggs to tomorrow's drop."
+  },
+  {
+   "id": "route",
+   "name": "Morning route sheet",
+   "icon": "🗺️",
+   "description": "Staff get stops in order with quantities.",
+   "screen": "route"
+  },
+  {
+   "id": "lowbal",
+   "name": "Low balance alerts",
+   "icon": "🔔",
+   "description": "WhatsApp reminder before the wallet runs out."
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Today",
+   "icon": "🥛",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Tomorrow's delivery",
+     "subtitle": "6 to 7 am · Block C, 204",
+     "avatar": "🙋"
+    },
+    {
+     "type": "tracker",
+     "steps": [
+      "Packed",
+      "Out for delivery",
+      "Delivered"
+     ],
+     "current": 1,
+     "eta": "20 min",
+     "mover": "🥛",
+     "title": "Tomorrow's milk · 1L toned"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Wallet",
+       "value": "₹412"
+      },
+      {
+       "label": "This month",
+       "value": "₹1,680"
+      },
+      {
+       "label": "Skipped",
+       "value": "2"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Toned milk",
+       "subtitle": "1 L · every day",
+       "emoji": "🥛",
+       "meta": "₹56"
+      },
+      {
+       "title": "Pooja flowers",
+       "subtitle": "Small · alternate days",
+       "emoji": "💐",
+       "meta": "₹30"
+      },
+      {
+       "title": "Eggs, 6 pc",
+       "subtitle": "Mon and Thu",
+       "emoji": "🥚",
+       "meta": "₹48"
+      },
+      {
+       "title": "Paneer 200g",
+       "subtitle": "Sunday",
+       "emoji": "🧀",
+       "meta": "₹85"
+      },
+      {
+       "title": "Curd 400g",
+       "subtitle": "Every day",
+       "emoji": "🥣",
+       "meta": "₹32"
+      }
+     ],
+     "title": "Your subscriptions"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Skip tomorrow",
+      "Pause"
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Add curd to tomorrow's delivery",
+     "emoji": "➕",
+     "feature": "addons"
+    },
+    {
+     "type": "cards",
+     "title": "Add to tomorrow",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Brown bread",
+       "subtitle": "Fresh",
+       "emoji": "🍞",
+       "meta": "₹45"
+      },
+      {
+       "title": "Butter 100g",
+       "subtitle": "Amul",
+       "emoji": "🧈",
+       "meta": "₹58"
+      },
+      {
+       "title": "Seasonal fruits",
+       "subtitle": "500 g",
+       "emoji": "🍎",
+       "meta": "₹70"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Open Wallet"
+    }
+   ]
+  },
+  {
+   "id": "wallet",
+   "name": "Wallet",
+   "icon": "👛",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Wallet",
+     "subtitle": "Balance: ₹412"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Balance",
+       "value": "₹412"
+      },
+      {
+       "label": "Daily spend",
+       "value": "₹82"
+      },
+      {
+       "label": "Autopay",
+       "value": "On"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "About 5 days left at current usage",
+     "value": 30,
+     "feature": "lowbal"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Top-up via UPI",
+       "subtitle": "Today",
+       "emoji": "➕",
+       "meta": "+₹500"
+      },
+      {
+       "title": "Deliveries",
+       "subtitle": "Last 3 days",
+       "emoji": "🥛",
+       "meta": "-₹408"
+      },
+      {
+       "title": "Top-up via UPI",
+       "subtitle": "3 days ago",
+       "emoji": "➕",
+       "meta": "+₹1,000"
+      },
+      {
+       "title": "Deliveries",
+       "subtitle": "Week before",
+       "emoji": "🥛",
+       "meta": "-₹560"
+      },
+      {
+       "title": "Cashback",
+       "subtitle": "Top-up offer",
+       "emoji": "💸",
+       "meta": "+₹30"
+      }
+     ],
+     "title": "Recent"
+    },
+    {
+     "type": "cards",
+     "title": "Top-up offers",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Add ₹500",
+       "subtitle": "Get ₹10 back",
+       "emoji": "💸",
+       "meta": "+₹10"
+      },
+      {
+       "title": "Add ₹1,000",
+       "subtitle": "Get ₹30 back",
+       "emoji": "💸",
+       "meta": "+₹30"
+      },
+      {
+       "title": "Add ₹2,000",
+       "subtitle": "Get ₹80 back",
+       "emoji": "💸",
+       "meta": "+₹80"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Auto top-up when balance is below ₹150",
+     "emoji": "🔁"
+    },
+    {
+     "type": "button",
+     "label": "Add ₹500 and open Calendar"
+    }
+   ]
+  },
+  {
+   "id": "calendar",
+   "name": "Calendar",
+   "icon": "⏸️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Pause or skip"
+    },
+    {
+     "type": "streak",
+     "days": 12,
+     "label": "Deliveries without a miss"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Milk",
+      "Flowers",
+      "Eggs",
+      "All"
+     ]
+    },
+    {
+     "type": "calendar",
+     "title": "Next week",
+     "slots": [
+      "Skip Mon",
+      "Skip Tue",
+      "Skip Wed",
+      "Pause 7 days"
+     ]
+    },
+    {
+     "type": "calendar",
+     "title": "The week after",
+     "slots": [
+      "Skip Mon",
+      "Skip Tue",
+      "Skip Wed",
+      "Pause 14 days"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Upcoming changes",
+     "items": [
+      {
+       "title": "Mon 18",
+       "subtitle": "Milk skipped",
+       "emoji": "⏸️",
+       "meta": "Skipped"
+      },
+      {
+       "title": "Tue 19",
+       "subtitle": "Flowers paused",
+       "emoji": "💐",
+       "meta": "Paused"
+      },
+      {
+       "title": "Sat 23",
+       "subtitle": "Extra eggs added",
+       "emoji": "🥚",
+       "meta": "Added"
+      },
+      {
+       "title": "Sun 24",
+       "subtitle": "Milk + eggs",
+       "emoji": "🥛",
+       "meta": "Active"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Changes before 9 pm apply tomorrow",
+     "emoji": "⏰"
+    },
+    {
+     "type": "button",
+     "label": "Save and back to Today"
+    }
+   ]
+  },
+  {
+   "id": "route",
+   "name": "Route",
+   "icon": "🗺️",
+   "role": "delivery",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Morning route",
+     "subtitle": "Sector 14 · 48 stops",
+     "avatar": "🛵"
+    },
+    {
+     "type": "checklist",
+     "title": "Today's drops · Lane 4",
+     "items": [
+      "Flat 101 · Milk",
+      "Flat 104 · Eggs",
+      "Flat 202 · Milk, Curd",
+      "Flat 305 · Flowers"
+     ],
+     "done": [
+      0
+     ]
+    },
+    {
+     "type": "map",
+     "label": "Stop 1 of 48"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Stops left",
+       "value": "32"
+      },
+      {
+       "label": "Litres",
+       "value": "74 L"
+      },
+      {
+       "label": "Time",
+       "value": "1h 05m"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Block C, 204",
+       "subtitle": "1 L milk",
+       "emoji": "🥛",
+       "meta": "Drop"
+      },
+      {
+       "title": "Block C, 301",
+       "subtitle": "1 L milk + flowers",
+       "emoji": "💐",
+       "meta": "Drop"
+      },
+      {
+       "title": "Block C, 402",
+       "subtitle": "1 L milk + eggs",
+       "emoji": "🥚",
+       "meta": "Drop"
+      },
+      {
+       "title": "Block D, 101",
+       "subtitle": "2 L milk",
+       "emoji": "🥛",
+       "meta": "Drop"
+      }
+     ],
+     "title": "Next"
+    },
+    {
+     "type": "progress",
+     "label": "Route progress: 16 of 48",
+     "value": 33
+    },
+    {
+     "type": "button",
+     "label": "Mark delivered"
+    }
+   ]
+  },
+  {
+   "id": "ops",
+   "name": "Stock plan",
+   "icon": "🛠️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Tomorrow's plan"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Deliveries today",
+       "value": 1860,
+       "live": true
+      },
+      {
+       "label": "Wallets low",
+       "value": 74
+      },
+      {
+       "label": "Paused",
+       "value": 38
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Subscribers",
+       "value": "840"
+      },
+      {
+       "label": "Milk",
+       "value": "1,120 L"
+      },
+      {
+       "label": "Paused",
+       "value": "36"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Wallet top-ups",
+     "kind": "bar",
+     "values": [
+      40,
+      55,
+      48,
+      70,
+      62,
+      58,
+      75,
+      81
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Customer",
+      "Wallet",
+      "Plan",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Anita R.",
+       "₹412",
+       "Milk + eggs",
+       "Active"
+      ],
+      [
+       "Vikram T.",
+       "₹40",
+       "Milk",
+       "Low"
+      ],
+      [
+       "Neha P.",
+       "₹880",
+       "Milk + flowers",
+       "Active"
+      ],
+      [
+       "Sanjay D.",
+       "₹0",
+       "Milk",
+       "Paused"
+      ],
+      [
+       "Pooja S.",
+       "₹250",
+       "Milk + curd",
+       "Active"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Tomorrow's stock",
+     "items": [
+      {
+       "title": "Toned milk 1 L",
+       "subtitle": "1,120 pcs",
+       "emoji": "🥛",
+       "meta": "Order"
+      },
+      {
+       "title": "Eggs 6 pc",
+       "subtitle": "310 trays",
+       "emoji": "🥚",
+       "meta": "Order"
+      },
+      {
+       "title": "Flowers",
+       "subtitle": "190 packs",
+       "emoji": "💐",
+       "meta": "Order"
+      },
+      {
+       "title": "Curd 400g",
+       "subtitle": "640 pcs",
+       "emoji": "🥣",
+       "meta": "Order"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "36 customers have low wallet balance",
+     "emoji": "💰"
+    }
+   ]
+  }
+ ],
+ "highlight": "Morning delivery tracker with skip streak"
+}

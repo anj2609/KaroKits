@@ -1,0 +1,670 @@
+{
+ "id": "fan-club",
+ "name": "Fan Club",
+ "tagline": "Exclusive posts, polls and badges for a creator's biggest fans",
+ "description": "Exclusive posts, polls and member badges for a creator. A web home for one creator's paying fans: exclusive posts and behind-the-scenes, fan polls, member badges that grow with loyalty, and early access to drops. Fans join a tier by UPI and engage; the creator posts, runs polls and sees who their top supporters are.",
+ "category": "Community & social",
+ "platform": "web",
+ "icon": "⭐",
+ "tags": [
+  "fan club",
+  "creator",
+  "exclusive posts",
+  "polls",
+  "member badges",
+  "supporters",
+  "patron",
+  "early access"
+ ],
+ "keywords": [
+  "patreon alternative",
+  "fan membership",
+  "youtuber community",
+  "musician fans",
+  "actor fan page",
+  "behind the scenes",
+  "supporter tiers",
+  "loyalty badges",
+  "exclusive content",
+  "fan polls",
+  "ask me anything",
+  "early drops",
+  "creator subscription",
+  "fan wall",
+  "monthly support"
+ ],
+ "inspiredBy": [
+  "Patreon",
+  "Instagram Subscriptions"
+ ],
+ "idealFor": [
+  "YouTubers and Instagram creators",
+  "Musicians, comedians and artists",
+  "Authors and podcasters",
+  "Sports personalities and influencers"
+ ],
+ "channels": [
+  "Web"
+ ],
+ "pricing": {
+  "tier": "Growth",
+  "oneTime": 50000,
+  "monthly": 7500,
+  "yearOne": 140000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#D946EF",
+  "accent": "#FACC15",
+  "mode": "dark",
+  "font": "jakarta",
+  "radius": 16
+ },
+ "stack": [
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay"
+ ],
+ "roles": [
+  {
+   "id": "fan",
+   "name": "Fan",
+   "icon": "🙌",
+   "description": "Joins a tier, reads exclusive posts and votes in polls"
+  },
+  {
+   "id": "creator",
+   "name": "Creator",
+   "icon": "🎤",
+   "description": "Posts, runs polls and thanks top supporters"
+  }
+ ],
+ "features": [
+  {
+   "id": "exclusive-posts",
+   "name": "Exclusive posts",
+   "icon": "🔒",
+   "description": "Photos, videos and notes only for fans.",
+   "core": true
+  },
+  {
+   "id": "tiers",
+   "name": "Fan tiers via UPI",
+   "icon": "🎟️",
+   "description": "Bronze, Silver and Gold support levels.",
+   "core": true
+  },
+  {
+   "id": "polls",
+   "name": "Fan polls",
+   "icon": "🗳️",
+   "description": "Fans vote on the next video, song or product.",
+   "screen": "polls"
+  },
+  {
+   "id": "badges",
+   "name": "Member badges & leaderboard",
+   "icon": "🏅",
+   "description": "Badges for loyalty and the top fans list.",
+   "screen": "wall"
+  },
+  {
+   "id": "early",
+   "name": "Early access drops",
+   "icon": "⏰",
+   "description": "Fans see new releases hours before everyone."
+  },
+  {
+   "id": "ama",
+   "name": "Fan Q&A",
+   "icon": "❓",
+   "description": "Fans submit questions; the creator answers the best."
+  },
+  {
+   "id": "insights",
+   "name": "Supporter insights",
+   "icon": "📊",
+   "description": "Earnings, new fans and top supporters.",
+   "screen": "insights"
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Fan wall",
+   "icon": "⭐",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Kabir Sings",
+     "subtitle": "Welcome back, Isha · 🥈 Silver fan"
+    },
+    {
+     "type": "live",
+     "title": "Backstage live with the creator",
+     "viewers": 2480,
+     "emoji": "🎤",
+     "host": "Arijit Banerjee"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Fans",
+       "value": "2,184"
+      },
+      {
+       "label": "Posts",
+       "value": "96"
+      },
+      {
+       "label": "Live",
+       "value": "3"
+      }
+     ]
+    },
+    {
+     "type": "hero",
+     "title": "Studio diaries: new song demo",
+     "subtitle": "Posted 2h ago · 312 reactions",
+     "cta": "Listen now",
+     "emoji": "🎧"
+    },
+    {
+     "type": "banner",
+     "text": "Gold fans: early link to the new single, 6 hours before release",
+     "emoji": "⏰",
+     "feature": "early"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Rehearsal video",
+       "subtitle": "Silver · 18 comments",
+       "emoji": "🎸",
+       "meta": "1d"
+      },
+      {
+       "title": "Handwritten lyrics",
+       "subtitle": "Bronze · 41 comments",
+       "emoji": "📝",
+       "meta": "3d"
+      },
+      {
+       "title": "Behind the song",
+       "subtitle": "Gold · 64 comments",
+       "emoji": "🎤",
+       "meta": "5d"
+      },
+      {
+       "title": "Tour diary: Pune",
+       "subtitle": "Silver · 29 comments",
+       "emoji": "🚌",
+       "meta": "1w"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Join a tier",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Bronze",
+       "subtitle": "Posts + badge",
+       "emoji": "🥉",
+       "meta": "₹99/mo"
+      },
+      {
+       "title": "Silver",
+       "subtitle": "+ polls + Q&A",
+       "emoji": "🥈",
+       "meta": "₹249/mo"
+      },
+      {
+       "title": "Gold",
+       "subtitle": "+ early drops",
+       "emoji": "🥇",
+       "meta": "₹599/mo"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "See Polls"
+    }
+   ]
+  },
+  {
+   "id": "polls",
+   "name": "Polls",
+   "icon": "🗳️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Fan polls",
+     "subtitle": "2 open"
+    },
+    {
+     "type": "poll",
+     "question": "Which song should I cover next?",
+     "options": [
+      "Tum Hi Ho",
+      "Kesariya",
+      "Raataan Lambiyan"
+     ],
+     "votes": [
+      412,
+      286,
+      198
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Open polls",
+       "value": "2"
+      },
+      {
+       "label": "Votes",
+       "value": "1,284"
+      },
+      {
+       "label": "Your votes",
+       "value": "9"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Next cover song: Tum Hi Ho · 54%",
+     "value": 54
+    },
+    {
+     "type": "progress",
+     "label": "Next cover song: Kesariya · 31%",
+     "value": 31
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Ask Kabir a question"
+     ],
+     "submit": "Send question",
+     "feature": "ama"
+    },
+    {
+     "type": "progress",
+     "label": "Next cover song: Raabta: 15%",
+     "value": 15
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Best Kabir song",
+       "subtitle": "Winner: Dil Ka Rasta",
+       "emoji": "🏆",
+       "meta": "1,820"
+      },
+      {
+       "title": "Merch colour",
+       "subtitle": "Winner: Midnight blue",
+       "emoji": "👕",
+       "meta": "940"
+      },
+      {
+       "title": "Show city",
+       "subtitle": "Winner: Delhi",
+       "emoji": "📍",
+       "meta": "1,400"
+      },
+      {
+       "title": "Cover language",
+       "subtitle": "Winner: Punjabi",
+       "emoji": "🎶",
+       "meta": "760"
+      }
+     ],
+     "title": "Closed polls"
+    },
+    {
+     "type": "button",
+     "label": "Go to Badges"
+    }
+   ]
+  },
+  {
+   "id": "wall",
+   "name": "Badges",
+   "icon": "🏅",
+   "blocks": [
+    {
+     "type": "profile",
+     "name": "Isha Malhotra",
+     "subtitle": "🥈 Silver · Fan since Mar 2025",
+     "emoji": "🙌"
+    },
+    {
+     "type": "streak",
+     "days": 12,
+     "label": "Days you've supported"
+    },
+    {
+     "type": "progress",
+     "label": "Next badge: Super fan, 80% there",
+     "value": 80
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Badges",
+       "value": "7"
+      },
+      {
+       "label": "Rank",
+       "value": "#18"
+      },
+      {
+       "label": "Streak",
+       "value": "14 days"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Top fans",
+     "items": [
+      {
+       "title": "Rohan K",
+       "subtitle": "Gold · 2 yrs",
+       "emoji": "👑",
+       "meta": "#1"
+      },
+      {
+       "title": "Sana P",
+       "subtitle": "Gold · 14 months",
+       "emoji": "🌟",
+       "meta": "#2"
+      },
+      {
+       "title": "Meera N",
+       "subtitle": "Silver · 1 yr",
+       "emoji": "🌟",
+       "meta": "#3"
+      },
+      {
+       "title": "Dev R",
+       "subtitle": "Silver · 9 months",
+       "emoji": "⭐",
+       "meta": "#4"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Early bird",
+       "subtitle": "First 100 fans",
+       "emoji": "🐦"
+      },
+      {
+       "title": "Poll master",
+       "subtitle": "Voted 20 times",
+       "emoji": "🗳️"
+      },
+      {
+       "title": "Super fan",
+       "subtitle": "1 year member",
+       "emoji": "🌟"
+      }
+     ],
+     "title": "Badges earned"
+    },
+    {
+     "type": "button",
+     "label": "Back to Fan wall"
+    }
+   ]
+  },
+  {
+   "id": "insights",
+   "name": "Dashboard",
+   "icon": "📊",
+   "role": "creator",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Creator dashboard",
+     "subtitle": "This month"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Fans",
+       "value": 18420,
+       "live": true
+      },
+      {
+       "label": "Monthly earnings",
+       "value": 142000,
+       "prefix": "₹",
+       "live": true
+      },
+      {
+       "label": "Gold fans",
+       "value": 1240
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Fans",
+       "value": "2,184"
+      },
+      {
+       "label": "Earnings",
+       "value": "₹1.9L"
+      },
+      {
+       "label": "New",
+       "value": "+212"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Fans by week",
+     "kind": "line",
+     "values": [
+      1700,
+      1780,
+      1850,
+      1960,
+      2040,
+      2184,
+      2240,
+      2310
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Post title",
+      "Visible to tier",
+      "Content"
+     ],
+     "submit": "Publish post"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Fan",
+      "Tier",
+      "Since",
+      "Spent"
+     ],
+     "rows": [
+      [
+       "Rohan K",
+       "Gold",
+       "Jan 2025",
+       "₹7.2k"
+      ],
+      [
+       "Sana P",
+       "Gold",
+       "Mar 2025",
+       "₹6.1k"
+      ],
+      [
+       "Isha M",
+       "Silver",
+       "Mar 2025",
+       "₹3.0k"
+      ],
+      [
+       "Dev R",
+       "Silver",
+       "Jun 2025",
+       "₹2.2k"
+      ],
+      [
+       "Meera N",
+       "Bronze",
+       "Aug 2025",
+       "₹800"
+      ]
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Gold fans grew 14% this month",
+     "emoji": "📈"
+    }
+   ]
+  },
+  {
+   "id": "manage-polls",
+   "name": "Polls & Q&A",
+   "icon": "🗳️",
+   "role": "creator",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Run a poll",
+     "subtitle": "Fans vote for 3 days"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Live",
+       "value": "2"
+      },
+      {
+       "label": "Votes",
+       "value": "1,284"
+      },
+      {
+       "label": "Questions",
+       "value": "48"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Question",
+      "Option 1",
+      "Option 2",
+      "Closes on"
+     ],
+     "submit": "Start poll"
+    },
+    {
+     "type": "list",
+     "title": "Top questions",
+     "items": [
+      {
+       "title": "When is the Delhi show?",
+       "subtitle": "48 votes",
+       "emoji": "❓",
+       "meta": "Answer"
+      },
+      {
+       "title": "Which city next?",
+       "subtitle": "31 votes",
+       "emoji": "📍",
+       "meta": "Answer"
+      },
+      {
+       "title": "New merch ideas?",
+       "subtitle": "22 votes",
+       "emoji": "👕",
+       "meta": "Answer"
+      },
+      {
+       "title": "Cover requests",
+       "subtitle": "19 votes",
+       "emoji": "🎶",
+       "meta": "Answer"
+      }
+     ],
+     "feature": "ama"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Poll",
+      "Votes",
+      "Status",
+      "Closes"
+     ],
+     "rows": [
+      [
+       "Next cover song",
+       "1,284",
+       "Live",
+       "8 Dec"
+      ],
+      [
+       "Show city vote",
+       "940",
+       "Live",
+       "10 Dec"
+      ],
+      [
+       "Merch colour",
+       "1,100",
+       "Closed",
+       "1 Dec"
+      ],
+      [
+       "Best song",
+       "1,820",
+       "Closed",
+       "20 Nov"
+      ],
+      [
+       "Name the album",
+       "760",
+       "Closed",
+       "5 Nov"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "highlight": "Live fan hangouts, creator polls and fan streak"
+}

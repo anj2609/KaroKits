@@ -1,0 +1,768 @@
+{
+ "id": "ai-photo-editor-app",
+ "name": "AI Photo Editor App",
+ "tagline": "Remove backgrounds, sharpen photos and make festive posters in seconds",
+ "highlight": "Drag a before/after slider on every AI edit",
+ "description": "Background removal, photo enhancement and festive templates. Shop owners and creators clean up product and portrait photos with AI in one tap, while the admin adds seasonal templates and keeps an eye on the monthly AI credit cap.",
+ "category": "AI",
+ "platform": "mobile",
+ "icon": "🪄",
+ "tags": [
+  "ai photo editor",
+  "background remover",
+  "photo enhance",
+  "festive templates",
+  "product photos",
+  "passport photo",
+  "poster maker",
+  "ai credits"
+ ],
+ "keywords": [
+  "remove bg",
+  "photo sharp karo",
+  "diwali poster maker",
+  "festival wishes template",
+  "product photo white background",
+  "dukaan photo editor",
+  "dp maker",
+  "old photo restore",
+  "upscale photo hd",
+  "id photo maker",
+  "story templates",
+  "logo on photo",
+  "magic eraser",
+  "wedding photo touch up",
+  "photo studio app"
+ ],
+ "inspiredBy": [
+  "Remini",
+  "Picsart"
+ ],
+ "idealFor": [
+  "Small online sellers",
+  "Photo studios and print shops",
+  "Social media creators",
+  "Brands selling festive greeting templates"
+ ],
+ "channels": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "pricing": {
+  "tier": "AI",
+  "oneTime": 75000,
+  "monthly": 10000,
+  "yearOne": 195000,
+  "trial": "1 day"
+ },
+ "theme": {
+  "primary": "#F43F5E",
+  "accent": "#8B5CF6",
+  "mode": "light",
+  "font": "rounded",
+  "radius": 22
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Claude API",
+  "Image-processing GPU service",
+  "Razorpay"
+ ],
+ "roles": [
+  {
+   "id": "user",
+   "name": "User",
+   "icon": "📸",
+   "description": "Edits photos with AI tools and festive templates"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Adds templates, sets credit packs and watches the AI usage cap",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "bgremove",
+   "name": "Background remover",
+   "icon": "✂️",
+   "description": "Cut out a product or person in one tap.",
+   "core": true
+  },
+  {
+   "id": "enhance",
+   "name": "Photo enhance",
+   "icon": "✨",
+   "description": "Sharpen, de-blur and fix lighting automatically.",
+   "core": true
+  },
+  {
+   "id": "templates",
+   "name": "Festive templates",
+   "icon": "🎉",
+   "description": "Diwali, Eid, Holi, birthday and sale posters.",
+   "screen": "templates"
+  },
+  {
+   "id": "eraser",
+   "name": "Magic eraser",
+   "icon": "🧽",
+   "description": "Erase unwanted objects from a photo."
+  },
+  {
+   "id": "brandkit",
+   "name": "Brand kit",
+   "icon": "🏷️",
+   "description": "Auto-add logo, phone number and colours to a poster."
+  },
+  {
+   "id": "idphoto",
+   "name": "Passport photo maker",
+   "icon": "🪪",
+   "description": "Auto-crop to passport or Aadhaar size."
+  },
+  {
+   "id": "catalog",
+   "name": "Template manager",
+   "icon": "🗂️",
+   "description": "Admin uploads and schedules seasonal templates.",
+   "screen": "manage"
+  },
+  {
+   "id": "usage",
+   "name": "Credits & usage cap",
+   "icon": "📊",
+   "description": "Monthly AI cap, credit packs and top users.",
+   "screen": "usage"
+  }
+ ],
+ "screens": [
+  {
+   "id": "edit",
+   "name": "Edit",
+   "icon": "🪄",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Edit photo",
+     "subtitle": "Credits left: 42",
+     "avatar": "📸"
+    },
+    {
+     "type": "compare",
+     "label": "Background removed",
+     "before": "Original",
+     "after": "AI edited",
+     "beforeEmoji": "🖼️",
+     "afterEmoji": "✨"
+    },
+    {
+     "type": "hero",
+     "title": "Tap to add a photo",
+     "subtitle": "Gallery or camera",
+     "cta": "Choose photo",
+     "emoji": "🖼️"
+    },
+    {
+     "type": "cards",
+     "title": "Quick tools",
+     "layout": "grid",
+     "items": [
+      {
+       "emoji": "✂️",
+       "title": "Remove BG",
+       "subtitle": "1 credit",
+       "meta": "Free"
+      },
+      {
+       "emoji": "✨",
+       "title": "Enhance",
+       "subtitle": "2 credits",
+       "meta": "HD"
+      },
+      {
+       "emoji": "🧽",
+       "title": "Eraser",
+       "subtitle": "1 credit",
+       "meta": "New"
+      },
+      {
+       "emoji": "🪪",
+       "title": "ID photo",
+       "subtitle": "3 credits",
+       "meta": "35x45"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Remove BG",
+      "Enhance",
+      "Eraser",
+      "ID photo"
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Last edit: Kurti.jpg, background removed",
+     "emoji": "✅"
+    },
+    {
+     "type": "list",
+     "title": "Recent edits",
+     "items": [
+      {
+       "emoji": "👗",
+       "title": "Kurti.jpg",
+       "subtitle": "Background removed",
+       "meta": "Today"
+      },
+      {
+       "emoji": "🪔",
+       "title": "Diwali_post.png",
+       "subtitle": "Template applied",
+       "meta": "Mon"
+      },
+      {
+       "emoji": "🪪",
+       "title": "Passport_Raj.jpg",
+       "subtitle": "35x45 mm",
+       "meta": "Sat"
+      },
+      {
+       "emoji": "🍰",
+       "title": "Cake_menu.jpg",
+       "subtitle": "Enhanced HD",
+       "meta": "Fri"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Credits used: 58 of 100",
+     "value": 58
+    },
+    {
+     "type": "button",
+     "label": "Browse Templates"
+    }
+   ]
+  },
+  {
+   "id": "templates",
+   "name": "Templates",
+   "icon": "🎉",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Templates",
+     "subtitle": "86 posters",
+     "avatar": "🎉"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search posters"
+    },
+    {
+     "type": "carousel",
+     "items": [
+      {
+       "title": "Diwali Wishes",
+       "subtitle": "12 festive templates",
+       "emoji": "🪔",
+       "tag": "NEW"
+      },
+      {
+       "title": "Product Poster",
+       "subtitle": "Shop-ready in 1 tap",
+       "emoji": "🛍️",
+       "tag": "TOP"
+      },
+      {
+       "title": "Birthday Cards",
+       "subtitle": "Name + photo",
+       "emoji": "🎂"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Diwali",
+      "Sale",
+      "Birthday",
+      "Eid"
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Trending posters",
+     "layout": "grid",
+     "items": [
+      {
+       "title": "Diwali Dhamaka Sale",
+       "subtitle": "Add your logo",
+       "emoji": "🪔",
+       "meta": "Free"
+      },
+      {
+       "title": "Shubh Vivah",
+       "subtitle": "Invite card",
+       "emoji": "💍",
+       "meta": "5 cr"
+      },
+      {
+       "title": "New Arrivals",
+       "subtitle": "Shop poster",
+       "emoji": "🛍️",
+       "meta": "Free"
+      },
+      {
+       "emoji": "🎂",
+       "title": "Happy Birthday",
+       "subtitle": "Greeting card",
+       "meta": "Free"
+      }
+     ]
+    },
+    {
+     "type": "hero",
+     "title": "Diwali Sale Pack",
+     "subtitle": "20 posters with your logo",
+     "cta": "Use pack",
+     "emoji": "🪔"
+    },
+    {
+     "type": "button",
+     "label": "Apply my brand kit",
+     "feature": "brandkit"
+    },
+    {
+     "type": "list",
+     "title": "Recently used",
+     "items": [
+      {
+       "emoji": "🪔",
+       "title": "Diwali Dhamaka Sale",
+       "subtitle": "Used Mon",
+       "meta": "Free"
+      },
+      {
+       "emoji": "🛍️",
+       "title": "New Arrivals",
+       "subtitle": "Used Fri",
+       "meta": "Free"
+      },
+      {
+       "emoji": "💍",
+       "title": "Shubh Vivah",
+       "subtitle": "Used 2 Nov",
+       "meta": "5 cr"
+      },
+      {
+       "emoji": "🌙",
+       "title": "Eid Mubarak",
+       "subtitle": "Used 10 Apr",
+       "meta": "Free"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Open My edits"
+    }
+   ]
+  },
+  {
+   "id": "mine",
+   "name": "My edits",
+   "icon": "🗂️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "My edits",
+     "subtitle": "24 saved"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search my edits"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "All",
+      "Backgrounds",
+      "Posters",
+      "ID photos"
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Kurti.jpg",
+       "subtitle": "Background removed",
+       "emoji": "👗",
+       "meta": "Today"
+      },
+      {
+       "title": "Diwali_post.png",
+       "subtitle": "Template · Diwali Dhamaka",
+       "emoji": "🪔",
+       "meta": "Mon"
+      },
+      {
+       "title": "Passport_Raj.jpg",
+       "subtitle": "35x45 mm",
+       "emoji": "🪪",
+       "meta": "Sat"
+      },
+      {
+       "emoji": "🍰",
+       "title": "Cake_menu.jpg",
+       "subtitle": "Enhanced HD",
+       "meta": "Fri"
+      },
+      {
+       "emoji": "🛍️",
+       "title": "New_arrivals.png",
+       "subtitle": "Template · New Arrivals",
+       "meta": "Thu"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Edits",
+       "value": "24"
+      },
+      {
+       "label": "Shared",
+       "value": "11"
+      },
+      {
+       "label": "Saved",
+       "value": "2.1 GB"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Most used templates",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "🪔",
+       "title": "Diwali Dhamaka",
+       "subtitle": "12 times",
+       "meta": "Free"
+      },
+      {
+       "emoji": "🛍️",
+       "title": "New Arrivals",
+       "subtitle": "8 times",
+       "meta": "Free"
+      },
+      {
+       "emoji": "🎂",
+       "title": "Happy Birthday",
+       "subtitle": "5 times",
+       "meta": "Free"
+      }
+     ]
+    },
+    {
+     "type": "ai",
+     "prompt": "Make my shop photo look professional",
+     "answer": "Try Remove Background, then add a soft white shadow and boost brightness by 10%. A plain light background makes products look cleaner on WhatsApp and Instagram.",
+     "suggestions": [
+      {
+       "q": "Best size for WhatsApp?",
+       "a": "Use 1080 x 1080 pixels for a square post."
+      },
+      {
+       "q": "Add Diwali frame",
+       "a": "Open Templates, pick Diwali Wishes and drop your photo in."
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Share to WhatsApp"
+    }
+   ]
+  },
+  {
+   "id": "usage",
+   "name": "Usage",
+   "icon": "📊",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "AI usage",
+     "subtitle": "December"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Edits today",
+       "value": 3180,
+       "live": true
+      },
+      {
+       "label": "Credits used",
+       "value": 12400,
+       "live": true
+      },
+      {
+       "label": "Revenue",
+       "value": 48500,
+       "prefix": "₹"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Monthly cap: 74k of 100k edits",
+     "value": 74
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Edits",
+       "value": "74k"
+      },
+      {
+       "label": "Credit sales",
+       "value": "₹1.9L"
+      },
+      {
+       "label": "Active users",
+       "value": "6,240"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Edits per day (k)",
+     "kind": "bar",
+     "values": [
+      2.1,
+      2.4,
+      2.2,
+      3,
+      3.6,
+      4.2,
+      3.9
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "User",
+      "Edits",
+      "Credits used",
+      "Plan"
+     ],
+     "rows": [
+      [
+       "Kavita S",
+       "310",
+       "420",
+       "Pro"
+      ],
+      [
+       "Rahul M",
+       "274",
+       "300",
+       "Pro"
+      ],
+      [
+       "Pooja D",
+       "198",
+       "220",
+       "Free"
+      ],
+      [
+       "Imran A",
+       "166",
+       "190",
+       "Pro"
+      ],
+      [
+       "Neelam T",
+       "141",
+       "150",
+       "Free"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Credit packs",
+     "items": [
+      {
+       "title": "20 credits",
+       "subtitle": "₹49",
+       "emoji": "🪙",
+       "meta": "Edit"
+      },
+      {
+       "title": "100 credits",
+       "subtitle": "₹199",
+       "emoji": "🪙",
+       "meta": "Edit"
+      },
+      {
+       "emoji": "🪙",
+       "title": "300 credits",
+       "subtitle": "₹499",
+       "meta": "Edit"
+      },
+      {
+       "emoji": "🎁",
+       "title": "Festive pack",
+       "subtitle": "₹99",
+       "meta": "Edit"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "manage",
+   "name": "Templates",
+   "icon": "🗂️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Template manager",
+     "subtitle": "86 live"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Live",
+       "value": "86"
+      },
+      {
+       "label": "Uses today",
+       "value": "3.2k"
+      },
+      {
+       "label": "Drafts",
+       "value": "9"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Template",
+      "Season",
+      "Uses"
+     ],
+     "rows": [
+      [
+       "Diwali Dhamaka",
+       "Diwali",
+       "12.4k"
+      ],
+      [
+       "Christmas Sale",
+       "Dec",
+       "3.1k"
+      ],
+      [
+       "Republic Day",
+       "Jan",
+       "-"
+      ],
+      [
+       "Eid Mubarak",
+       "Apr",
+       "6.8k"
+      ],
+      [
+       "Raksha Bandhan",
+       "Aug",
+       "4.4k"
+      ],
+      [
+       "Holi Colours",
+       "Mar",
+       "9.2k"
+      ]
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Template uses by month (k)",
+     "kind": "bar",
+     "values": [
+      4,
+      6,
+      9,
+      5,
+      7,
+      3,
+      8,
+      12
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Festive calendar",
+     "items": [
+      {
+       "emoji": "🪔",
+       "title": "Diwali",
+       "subtitle": "12 new posters",
+       "meta": "Nov"
+      },
+      {
+       "emoji": "🎄",
+       "title": "Christmas",
+       "subtitle": "8 new posters",
+       "meta": "Dec"
+      },
+      {
+       "emoji": "🪁",
+       "title": "Makar Sankranti",
+       "subtitle": "6 new posters",
+       "meta": "Jan"
+      },
+      {
+       "emoji": "🇮🇳",
+       "title": "Republic Day",
+       "subtitle": "10 new posters",
+       "meta": "Jan"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Title",
+      "Season",
+      "Free or credits"
+     ],
+     "submit": "Upload template"
+    }
+   ]
+  }
+ ]
+}

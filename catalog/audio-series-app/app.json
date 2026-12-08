@@ -1,0 +1,723 @@
+{
+ "id": "audio-series-app",
+ "name": "Audio Series App",
+ "tagline": "Episodic audio stories that unlock with coins or a pass",
+ "highlight": "Audio stories unlocked with coins, plus a live player",
+ "description": "Episodic audio stories and shows with coin or subscription unlocks. Story creators and the admin team publish new episodes and set coin prices, while listeners follow shows, unlock episodes and keep listening with a sleep timer.",
+ "category": "Media & events",
+ "platform": "mobile",
+ "icon": "🎧",
+ "tags": [
+  "audio series",
+  "audio stories",
+  "episodes",
+  "coins",
+  "audiobook",
+  "storytelling",
+  "unlock",
+  "shows"
+ ],
+ "keywords": [
+  "kahani app",
+  "audio kahani",
+  "horror stories audio",
+  "romance audio series",
+  "pocket novels",
+  "story narration",
+  "voice artists",
+  "coin unlock episodes",
+  "free first episodes",
+  "sleep stories",
+  "kids bedtime stories",
+  "hindi audio stories",
+  "tamil audio stories",
+  "storyteller app",
+  "audio drama"
+ ],
+ "inspiredBy": [
+  "Pocket FM",
+  "Kuku FM"
+ ],
+ "idealFor": [
+  "Storytelling studios",
+  "Voice artists and narrators",
+  "Regional publishers going audio",
+  "Horror and thriller story channels"
+ ],
+ "channels": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "pricing": {
+  "tier": "Mobile Lite",
+  "oneTime": 100000,
+  "monthly": 7500,
+  "yearOne": 190000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#7C3AED",
+  "accent": "#F59E0B",
+  "mode": "light",
+  "font": "rounded",
+  "radius": 20
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Audio CDN",
+  "Razorpay",
+  "Firebase Cloud Messaging"
+ ],
+ "roles": [
+  {
+   "id": "listener",
+   "name": "Listener",
+   "icon": "🎧",
+   "description": "Follows shows, unlocks episodes with coins and listens on the go"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Publishes episodes, sets coin prices and tracks plays",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "shows",
+   "name": "Shows & episodes",
+   "icon": "📚",
+   "description": "Each story is a show with numbered episodes.",
+   "core": true
+  },
+  {
+   "id": "player",
+   "name": "Audio player",
+   "icon": "▶️",
+   "description": "Background play, speed control and resume.",
+   "core": true
+  },
+  {
+   "id": "coins",
+   "name": "Coin unlocks",
+   "icon": "🪙",
+   "description": "Free first episodes, then unlock with coins.",
+   "screen": "wallet"
+  },
+  {
+   "id": "pass",
+   "name": "Premium pass",
+   "icon": "👑",
+   "description": "One pass opens every locked episode."
+  },
+  {
+   "id": "sleep",
+   "name": "Sleep timer",
+   "icon": "😴",
+   "description": "Stop playback after 15, 30 or 60 minutes."
+  },
+  {
+   "id": "follow",
+   "name": "Follow & new-episode alerts",
+   "icon": "🔔",
+   "description": "Follow a show to get an alert for each drop."
+  },
+  {
+   "id": "genres",
+   "name": "Genre & language rows",
+   "icon": "🗂️",
+   "description": "Horror, romance, kids and mythology in 6 languages."
+  },
+  {
+   "id": "plays",
+   "name": "Plays & earnings",
+   "icon": "📊",
+   "description": "Admin sees plays, unlocks and coin revenue.",
+   "screen": "plays"
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Discover",
+   "icon": "🎧",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Suno, Meera",
+     "subtitle": "Aaj kya sunna hai?",
+     "avatar": "🎧"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search shows, narrators"
+    },
+    {
+     "type": "carousel",
+     "items": [
+      {
+       "title": "Raat Ki Rani",
+       "subtitle": "Horror · 24 episodes",
+       "emoji": "🌙",
+       "tag": "HOT"
+      },
+      {
+       "title": "Dilli Ke Dost",
+       "subtitle": "Romance · new episode",
+       "emoji": "💞",
+       "tag": "NEW"
+      },
+      {
+       "title": "Mahabharat Katha",
+       "subtitle": "Mythology · free ep 1",
+       "emoji": "🕉️",
+       "tag": "FREE"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Horror",
+      "Romance",
+      "Kids",
+      "Mythology",
+      "Crime"
+     ],
+     "feature": "genres"
+    },
+    {
+     "type": "hero",
+     "title": "Raat 12 Baje · Ep 15",
+     "subtitle": "New episode tonight · 22 min",
+     "cta": "Play now",
+     "emoji": "👻"
+    },
+    {
+     "type": "cards",
+     "title": "Trending shows",
+     "items": [
+      {
+       "title": "Raat 12 Baje",
+       "subtitle": "Horror · 48 eps",
+       "emoji": "👻",
+       "meta": "4.7"
+      },
+      {
+       "title": "Chai Pe Charcha",
+       "subtitle": "Comedy · 22 eps",
+       "emoji": "☕",
+       "meta": "4.5"
+      },
+      {
+       "title": "Mehndi Wale Haath",
+       "subtitle": "Romance · 60 eps",
+       "emoji": "💍",
+       "meta": "4.8"
+      },
+      {
+       "emoji": "🪔",
+       "title": "Krishna Leela",
+       "subtitle": "Mythology · 30 eps",
+       "meta": "4.9"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Continue listening",
+     "items": [
+      {
+       "emoji": "▶️",
+       "title": "Raat 12 Baje · Ep 14",
+       "subtitle": "8 min left",
+       "meta": "62%"
+      },
+      {
+       "emoji": "▶️",
+       "title": "Chai Pe Charcha · Ep 22",
+       "subtitle": "15 min left",
+       "meta": "30%"
+      },
+      {
+       "emoji": "▶️",
+       "title": "Mehndi Wale Haath · Ep 60",
+       "subtitle": "5 min left",
+       "meta": "85%"
+      },
+      {
+       "emoji": "▶️",
+       "title": "Krishna Leela · Ep 8",
+       "subtitle": "18 min left",
+       "meta": "20%"
+      }
+     ],
+     "feature": "player"
+    },
+    {
+     "type": "banner",
+     "text": "First 3 episodes of every show are free",
+     "emoji": "🎁",
+     "feature": "coins"
+    },
+    {
+     "type": "button",
+     "label": "Open Now playing"
+    }
+   ]
+  },
+  {
+   "id": "player",
+   "name": "Now playing",
+   "icon": "▶️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Now playing",
+     "subtitle": "Raat 12 Baje · Season 1",
+     "avatar": "🎧"
+    },
+    {
+     "type": "player",
+     "title": "Raat Ki Rani · Ep 7",
+     "subtitle": "Narrated by Aditi Sharma",
+     "emoji": "🌙",
+     "duration": "18:32",
+     "queue": [
+      {
+       "title": "Ep 8 · Khoon Ka Rang",
+       "subtitle": "🔒 12 coins",
+       "emoji": "🎧"
+      },
+      {
+       "title": "Ep 9 · Aakhri Darwaza",
+       "subtitle": "🔒 12 coins",
+       "emoji": "🚪"
+      }
+     ]
+    },
+    {
+     "type": "profile",
+     "name": "Raat 12 Baje · Ep 14",
+     "subtitle": "Narrated by Rohit Verma · 22 min",
+     "emoji": "👻"
+    },
+    {
+     "type": "progress",
+     "label": "Listened 8:40 of 22:00",
+     "value": 40
+    },
+    {
+     "type": "chips",
+     "items": [
+      "1x",
+      "1.5x",
+      "Sleep timer",
+      "Next ep"
+     ],
+     "feature": "sleep"
+    },
+    {
+     "type": "banner",
+     "text": "Episode 15 unlocks for 20 coins",
+     "emoji": "🪙",
+     "feature": "coins"
+    },
+    {
+     "type": "button",
+     "label": "Follow show",
+     "feature": "follow"
+    },
+    {
+     "type": "list",
+     "title": "Up next",
+     "items": [
+      {
+       "emoji": "🔒",
+       "title": "Ep 15 · Andhera",
+       "subtitle": "21 min",
+       "meta": "20 coins"
+      },
+      {
+       "emoji": "🔒",
+       "title": "Ep 16 · Purani Haveli",
+       "subtitle": "24 min",
+       "meta": "20 coins"
+      },
+      {
+       "emoji": "🔒",
+       "title": "Ep 17 · Woh Kaun Thi",
+       "subtitle": "19 min",
+       "meta": "20 coins"
+      },
+      {
+       "emoji": "🔒",
+       "title": "Ep 18 · Aakhri Raat",
+       "subtitle": "26 min",
+       "meta": "20 coins"
+      }
+     ],
+     "feature": "coins"
+    },
+    {
+     "type": "button",
+     "label": "Go to Wallet"
+    }
+   ]
+  },
+  {
+   "id": "wallet",
+   "name": "Wallet",
+   "icon": "🪙",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "My coins",
+     "subtitle": "Balance: 140 coins",
+     "avatar": "🪙"
+    },
+    {
+     "type": "streak",
+     "days": 5,
+     "label": "Listening streak · earns 2 bonus coins a day"
+    },
+    {
+     "type": "banner",
+     "text": "Coins never expire · use on any show",
+     "emoji": "✨"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Coins",
+       "value": "140"
+      },
+      {
+       "label": "Unlocked",
+       "value": "18 eps"
+      },
+      {
+       "label": "Pass",
+       "value": "Off"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Top up",
+     "items": [
+      {
+       "title": "100 coins",
+       "subtitle": "UPI, card",
+       "emoji": "🪙",
+       "meta": "₹49"
+      },
+      {
+       "title": "300 coins",
+       "subtitle": "+30 bonus",
+       "emoji": "🪙",
+       "meta": "₹129"
+      },
+      {
+       "title": "Monthly pass",
+       "subtitle": "All episodes",
+       "emoji": "👑",
+       "meta": "₹149"
+      },
+      {
+       "emoji": "🎁",
+       "title": "Festival bundle",
+       "subtitle": "500 coins + 80 bonus",
+       "meta": "₹399"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Recent unlocks",
+     "items": [
+      {
+       "emoji": "🔓",
+       "title": "Raat 12 Baje · Ep 14",
+       "subtitle": "20 coins",
+       "meta": "Today"
+      },
+      {
+       "emoji": "🔓",
+       "title": "Mehndi Wale Haath · Ep 60",
+       "subtitle": "15 coins",
+       "meta": "Mon"
+      },
+      {
+       "emoji": "🔓",
+       "title": "Krishna Leela · Ep 9",
+       "subtitle": "10 coins",
+       "meta": "Sat"
+      },
+      {
+       "emoji": "🔓",
+       "title": "Chai Pe Charcha · Ep 20",
+       "subtitle": "5 coins",
+       "meta": "Fri"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Monthly pass: 30 days left",
+     "value": 100,
+     "feature": "pass"
+    },
+    {
+     "type": "button",
+     "label": "Buy coins"
+    }
+   ]
+  },
+  {
+   "id": "publish",
+   "name": "Publish",
+   "icon": "🎙️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Episodes",
+     "subtitle": "Review queue"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Plays today",
+       "value": 48210,
+       "live": true
+      },
+      {
+       "label": "Coins spent",
+       "value": 9340,
+       "live": true
+      },
+      {
+       "label": "New listeners",
+       "value": 612
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Live shows",
+       "value": "64"
+      },
+      {
+       "label": "In review",
+       "value": "7"
+      },
+      {
+       "label": "Plays today",
+       "value": "86k"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Show",
+      "Ep",
+      "Price"
+     ],
+     "rows": [
+      [
+       "Raat 12 Baje",
+       "15",
+       "20 coins"
+      ],
+      [
+       "Chai Pe Charcha",
+       "23",
+       "Free"
+      ],
+      [
+       "Mehndi Wale Haath",
+       "61",
+       "15 coins"
+      ],
+      [
+       "Krishna Leela",
+       "10",
+       "10 coins"
+      ],
+      [
+       "Raat 12 Baje",
+       "16",
+       "20 coins"
+      ],
+      [
+       "Chai Pe Charcha",
+       "24",
+       "Free"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Review queue",
+     "items": [
+      {
+       "emoji": "🎙️",
+       "title": "Raat 12 Baje · Ep 16",
+       "subtitle": "Mixing done · 24 min",
+       "meta": "Approve"
+      },
+      {
+       "emoji": "🎙️",
+       "title": "Krishna Leela · Ep 10",
+       "subtitle": "Needs cover art",
+       "meta": "Pending"
+      },
+      {
+       "emoji": "🎙️",
+       "title": "Mehndi Wale Haath · Ep 62",
+       "subtitle": "Script check",
+       "meta": "Review"
+      },
+      {
+       "emoji": "🎙️",
+       "title": "Chai Pe Charcha · Ep 24",
+       "subtitle": "Ready",
+       "meta": "Publish"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Upload episode audio"
+    }
+   ]
+  },
+  {
+   "id": "plays",
+   "name": "Plays",
+   "icon": "📊",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Performance",
+     "subtitle": "Last 7 days"
+    },
+    {
+     "type": "chart",
+     "title": "Plays per day (k)",
+     "kind": "bar",
+     "values": [
+      62,
+      70,
+      68,
+      81,
+      90,
+      104,
+      96,
+      8,
+      9
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Show",
+      "Plays (k)",
+      "Unlocks",
+      "Revenue"
+     ],
+     "rows": [
+      [
+       "Raat 12 Baje",
+       "312",
+       "3,200",
+       "₹92k"
+      ],
+      [
+       "Mehndi Wale Haath",
+       "268",
+       "2,600",
+       "₹71k"
+      ],
+      [
+       "Chai Pe Charcha",
+       "190",
+       "900",
+       "₹18k"
+      ],
+      [
+       "Krishna Leela",
+       "154",
+       "1,700",
+       "₹44k"
+      ],
+      [
+       "Kahani Ghar Ghar",
+       "98",
+       "800",
+       "₹21k"
+      ]
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Unlocks",
+       "value": "9.2k"
+      },
+      {
+       "label": "Coin sales",
+       "value": "₹2.4L"
+      },
+      {
+       "label": "Pass buyers",
+       "value": "310"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Top narrators",
+     "items": [
+      {
+       "title": "Rohit Verma",
+       "subtitle": "6 shows",
+       "emoji": "🎙️",
+       "meta": "2.1L"
+      },
+      {
+       "title": "Anjali Rao",
+       "subtitle": "4 shows",
+       "emoji": "🎙️",
+       "meta": "1.6L"
+      },
+      {
+       "emoji": "🎙️",
+       "title": "Sameer Khan",
+       "subtitle": "5 shows",
+       "meta": "1.3L"
+      },
+      {
+       "emoji": "🎙️",
+       "title": "Pooja Nair",
+       "subtitle": "3 shows",
+       "meta": "98k"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

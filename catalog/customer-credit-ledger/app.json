@@ -1,0 +1,784 @@
+{
+  "id": "customer-credit-ledger",
+  "name": "Customer Credit Ledger",
+  "tagline": "Keep udhaar accounts digital and send reminders on WhatsApp",
+  "description": "Udhaar ledger with WhatsApp payment reminders. A shopkeeper records credit sales and payments against each customer, sends polite reminders in one tap and sees who owes what; customers can check their own khata.",
+  "category": "Business operations",
+  "platform": "mobile",
+  "icon": "📒",
+  "tags": [
+    "udhaar",
+    "khata",
+    "credit ledger",
+    "payment reminder",
+    "whatsapp reminder",
+    "dukaan",
+    "baki",
+    "customer dues"
+  ],
+  "keywords": [
+    "khatabook alternative",
+    "okcredit alternative",
+    "udhaar book",
+    "credit sales",
+    "baki hisab",
+    "digital khata",
+    "shop ledger",
+    "customer balance",
+    "collect dues",
+    "you will get you will give",
+    "kirana khata",
+    "tailor and salon dues",
+    "hisab kitab",
+    "pending payments"
+  ],
+  "inspiredBy": [
+    "Khatabook",
+    "OkCredit"
+  ],
+  "idealFor": [
+    "Kirana and general stores",
+    "Tailors, salons and laundries",
+    "Dairy and vegetable vendors",
+    "Small distributors"
+  ],
+  "channels": [
+    "Web",
+    "Android"
+  ],
+  "pricing": {
+    "tier": "Starter",
+    "oneTime": 25000,
+    "monthly": 5000,
+    "yearOne": 85000,
+    "trial": "2 days"
+  },
+  "theme": {
+    "primary": "#16A34A",
+    "accent": "#0EA5E9",
+    "mode": "light",
+    "font": "rounded",
+    "radius": 16
+  },
+  "stack": [
+    "Flutter",
+    "Node.js",
+    "PostgreSQL",
+    "WhatsApp Cloud API",
+    "Firebase Cloud Messaging"
+  ],
+  "roles": [
+    {
+      "id": "shopkeeper",
+      "name": "Shopkeeper",
+      "icon": "🏪",
+      "description": "Records credit and payments and sends reminders"
+    },
+    {
+      "id": "customer",
+      "name": "Customer",
+      "icon": "🙋",
+      "description": "Checks own balance and pays by UPI"
+    }
+  ],
+  "features": [
+    {
+      "id": "ledger",
+      "name": "Customer ledger",
+      "icon": "📒",
+      "description": "Credit given and payments received per customer.",
+      "core": true
+    },
+    {
+      "id": "entries",
+      "name": "Quick entries",
+      "icon": "✍️",
+      "description": "Add udhaar or payment in two taps.",
+      "core": true
+    },
+    {
+      "id": "reminders",
+      "name": "WhatsApp reminders",
+      "icon": "💬",
+      "description": "Send a polite due reminder with the balance.",
+      "screen": "remind"
+    },
+    {
+      "id": "upi-collect",
+      "name": "UPI collect link",
+      "icon": "💸",
+      "description": "Customers pay the balance straight to your UPI."
+    },
+    {
+      "id": "reports",
+      "name": "Daily & monthly report",
+      "icon": "📊",
+      "description": "Total to collect, collected and top debtors.",
+      "screen": "report"
+    },
+    {
+      "id": "backup",
+      "name": "Cloud backup",
+      "icon": "☁️",
+      "description": "Ledger saved safely and restored on a new phone."
+    }
+  ],
+  "screens": [
+    {
+      "id": "home",
+      "name": "Khata",
+      "icon": "📒",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Mehta Kirana",
+          "subtitle": "Total to collect: ₹84,300",
+          "avatar": "🏪"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "To get",
+              "value": "₹84.3k"
+            },
+            {
+              "label": "To give",
+              "value": "₹6.2k"
+            },
+            {
+              "label": "Customers",
+              "value": "142"
+            }
+          ]
+        },
+        {
+          "type": "counter",
+          "items": [
+            {
+              "label": "Total udhaar",
+              "value": 84600,
+              "prefix": "₹",
+              "live": true
+            },
+            {
+              "label": "Customers owing",
+              "value": 23
+            },
+            {
+              "label": "Collected today",
+              "value": 5400,
+              "prefix": "₹",
+              "live": true
+            }
+          ]
+        },
+        {
+          "type": "search",
+          "placeholder": "Search customer"
+        },
+        {
+          "type": "chart",
+          "title": "Collected per week (₹k)",
+          "kind": "bar",
+          "values": [
+            12,
+            18.5,
+            9.8,
+            22.4,
+            15,
+            19.6,
+            11.2,
+            21
+          ],
+          "feature": "reports"
+        },
+        {
+          "type": "list",
+          "title": "Customers",
+          "items": [
+            {
+              "title": "Sunita Devi",
+              "subtitle": "Last: 28 Nov",
+              "emoji": "👩",
+              "meta": "₹3,420"
+            },
+            {
+              "title": "Raju Bhai",
+              "subtitle": "Last: 20 Nov",
+              "emoji": "👨",
+              "meta": "₹8,900"
+            },
+            {
+              "title": "Pooja Tailor",
+              "subtitle": "Last: 1 Dec",
+              "emoji": "🧵",
+              "meta": "₹1,150"
+            },
+            {
+              "title": "Imran Store",
+              "subtitle": "Last: 25 Oct",
+              "emoji": "🏪",
+              "meta": "₹5,400"
+            },
+            {
+              "title": "Dinesh Kaka",
+              "subtitle": "Last: 30 Nov",
+              "emoji": "👴",
+              "meta": "₹2,260"
+            }
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "12 customers have crossed 30 days",
+          "emoji": "⏰",
+          "feature": "reminders"
+        },
+        {
+          "type": "cards",
+          "title": "Quick actions",
+          "layout": "row",
+          "items": [
+            {
+              "title": "You gave",
+              "subtitle": "Add udhaar",
+              "emoji": "➖",
+              "meta": "Add"
+            },
+            {
+              "title": "You got",
+              "subtitle": "Add payment",
+              "emoji": "➕",
+              "meta": "Add"
+            },
+            {
+              "title": "Remind",
+              "subtitle": "12 overdue",
+              "emoji": "💬",
+              "meta": "Send"
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "label": "Open Customer"
+        }
+      ]
+    },
+    {
+      "id": "customer",
+      "name": "Customer",
+      "icon": "👩",
+      "blocks": [
+        {
+          "type": "profile",
+          "name": "Sunita Devi",
+          "subtitle": "+91 98xxx · Owes ₹3,420",
+          "emoji": "👩"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Owes",
+              "value": "₹3,420"
+            },
+            {
+              "label": "Entries",
+              "value": "14"
+            },
+            {
+              "label": "Avg pay",
+              "value": "9 days"
+            },
+            {
+              "label": "Since",
+              "value": "2023"
+            }
+          ],
+          "feature": "ledger"
+        },
+        {
+          "type": "list",
+          "title": "Entries",
+          "items": [
+            {
+              "title": "Udhaar · Atta, dal, oil",
+              "subtitle": "28 Nov",
+              "emoji": "➖",
+              "meta": "₹1,850"
+            },
+            {
+              "title": "Payment · UPI",
+              "subtitle": "22 Nov",
+              "emoji": "➕",
+              "meta": "₹1,000"
+            },
+            {
+              "title": "Udhaar · Vegetables",
+              "subtitle": "18 Nov",
+              "emoji": "➖",
+              "meta": "₹620"
+            },
+            {
+              "title": "Udhaar · Rice 10kg",
+              "subtitle": "10 Nov",
+              "emoji": "➖",
+              "meta": "₹720"
+            },
+            {
+              "title": "Payment · Cash",
+              "subtitle": "2 Nov",
+              "emoji": "➕",
+              "meta": "₹500"
+            }
+          ],
+          "feature": "entries"
+        },
+        {
+          "type": "chart",
+          "title": "Balance over time (₹)",
+          "kind": "line",
+          "values": [
+            800,
+            1500,
+            2100,
+            1200,
+            2800,
+            3400,
+            2900,
+            3420
+          ],
+          "feature": "ledger"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "You gave",
+            "You got"
+          ]
+        },
+        {
+          "type": "button",
+          "label": "Send WhatsApp reminder",
+          "feature": "reminders"
+        }
+      ]
+    },
+    {
+      "id": "add",
+      "name": "Add entry",
+      "icon": "✍️",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "New entry",
+          "subtitle": "Raju Bhai"
+        },
+        {
+          "type": "record",
+          "label": "Say the entry",
+          "transcript": "Ramesh bhai took rice, dal and oil worth one thousand two hundred rupees, will pay on Saturday."
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Balance",
+              "value": "₹8,900"
+            },
+            {
+              "label": "Last entry",
+              "value": "20 Nov"
+            },
+            {
+              "label": "Limit",
+              "value": "₹10,000"
+            },
+            {
+              "label": "Left",
+              "value": "₹1,100"
+            }
+          ],
+          "feature": "entries"
+        },
+        {
+          "type": "form",
+          "fields": [
+            "Amount (₹)",
+            "Note",
+            "Date"
+          ],
+          "submit": "Save as udhaar"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "I gave credit",
+            "I got payment"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Quick amounts",
+          "items": [
+            {
+              "title": "₹100",
+              "subtitle": "Tea, biscuits",
+              "emoji": "💰",
+              "meta": "Add"
+            },
+            {
+              "title": "₹500",
+              "subtitle": "Small grocery",
+              "emoji": "💰",
+              "meta": "Add"
+            },
+            {
+              "title": "₹1,000",
+              "subtitle": "Weekly ration",
+              "emoji": "💰",
+              "meta": "Add"
+            },
+            {
+              "title": "₹2,000",
+              "subtitle": "Monthly ration",
+              "emoji": "💰",
+              "meta": "Add"
+            }
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Raju Bhai is near his credit limit",
+          "emoji": "⚠️"
+        },
+        {
+          "type": "button",
+          "label": "Save and see Customer"
+        }
+      ]
+    },
+    {
+      "id": "remind",
+      "name": "Remind",
+      "icon": "💬",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Send reminders",
+          "subtitle": "12 customers overdue"
+        },
+        {
+          "type": "qr",
+          "label": "Collect via UPI",
+          "code": "upi://pay?pa=kirana@upi&am=1200",
+          "sub": "Scan to pay Sharma ji's ₹1,200"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Overdue",
+              "value": "12"
+            },
+            {
+              "label": "Amount",
+              "value": "₹52,300"
+            },
+            {
+              "label": "Sent today",
+              "value": "4"
+            },
+            {
+              "label": "Paid after",
+              "value": "68%"
+            }
+          ],
+          "feature": "reminders"
+        },
+        {
+          "type": "list",
+          "title": "Due 30+ days",
+          "items": [
+            {
+              "title": "Raju Bhai",
+              "subtitle": "₹8,900 · 34 days",
+              "emoji": "🔴",
+              "meta": "Send"
+            },
+            {
+              "title": "Imran Store",
+              "subtitle": "₹5,400 · 31 days",
+              "emoji": "🔴",
+              "meta": "Send"
+            },
+            {
+              "title": "Kiran Paan",
+              "subtitle": "₹3,200 · 28 days",
+              "emoji": "🟠",
+              "meta": "Send"
+            },
+            {
+              "title": "Sheela Devi",
+              "subtitle": "₹2,100 · 26 days",
+              "emoji": "🟠",
+              "meta": "Send"
+            },
+            {
+              "title": "Nilesh Cycle",
+              "subtitle": "₹1,800 · 22 days",
+              "emoji": "🟡",
+              "meta": "Send"
+            }
+          ]
+        },
+        {
+          "type": "chat",
+          "messages": [
+            {
+              "from": "me",
+              "text": "Namaste Raju bhai, Rs 8,900 baki hai. Pay by UPI: mehta@upi"
+            }
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Message includes your UPI ID so they can pay in one tap",
+          "emoji": "💸",
+          "feature": "upi-collect"
+        },
+        {
+          "type": "button",
+          "label": "Send to all overdue"
+        }
+      ]
+    },
+    {
+      "id": "report",
+      "name": "Report",
+      "icon": "📊",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Report",
+          "subtitle": "November"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Collected",
+              "value": "₹63.7k"
+            },
+            {
+              "label": "Given",
+              "value": "₹91.2k"
+            },
+            {
+              "label": "Net due",
+              "value": "₹84.3k"
+            },
+            {
+              "label": "Customers",
+              "value": "142"
+            }
+          ],
+          "feature": "reports"
+        },
+        {
+          "type": "chart",
+          "title": "Collected per week (₹k)",
+          "kind": "bar",
+          "values": [
+            12,
+            18.5,
+            9.8,
+            22.4,
+            15,
+            19.6,
+            11.2,
+            21
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Top debtors",
+          "items": [
+            {
+              "title": "Raju Bhai",
+              "subtitle": "34 days",
+              "emoji": "🔴",
+              "meta": "₹8,900"
+            },
+            {
+              "title": "Imran Store",
+              "subtitle": "31 days",
+              "emoji": "🔴",
+              "meta": "₹5,400"
+            },
+            {
+              "title": "Kiran Paan",
+              "subtitle": "28 days",
+              "emoji": "🟠",
+              "meta": "₹3,200"
+            },
+            {
+              "title": "Sunita Devi",
+              "subtitle": "12 days",
+              "emoji": "🟠",
+              "meta": "₹3,420"
+            },
+            {
+              "title": "Dinesh Kaka",
+              "subtitle": "3 days",
+              "emoji": "🟡",
+              "meta": "₹2,260"
+            }
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Last backup: today 8:10 pm to your phone and cloud",
+          "emoji": "☁️",
+          "feature": "backup"
+        },
+        {
+          "type": "cards",
+          "title": "Collection by mode",
+          "layout": "row",
+          "items": [
+            {
+              "title": "UPI",
+              "subtitle": "₹38,400",
+              "emoji": "📱",
+              "meta": "60%"
+            },
+            {
+              "title": "Cash",
+              "subtitle": "₹21,200",
+              "emoji": "💵",
+              "meta": "33%"
+            },
+            {
+              "title": "Bank",
+              "subtitle": "₹4,100",
+              "emoji": "🏦",
+              "meta": "7%"
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "label": "Go to Remind"
+        }
+      ]
+    },
+    {
+      "id": "my-khata",
+      "name": "My khata",
+      "icon": "🙋",
+      "role": "customer",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Mehta Kirana",
+          "subtitle": "Your balance: ₹3,420",
+          "avatar": "🏪"
+        },
+        {
+          "type": "tracker",
+          "steps": [
+            "Entry added",
+            "Reminder sent",
+            "Payment promised",
+            "Settled"
+          ],
+          "current": 1,
+          "title": "Your balance ₹1,200",
+          "eta": "Due Saturday",
+          "mover": "💸"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Balance",
+              "value": "₹3,420"
+            },
+            {
+              "label": "Paid (30d)",
+              "value": "₹1,500"
+            },
+            {
+              "label": "Entries",
+              "value": "14"
+            },
+            {
+              "label": "Last paid",
+              "value": "22 Nov"
+            }
+          ],
+          "feature": "ledger"
+        },
+        {
+          "type": "list",
+          "title": "Recent",
+          "items": [
+            {
+              "title": "Udhaar · Atta, dal, oil",
+              "subtitle": "28 Nov",
+              "emoji": "➖",
+              "meta": "₹1,850"
+            },
+            {
+              "title": "Payment · UPI",
+              "subtitle": "22 Nov",
+              "emoji": "➕",
+              "meta": "₹1,000"
+            },
+            {
+              "title": "Udhaar · Vegetables",
+              "subtitle": "18 Nov",
+              "emoji": "➖",
+              "meta": "₹620"
+            },
+            {
+              "title": "Udhaar · Rice 10kg",
+              "subtitle": "10 Nov",
+              "emoji": "➖",
+              "meta": "₹720"
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "title": "Monthly purchases (₹)",
+          "kind": "bar",
+          "values": [
+            2400,
+            3100,
+            2800,
+            3600,
+            2900,
+            3300,
+            2700
+          ],
+          "feature": "ledger"
+        },
+        {
+          "type": "banner",
+          "text": "Pay before 10 Dec to keep your trust score",
+          "emoji": "⭐"
+        },
+        {
+          "type": "button",
+          "label": "Pay ₹3,420 by UPI",
+          "feature": "upi-collect"
+        }
+      ]
+    }
+  ],
+  "highlight": "Udhaar ledger with UPI collect QR"
+}

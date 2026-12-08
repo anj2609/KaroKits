@@ -1,0 +1,757 @@
+{
+  "id": "proposals-quotes",
+  "name": "Proposals & Quotes",
+  "tagline": "Send branded quotes that clients view, e-sign and accept online",
+  "description": "Create proposals and quotes that clients accept online. Sales staff build quotes from a price library, send a tracked link and get notified when the client views or signs; clients accept with an e-sign, and admins control templates and approvals.",
+  "category": "Productivity",
+  "platform": "web",
+  "icon": "📑",
+  "tags": [
+    "proposal",
+    "quotation",
+    "estimate",
+    "e-sign",
+    "quote builder",
+    "accept online",
+    "price list",
+    "sales documents"
+  ],
+  "keywords": [
+    "pandadoc alternative",
+    "quote maker",
+    "send quotation",
+    "client acceptance",
+    "digital signature",
+    "proposal template",
+    "gst quotation",
+    "interior quote",
+    "event quote",
+    "view tracking",
+    "line items",
+    "discount approval",
+    "terms and conditions",
+    "deal desk"
+  ],
+  "inspiredBy": [
+    "PandaDoc",
+    "Proposify"
+  ],
+  "idealFor": [
+    "Interior and construction firms",
+    "Event and wedding planners",
+    "IT and marketing agencies",
+    "Manufacturers and B2B suppliers"
+  ],
+  "channels": [
+    "Web"
+  ],
+  "pricing": {
+    "tier": "Pro",
+    "oneTime": 100000,
+    "monthly": 10000,
+    "yearOne": 220000,
+    "trial": "2 days"
+  },
+  "theme": {
+    "primary": "#BE185D",
+    "accent": "#0F766E",
+    "mode": "light",
+    "font": "serif",
+    "radius": 8
+  },
+  "stack": [
+    "Next.js",
+    "Node.js",
+    "PostgreSQL",
+    "Razorpay",
+    "Aadhaar eSign"
+  ],
+  "roles": [
+    {
+      "id": "sales",
+      "name": "Sales",
+      "icon": "🧑‍💼",
+      "description": "Builds quotes, sends them and follows up"
+    },
+    {
+      "id": "client",
+      "name": "Client",
+      "icon": "🙋",
+      "description": "Opens the proposal, asks changes and signs"
+    },
+    {
+      "id": "admin",
+      "name": "Admin",
+      "icon": "🛠️",
+      "description": "Owns templates, price library and discount approvals"
+    }
+  ],
+  "features": [
+    {
+      "id": "builder",
+      "name": "Quote builder",
+      "icon": "🧮",
+      "description": "Add line items, GST and discounts with auto totals.",
+      "core": true
+    },
+    {
+      "id": "send-track",
+      "name": "Send & track views",
+      "icon": "👁️",
+      "description": "Know when a client opens and which page they read.",
+      "core": true
+    },
+    {
+      "id": "esign",
+      "name": "Online acceptance",
+      "icon": "✍️",
+      "description": "Client signs and accepts from any device.",
+      "screen": "accept"
+    },
+    {
+      "id": "deposit",
+      "name": "Deposit on accept",
+      "icon": "💸",
+      "description": "Collect an advance by UPI when the quote is signed."
+    },
+    {
+      "id": "templates",
+      "name": "Proposal templates",
+      "icon": "🧩",
+      "description": "Reusable sections, scope and terms.",
+      "screen": "templates"
+    },
+    {
+      "id": "discount",
+      "name": "Discount approval",
+      "icon": "👍",
+      "description": "Discounts above a limit need admin approval."
+    }
+  ],
+  "screens": [
+    {
+      "id": "quotes",
+      "name": "Quotes",
+      "icon": "📑",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Quotes",
+          "subtitle": "This month · ₹14.8L sent"
+        },
+        {
+          "type": "tracker",
+          "steps": [
+            "Sent",
+            "Viewed",
+            "Signed",
+            "Deposit paid"
+          ],
+          "current": 1,
+          "title": "Quote Q-0318",
+          "eta": "Expires in 5 days",
+          "mover": "📄"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Sent",
+              "value": "23"
+            },
+            {
+              "label": "Accepted",
+              "value": "9"
+            },
+            {
+              "label": "Win rate",
+              "value": "39%"
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "title": "Quote value by week (₹L)",
+          "kind": "bar",
+          "values": [
+            2.4,
+            3.1,
+            1.8,
+            4.2,
+            3.6,
+            2.9,
+            5.1,
+            3.8
+          ],
+          "feature": "send-track"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Quote",
+            "Client",
+            "Value",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Q-1043",
+              "Kapoor Villa",
+              "₹3.8L",
+              "Draft"
+            ],
+            [
+              "Q-1042",
+              "Mehta Homes",
+              "₹4.9L",
+              "Viewed"
+            ],
+            [
+              "Q-1041",
+              "Sai Events",
+              "₹2.2L",
+              "Accepted"
+            ],
+            [
+              "Q-1040",
+              "Nair Clinic",
+              "₹1.4L",
+              "Sent"
+            ],
+            [
+              "Q-1039",
+              "Zoya Cafe",
+              "₹0.9L",
+              "Viewed"
+            ],
+            [
+              "Q-1038",
+              "Iyer Offices",
+              "₹5.6L",
+              "Declined"
+            ]
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "2 quotes are viewed but not yet accepted",
+          "emoji": "👁️",
+          "feature": "send-track"
+        },
+        {
+          "type": "button",
+          "label": "Open Builder"
+        }
+      ]
+    },
+    {
+      "id": "builder",
+      "name": "Builder",
+      "icon": "🧮",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Q-1043 · Kapoor Villa",
+          "subtitle": "Interior package"
+        },
+        {
+          "type": "countdown",
+          "label": "Quote valid for",
+          "minutes": 1440,
+          "sub": "Price locked until tomorrow"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Subtotal",
+              "value": "₹3.81L"
+            },
+            {
+              "label": "Discount",
+              "value": "8%"
+            },
+            {
+              "label": "GST 18%",
+              "value": "₹56k"
+            },
+            {
+              "label": "Total",
+              "value": "₹3.7L"
+            }
+          ],
+          "feature": "discount"
+        },
+        {
+          "type": "list",
+          "title": "Line items",
+          "items": [
+            {
+              "title": "Modular kitchen",
+              "subtitle": "1 × ₹2,40,000",
+              "emoji": "🍳",
+              "meta": "₹2.4L"
+            },
+            {
+              "title": "Master wardrobe",
+              "subtitle": "1 × ₹95,000",
+              "emoji": "🚪",
+              "meta": "₹95k"
+            },
+            {
+              "title": "False ceiling",
+              "subtitle": "420 sqft × ₹110",
+              "emoji": "🏠",
+              "meta": "₹46.2k"
+            },
+            {
+              "title": "Lighting package",
+              "subtitle": "18 fixtures",
+              "emoji": "💡",
+              "meta": "₹32k"
+            }
+          ],
+          "feature": "builder"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Section",
+            "Items",
+            "Amount",
+            "Terms"
+          ],
+          "rows": [
+            [
+              "Kitchen",
+              "4",
+              "₹2.8L",
+              "50% advance"
+            ],
+            [
+              "Wardrobes",
+              "2",
+              "₹95k",
+              "25% advance"
+            ],
+            [
+              "Ceiling",
+              "1",
+              "₹46.2k",
+              "On handover"
+            ],
+            [
+              "Lighting",
+              "1",
+              "₹32k",
+              "On handover"
+            ],
+            [
+              "Installation",
+              "1",
+              "₹18k",
+              "On completion"
+            ]
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Discount 8% needs admin approval",
+          "emoji": "👍",
+          "feature": "discount"
+        },
+        {
+          "type": "button",
+          "label": "Send to client"
+        }
+      ]
+    },
+    {
+      "id": "tracking",
+      "name": "Activity",
+      "icon": "👁️",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Q-1042 · Mehta Homes",
+          "subtitle": "Sent 2 days ago"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Views",
+              "value": "7"
+            },
+            {
+              "label": "Time spent",
+              "value": "9 min"
+            },
+            {
+              "label": "Shares",
+              "value": "2"
+            },
+            {
+              "label": "Last seen",
+              "value": "10:12"
+            }
+          ],
+          "feature": "send-track"
+        },
+        {
+          "type": "list",
+          "title": "Activity",
+          "items": [
+            {
+              "title": "Viewed pricing page",
+              "subtitle": "Today 10:12",
+              "emoji": "👁️",
+              "meta": "3 min"
+            },
+            {
+              "title": "Opened by Ankit Mehta",
+              "subtitle": "Yesterday",
+              "emoji": "📧",
+              "meta": "1 view"
+            },
+            {
+              "title": "Sent via email and WhatsApp",
+              "subtitle": "Mon",
+              "emoji": "📤",
+              "meta": "Sent"
+            },
+            {
+              "title": "Client asked about timeline",
+              "subtitle": "Mon",
+              "emoji": "💬",
+              "meta": "Reply"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Page",
+            "Views",
+            "Time",
+            "Last seen"
+          ],
+          "rows": [
+            [
+              "Cover",
+              "7",
+              "0:20",
+              "Today"
+            ],
+            [
+              "Scope",
+              "6",
+              "2:10",
+              "Today"
+            ],
+            [
+              "Pricing",
+              "5",
+              "3:40",
+              "Today"
+            ],
+            [
+              "Terms",
+              "2",
+              "0:50",
+              "Yesterday"
+            ],
+            [
+              "Sign page",
+              "1",
+              "0:15",
+              "Yesterday"
+            ]
+          ]
+        },
+        {
+          "type": "chart",
+          "title": "Time on each page (sec)",
+          "kind": "bar",
+          "values": [
+            20,
+            130,
+            220,
+            50,
+            15,
+            40,
+            25,
+            10
+          ]
+        },
+        {
+          "type": "button",
+          "label": "Follow up on WhatsApp"
+        }
+      ]
+    },
+    {
+      "id": "accept",
+      "name": "Accept",
+      "icon": "✍️",
+      "role": "client",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Proposal from Studio Nine",
+          "subtitle": "Valid until 15 Dec"
+        },
+        {
+          "type": "qr",
+          "label": "Pay 30% deposit",
+          "code": "upi://pay?pa=agency@upi&am=36000",
+          "sub": "Scan to pay ₹36,000"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Total",
+              "value": "₹3.7L"
+            },
+            {
+              "label": "Advance",
+              "value": "₹86,000"
+            },
+            {
+              "label": "Valid till",
+              "value": "15 Dec"
+            },
+            {
+              "label": "Items",
+              "value": "4"
+            }
+          ],
+          "feature": "deposit"
+        },
+        {
+          "type": "list",
+          "title": "Summary",
+          "items": [
+            {
+              "title": "Modular kitchen",
+              "subtitle": "Includes install",
+              "emoji": "🍳",
+              "meta": "₹2.4L"
+            },
+            {
+              "title": "Master wardrobe",
+              "subtitle": "Laminate finish",
+              "emoji": "🚪",
+              "meta": "₹95k"
+            },
+            {
+              "title": "False ceiling",
+              "subtitle": "420 sqft",
+              "emoji": "🏠",
+              "meta": "₹46.2k"
+            },
+            {
+              "title": "Lighting package",
+              "subtitle": "18 fixtures",
+              "emoji": "💡",
+              "meta": "₹32k"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Payment",
+            "When",
+            "Share",
+            "Amount"
+          ],
+          "rows": [
+            [
+              "Advance",
+              "On signing",
+              "25%",
+              "₹86,000"
+            ],
+            [
+              "Mid-way",
+              "Cabinets done",
+              "50%",
+              "₹1,72,000"
+            ],
+            [
+              "Handover",
+              "Final fitting",
+              "25%",
+              "₹86,000"
+            ],
+            [
+              "GST",
+              "With invoices",
+              "18%",
+              "Extra"
+            ],
+            [
+              "Warranty",
+              "5 years",
+              "—",
+              "Included"
+            ]
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Pay 25% advance ₹86,000 by UPI",
+          "emoji": "💸",
+          "feature": "deposit"
+        },
+        {
+          "type": "form",
+          "fields": [
+            "Type your full name"
+          ],
+          "submit": "Sign and accept"
+        }
+      ]
+    },
+    {
+      "id": "templates",
+      "name": "Library",
+      "icon": "🧩",
+      "role": "admin",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Templates & prices",
+          "subtitle": "18 templates · 240 items"
+        },
+        {
+          "type": "counter",
+          "items": [
+            {
+              "label": "Quotes sent",
+              "value": 64,
+              "live": true
+            },
+            {
+              "label": "Accepted",
+              "value": 41
+            },
+            {
+              "label": "Value won",
+              "value": 1250000,
+              "prefix": "₹",
+              "live": true
+            }
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Templates",
+              "value": "18"
+            },
+            {
+              "label": "Price items",
+              "value": "240"
+            },
+            {
+              "label": "Used (30d)",
+              "value": "46"
+            },
+            {
+              "label": "Approvers",
+              "value": "3"
+            }
+          ],
+          "feature": "templates"
+        },
+        {
+          "type": "list",
+          "title": "Templates",
+          "items": [
+            {
+              "title": "Interior full-home",
+              "subtitle": "Scope, timeline, terms",
+              "emoji": "🏠",
+              "meta": "Edit"
+            },
+            {
+              "title": "Event package",
+              "subtitle": "Stage, catering, AV",
+              "emoji": "🎤",
+              "meta": "Edit"
+            },
+            {
+              "title": "Restaurant fit-out",
+              "subtitle": "Kitchen and seating",
+              "emoji": "🍽️",
+              "meta": "Edit"
+            },
+            {
+              "title": "Website project",
+              "subtitle": "Design, build, SEO",
+              "emoji": "💻",
+              "meta": "Edit"
+            }
+          ],
+          "feature": "templates"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Rule",
+            "Limit",
+            "Applies to",
+            "Owner"
+          ],
+          "rows": [
+            [
+              "Max discount (Sales)",
+              "5%",
+              "All quotes",
+              "Admin"
+            ],
+            [
+              "Needs approval above",
+              "5%",
+              "Sales team",
+              "Admin"
+            ],
+            [
+              "Advance minimum",
+              "25%",
+              "Interior",
+              "Admin"
+            ],
+            [
+              "Validity",
+              "15 days",
+              "All quotes",
+              "Admin"
+            ],
+            [
+              "GST",
+              "18%",
+              "Services",
+              "Admin"
+            ]
+          ],
+          "feature": "discount"
+        },
+        {
+          "type": "banner",
+          "text": "Prices updated 1 Nov by Admin",
+          "emoji": "💰"
+        },
+        {
+          "type": "button",
+          "label": "Back to Quotes"
+        }
+      ]
+    }
+  ],
+  "highlight": "Quote opens live, e-sign and pay a deposit"
+}

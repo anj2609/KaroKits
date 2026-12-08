@@ -1,0 +1,732 @@
+{
+  "id": "secure-file-share",
+  "name": "Secure File Share",
+  "tagline": "Send big files with links that expire and password protection",
+  "description": "Upload files and share links that expire. A professional sends contracts, designs or videos through a private link with a password and expiry date, and sees when the recipient downloads.",
+  "category": "Productivity",
+  "platform": "web",
+  "icon": "📤",
+  "tags": [
+    "file sharing",
+    "expiring link",
+    "send large files",
+    "password protected",
+    "download link",
+    "secure transfer",
+    "upload",
+    "link expiry"
+  ],
+  "keywords": [
+    "wetransfer alternative",
+    "send big video",
+    "design file transfer",
+    "share with client",
+    "self destruct link",
+    "download tracking",
+    "file request",
+    "cloud transfer",
+    "large pdf",
+    "one time download",
+    "private link",
+    "photographer delivery",
+    "ca documents",
+    "data room lite"
+  ],
+  "inspiredBy": [
+    "WeTransfer",
+    "Dropbox Transfer"
+  ],
+  "idealFor": [
+    "Photographers and video editors",
+    "CA and legal firms",
+    "Architects and designers",
+    "Print and packaging studios"
+  ],
+  "channels": [
+    "Web"
+  ],
+  "pricing": {
+    "tier": "Starter",
+    "oneTime": 25000,
+    "monthly": 5000,
+    "yearOne": 85000,
+    "trial": "2 days"
+  },
+  "theme": {
+    "primary": "#0284C7",
+    "accent": "#F59E0B",
+    "mode": "light",
+    "font": "jakarta",
+    "radius": 16
+  },
+  "stack": [
+    "Next.js",
+    "Node.js",
+    "PostgreSQL",
+    "S3-compatible storage"
+  ],
+  "roles": [
+    {
+      "id": "sender",
+      "name": "Sender",
+      "icon": "📤",
+      "description": "Uploads files and sets expiry and password"
+    },
+    {
+      "id": "recipient",
+      "name": "Recipient",
+      "icon": "📥",
+      "description": "Opens the link and downloads the files"
+    }
+  ],
+  "features": [
+    {
+      "id": "upload",
+      "name": "Large file upload",
+      "icon": "⬆️",
+      "description": "Resumable uploads up to 5 GB per transfer.",
+      "core": true
+    },
+    {
+      "id": "links",
+      "name": "Expiring share links",
+      "icon": "⏳",
+      "description": "Link ends after 1 to 30 days or N downloads.",
+      "core": true
+    },
+    {
+      "id": "password",
+      "name": "Password lock",
+      "icon": "🔐",
+      "description": "Recipients need a password to open the files."
+    },
+    {
+      "id": "receipts",
+      "name": "Download receipts",
+      "icon": "🧾",
+      "description": "Know when and who downloaded.",
+      "screen": "activity"
+    },
+    {
+      "id": "branding",
+      "name": "Branded download page",
+      "icon": "🎨",
+      "description": "Your logo and colours on the recipient page."
+    },
+    {
+      "id": "file-request",
+      "name": "Request files",
+      "icon": "📨",
+      "description": "Ask a client to upload documents to you.",
+      "screen": "request"
+    }
+  ],
+  "screens": [
+    {
+      "id": "send",
+      "name": "Send",
+      "icon": "📤",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Send files",
+          "subtitle": "Free space: 38 GB left"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Active links",
+              "value": "9"
+            },
+            {
+              "label": "Sent (30d)",
+              "value": "42"
+            },
+            {
+              "label": "Free space",
+              "value": "38 GB"
+            },
+            {
+              "label": "Downloads",
+              "value": "118"
+            }
+          ],
+          "feature": "upload"
+        },
+        {
+          "type": "countdown",
+          "label": "Link expires in",
+          "minutes": 1380,
+          "sub": "Brand-kit.zip · 48 MB"
+        },
+        {
+          "type": "hero",
+          "title": "Drop files here",
+          "subtitle": "Up to 5 GB per transfer",
+          "cta": "Choose files",
+          "emoji": "📁"
+        },
+        {
+          "type": "form",
+          "fields": [
+            "Recipient email",
+            "Message"
+          ],
+          "submit": "Create link"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Expires in 7 days",
+            "Password on",
+            "Max 5 downloads"
+          ],
+          "feature": "password"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Recent",
+            "Size",
+            "Sent to",
+            "Expires"
+          ],
+          "rows": [
+            [
+              "Wedding_album.zip",
+              "3.2 GB",
+              "neha@mail.com",
+              "4 days"
+            ],
+            [
+              "Contract_Sharma.pdf",
+              "2 MB",
+              "ca.mehta@mail.com",
+              "1 day"
+            ],
+            [
+              "Brand_assets.zip",
+              "480 MB",
+              "Link only",
+              "6 days"
+            ],
+            [
+              "Invoice_Nov.pdf",
+              "340 KB",
+              "accounts@zenith.in",
+              "2 days"
+            ],
+            [
+              "Site_photos.zip",
+              "1.1 GB",
+              "Link only",
+              "3 days"
+            ]
+          ],
+          "feature": "links"
+        },
+        {
+          "type": "button",
+          "label": "Open Transfers"
+        }
+      ]
+    },
+    {
+      "id": "transfers",
+      "name": "Transfers",
+      "icon": "🗂️",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "My transfers",
+          "subtitle": "9 active links"
+        },
+        {
+          "type": "tracker",
+          "steps": [
+            "Uploading",
+            "Scanned",
+            "Link sent",
+            "Downloaded"
+          ],
+          "current": 2,
+          "title": "Brand-kit.zip",
+          "eta": "Opened by 1 of 3",
+          "mover": "📦"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Active",
+              "value": "9"
+            },
+            {
+              "label": "Expiring soon",
+              "value": "2"
+            },
+            {
+              "label": "Downloads",
+              "value": "118"
+            },
+            {
+              "label": "Storage",
+              "value": "24%"
+            }
+          ],
+          "feature": "links"
+        },
+        {
+          "type": "list",
+          "title": "Active",
+          "items": [
+            {
+              "title": "Wedding_album_final.zip",
+              "subtitle": "3.2 GB · expires in 4 d",
+              "emoji": "🗜️",
+              "meta": "2 dl"
+            },
+            {
+              "title": "Contract_Sharma.pdf",
+              "subtitle": "2 MB · expires in 1 d",
+              "emoji": "📄",
+              "meta": "1 dl"
+            },
+            {
+              "title": "Brand_assets.zip",
+              "subtitle": "480 MB · expires in 6 d",
+              "emoji": "🗜️",
+              "meta": "0 dl"
+            },
+            {
+              "title": "Invoice_Nov.pdf",
+              "subtitle": "340 KB · expires in 2 d",
+              "emoji": "📄",
+              "meta": "3 dl"
+            }
+          ]
+        },
+        {
+          "type": "progress",
+          "label": "Storage used",
+          "value": 24
+        },
+        {
+          "type": "table",
+          "columns": [
+            "File",
+            "Size",
+            "Expires",
+            "Downloads"
+          ],
+          "rows": [
+            [
+              "Wedding_album_final.zip",
+              "3.2 GB",
+              "4 days",
+              "2"
+            ],
+            [
+              "Contract_Sharma.pdf",
+              "2 MB",
+              "1 day",
+              "1"
+            ],
+            [
+              "Brand_assets.zip",
+              "480 MB",
+              "6 days",
+              "0"
+            ],
+            [
+              "Invoice_Nov.pdf",
+              "340 KB",
+              "2 days",
+              "3"
+            ],
+            [
+              "Site_photos.zip",
+              "1.1 GB",
+              "3 days",
+              "5"
+            ]
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "2 links expire in 24 hours: extend them",
+          "emoji": "⏳"
+        },
+        {
+          "type": "button",
+          "label": "See Activity"
+        }
+      ]
+    },
+    {
+      "id": "activity",
+      "name": "Activity",
+      "icon": "🧾",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Download activity",
+          "subtitle": "Last 7 days"
+        },
+        {
+          "type": "counter",
+          "items": [
+            {
+              "label": "Downloads",
+              "value": 342,
+              "live": true
+            },
+            {
+              "label": "Active links",
+              "value": 27
+            },
+            {
+              "label": "Storage used",
+              "value": 18,
+              "suffix": " GB"
+            }
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Downloads",
+              "value": "21"
+            },
+            {
+              "label": "Opens",
+              "value": "34"
+            },
+            {
+              "label": "Unique people",
+              "value": "12"
+            },
+            {
+              "label": "Failed unlocks",
+              "value": "2"
+            }
+          ],
+          "feature": "receipts"
+        },
+        {
+          "type": "chart",
+          "title": "Downloads",
+          "kind": "bar",
+          "values": [
+            2,
+            5,
+            1,
+            0,
+            4,
+            3,
+            6
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Receipts",
+          "items": [
+            {
+              "title": "Neha S got album",
+              "subtitle": "Today 3:12 pm",
+              "emoji": "📬",
+              "meta": "Receipt"
+            },
+            {
+              "title": "CA Mehta opened contract",
+              "subtitle": "Today 11:40 am",
+              "emoji": "📬",
+              "meta": "Receipt"
+            },
+            {
+              "title": "Wrong password tried",
+              "subtitle": "Brand_assets · 9:10 am",
+              "emoji": "🔒",
+              "meta": "Blocked"
+            },
+            {
+              "title": "Zenith opened invoice",
+              "subtitle": "Yesterday",
+              "emoji": "📬",
+              "meta": "Receipt"
+            }
+          ],
+          "feature": "receipts"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "File",
+            "By",
+            "When",
+            "Device"
+          ],
+          "rows": [
+            [
+              "Wedding_album",
+              "Neha S",
+              "Today 3:12",
+              "Mobile"
+            ],
+            [
+              "Contract_Sharma",
+              "CA Mehta",
+              "Today 11:40",
+              "Laptop"
+            ],
+            [
+              "Invoice_Nov",
+              "Zenith Accounts",
+              "Yesterday",
+              "Laptop"
+            ],
+            [
+              "Site_photos",
+              "Raj K",
+              "Yesterday",
+              "Mobile"
+            ],
+            [
+              "Brand_assets",
+              "—",
+              "Not yet",
+              "—"
+            ]
+          ]
+        },
+        {
+          "type": "button",
+          "label": "Back to Send"
+        }
+      ]
+    },
+    {
+      "id": "request",
+      "name": "Requests",
+      "icon": "📨",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "File requests",
+          "subtitle": "Ask clients to upload"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Open",
+              "value": "3"
+            },
+            {
+              "label": "Received",
+              "value": "11"
+            },
+            {
+              "label": "Overdue",
+              "value": "1"
+            },
+            {
+              "label": "Clients",
+              "value": "8"
+            }
+          ],
+          "feature": "file-request"
+        },
+        {
+          "type": "form",
+          "fields": [
+            "Client email",
+            "What do you need?"
+          ],
+          "submit": "Send request"
+        },
+        {
+          "type": "list",
+          "title": "Open requests",
+          "items": [
+            {
+              "title": "GST returns · Q2",
+              "subtitle": "Waiting on Ajay",
+              "emoji": "⏳",
+              "meta": "3 d"
+            },
+            {
+              "title": "KYC documents",
+              "subtitle": "Received from Mira",
+              "emoji": "✅",
+              "meta": "Done"
+            },
+            {
+              "title": "Bank statements",
+              "subtitle": "Rao & Sons overdue",
+              "emoji": "🚨",
+              "meta": "7 d"
+            },
+            {
+              "title": "Site photographs",
+              "subtitle": "Patel Builders",
+              "emoji": "⏳",
+              "meta": "2 d"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Request",
+            "Client",
+            "Sent",
+            "Status"
+          ],
+          "rows": [
+            [
+              "GST returns · Q2",
+              "Ajay Traders",
+              "3 days",
+              "Waiting"
+            ],
+            [
+              "KYC documents",
+              "Mira Gems",
+              "5 days",
+              "Received"
+            ],
+            [
+              "Bank statements",
+              "Rao & Sons",
+              "1 week",
+              "Overdue"
+            ],
+            [
+              "Site photographs",
+              "Patel Builders",
+              "2 days",
+              "Waiting"
+            ],
+            [
+              "Logo files",
+              "Cafe Aroma",
+              "Today",
+              "Received"
+            ]
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Clients upload without an account · link works 14 days",
+          "emoji": "📤"
+        },
+        {
+          "type": "button",
+          "label": "Open Transfers"
+        }
+      ]
+    },
+    {
+      "id": "download",
+      "name": "Download",
+      "icon": "📥",
+      "role": "recipient",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Files from Studio Rhea",
+          "subtitle": "3 files · 3.2 GB"
+        },
+        {
+          "type": "qr",
+          "label": "Download pass",
+          "code": "SFS-9X2K-48M",
+          "sub": "Scan on phone to get the file"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Files",
+              "value": "3"
+            },
+            {
+              "label": "Total",
+              "value": "3.2 GB"
+            },
+            {
+              "label": "Expires",
+              "value": "4 days"
+            },
+            {
+              "label": "Sent by",
+              "value": "Studio Rhea"
+            }
+          ]
+        },
+        {
+          "type": "form",
+          "fields": [
+            "Enter password"
+          ],
+          "submit": "Unlock",
+          "feature": "password"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "File",
+            "Size",
+            "Type",
+            "Action"
+          ],
+          "rows": [
+            [
+              "Wedding_album_final.zip",
+              "3.2 GB",
+              "ZIP",
+              "Get"
+            ],
+            [
+              "Cover_photo.jpg",
+              "4 MB",
+              "Image",
+              "Get"
+            ],
+            [
+              "Invoice_final.pdf",
+              "210 KB",
+              "PDF",
+              "Get"
+            ],
+            [
+              "Notes.txt",
+              "2 KB",
+              "Text",
+              "Get"
+            ],
+            [
+              "Preview.mp4",
+              "86 MB",
+              "Video",
+              "Get"
+            ]
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Link expires in 4 days",
+          "emoji": "⏳"
+        },
+        {
+          "type": "button",
+          "label": "Download all"
+        }
+      ]
+    }
+  ],
+  "highlight": "Expiring links with a live countdown"
+}

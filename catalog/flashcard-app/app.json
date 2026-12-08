@@ -1,0 +1,726 @@
+{
+ "id": "flashcard-app",
+ "name": "Flashcard App",
+ "tagline": "Make flashcard decks and revise with spaced repetition",
+ "highlight": "Flip cards with spaced repetition and daily streak",
+ "description": "Create decks, flip cards and let the app schedule each card just before you forget it. Learners revise daily and share decks with friends; a teacher can publish decks to a whole class.",
+ "category": "Education",
+ "platform": "mobile",
+ "icon": "🗂️",
+ "tags": [
+  "flashcards",
+  "spaced repetition",
+  "decks",
+  "revision",
+  "memorise",
+  "study",
+  "quiz",
+  "share decks"
+ ],
+ "keywords": [
+  "memory cards app",
+  "study sets",
+  "neet biology revision",
+  "upsc facts",
+  "vocabulary cards",
+  "formula cards",
+  "gk revision",
+  "medical mnemonics",
+  "class 10 notes",
+  "exam revision",
+  "memory cards",
+  "word list",
+  "revise daily",
+  "student study tool"
+ ],
+ "inspiredBy": [
+  "Anki",
+  "Quizlet"
+ ],
+ "idealFor": [
+  "Students preparing for exams",
+  "Teachers sharing revision decks",
+  "Medical and CA students",
+  "Language learners"
+ ],
+ "channels": [
+  "Web",
+  "Android"
+ ],
+ "pricing": {
+  "tier": "Starter",
+  "oneTime": 25000,
+  "monthly": 5000,
+  "yearOne": 85000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#0EA5E9",
+  "accent": "#F43F5E",
+  "mode": "light",
+  "font": "rounded",
+  "radius": 20
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Firebase Cloud Messaging"
+ ],
+ "roles": [
+  {
+   "id": "learner",
+   "name": "Learner",
+   "icon": "🧑‍🎓",
+   "description": "Makes decks, revises due cards and shares decks"
+  },
+  {
+   "id": "teacher",
+   "name": "Teacher",
+   "icon": "👩‍🏫",
+   "description": "Publishes decks to a class and sees who revised",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "decks",
+   "name": "Decks & cards",
+   "icon": "🗂️",
+   "description": "Front, back, image and audio on each card.",
+   "core": true
+  },
+  {
+   "id": "srs",
+   "name": "Spaced repetition",
+   "icon": "🧠",
+   "description": "Cards come back at the right time.",
+   "core": true
+  },
+  {
+   "id": "sharing",
+   "name": "Share decks",
+   "icon": "🔗",
+   "description": "Send a deck by link or QR.",
+   "screen": "explore"
+  },
+  {
+   "id": "import",
+   "name": "Import from sheets",
+   "icon": "📥",
+   "description": "Paste from Excel or Google Sheets."
+  },
+  {
+   "id": "quiz",
+   "name": "Quiz mode",
+   "icon": "❓",
+   "description": "Turn any deck into a multiple-choice quiz."
+  },
+  {
+   "id": "streak",
+   "name": "Daily streak",
+   "icon": "🔥",
+   "description": "Reminders and a revision streak."
+  },
+  {
+   "id": "classes",
+   "name": "Class decks",
+   "icon": "🏫",
+   "description": "Publish decks to students and track revision.",
+   "screen": "class"
+  },
+  {
+   "id": "stats",
+   "name": "Memory stats",
+   "icon": "📊",
+   "description": "See retention and cards due."
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Today",
+   "icon": "🗂️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Hi Sana",
+     "subtitle": "42 cards due today",
+     "avatar": "🧑‍🎓"
+    },
+    {
+     "days": 14,
+     "label": "Revision streak",
+     "feature": "streak",
+     "type": "streak"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Due",
+       "value": "42"
+      },
+      {
+       "label": "Streak",
+       "value": "9 days"
+      },
+      {
+       "label": "Mastered",
+       "value": "318"
+      }
+     ],
+     "feature": "streak"
+    },
+    {
+     "cards": [
+      {
+       "front": "Powerhouse of the cell?",
+       "back": "Mitochondria"
+      },
+      {
+       "front": "Site of photosynthesis?",
+       "back": "Chloroplast"
+      },
+      {
+       "front": "Blood group, universal donor?",
+       "back": "O negative"
+      },
+      {
+       "front": "Enzyme that unzips DNA?",
+       "back": "Helicase"
+      }
+     ],
+     "feature": "srs",
+     "type": "flashcards"
+    },
+    {
+     "type": "list",
+     "title": "Decks",
+     "items": [
+      {
+       "title": "NEET Biology",
+       "subtitle": "28 due",
+       "emoji": "🧬",
+       "meta": "Start"
+      },
+      {
+       "title": "English words",
+       "subtitle": "14 due",
+       "emoji": "🔤",
+       "meta": "Start"
+      },
+      {
+       "title": "Chemistry reactions",
+       "subtitle": "9 due",
+       "emoji": "⚗️",
+       "meta": "Start"
+      },
+      {
+       "title": "SSC GK 2026",
+       "subtitle": "0 due",
+       "emoji": "🌏",
+       "meta": "Done"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Quiz mode",
+      "Import",
+      "New deck"
+     ],
+     "feature": "quiz"
+    },
+    {
+     "type": "progress",
+     "label": "Daily goal: 42 of 60 cards",
+     "value": 70
+    },
+    {
+     "type": "cards",
+     "title": "Mastery",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Biology",
+       "subtitle": "62%",
+       "emoji": "🧬"
+      },
+      {
+       "title": "English",
+       "subtitle": "81%",
+       "emoji": "🔤"
+      },
+      {
+       "title": "Chemistry",
+       "subtitle": "44%",
+       "emoji": "⚗️"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Start Revise"
+    }
+   ]
+  },
+  {
+   "id": "study",
+   "name": "Revise",
+   "icon": "🧠",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "NEET Biology",
+     "subtitle": "Card 6 of 28",
+     "avatar": "🧠"
+    },
+    {
+     "type": "hero",
+     "title": "Powerhouse of the cell?",
+     "subtitle": "Tap to flip",
+     "cta": "Show answer",
+     "emoji": "❓"
+    },
+    {
+     "question": "Which organelle makes proteins?",
+     "options": [
+      "Ribosome",
+      "Lysosome",
+      "Golgi body",
+      "Vacuole"
+     ],
+     "answer": 0,
+     "explain": "Ribosomes translate mRNA into proteins.",
+     "feature": "quiz",
+     "type": "quiz"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Again",
+      "Hard",
+      "Good",
+      "Easy"
+     ],
+     "feature": "srs"
+    },
+    {
+     "type": "progress",
+     "label": "Session 21%",
+     "value": 21
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Again",
+       "value": "2"
+      },
+      {
+       "label": "Good",
+       "value": "3"
+      },
+      {
+       "label": "Easy",
+       "value": "1"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Next review",
+     "items": [
+      {
+       "title": "Again",
+       "subtitle": "In 1 min",
+       "emoji": "🔁",
+       "meta": "Hard"
+      },
+      {
+       "title": "Good",
+       "subtitle": "In 3 days",
+       "emoji": "⏱️",
+       "meta": "Good"
+      },
+      {
+       "title": "Easy",
+       "subtitle": "In 7 days",
+       "emoji": "✅",
+       "meta": "Easy"
+      }
+     ],
+     "feature": "srs"
+    },
+    {
+     "label": "Focus sprint",
+     "seconds": 600,
+     "kind": "focus",
+     "type": "timer"
+    },
+    {
+     "type": "button",
+     "label": "Open Explore"
+    }
+   ]
+  },
+  {
+   "id": "explore",
+   "name": "Explore",
+   "icon": "🔗",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Shared decks",
+     "subtitle": "1,240 decks",
+     "avatar": "🔗"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search decks"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Science",
+      "Maths",
+      "Languages",
+      "Exams",
+      "GK"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Popular",
+     "items": [
+      {
+       "title": "Class 10 Science",
+       "subtitle": "120 cards · Mr. Iyer",
+       "emoji": "🔬",
+       "meta": "Add"
+      },
+      {
+       "title": "SSC GK 2026",
+       "subtitle": "300 cards",
+       "emoji": "🌏",
+       "meta": "Add"
+      },
+      {
+       "title": "Common Hindi words",
+       "subtitle": "200 cards",
+       "emoji": "📖",
+       "meta": "Add"
+      },
+      {
+       "title": "Vedic maths tricks",
+       "subtitle": "80 cards",
+       "emoji": "🧮",
+       "meta": "Add"
+      },
+      {
+       "title": "Indian polity",
+       "subtitle": "240 cards",
+       "emoji": "⚖️",
+       "meta": "Add"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Top creators",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Mr. Iyer",
+       "subtitle": "14 decks",
+       "emoji": "👨‍🏫",
+       "meta": "4.9"
+      },
+      {
+       "title": "Ms. Kapoor",
+       "subtitle": "9 decks",
+       "emoji": "👩‍🏫",
+       "meta": "4.8"
+      },
+      {
+       "title": "Rahul S",
+       "subtitle": "6 decks",
+       "emoji": "🧑‍🎓",
+       "meta": "4.7"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Import from a CSV in one tap",
+     "emoji": "📥",
+     "feature": "import"
+    },
+    {
+     "type": "button",
+     "label": "Share my deck"
+    }
+   ]
+  },
+  {
+   "id": "class",
+   "name": "Class",
+   "icon": "🏫",
+   "role": "teacher",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Class 10 B",
+     "subtitle": "32 students",
+     "avatar": "🏫"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Students",
+       "value": "32"
+      },
+      {
+       "label": "Decks",
+       "value": "6"
+      },
+      {
+       "label": "Active",
+       "value": "27"
+      },
+      {
+       "label": "Retention",
+       "value": "81%"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Class decks",
+     "items": [
+      {
+       "title": "Science Ch 5",
+       "subtitle": "Published",
+       "emoji": "🔬",
+       "meta": "Live"
+      },
+      {
+       "title": "Maths formulas",
+       "subtitle": "Draft",
+       "emoji": "📐",
+       "meta": "Draft"
+      },
+      {
+       "title": "Hindi grammar",
+       "subtitle": "Published",
+       "emoji": "📖",
+       "meta": "Live"
+      },
+      {
+       "title": "Social science",
+       "subtitle": "Published",
+       "emoji": "🌏",
+       "meta": "Live"
+      },
+      {
+       "title": "English words",
+       "subtitle": "Draft",
+       "emoji": "🔤",
+       "meta": "Draft"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Deck",
+      "Cards",
+      "Assigned",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Science Ch 5",
+       "86",
+       "32",
+       "Live"
+      ],
+      [
+       "Maths formulas",
+       "54",
+       "0",
+       "Draft"
+      ],
+      [
+       "Hindi grammar",
+       "120",
+       "32",
+       "Live"
+      ],
+      [
+       "Social science",
+       "140",
+       "30",
+       "Live"
+      ],
+      [
+       "English words",
+       "90",
+       "0",
+       "Draft"
+      ]
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Deck name",
+      "Subject",
+      "Due date"
+     ],
+     "submit": "Create deck"
+    },
+    {
+     "type": "button",
+     "label": "Publish deck"
+    }
+   ]
+  },
+  {
+   "id": "report",
+   "name": "Revision",
+   "icon": "📊",
+   "role": "teacher",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Who revised",
+     "subtitle": "This week",
+     "avatar": "📊"
+    },
+    {
+     "items": [
+      {
+       "label": "Cards revised",
+       "value": 1840,
+       "live": true
+      },
+      {
+       "label": "Students active",
+       "value": 26,
+       "live": true
+      },
+      {
+       "label": "Avg recall",
+       "value": 78,
+       "suffix": "%"
+      }
+     ],
+     "type": "counter"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Active",
+       "value": "27"
+      },
+      {
+       "label": "Cards",
+       "value": "4.2k"
+      },
+      {
+       "label": "Retention",
+       "value": "81%"
+      },
+      {
+       "label": "Streaks",
+       "value": "12"
+      }
+     ],
+     "feature": "stats"
+    },
+    {
+     "type": "chart",
+     "title": "Cards revised per day",
+     "kind": "bar",
+     "values": [
+      420,
+      610,
+      580,
+      700,
+      540,
+      380,
+      920
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Student",
+      "Cards",
+      "Streak",
+      "Retention"
+     ],
+     "rows": [
+      [
+       "Aarav",
+       "210",
+       "12",
+       "88%"
+      ],
+      [
+       "Diya",
+       "184",
+       "9",
+       "85%"
+      ],
+      [
+       "Rohan",
+       "42",
+       "1",
+       "61%"
+      ],
+      [
+       "Kabir",
+       "160",
+       "7",
+       "79%"
+      ],
+      [
+       "Isha",
+       "148",
+       "5",
+       "74%"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Needs a nudge",
+     "items": [
+      {
+       "title": "Rohan",
+       "subtitle": "Last revised 4 days ago",
+       "emoji": "📲",
+       "meta": "Remind"
+      },
+      {
+       "title": "Meera",
+       "subtitle": "Last revised 3 days ago",
+       "emoji": "📲",
+       "meta": "Remind"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Send reminders"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,719 @@
+{
+ "id": "nutrition-coaching-app",
+ "name": "Nutrition Coaching App",
+ "tagline": "Your coach’s meal plans, daily check-ins and chat in one app",
+ "description": "Coach-led meal plans, check-ins and chat for a coach's clients. A nutrition coach sends each client a personalised diet plan, collects daily meal and weight check-ins and answers on chat. Clients follow the plan and log food, while the coach sees who is on track and who needs a nudge.",
+ "category": "Health & fitness",
+ "platform": "mobile",
+ "icon": "🥗",
+ "tags": [
+  "nutrition",
+  "diet plan",
+  "coaching",
+  "meal plan",
+  "check-ins",
+  "chat",
+  "dietitian",
+  "weight loss"
+ ],
+ "keywords": [
+  "dietitian app",
+  "diet chart",
+  "indian diet plan",
+  "calorie tracking",
+  "weight loss coach",
+  "pcos diet",
+  "diabetic diet",
+  "macro tracking",
+  "food log",
+  "meal photos",
+  "nutritionist clients",
+  "roti dal portions",
+  "coach and client",
+  "body measurements"
+ ],
+ "inspiredBy": [
+  "HealthifyMe"
+ ],
+ "idealFor": [
+  "Independent dietitians",
+  "Nutrition coaches",
+  "Weight-loss clinics",
+  "Fitness trainers adding diet plans"
+ ],
+ "channels": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "pricing": {
+  "tier": "Mobile Lite",
+  "oneTime": 100000,
+  "monthly": 7500,
+  "yearOne": 190000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#16A34A",
+  "accent": "#FB923C",
+  "mode": "light",
+  "font": "jakarta",
+  "radius": 14
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Firebase Cloud Messaging",
+  "Razorpay"
+ ],
+ "roles": [
+  {
+   "id": "client",
+   "name": "Client",
+   "icon": "🙋",
+   "description": "Follows the meal plan, logs food and chats with the coach"
+  },
+  {
+   "id": "coach",
+   "name": "Coach",
+   "icon": "🥦",
+   "description": "Builds plans, reviews check-ins and guides clients",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "meal-plans",
+   "name": "Personalised meal plans",
+   "icon": "🍽️",
+   "description": "Coach-made daily plan with Indian portions and swaps.",
+   "core": true
+  },
+  {
+   "id": "daily-checkins",
+   "name": "Daily check-ins",
+   "icon": "✅",
+   "description": "Weight, water, sleep and meals logged each day.",
+   "core": true
+  },
+  {
+   "id": "coach-chat",
+   "name": "Coach chat",
+   "icon": "💬",
+   "description": "Message the coach, send meal photos and get feedback.",
+   "screen": "chat"
+  },
+  {
+   "id": "food-log",
+   "name": "Food photo log",
+   "icon": "📸",
+   "description": "Snap meals; the coach comments within hours."
+  },
+  {
+   "id": "water",
+   "name": "Water & habits",
+   "icon": "💧",
+   "description": "Daily water and step goals with gentle reminders."
+  },
+  {
+   "id": "measurements",
+   "name": "Body measurements",
+   "icon": "📏",
+   "description": "Weekly weight and waist trend charted for the client."
+  },
+  {
+   "id": "client-list",
+   "name": "Client tracker",
+   "icon": "👥",
+   "description": "Coach sees adherence per client and who missed check-ins.",
+   "screen": "clients"
+  },
+  {
+   "id": "recipes",
+   "name": "Recipe swaps",
+   "icon": "🍲",
+   "description": "Healthy swaps for dal, sabzi and snacks."
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Today",
+   "icon": "🥗",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Hi Riya",
+     "subtitle": "Day 9 · 1,450 kcal plan",
+     "avatar": "🙋‍♀️"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Today",
+      "Water",
+      "Recipes",
+      "Measurements"
+     ]
+    },
+    {
+     "type": "checklist",
+     "title": "Today's plan",
+     "items": [
+      "Breakfast: poha + curd",
+      "Mid-morning: fruit bowl",
+      "Lunch: dal, roti, sabzi",
+      "Evening: roasted chana",
+      "Dinner: khichdi + salad",
+      "Water: 3 litres"
+     ],
+     "done": [
+      0,
+      1
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Today's plan",
+     "items": [
+      {
+       "emoji": "🍳",
+       "title": "Breakfast",
+       "subtitle": "Moong chilla + curd",
+       "meta": "320"
+      },
+      {
+       "emoji": "🥜",
+       "title": "Mid-morning",
+       "subtitle": "Almonds + green tea",
+       "meta": "110"
+      },
+      {
+       "emoji": "🍛",
+       "title": "Lunch",
+       "subtitle": "2 roti, dal, sabzi",
+       "meta": "480"
+      },
+      {
+       "emoji": "🍎",
+       "title": "Evening snack",
+       "subtitle": "Apple + peanut butter",
+       "meta": "150"
+      },
+      {
+       "emoji": "🥗",
+       "title": "Dinner",
+       "subtitle": "Grilled paneer salad",
+       "meta": "390"
+      }
+     ],
+     "feature": "meal-plans"
+    },
+    {
+     "type": "progress",
+     "label": "Calories 640 of 1,450",
+     "value": 44
+    },
+    {
+     "type": "progress",
+     "label": "Water 5 of 8 glasses",
+     "value": 62,
+     "feature": "water"
+    },
+    {
+     "type": "cards",
+     "title": "Recipes for you",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "🥣",
+       "title": "Oats upma",
+       "subtitle": "10 min · High fibre",
+       "meta": "260"
+      },
+      {
+       "emoji": "🥙",
+       "title": "Besan wrap",
+       "subtitle": "15 min · Veg",
+       "meta": "310"
+      },
+      {
+       "emoji": "🍲",
+       "title": "Moong dal soup",
+       "subtitle": "20 min · Light",
+       "meta": "180"
+      }
+     ],
+     "feature": "recipes"
+    },
+    {
+     "type": "button",
+     "label": "Log a meal and open Check-in"
+    }
+   ]
+  },
+  {
+   "id": "checkin",
+   "name": "Check-in",
+   "icon": "✅",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Daily check-in",
+     "subtitle": "Sunday 1 Dec"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Today",
+      "This week",
+      "Month"
+     ]
+    },
+    {
+     "type": "streak",
+     "days": 9,
+     "label": "Check-in streak"
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Weight (kg)",
+      "Waist (cm)",
+      "Sleep hours",
+      "Mood"
+     ],
+     "submit": "Send to coach"
+    },
+    {
+     "type": "chart",
+     "title": "Weight trend (kg)",
+     "kind": "line",
+     "values": [
+      68.4,
+      68.0,
+      67.6,
+      67.3,
+      67.0,
+      66.9,
+      66.6,
+      66.4
+     ],
+     "feature": "measurements"
+    },
+    {
+     "type": "list",
+     "title": "Measurements",
+     "items": [
+      {
+       "emoji": "⚖️",
+       "title": "Weight",
+       "subtitle": "66.4 kg · -2.0 kg",
+       "meta": "Today"
+      },
+      {
+       "emoji": "📏",
+       "title": "Waist",
+       "subtitle": "78 cm · -3 cm",
+       "meta": "Today"
+      },
+      {
+       "emoji": "📏",
+       "title": "Hips",
+       "subtitle": "96 cm · -2 cm",
+       "meta": "Last wk"
+      },
+      {
+       "emoji": "😴",
+       "title": "Sleep",
+       "subtitle": "6.5 hrs avg",
+       "meta": "Fair"
+      }
+     ],
+     "feature": "measurements"
+    },
+    {
+     "type": "progress",
+     "label": "Check-ins this week: 5 of 7",
+     "value": 71
+    },
+    {
+     "type": "button",
+     "label": "Message your Coach"
+    }
+   ]
+  },
+  {
+   "id": "chat",
+   "name": "Coach",
+   "icon": "💬",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Coach Sneha",
+     "subtitle": "Online · replies in 2 hrs",
+     "avatar": "🥦"
+    },
+    {
+     "type": "chat",
+     "messages": [
+      {
+       "from": "me",
+       "text": "Had a samosa at office, is that ok?"
+      },
+      {
+       "from": "them",
+       "text": "Once is fine! Skip the chutney and walk 20 min."
+      },
+      {
+       "from": "me",
+       "text": "Done, thank you"
+      },
+      {
+       "from": "them",
+       "text": "Great. Send a photo of dinner tonight and I will check portions."
+      },
+      {
+       "from": "me",
+       "text": "Will do. Can I swap rice for millets?"
+      }
+     ]
+    },
+    {
+     "type": "ai",
+     "prompt": "Swap my dinner",
+     "answer": "Try paneer bhurji with 2 rotis and cucumber raita. It has about 28 g protein and stays under your 450 kcal dinner target.",
+     "suggestions": [
+      {
+       "q": "Veg option?",
+       "a": "Moong dal chilla with mint chutney is light and gives around 20 g protein."
+      },
+      {
+       "q": "Eating out?",
+       "a": "Pick tandoori chicken or paneer tikka with salad and skip the naan."
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Send meal photo",
+      "Ask a question",
+      "Share weight",
+      "Request new plan"
+     ],
+     "feature": "food-log"
+    },
+    {
+     "type": "list",
+     "title": "Shared today",
+     "items": [
+      {
+       "emoji": "📷",
+       "title": "Lunch photo",
+       "subtitle": "Dal, roti, salad",
+       "meta": "1:10pm"
+      },
+      {
+       "emoji": "⚖️",
+       "title": "Weight 66.4 kg",
+       "subtitle": "Morning check-in",
+       "meta": "7:30am"
+      },
+      {
+       "emoji": "💧",
+       "title": "Water 5 glasses",
+       "subtitle": "Auto-logged",
+       "meta": "Now"
+      },
+      {
+       "emoji": "📋",
+       "title": "Plan updated",
+       "subtitle": "Dinner options",
+       "meta": "Yesterday"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Coach replies within 2 hours, 9am to 8pm",
+     "emoji": "⏰"
+    },
+    {
+     "type": "button",
+     "label": "Back to Today"
+    }
+   ]
+  },
+  {
+   "id": "clients",
+   "name": "Clients",
+   "icon": "👥",
+   "role": "coach",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "My clients",
+     "subtitle": "24 active"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "On track",
+       "value": "17"
+      },
+      {
+       "label": "Missed",
+       "value": "5"
+      },
+      {
+       "label": "New",
+       "value": "2"
+      }
+     ]
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Active clients",
+       "value": 64
+      },
+      {
+       "label": "Check-ins today",
+       "value": 41,
+       "live": true
+      },
+      {
+       "label": "Avg weight lost kg",
+       "value": 3.2
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Average adherence %",
+     "kind": "bar",
+     "values": [
+      68,
+      71,
+      74,
+      70,
+      76,
+      79,
+      81,
+      84
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Client",
+      "Plan",
+      "Adherence",
+      "Last log"
+     ],
+     "rows": [
+      [
+       "Riya S",
+       "Weight loss",
+       "86%",
+       "Today"
+      ],
+      [
+       "Manoj K",
+       "Diabetic",
+       "72%",
+       "Today"
+      ],
+      [
+       "Pooja T",
+       "PCOS",
+       "41%",
+       "3 days"
+      ],
+      [
+       "Anita D",
+       "Thyroid",
+       "78%",
+       "Today"
+      ],
+      [
+       "Karan B",
+       "Weight gain",
+       "90%",
+       "Today"
+      ],
+      [
+       "Sunita M",
+       "Diabetic",
+       "65%",
+       "Yesterday"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Needs attention",
+     "items": [
+      {
+       "emoji": "⚠️",
+       "title": "Pooja T.",
+       "subtitle": "No log for 3 days",
+       "meta": "Nudge"
+      },
+      {
+       "emoji": "⚠️",
+       "title": "Manoj K.",
+       "subtitle": "Sugar spike reported",
+       "meta": "Call"
+      },
+      {
+       "emoji": "💬",
+       "title": "Riya S.",
+       "subtitle": "Asked about dining out",
+       "meta": "Reply"
+      },
+      {
+       "emoji": "🎂",
+       "title": "Anita D.",
+       "subtitle": "30-day milestone",
+       "meta": "Cheer"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Create meal plan"
+    }
+   ]
+  },
+  {
+   "id": "plans",
+   "name": "Plans",
+   "icon": "🍽️",
+   "role": "coach",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Plan builder",
+     "subtitle": "Riya S · 1,450 kcal"
+    },
+    {
+     "type": "list",
+     "title": "Meals",
+     "items": [
+      {
+       "title": "Breakfast",
+       "subtitle": "Moong chilla + curd",
+       "emoji": "🍳",
+       "meta": "320"
+      },
+      {
+       "title": "Lunch",
+       "subtitle": "2 roti, dal, sabzi",
+       "emoji": "🍛",
+       "meta": "480"
+      },
+      {
+       "emoji": "🥜",
+       "title": "Mid-morning",
+       "subtitle": "Almonds + green tea",
+       "meta": "110"
+      },
+      {
+       "emoji": "🍎",
+       "title": "Evening snack",
+       "subtitle": "Apple + peanut butter",
+       "meta": "150"
+      },
+      {
+       "emoji": "🥗",
+       "title": "Dinner",
+       "subtitle": "Grilled paneer salad",
+       "meta": "390"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Veg",
+      "Jain",
+      "Eggetarian",
+      "Non-veg"
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Calories",
+       "value": "1,450"
+      },
+      {
+       "label": "Protein",
+       "value": "78 g"
+      },
+      {
+       "label": "Carbs",
+       "value": "160 g"
+      },
+      {
+       "label": "Fat",
+       "value": "46 g"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Meal",
+      "Item",
+      "Qty",
+      "Kcal"
+     ],
+     "rows": [
+      [
+       "Breakfast",
+       "Moong chilla",
+       "2",
+       "220"
+      ],
+      [
+       "Breakfast",
+       "Curd",
+       "100 g",
+       "60"
+      ],
+      [
+       "Lunch",
+       "Roti",
+       "2",
+       "200"
+      ],
+      [
+       "Lunch",
+       "Dal",
+       "1 bowl",
+       "150"
+      ],
+      [
+       "Dinner",
+       "Paneer salad",
+       "1 plate",
+       "390"
+      ]
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Send plan to client"
+    }
+   ]
+  }
+ ],
+ "highlight": "Meal checklist, AI food swaps and check-in streak"
+}

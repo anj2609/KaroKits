@@ -1,0 +1,822 @@
+{
+ "id": "self-drive-car-rental-app",
+ "name": "Self-Drive Car Rental App",
+ "tagline": "Rent self-drive cars by the hour or day with licence check",
+ "description": "Car rentals with licence upload, booking calendar and deposits. A fleet owner's own rental app: renters upload a driving licence, pick dates on a calendar and pay a refundable deposit. The fleet manager hands over and takes back cars with a condition checklist, and the admin handles pricing and damage claims.",
+ "category": "Mobility & delivery",
+ "platform": "mobile",
+ "icon": "🚙",
+ "tags": [
+  "car rental",
+  "self drive",
+  "licence upload",
+  "deposit",
+  "booking calendar",
+  "fleet",
+  "hourly rental",
+  "hand over"
+ ],
+ "keywords": [
+  "rent a car",
+  "self drive cars",
+  "car on rent app",
+  "hourly car rental",
+  "weekend trip car",
+  "outstation rental",
+  "car for wedding",
+  "security deposit",
+  "km package",
+  "fuel policy",
+  "delivery to doorstep",
+  "fleet manager",
+  "damage photos",
+  "dl verification"
+ ],
+ "inspiredBy": [
+  "Zoomcar",
+  "Revv"
+ ],
+ "idealFor": [
+  "Self-drive rental companies",
+  "Car owners running a small fleet",
+  "Travel agents adding self-drive",
+  "Bike and car rental shops"
+ ],
+ "channels": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "pricing": {
+  "tier": "Mobile Pro",
+  "oneTime": 150000,
+  "monthly": 10000,
+  "yearOne": 270000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#0F766E",
+  "accent": "#F97316",
+  "mode": "light",
+  "font": "grotesk",
+  "radius": 14
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay",
+  "Digilocker API",
+  "Firebase Cloud Messaging"
+ ],
+ "roles": [
+  {
+   "id": "customer",
+   "name": "Customer",
+   "icon": "🙋",
+   "description": "Picks a car, uploads licence and books"
+  },
+  {
+   "id": "fleet",
+   "name": "Fleet",
+   "icon": "🔧",
+   "description": "Hands over cars, logs condition, fuel and returns"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Sets prices, checks licences and deposits",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "cars",
+   "name": "Car listings & filters",
+   "icon": "🚙",
+   "description": "Filter by seats, fuel and gearbox.",
+   "core": true
+  },
+  {
+   "id": "calendar",
+   "name": "Booking calendar",
+   "icon": "🗓️",
+   "description": "Pick pickup and return slots by hour or day.",
+   "core": true
+  },
+  {
+   "id": "licence",
+   "name": "Licence upload & check",
+   "icon": "🪪",
+   "description": "Upload DL and selfie before booking.",
+   "screen": "verify"
+  },
+  {
+   "id": "deposit",
+   "name": "Refundable deposit",
+   "icon": "🔐",
+   "description": "Hold a deposit and release it after return."
+  },
+  {
+   "id": "handover",
+   "name": "Handover checklist",
+   "icon": "📸",
+   "description": "Fleet logs photos, fuel and odometer at pickup and return.",
+   "screen": "handover"
+  },
+  {
+   "id": "delivery",
+   "name": "Doorstep delivery",
+   "icon": "🏠",
+   "description": "Car delivered to your address for a fee."
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Cars",
+   "icon": "🚙",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Rent a car",
+     "subtitle": "Goa Airport pickup",
+     "avatar": "🙋"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search car, city or airport"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Hatchback",
+      "SUV",
+      "Automatic",
+      "7 seats"
+     ]
+    },
+    {
+     "type": "carousel",
+     "items": [
+      {
+       "title": "Swift Dzire",
+       "subtitle": "₹1,499 per day",
+       "emoji": "🚗",
+       "tag": "SEDAN"
+      },
+      {
+       "title": "Mahindra Thar",
+       "subtitle": "₹3,299 per day",
+       "emoji": "🛻",
+       "tag": "SUV"
+      },
+      {
+       "title": "Hyundai Creta",
+       "subtitle": "₹2,799 per day",
+       "emoji": "🚙",
+       "tag": "SUV"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Swift Dzire",
+       "subtitle": "Petrol · 5 seats",
+       "emoji": "🚗",
+       "meta": "₹1,450/day"
+      },
+      {
+       "title": "Hyundai Creta",
+       "subtitle": "Diesel · Auto",
+       "emoji": "🚙",
+       "meta": "₹2,600/day"
+      },
+      {
+       "title": "Innova Crysta",
+       "subtitle": "7 seats",
+       "emoji": "🚐",
+       "meta": "₹3,400/day"
+      },
+      {
+       "title": "Maruti Brezza",
+       "subtitle": "Petrol · 5 seats",
+       "emoji": "🚙",
+       "meta": "₹2,100/day"
+      }
+     ],
+     "title": "Available"
+    },
+    {
+     "type": "list",
+     "title": "Popular trips",
+     "items": [
+      {
+       "title": "Panaji to Calangute",
+       "subtitle": "Short ride · 16 km",
+       "emoji": "🏖️",
+       "meta": "₹1,450"
+      },
+      {
+       "title": "Goa to Gokarna",
+       "subtitle": "Weekend · 150 km",
+       "emoji": "🌴",
+       "meta": "₹2,600"
+      },
+      {
+       "title": "Airport to Candolim",
+       "subtitle": "Pickup · 38 km",
+       "emoji": "✈️",
+       "meta": "₹1,600"
+      },
+      {
+       "title": "Goa to Dudhsagar",
+       "subtitle": "Day trip · 70 km",
+       "emoji": "💦",
+       "meta": "₹1,800"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Free doorstep delivery in Panaji",
+     "emoji": "🏠",
+     "feature": "delivery"
+    },
+    {
+     "type": "button",
+     "label": "Open Book"
+    }
+   ]
+  },
+  {
+   "id": "book",
+   "name": "Book",
+   "icon": "🗓️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Hyundai Creta",
+     "subtitle": "Diesel · 300 km/day"
+    },
+    {
+     "type": "countdown",
+     "label": "Your car is held for",
+     "minutes": 20,
+     "sub": "Confirm before the timer ends"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "1 day",
+      "2 days",
+      "3 days",
+      "Week"
+     ]
+    },
+    {
+     "type": "calendar",
+     "title": "Pickup",
+     "slots": [
+      "Sat 9 am",
+      "Sat 12 pm",
+      "Sun 9 am"
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "2 days rental",
+       "emoji": "🚙",
+       "meta": "₹5,200"
+      },
+      {
+       "title": "Refundable deposit",
+       "subtitle": "Released in 3 days",
+       "emoji": "🔐",
+       "meta": "₹5,000"
+      },
+      {
+       "title": "Security deposit",
+       "subtitle": "Released in 3 days",
+       "emoji": "🔐",
+       "meta": "₹5,000"
+      },
+      {
+       "title": "Delivery to hotel",
+       "subtitle": "Panaji",
+       "emoji": "🏠",
+       "meta": "₹300"
+      },
+      {
+       "title": "Insurance",
+       "subtitle": "Zero dep",
+       "emoji": "🛡️",
+       "meta": "₹250"
+      }
+     ],
+     "title": "Price",
+     "feature": "deposit"
+    },
+    {
+     "type": "list",
+     "title": "Included",
+     "items": [
+      {
+       "title": "300 km per day",
+       "subtitle": "Extra ₹9/km",
+       "emoji": "📏",
+       "meta": "Free"
+      },
+      {
+       "title": "Roadside help",
+       "subtitle": "24x7",
+       "emoji": "🆘",
+       "meta": "Free"
+      },
+      {
+       "title": "Free cancellation",
+       "subtitle": "Till 24 hrs",
+       "emoji": "↩️",
+       "meta": "Free"
+      },
+      {
+       "title": "Fuel policy",
+       "subtitle": "Same to same",
+       "emoji": "⛽",
+       "meta": "Info"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "No hidden charges. FASTag extra",
+     "emoji": "🧾"
+    },
+    {
+     "type": "button",
+     "label": "Continue to Licence"
+    }
+   ]
+  },
+  {
+   "id": "verify",
+   "name": "Licence",
+   "icon": "🪪",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Verify your licence"
+    },
+    {
+     "type": "checklist",
+     "title": "Verification steps",
+     "items": [
+      "Upload driving licence",
+      "Selfie match",
+      "Aadhaar check",
+      "Pay deposit"
+     ],
+     "done": [
+      0
+     ]
+    },
+    {
+     "type": "hero",
+     "title": "Almost there",
+     "subtitle": "Upload licence and selfie to unlock the car",
+     "cta": "Start upload",
+     "emoji": "🪪"
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Licence number",
+      "Upload front",
+      "Upload back",
+      "Selfie"
+     ],
+     "submit": "Submit"
+    },
+    {
+     "type": "progress",
+     "label": "Usually verified in 10 minutes",
+     "value": 30
+    },
+    {
+     "type": "banner",
+     "text": "Valid for 4-wheelers",
+     "emoji": "✅"
+    },
+    {
+     "type": "list",
+     "title": "Checklist",
+     "items": [
+      {
+       "title": "Licence front",
+       "subtitle": "Not uploaded",
+       "emoji": "📷",
+       "meta": "Todo"
+      },
+      {
+       "title": "Licence back",
+       "subtitle": "Not uploaded",
+       "emoji": "📷",
+       "meta": "Todo"
+      },
+      {
+       "title": "Selfie",
+       "subtitle": "Not taken",
+       "emoji": "🤳",
+       "meta": "Todo"
+      },
+      {
+       "title": "Aadhaar ID",
+       "subtitle": "Optional",
+       "emoji": "🪪",
+       "meta": "Skip"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Submit and go to Cars"
+    }
+   ]
+  },
+  {
+   "id": "handover",
+   "name": "Handover",
+   "icon": "📸",
+   "role": "fleet",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Handover",
+     "subtitle": "Creta · GA 07 AB 1920",
+     "avatar": "🔧"
+    },
+    {
+     "type": "compare",
+     "label": "Damage check",
+     "before": "Pickup: scratch on door",
+     "after": "Return: scratch unchanged",
+     "beforeEmoji": "🚗",
+     "afterEmoji": "🔍"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Exterior",
+      "Interior",
+      "Fuel",
+      "Docs"
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Scratches photographed",
+       "subtitle": "6 photos",
+       "emoji": "📸",
+       "meta": "Done"
+      },
+      {
+       "title": "Fuel level",
+       "subtitle": "Full",
+       "emoji": "⛽",
+       "meta": "Done"
+      },
+      {
+       "title": "Odometer",
+       "subtitle": "32,410 km",
+       "emoji": "🔢",
+       "meta": "Done"
+      },
+      {
+       "title": "Documents",
+       "subtitle": "RC and insurance",
+       "emoji": "📄",
+       "meta": "Done"
+      },
+      {
+       "title": "Spare tyre",
+       "subtitle": "Checked",
+       "emoji": "🛞",
+       "meta": "Done"
+      }
+     ],
+     "title": "Checklist"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Photos",
+       "value": "6"
+      },
+      {
+       "label": "Fuel",
+       "value": "Full"
+      },
+      {
+       "label": "Odometer",
+       "value": "32,410"
+      }
+     ]
+    },
+    {
+     "type": "profile",
+     "name": "Ravi Kulkarni",
+     "subtitle": "Licence verified · Mapusa",
+     "emoji": "🧑"
+    },
+    {
+     "type": "banner",
+     "text": "Customer signs on handover",
+     "emoji": "✍️"
+    },
+    {
+     "type": "button",
+     "label": "Complete handover"
+    }
+   ]
+  },
+  {
+   "id": "returns",
+   "name": "Returns",
+   "icon": "↩️",
+   "role": "fleet",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Due back today",
+     "subtitle": "3 cars"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Due today",
+       "value": "3"
+      },
+      {
+       "label": "Late",
+       "value": "1"
+      },
+      {
+       "label": "Damage flags",
+       "value": "0"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Swift Dzire",
+       "subtitle": "4 pm · Ravi K.",
+       "emoji": "🚗",
+       "meta": "Due"
+      },
+      {
+       "title": "Innova",
+       "subtitle": "6 pm · Meena P.",
+       "emoji": "🚐",
+       "meta": "Due"
+      },
+      {
+       "title": "Hyundai Creta",
+       "subtitle": "5 pm · Neha K.",
+       "emoji": "🚙",
+       "meta": "Due"
+      },
+      {
+       "title": "Honda City",
+       "subtitle": "8 pm · Arjun T.",
+       "emoji": "🚘",
+       "meta": "Due"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Swift Dzire",
+       "subtitle": "4 pm · Ravi K.",
+       "emoji": "🚗",
+       "meta": "Due"
+      },
+      {
+       "title": "Innova",
+       "subtitle": "6 pm · Meena P.",
+       "emoji": "🚐",
+       "meta": "Due"
+      },
+      {
+       "title": "Hyundai Creta",
+       "subtitle": "6 pm · Asha D.",
+       "emoji": "🚙",
+       "meta": "Due"
+      },
+      {
+       "title": "Brezza",
+       "subtitle": "7 pm · Mohan S.",
+       "emoji": "🚙",
+       "meta": "Late"
+      },
+      {
+       "title": "Alto",
+       "subtitle": "8 pm · Zoya F.",
+       "emoji": "🚗",
+       "meta": "Due"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Return checklist",
+     "items": [
+      {
+       "title": "Fuel level",
+       "subtitle": "Match pickup",
+       "emoji": "⛽",
+       "meta": "Check"
+      },
+      {
+       "title": "Scratch scan",
+       "subtitle": "Compare photos",
+       "emoji": "📸",
+       "meta": "Check"
+      },
+      {
+       "title": "Deposit release",
+       "subtitle": "After check",
+       "emoji": "🔐",
+       "meta": "Auto"
+      },
+      {
+       "title": "Challan check",
+       "subtitle": "Pending fines",
+       "emoji": "🚦",
+       "meta": "Check"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Start return check"
+    }
+   ]
+  },
+  {
+   "id": "ops",
+   "name": "Fleet",
+   "icon": "🛠️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Fleet overview",
+     "subtitle": "Goa"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Cars on road",
+       "value": 86,
+       "live": true
+      },
+      {
+       "label": "Bookings today",
+       "value": 34,
+       "live": true
+      },
+      {
+       "label": "Deposits held",
+       "value": 412000,
+       "prefix": "₹"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Cars",
+       "value": "38"
+      },
+      {
+       "label": "On rent",
+       "value": "24"
+      },
+      {
+       "label": "Revenue",
+       "value": "₹3.4L"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Bookings per week",
+     "kind": "bar",
+     "values": [
+      12,
+      15,
+      22,
+      30,
+      28,
+      34,
+      38,
+      41
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Customer",
+      "Car",
+      "Licence",
+      "Deposit"
+     ],
+     "rows": [
+      [
+       "Ravi K.",
+       "Creta",
+       "Verified",
+       "Held"
+      ],
+      [
+       "Asha D.",
+       "Dzire",
+       "Pending",
+       "—"
+      ],
+      [
+       "Mohan S.",
+       "Brezza",
+       "Verified",
+       "Held"
+      ],
+      [
+       "Zoya F.",
+       "Alto",
+       "Verified",
+       "Released"
+      ],
+      [
+       "Dev N.",
+       "Innova",
+       "Verified",
+       "Held"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Cars in workshop",
+     "items": [
+      {
+       "title": "Swift GA 07 CD",
+       "subtitle": "Service due",
+       "emoji": "🔧",
+       "meta": "2 days"
+      },
+      {
+       "title": "Innova GA 08 AA",
+       "subtitle": "Tyre change",
+       "emoji": "🔧",
+       "meta": "1 day"
+      },
+      {
+       "title": "Creta GA 03 MM",
+       "subtitle": "Insurance renewal",
+       "emoji": "🔧",
+       "meta": "5 days"
+      },
+      {
+       "title": "Alto GA 01 AB",
+       "subtitle": "Oil change",
+       "emoji": "🔧",
+       "meta": "Today"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "5 cars are idle this week",
+     "emoji": "🚗"
+    }
+   ]
+  }
+ ],
+ "highlight": "Featured fleet, licence check and damage photos"
+}

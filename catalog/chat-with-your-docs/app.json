@@ -1,0 +1,757 @@
+{
+ "id": "chat-with-your-docs",
+ "name": "Chat With Your Docs",
+ "tagline": "Upload PDFs and ask questions, with answers that cite the page",
+ "highlight": "Ask your PDFs anything and get answers with page citations",
+ "description": "Upload PDFs and documents and get answers with citations. Teams drop in contracts, manuals or reports, ask questions in plain English or Hindi and see exactly which page each answer came from. The admin controls workspaces, data retention and the monthly AI usage cap.",
+ "category": "AI",
+ "platform": "web",
+ "icon": "📄",
+ "tags": [
+  "chat with pdf",
+  "document q&a",
+  "citations",
+  "ai documents",
+  "summaries",
+  "upload pdf",
+  "knowledge base",
+  "ocr"
+ ],
+ "keywords": [
+  "ask questions to pdf",
+  "contract reader",
+  "legal document ai",
+  "ca firm documents",
+  "policy manual chatbot",
+  "research papers chat",
+  "scanned pdf reading",
+  "hindi document search",
+  "summarise report",
+  "compare two documents",
+  "extract clauses",
+  "answers with page numbers",
+  "internal documents search",
+  "ai for lawyers",
+  "student notes chatbot"
+ ],
+ "inspiredBy": [
+  "ChatPDF",
+  "NotebookLM"
+ ],
+ "idealFor": [
+  "CA and law firms",
+  "Compliance and HR teams",
+  "Researchers and students",
+  "Companies with long manuals or policies"
+ ],
+ "channels": [
+  "Web"
+ ],
+ "pricing": {
+  "tier": "AI",
+  "oneTime": 75000,
+  "monthly": 10000,
+  "yearOne": 195000,
+  "trial": "1 day"
+ },
+ "theme": {
+  "primary": "#4F46E5",
+  "accent": "#14B8A6",
+  "mode": "light",
+  "font": "inter",
+  "radius": 10
+ },
+ "stack": [
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Vector search",
+  "Claude API",
+  "Razorpay"
+ ],
+ "roles": [
+  {
+   "id": "user",
+   "name": "User",
+   "icon": "🙋",
+   "description": "Uploads documents and asks questions with cited answers"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Manages workspaces, privacy and the monthly usage cap"
+  }
+ ],
+ "features": [
+  {
+   "id": "upload",
+   "name": "Upload & index",
+   "icon": "⬆️",
+   "description": "PDF, Word and scanned files read in minutes.",
+   "core": true
+  },
+  {
+   "id": "citations",
+   "name": "Cited answers",
+   "icon": "🔖",
+   "description": "Every answer points to the page it came from.",
+   "core": true
+  },
+  {
+   "id": "summary",
+   "name": "One-click summary",
+   "icon": "✨",
+   "description": "Key points, dates and amounts at a glance.",
+   "screen": "summaries"
+  },
+  {
+   "id": "multi",
+   "name": "Ask across documents",
+   "icon": "📚",
+   "description": "Question a whole folder at once."
+  },
+  {
+   "id": "ocr",
+   "name": "Scanned & Hindi files",
+   "icon": "🔎",
+   "description": "Reads scans, photos and Devanagari text."
+  },
+  {
+   "id": "share",
+   "name": "Shared workspaces",
+   "icon": "👥",
+   "description": "Teams share documents and chat history."
+  },
+  {
+   "id": "usage",
+   "name": "Usage cap & users",
+   "icon": "📊",
+   "description": "Monthly question cap, seats and overage alerts.",
+   "screen": "usage"
+  },
+  {
+   "id": "privacy",
+   "name": "Privacy & retention",
+   "icon": "🔐",
+   "description": "Auto-delete files and keep data in India.",
+   "screen": "privacy"
+  }
+ ],
+ "screens": [
+  {
+   "id": "chat",
+   "name": "Ask",
+   "icon": "💬",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Lease_Agreement_2024.pdf",
+     "subtitle": "42 pages · indexed"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Pages",
+       "value": "42"
+      },
+      {
+       "label": "Clauses",
+       "value": "31"
+      },
+      {
+       "label": "Indexed",
+       "value": "100%"
+      }
+     ]
+    },
+    {
+     "type": "ai",
+     "prompt": "What is the notice period in this contract?",
+     "answer": "The notice period is 60 days, as stated in Clause 12.1 on page 8. Either party can terminate with written notice during this period.",
+     "suggestions": [
+      {
+       "q": "Any penalty clause?",
+       "a": "Yes, Clause 14 on page 10 sets a penalty of 2% of the contract value."
+      },
+      {
+       "q": "Who signs?",
+       "a": "Page 15 lists Rohit Verma (Director) and Seema Nair (Client)."
+      }
+     ]
+    },
+    {
+     "type": "chat",
+     "messages": [
+      {
+       "from": "me",
+       "text": "Notice period kitna hai tenant ke liye?"
+      },
+      {
+       "from": "them",
+       "text": "Tenant must give 2 months' written notice before vacating (Clause 14, page 9)."
+      },
+      {
+       "from": "me",
+       "text": "Lock-in period?"
+      },
+      {
+       "from": "them",
+       "text": "11 months from start date, 1 Apr 2024 (Clause 3, page 4)."
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Sources: p. 4, p. 9",
+     "emoji": "🔖"
+    },
+    {
+     "type": "list",
+     "title": "Sources used",
+     "items": [
+      {
+       "emoji": "📄",
+       "title": "Clause 14 · Notice period",
+       "subtitle": "Page 9",
+       "meta": "Open"
+      },
+      {
+       "emoji": "📄",
+       "title": "Clause 3 · Lock-in",
+       "subtitle": "Page 4",
+       "meta": "Open"
+      },
+      {
+       "emoji": "📄",
+       "title": "Clause 9 · Maintenance",
+       "subtitle": "Page 7",
+       "meta": "Open"
+      },
+      {
+       "emoji": "📄",
+       "title": "Clause 21 · Penalty",
+       "subtitle": "Page 12",
+       "meta": "Open"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Summarise",
+      "List dates",
+      "Penalties",
+      "Compare"
+     ],
+     "feature": "multi"
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Ask a question about this document"
+     ],
+     "submit": "Ask"
+    },
+    {
+     "type": "button",
+     "label": "Open Summaries"
+    }
+   ]
+  },
+  {
+   "id": "docs",
+   "name": "Documents",
+   "icon": "📚",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Documents",
+     "subtitle": "412 files · 9,600 pages",
+     "avatar": "📚"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search documents"
+    },
+    {
+     "type": "quiz",
+     "question": "Which clause covers payment terms?",
+     "options": [
+      "Clause 4",
+      "Clause 9",
+      "Clause 12"
+     ],
+     "answer": 0,
+     "explain": "Clause 4 on page 3 sets payment within 30 days of invoice."
+    },
+    {
+     "type": "chips",
+     "items": [
+      "All",
+      "Legal",
+      "Tax",
+      "Contracts",
+      "Scans"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Recent",
+     "items": [
+      {
+       "title": "Lease_Agreement_2024.pdf",
+       "subtitle": "42 pages",
+       "emoji": "📄",
+       "meta": "Ready"
+      },
+      {
+       "title": "GST_Notice_Oct.pdf",
+       "subtitle": "6 pages",
+       "emoji": "📄",
+       "meta": "Ready"
+      },
+      {
+       "title": "Vendor_Contract_scan.pdf",
+       "subtitle": "28 pages · scan",
+       "emoji": "🧾",
+       "meta": "OCR"
+      },
+      {
+       "emoji": "📄",
+       "title": "Rent_Receipts_FY24.pdf",
+       "subtitle": "14 pages",
+       "meta": "Ready"
+      },
+      {
+       "emoji": "📄",
+       "title": "Employment_Offer.pdf",
+       "subtitle": "8 pages",
+       "meta": "Ready"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Documents",
+       "value": "412"
+      },
+      {
+       "label": "Pages",
+       "value": "9.6k"
+      },
+      {
+       "label": "OCR",
+       "value": "38"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Folders",
+     "layout": "grid",
+     "items": [
+      {
+       "emoji": "⚖️",
+       "title": "Legal",
+       "subtitle": "96 files",
+       "meta": "Open"
+      },
+      {
+       "emoji": "🧾",
+       "title": "Tax & GST",
+       "subtitle": "74 files",
+       "meta": "Open"
+      },
+      {
+       "emoji": "🤝",
+       "title": "Contracts",
+       "subtitle": "120 files",
+       "meta": "Open"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Upload document"
+    }
+   ]
+  },
+  {
+   "id": "summaries",
+   "name": "Summaries",
+   "icon": "✨",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Lease_Agreement_2024.pdf",
+     "subtitle": "Summary"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Summary",
+      "Dates",
+      "Parties",
+      "Risks"
+     ]
+    },
+    {
+     "type": "flashcards",
+     "cards": [
+      {
+       "front": "Contract term",
+       "back": "24 months from 1 April 2026"
+      },
+      {
+       "front": "Payment terms",
+       "back": "Net 30 days from invoice"
+      },
+      {
+       "front": "Notice period",
+       "back": "60 days written notice"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Pages",
+       "value": "42"
+      },
+      {
+       "label": "Clauses",
+       "value": "31"
+      },
+      {
+       "label": "Flagged",
+       "value": "3"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Key points",
+     "items": [
+      {
+       "title": "Rent",
+       "subtitle": "₹32,000 a month, 5% yearly rise",
+       "emoji": "💰"
+      },
+      {
+       "title": "Deposit",
+       "subtitle": "₹1,60,000 refundable",
+       "emoji": "🏦"
+      },
+      {
+       "title": "Term",
+       "subtitle": "11 months from 1 Apr 2024",
+       "emoji": "🗓️"
+      },
+      {
+       "emoji": "⚖️",
+       "title": "Penalty",
+       "subtitle": "₹16,000 for early exit"
+      },
+      {
+       "emoji": "🔧",
+       "title": "Maintenance",
+       "subtitle": "Tenant pays under ₹2,000"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "3 clauses flagged for review",
+     "emoji": "⚠️"
+    },
+    {
+     "type": "list",
+     "title": "Flagged clauses",
+     "items": [
+      {
+       "emoji": "⚠️",
+       "title": "Clause 8 · Rent escalation",
+       "subtitle": "Page 6",
+       "meta": "Review"
+      },
+      {
+       "emoji": "⚠️",
+       "title": "Clause 14 · Notice period",
+       "subtitle": "Page 9",
+       "meta": "Review"
+      },
+      {
+       "emoji": "⚠️",
+       "title": "Clause 21 · Early exit fee",
+       "subtitle": "Page 12",
+       "meta": "Review"
+      },
+      {
+       "emoji": "✅",
+       "title": "Clause 3 · Lock-in",
+       "subtitle": "Page 4",
+       "meta": "OK"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Export summary"
+    }
+   ]
+  },
+  {
+   "id": "usage",
+   "name": "Usage",
+   "icon": "📊",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "AI usage",
+     "subtitle": "December"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Questions today",
+       "value": 2840,
+       "live": true
+      },
+      {
+       "label": "Docs uploaded",
+       "value": 126
+      },
+      {
+       "label": "Pages read",
+       "value": 18420,
+       "live": true
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Monthly cap: 3,100 of 5,000 questions",
+     "value": 62
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Questions",
+       "value": "3,100"
+      },
+      {
+       "label": "Documents",
+       "value": "412"
+      },
+      {
+       "label": "Seats",
+       "value": "18 of 25"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Questions per day",
+     "kind": "line",
+     "values": [
+      90,
+      110,
+      100,
+      140,
+      160,
+      120,
+      150
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "User",
+      "Questions",
+      "Docs"
+     ],
+     "rows": [
+      [
+       "Anita (CA)",
+       "820",
+       "64"
+      ],
+      [
+       "Rahul (Legal)",
+       "610",
+       "51"
+      ],
+      [
+       "Sana (HR)",
+       "390",
+       "33"
+      ],
+      [
+       "Meera (Admin)",
+       "240",
+       "22"
+      ],
+      [
+       "Karan (Legal)",
+       "210",
+       "18"
+      ],
+      [
+       "Divya (Tax)",
+       "175",
+       "15"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Limits",
+     "items": [
+      {
+       "emoji": "⏱️",
+       "title": "Questions per user a day",
+       "subtitle": "50",
+       "meta": "Edit"
+      },
+      {
+       "emoji": "📄",
+       "title": "Max file size",
+       "subtitle": "50 MB",
+       "meta": "Edit"
+      },
+      {
+       "emoji": "🔔",
+       "title": "Alert at 80% of cap",
+       "subtitle": "Email admin",
+       "meta": "On"
+      },
+      {
+       "emoji": "👥",
+       "title": "Seat limit",
+       "subtitle": "25 users",
+       "meta": "Edit"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "privacy",
+   "name": "Privacy",
+   "icon": "🔐",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Privacy & retention",
+     "subtitle": "Workspace: Mehta & Co."
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Retention",
+       "value": "90 days"
+      },
+      {
+       "label": "Region",
+       "value": "Mumbai"
+      },
+      {
+       "label": "Share links",
+       "value": "0"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Auto-delete files",
+       "subtitle": "After 90 days",
+       "emoji": "🗑️",
+       "meta": "Edit"
+      },
+      {
+       "title": "Data location",
+       "subtitle": "Mumbai region",
+       "emoji": "🇮🇳",
+       "meta": "Locked"
+      },
+      {
+       "title": "Share outside team",
+       "subtitle": "Disabled",
+       "emoji": "🔒",
+       "meta": "Off"
+      },
+      {
+       "title": "Audit log",
+       "subtitle": "Every question",
+       "emoji": "📜",
+       "meta": "On"
+      }
+     ],
+     "feature": "share"
+    },
+    {
+     "type": "banner",
+     "text": "Your documents are never used to train AI",
+     "emoji": "🛡️"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Time",
+      "User",
+      "Action",
+      "Document"
+     ],
+     "rows": [
+      [
+       "10:42",
+       "Anita (CA)",
+       "Question",
+       "Lease_2024.pdf"
+      ],
+      [
+       "10:15",
+       "Rahul (Legal)",
+       "Upload",
+       "Vendor_scan.pdf"
+      ],
+      [
+       "9:50",
+       "Sana (HR)",
+       "Export",
+       "Offer_letter.pdf"
+      ],
+      [
+       "9:12",
+       "Anita (CA)",
+       "Summary",
+       "GST_Notice.pdf"
+      ],
+      [
+       "Yesterday",
+       "Admin",
+       "Setting",
+       "Retention 90 d"
+      ]
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Download audit log"
+    }
+   ]
+  }
+ ]
+}

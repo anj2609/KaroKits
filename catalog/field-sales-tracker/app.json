@@ -1,0 +1,728 @@
+{
+  "id": "field-sales-tracker",
+  "name": "Field Sales Tracker",
+  "tagline": "Plan beats, check in at outlets and capture orders on the route",
+  "description": "Rep check-ins, beat plans and order capture. A sales manager assigns daily beats of retailers, reps check in at each outlet and take orders on their phone, and retailers get order confirmations while managers track coverage and sales.",
+  "category": "Business operations",
+  "platform": "mobile",
+  "icon": "🛵",
+  "tags": [
+    "field sales",
+    "beat plan",
+    "outlet check-in",
+    "order capture",
+    "sales rep",
+    "route",
+    "retail coverage",
+    "van sales"
+  ],
+  "keywords": [
+    "fieldassist alternative",
+    "bizom alternative",
+    "salesman app",
+    "distributor salesman",
+    "outlet visit",
+    "secondary sales",
+    "new outlet",
+    "visit report",
+    "gps check in",
+    "fmcg sales force",
+    "route plan",
+    "daily call plan",
+    "retailer order",
+    "target vs achievement"
+  ],
+  "inspiredBy": [
+    "FieldAssist",
+    "Bizom"
+  ],
+  "idealFor": [
+    "FMCG and food distributors",
+    "Pharma and cosmetic suppliers",
+    "Dairy and beverage dealers",
+    "Companies with 5 to 100 sales reps"
+  ],
+  "channels": [
+    "Web",
+    "Android"
+  ],
+  "pricing": {
+    "tier": "Pro",
+    "oneTime": 100000,
+    "monthly": 10000,
+    "yearOne": 220000,
+    "trial": "2 days"
+  },
+  "theme": {
+    "primary": "#C2410C",
+    "accent": "#1D4ED8",
+    "mode": "light",
+    "font": "grotesk",
+    "radius": 10
+  },
+  "stack": [
+    "Flutter",
+    "Node.js",
+    "PostgreSQL",
+    "Google Maps",
+    "Firebase Cloud Messaging"
+  ],
+  "roles": [
+    {
+      "id": "rep",
+      "name": "Sales Rep",
+      "icon": "🛵",
+      "description": "Follows the beat, checks in and captures orders"
+    },
+    {
+      "id": "manager",
+      "name": "Manager",
+      "icon": "📈",
+      "description": "Plans beats, watches coverage and targets",
+      "platform": "web"
+    },
+    {
+      "id": "retailer",
+      "name": "Retailer",
+      "icon": "🏬",
+      "description": "Confirms orders and views past supply"
+    }
+  ],
+  "features": [
+    {
+      "id": "beat",
+      "name": "Beat plans",
+      "icon": "🗺️",
+      "description": "Daily outlet list in route order for each rep.",
+      "core": true
+    },
+    {
+      "id": "orders",
+      "name": "Order capture",
+      "icon": "🛒",
+      "description": "Take orders at the outlet with live price and stock.",
+      "core": true
+    },
+    {
+      "id": "checkin",
+      "name": "GPS check-in",
+      "icon": "📍",
+      "description": "Visit proof with location and time at the outlet.",
+      "screen": "visit"
+    },
+    {
+      "id": "new-outlet",
+      "name": "Add new outlet",
+      "icon": "➕",
+      "description": "Capture a new shop with photo and location."
+    },
+    {
+      "id": "targets",
+      "name": "Targets & coverage",
+      "icon": "🎯",
+      "description": "Rep targets, visits done and strike rate.",
+      "screen": "team"
+    },
+    {
+      "id": "confirm",
+      "name": "Retailer confirmation",
+      "icon": "📲",
+      "description": "Retailer confirms the order on their phone.",
+      "screen": "confirm"
+    }
+  ],
+  "screens": [
+    {
+      "id": "beat",
+      "name": "Today",
+      "icon": "🗺️",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Today's beat",
+          "subtitle": "Ghatkopar route · 14 outlets",
+          "avatar": "🛵"
+        },
+        {
+          "type": "tracker",
+          "steps": [
+            "Leave depot",
+            "Outlet 1",
+            "Outlet 2",
+            "Outlet 3",
+            "Back at depot"
+          ],
+          "current": 1,
+          "title": "Today's beat",
+          "eta": "6 visits left",
+          "mover": "🛵"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Visited",
+              "value": "6/14"
+            },
+            {
+              "label": "Orders",
+              "value": "₹38k"
+            },
+            {
+              "label": "Target",
+              "value": "₹60k"
+            },
+            {
+              "label": "Km",
+              "value": "22"
+            }
+          ],
+          "feature": "beat"
+        },
+        {
+          "type": "map",
+          "label": "Next: Gupta Kirana · 1.1 km"
+        },
+        {
+          "type": "progress",
+          "label": "Visited 6 of 14",
+          "value": 43
+        },
+        {
+          "type": "list",
+          "title": "Up next",
+          "items": [
+            {
+              "title": "Gupta Kirana",
+              "subtitle": "Last order 9 Nov",
+              "emoji": "🏬",
+              "meta": "₹8.4k"
+            },
+            {
+              "title": "Shree Provision",
+              "subtitle": "New scheme to pitch",
+              "emoji": "🏬",
+              "meta": "₹5.1k"
+            },
+            {
+              "title": "Om Stores",
+              "subtitle": "Payment pending",
+              "emoji": "🏬",
+              "meta": "₹3.2k"
+            },
+            {
+              "title": "Jai Mata Kirana",
+              "subtitle": "New outlet, 2nd visit",
+              "emoji": "🏬",
+              "meta": "₹4.6k"
+            },
+            {
+              "title": "Patil Traders",
+              "subtitle": "Stock check due",
+              "emoji": "🏬",
+              "meta": "₹6.8k"
+            }
+          ],
+          "feature": "beat"
+        },
+        {
+          "type": "banner",
+          "text": "Day target: ₹60,000 · you are at 63%",
+          "emoji": "🎯",
+          "feature": "targets"
+        },
+        {
+          "type": "cards",
+          "title": "Outlet types",
+          "layout": "row",
+          "items": [
+            {
+              "title": "Kirana",
+              "subtitle": "8 outlets",
+              "emoji": "🏬",
+              "meta": "₹26k"
+            },
+            {
+              "title": "Provision",
+              "subtitle": "4 outlets",
+              "emoji": "🏪",
+              "meta": "₹9k"
+            },
+            {
+              "title": "Bakery",
+              "subtitle": "2 outlets",
+              "emoji": "🧁",
+              "meta": "₹3k"
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "label": "Add new outlet",
+          "feature": "new-outlet"
+        }
+      ]
+    },
+    {
+      "id": "visit",
+      "name": "Visit",
+      "icon": "📍",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Gupta Kirana",
+          "subtitle": "Checked in 11:42 · 22 m away"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Visit time",
+              "value": "18 min"
+            },
+            {
+              "label": "Distance",
+              "value": "22 m"
+            },
+            {
+              "label": "Orders",
+              "value": "3"
+            },
+            {
+              "label": "Last visit",
+              "value": "9 Nov"
+            }
+          ],
+          "feature": "checkin"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Check out",
+            "Photo",
+            "Note"
+          ]
+        },
+        {
+          "type": "cards",
+          "title": "Pitch today",
+          "layout": "row",
+          "items": [
+            {
+              "title": "Parle scheme",
+              "subtitle": "Buy 10 get 1",
+              "emoji": "🎁",
+              "meta": "Active"
+            },
+            {
+              "title": "Tata Tea combo",
+              "subtitle": "₹40 off a case",
+              "emoji": "🍵",
+              "meta": "Active"
+            },
+            {
+              "title": "Soap launch",
+              "subtitle": "New range",
+              "emoji": "🧴",
+              "meta": "New"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Last orders",
+          "items": [
+            {
+              "title": "Parle-G case × 4",
+              "subtitle": "Last visit · 9 Nov",
+              "emoji": "🍪",
+              "meta": "₹5,680"
+            },
+            {
+              "title": "Tata Salt × 10",
+              "subtitle": "Last visit · 9 Nov",
+              "emoji": "🧂",
+              "meta": "₹280"
+            },
+            {
+              "title": "Tata Tea 1kg × 6",
+              "subtitle": "2 Nov",
+              "emoji": "🍵",
+              "meta": "₹3,360"
+            },
+            {
+              "title": "Fortune Oil × 2 cases",
+              "subtitle": "2 Nov",
+              "emoji": "🛢️",
+              "meta": "₹2,760"
+            }
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Stock photo taken and saved for this visit",
+          "emoji": "📸"
+        },
+        {
+          "type": "button",
+          "label": "Start New order"
+        }
+      ]
+    },
+    {
+      "id": "order",
+      "name": "Order",
+      "icon": "🛒",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "New order",
+          "subtitle": "Gupta Kirana"
+        },
+        {
+          "type": "checklist",
+          "title": "Order capture",
+          "items": [
+            "Check shelf stock",
+            "Add order lines",
+            "Take photo",
+            "Get retailer OK"
+          ],
+          "done": [
+            0
+          ]
+        },
+        {
+          "type": "search",
+          "placeholder": "Search SKU"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Items",
+              "value": "4"
+            },
+            {
+              "label": "Cases",
+              "value": "9"
+            },
+            {
+              "label": "Scheme free",
+              "value": "1"
+            },
+            {
+              "label": "Total",
+              "value": "₹7,620"
+            }
+          ],
+          "feature": "orders"
+        },
+        {
+          "type": "list",
+          "title": "Items",
+          "items": [
+            {
+              "title": "Parle-G 800g × 3 cases",
+              "subtitle": "Scheme: +1 free",
+              "emoji": "🍪",
+              "meta": "₹4,260"
+            },
+            {
+              "title": "Tata Tea 1kg × 6",
+              "subtitle": "MRP ₹620",
+              "emoji": "🍵",
+              "meta": "₹3,360"
+            },
+            {
+              "title": "Tata Salt 1kg × 10",
+              "subtitle": "Fast moving",
+              "emoji": "🧂",
+              "meta": "₹280"
+            },
+            {
+              "title": "Maggi 12 pack × 1",
+              "subtitle": "Scheme: 5% off",
+              "emoji": "🍜",
+              "meta": "₹1,680"
+            }
+          ],
+          "feature": "orders"
+        },
+        {
+          "type": "banner",
+          "text": "Retailer gets an SMS to confirm this order",
+          "emoji": "💬",
+          "feature": "confirm"
+        },
+        {
+          "type": "cards",
+          "title": "Suggested add-ons",
+          "layout": "row",
+          "items": [
+            {
+              "title": "Surf Excel 1kg",
+              "subtitle": "Last ordered 3 wks ago",
+              "emoji": "🧴",
+              "meta": "₹215"
+            },
+            {
+              "title": "Fortune Oil 1L",
+              "subtitle": "Low at outlet",
+              "emoji": "🛢️",
+              "meta": "₹115"
+            },
+            {
+              "title": "Dettol 250ml",
+              "subtitle": "New scheme",
+              "emoji": "🧼",
+              "meta": "₹95"
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "label": "Submit order · ₹7,620"
+        }
+      ]
+    },
+    {
+      "id": "team",
+      "name": "Team",
+      "icon": "🎯",
+      "role": "manager",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Sales team",
+          "subtitle": "Today · 12 reps live"
+        },
+        {
+          "type": "counter",
+          "items": [
+            {
+              "label": "Reps on route",
+              "value": 18,
+              "live": true
+            },
+            {
+              "label": "Orders today",
+              "value": 212,
+              "live": true
+            },
+            {
+              "label": "Sales",
+              "value": 386000,
+              "prefix": "₹",
+              "live": true
+            }
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Reps live",
+              "value": "12"
+            },
+            {
+              "label": "Visits",
+              "value": "108"
+            },
+            {
+              "label": "Orders",
+              "value": "₹4.8L"
+            },
+            {
+              "label": "Target met",
+              "value": "76%"
+            }
+          ],
+          "feature": "targets"
+        },
+        {
+          "type": "map",
+          "label": "12 reps on route"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Rep",
+            "Visits",
+            "Sales",
+            "Target"
+          ],
+          "rows": [
+            [
+              "Ravi",
+              "12/14",
+              "₹46k",
+              "92%"
+            ],
+            [
+              "Sneha",
+              "9/12",
+              "₹39k",
+              "78%"
+            ],
+            [
+              "Imran",
+              "10/13",
+              "₹51k",
+              "102%"
+            ],
+            [
+              "Meena",
+              "11/14",
+              "₹44k",
+              "88%"
+            ],
+            [
+              "Kunal",
+              "7/12",
+              "₹28k",
+              "56%"
+            ],
+            [
+              "Faiz",
+              "12/13",
+              "₹49k",
+              "98%"
+            ]
+          ]
+        },
+        {
+          "type": "chart",
+          "title": "Orders by rep",
+          "kind": "bar",
+          "values": [
+            14,
+            11,
+            18,
+            9,
+            16,
+            12,
+            8,
+            15
+          ],
+          "feature": "targets"
+        },
+        {
+          "type": "list",
+          "title": "Needs attention",
+          "items": [
+            {
+              "title": "Kunal · behind on visits",
+              "subtitle": "Last seen 11:20 am",
+              "emoji": "🔴",
+              "meta": "Call"
+            },
+            {
+              "title": "2 outlets missed",
+              "subtitle": "Ghatkopar east",
+              "emoji": "🟠",
+              "meta": "Review"
+            },
+            {
+              "title": "Imran crossed target",
+              "subtitle": "₹51k today",
+              "emoji": "🟢",
+              "meta": "Great"
+            },
+            {
+              "title": "Meena late to start",
+              "subtitle": "Punched in 10:05",
+              "emoji": "🟡",
+              "meta": "Note"
+            }
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Beat plans for next week are due Friday",
+          "emoji": "🗓️"
+        }
+      ]
+    },
+    {
+      "id": "confirm",
+      "name": "Confirm",
+      "icon": "📲",
+      "role": "retailer",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Order from Ravi",
+          "subtitle": "Gupta Kirana"
+        },
+        {
+          "type": "qr",
+          "label": "Retailer confirm code",
+          "code": "FST-ORD-7712",
+          "sub": "Rep scans to confirm delivery"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Items",
+              "value": "4"
+            },
+            {
+              "label": "Cases",
+              "value": "9"
+            },
+            {
+              "label": "Scheme",
+              "value": "+1 free"
+            },
+            {
+              "label": "Total",
+              "value": "₹7,620"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Items",
+          "items": [
+            {
+              "title": "Parle-G 800g × 3 cases",
+              "subtitle": "Scheme: +1 free",
+              "emoji": "🍪",
+              "meta": "₹4,260"
+            },
+            {
+              "title": "Tata Tea 1kg × 6",
+              "subtitle": "MRP ₹620",
+              "emoji": "🍵",
+              "meta": "₹3,360"
+            },
+            {
+              "title": "Tata Salt 1kg × 10",
+              "subtitle": "Fast moving",
+              "emoji": "🧂",
+              "meta": "₹280"
+            },
+            {
+              "title": "Maggi 12 pack × 1",
+              "subtitle": "Scheme: 5% off",
+              "emoji": "🍜",
+              "meta": "₹1,680"
+            }
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Delivery tomorrow by 11 am",
+          "emoji": "🚚"
+        },
+        {
+          "type": "button",
+          "label": "Confirm order"
+        }
+      ]
+    }
+  ],
+  "highlight": "Beat route tracker with order capture"
+}

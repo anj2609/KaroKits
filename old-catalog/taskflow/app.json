@@ -1,0 +1,94 @@
+{
+  "id": "taskflow",
+  "name": "TaskFlow",
+  "tagline": "Boards, sprints and workload for small teams",
+  "description": "Teams plan work on boards, assign owners and due dates, and spot what's slipping before it's late. Managers get sprint progress, workload and time logs without chasing anyone for updates.",
+  "category": "Productivity",
+  "platform": "web",
+  "icon": "✅",
+  "tags": ["tasks", "projects", "kanban", "teams", "productivity", "boards", "sprints", "planning"],
+  "keywords": ["project management", "todo", "jira", "trello", "asana", "agency", "workflow", "deadlines", "task tracker", "team collaboration", "scrum", "agile", "timesheet", "client projects", "backlog"],
+  "idealFor": ["Agencies & studios", "Startup teams", "Remote teams"],
+  "complexity": "standard",
+  "launchTime": "Launch in ~4 days",
+  "theme": { "primary": "#2563EB", "accent": "#F43F5E", "mode": "light", "font": "inter", "radius": 8 },
+  "stack": ["React", "Node.js", "PostgreSQL"],
+  "sample": true,
+  "features": [
+    { "id": "boards", "name": "Kanban boards", "icon": "🗂️", "description": "Move tasks across To do, Doing, Review and Done.", "core": true, "screen": "board" },
+    { "id": "tasks", "name": "Tasks & subtasks", "icon": "✅", "description": "Owners, due dates, checklists and comments.", "core": true },
+    { "id": "sprints", "name": "Sprints", "icon": "🏃", "description": "Plan two-week sprints and watch the burndown.", "screen": "sprints" },
+    { "id": "workload", "name": "Workload view", "icon": "⚖️", "description": "See who's overloaded before deadlines slip.", "screen": "team" },
+    { "id": "time-tracking", "name": "Time tracking", "icon": "⏱️", "description": "Log hours against tasks and clients." },
+    { "id": "integrations", "name": "Slack & GitHub", "icon": "🔌", "description": "Task updates flow into the tools you already use." }
+  ],
+  "screens": [
+    {
+      "id": "home",
+      "name": "Dashboard",
+      "icon": "🏠",
+      "blocks": [
+        { "type": "header", "title": "Good morning, Riya", "subtitle": "Thursday · 3 tasks due today", "avatar": "👩‍💻" },
+        { "type": "stats", "items": [ { "label": "Open", "value": "42" }, { "label": "Due this week", "value": "11" }, { "label": "Overdue", "value": "3" }, { "label": "Done", "value": "128" } ] },
+        { "type": "chart", "title": "Tasks completed per week", "kind": "bar", "values": [18, 22, 19, 27, 24, 31, 29, 35] },
+        { "type": "list", "title": "Due today", "items": [
+          { "title": "Homepage redesign QA", "subtitle": "Website revamp · Riya", "emoji": "🎨", "meta": "Today" },
+          { "title": "Fix login timeout", "subtitle": "App v2.3 · Arjun", "emoji": "🐞", "meta": "High" },
+          { "title": "November client report", "subtitle": "Acme Retail · Sana", "emoji": "📄", "meta": "5 PM" }
+        ] },
+        { "type": "stats", "feature": "time-tracking", "items": [ { "label": "Logged this week", "value": "93h" }, { "label": "Billable", "value": "71h" }, { "label": "Billable %", "value": "76%" } ] },
+        { "type": "banner", "feature": "integrations", "text": "Slack connected · updates post to #design", "emoji": "🔌" }
+      ]
+    },
+    {
+      "id": "board",
+      "name": "Board",
+      "icon": "🗂️",
+      "blocks": [
+        { "type": "header", "title": "Website revamp", "subtitle": "Board · 24 tasks" },
+        { "type": "chips", "items": ["To do 8", "In progress 6", "Review 4", "Done 6"] },
+        { "type": "table", "columns": ["Task", "Owner", "Status", "Due"], "rows": [
+          ["Hero section copy", "Sana", "Review", "12 Dec"],
+          ["Pricing page UI", "Riya", "In progress", "13 Dec"],
+          ["CMS migration", "Arjun", "To do", "16 Dec"],
+          ["SEO audit", "Kabir", "Done", "9 Dec"]
+        ] },
+        { "type": "button", "label": "+ New task" }
+      ]
+    },
+    {
+      "id": "sprints",
+      "name": "Sprints",
+      "icon": "🏃",
+      "blocks": [
+        { "type": "header", "title": "Sprint 14", "subtitle": "2–15 Dec · 8 days left" },
+        { "type": "progress", "label": "34 of 52 story points done", "value": 65 },
+        { "type": "chart", "title": "Burndown (points left)", "kind": "line", "values": [52, 49, 45, 44, 40, 35, 31, 27, 24, 18] },
+        { "type": "list", "title": "Sprint goals", "items": [
+          { "title": "Ship new pricing page", "subtitle": "5 of 7 tasks done", "emoji": "💳", "meta": "On track" },
+          { "title": "Move blog to new CMS", "subtitle": "2 of 6 tasks done", "emoji": "📝", "meta": "At risk" },
+          { "title": "Core Web Vitals > 90", "subtitle": "Lighthouse 84 → 92", "emoji": "⚡", "meta": "Done" }
+        ] }
+      ]
+    },
+    {
+      "id": "team",
+      "name": "Team",
+      "icon": "👥",
+      "blocks": [
+        { "type": "header", "title": "Team workload", "subtitle": "This week · 4 people" },
+        { "type": "table", "columns": ["Member", "Tasks", "Hours", "Load"], "rows": [
+          ["Riya", "9", "34h", "92%"],
+          ["Arjun", "7", "28h", "75%"],
+          ["Sana", "5", "19h", "50%"],
+          ["Kabir", "4", "12h", "30%"]
+        ] },
+        { "type": "banner", "text": "Riya is near capacity · reassign 2 tasks?", "emoji": "⚠️" },
+        { "type": "list", "title": "Up next for Kabir", "items": [
+          { "title": "CMS migration", "subtitle": "Website revamp", "emoji": "🗂️", "meta": "8h" },
+          { "title": "Image compression", "subtitle": "Performance", "emoji": "🖼️", "meta": "3h" }
+        ] }
+      ]
+    }
+  ]
+}

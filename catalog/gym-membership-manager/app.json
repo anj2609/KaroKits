@@ -1,0 +1,827 @@
+{
+ "id": "gym-membership-manager",
+ "name": "Gym Membership Manager",
+ "tagline": "Members, plans, renewals and QR check-in for gym owners",
+ "description": "Members, plans, renewals and QR check-in. The owner or front desk adds members, sells plans, tracks renewals and dues and scans QR codes at the door, all from a browser dashboard. Members get a light Android app with their pass, expiry and payment history.",
+ "category": "Health & fitness",
+ "platform": "web",
+ "icon": "🏋️‍♂️",
+ "tags": [
+  "gym management",
+  "members",
+  "renewals",
+  "plans",
+  "qr check-in",
+  "dues",
+  "owner dashboard",
+  "attendance"
+ ],
+ "keywords": [
+  "gym software",
+  "gym crm",
+  "membership expiry",
+  "renewal reminder",
+  "fee collection",
+  "pending dues",
+  "gym owner app",
+  "trainer assignment",
+  "body measurements",
+  "joining form",
+  "locker",
+  "discount coupons",
+  "gym register",
+  "biometric alternative"
+ ],
+ "inspiredBy": [
+  "Mindbody",
+  "Gymdesk"
+ ],
+ "idealFor": [
+  "Single-branch gyms",
+  "Crossfit and martial-arts clubs",
+  "Yoga centres with memberships",
+  "Gym chains with a front desk"
+ ],
+ "channels": [
+  "Web",
+  "Android"
+ ],
+ "pricing": {
+  "tier": "Growth",
+  "oneTime": 50000,
+  "monthly": 7500,
+  "yearOne": 140000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#B91C1C",
+  "accent": "#FBBF24",
+  "mode": "light",
+  "font": "grotesk",
+  "radius": 10
+ },
+ "stack": [
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "WhatsApp Cloud API",
+  "Razorpay"
+ ],
+ "roles": [
+  {
+   "id": "owner",
+   "name": "Owner",
+   "icon": "🧑‍💼",
+   "description": "Manages members, plans, dues and check-ins"
+  },
+  {
+   "id": "member",
+   "name": "Member",
+   "icon": "🙋",
+   "description": "Sees their pass, expiry and pays renewals",
+   "platform": "mobile"
+  }
+ ],
+ "features": [
+  {
+   "id": "member-directory",
+   "name": "Member directory",
+   "icon": "👥",
+   "description": "Profiles with plan, joining date, trainer and notes.",
+   "core": true
+  },
+  {
+   "id": "plans-renewals",
+   "name": "Plans & renewals",
+   "icon": "🔁",
+   "description": "Monthly to yearly plans with expiry tracking.",
+   "core": true
+  },
+  {
+   "id": "qr-checkin",
+   "name": "QR check-in",
+   "icon": "📲",
+   "description": "Members scan in; the desk sees valid or expired.",
+   "screen": "checkin"
+  },
+  {
+   "id": "dues",
+   "name": "Dues & collections",
+   "icon": "💰",
+   "description": "Pending fees by member with payment links."
+  },
+  {
+   "id": "renewal-alerts",
+   "name": "Renewal alerts",
+   "icon": "🔔",
+   "description": "WhatsApp reminders 7 and 1 days before expiry."
+  },
+  {
+   "id": "member-pass",
+   "name": "Member pass",
+   "icon": "🎟️",
+   "description": "Members see QR, expiry and days left on their phone.",
+   "screen": "pass"
+  },
+  {
+   "id": "attendance",
+   "name": "Attendance reports",
+   "icon": "📊",
+   "description": "Peak hours and members who stopped coming."
+  },
+  {
+   "id": "offers",
+   "name": "Coupons & referrals",
+   "icon": "🎁",
+   "description": "Joining discounts and refer-a-friend free weeks."
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Dashboard",
+   "icon": "📊",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Iron House Gym",
+     "subtitle": "Owner dashboard · Ludhiana"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Members",
+       "value": "412"
+      },
+      {
+       "label": "Active",
+       "value": "318"
+      },
+      {
+       "label": "Expiring",
+       "value": "27"
+      },
+      {
+       "label": "Dues",
+       "value": "₹48k"
+      }
+     ]
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Members in now",
+       "value": 46,
+       "live": true
+      },
+      {
+       "label": "Check-ins today",
+       "value": 212,
+       "live": true
+      },
+      {
+       "label": "Dues pending",
+       "value": 38500,
+       "prefix": "₹"
+      },
+      {
+       "label": "Active members",
+       "value": 380
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Check-ins this week",
+     "kind": "bar",
+     "values": [
+      160,
+      172,
+      150,
+      181,
+      143,
+      210,
+      98
+     ],
+     "feature": "attendance"
+    },
+    {
+     "type": "list",
+     "title": "Pending dues",
+     "items": [
+      {
+       "title": "Harleen B",
+       "subtitle": "Expired 3 days",
+       "emoji": "⚠️",
+       "meta": "₹1,500"
+      },
+      {
+       "title": "Aman V",
+       "subtitle": "Balance",
+       "emoji": "💳",
+       "meta": "₹4,000"
+      },
+      {
+       "emoji": "💳",
+       "title": "Simran K",
+       "subtitle": "Balance",
+       "meta": "₹1,000"
+      },
+      {
+       "emoji": "💳",
+       "title": "Rohit M",
+       "subtitle": "Annual balance",
+       "meta": "₹3,500"
+      },
+      {
+       "emoji": "⚠️",
+       "title": "Neha P",
+       "subtitle": "Expired 7 days",
+       "meta": "₹1,500"
+      }
+     ],
+     "feature": "dues"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Member",
+      "Plan",
+      "Expiry",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Gurpreet S",
+       "Quarterly",
+       "4 Dec",
+       "Active"
+      ],
+      [
+       "Simran K",
+       "Monthly",
+       "5 Dec",
+       "Active"
+      ],
+      [
+       "Harleen B",
+       "Monthly",
+       "28 Nov",
+       "Expired"
+      ],
+      [
+       "Aman V",
+       "Annual",
+       "12 Jan",
+       "Active"
+      ],
+      [
+       "Rohit M",
+       "Annual",
+       "20 Feb",
+       "Dues"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Expiring soon",
+     "items": [
+      {
+       "title": "Gurpreet S",
+       "subtitle": "Quarterly · 2 days",
+       "emoji": "⏳",
+       "meta": "Remind"
+      },
+      {
+       "title": "Simran K",
+       "subtitle": "Monthly · 3 days",
+       "emoji": "⏳",
+       "meta": "Remind"
+      },
+      {
+       "emoji": "⏳",
+       "title": "Neha P",
+       "subtitle": "Monthly · 5 days",
+       "meta": "Remind"
+      },
+      {
+       "emoji": "⏳",
+       "title": "Jaspreet K",
+       "subtitle": "Quarterly · 6 days",
+       "meta": "Remind"
+      }
+     ],
+     "feature": "renewal-alerts"
+    },
+    {
+     "type": "button",
+     "label": "Open Members"
+    }
+   ]
+  },
+  {
+   "id": "members",
+   "name": "Members",
+   "icon": "👥",
+   "blocks": [
+    {
+     "type": "search",
+     "placeholder": "Search name or mobile"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "All",
+      "Active",
+      "Expired",
+      "Dues"
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Total",
+       "value": "412"
+      },
+      {
+       "label": "Active",
+       "value": "318"
+      },
+      {
+       "label": "Expired",
+       "value": "67"
+      },
+      {
+       "label": "New",
+       "value": "21"
+      }
+     ]
+    },
+    {
+     "type": "kanban",
+     "columns": [
+      {
+       "title": "Due",
+       "cards": [
+        "Vikas M., 3 days",
+        "Pooja K., today"
+       ]
+      },
+      {
+       "title": "Reminded",
+       "cards": [
+        "Sanjay R."
+       ]
+      },
+      {
+       "title": "Renewed",
+       "cards": [
+        "Neha T.",
+        "Arun B."
+       ]
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Member",
+      "Plan",
+      "Expiry",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Gurpreet S",
+       "Quarterly",
+       "4 Dec",
+       "Active"
+      ],
+      [
+       "Simran K",
+       "Monthly",
+       "5 Dec",
+       "Active"
+      ],
+      [
+       "Aman V",
+       "Annual",
+       "12 Jan",
+       "Active"
+      ],
+      [
+       "Harleen B",
+       "Monthly",
+       "28 Nov",
+       "Expired"
+      ],
+      [
+       "Rohit M",
+       "Annual",
+       "20 Feb",
+       "Dues"
+      ],
+      [
+       "Neha P",
+       "Monthly",
+       "9 Dec",
+       "Active"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Plans",
+     "items": [
+      {
+       "emoji": "📅",
+       "title": "Monthly",
+       "subtitle": "₹1,500",
+       "meta": "142"
+      },
+      {
+       "emoji": "🗓️",
+       "title": "Quarterly",
+       "subtitle": "₹3,999",
+       "meta": "118"
+      },
+      {
+       "emoji": "🏆",
+       "title": "Annual",
+       "subtitle": "₹11,999",
+       "meta": "58"
+      },
+      {
+       "emoji": "💑",
+       "title": "Couple",
+       "subtitle": "₹6,999 · 2 members",
+       "meta": "36"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "New members per month",
+     "kind": "bar",
+     "values": [
+      18,
+      24,
+      21,
+      29,
+      33,
+      27,
+      31,
+      36
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Go to Check-in"
+    }
+   ]
+  },
+  {
+   "id": "checkin",
+   "name": "Check-in",
+   "icon": "📲",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Front desk",
+     "subtitle": "Scan or search"
+    },
+    {
+     "type": "hero",
+     "title": "Ready to scan",
+     "subtitle": "Point at member QR",
+     "emoji": "📷",
+     "cta": "Scan"
+    },
+    {
+     "type": "qr",
+     "label": "Check-in scanner",
+     "code": "KARO-GATE-01",
+     "sub": "Member shows QR, tap to admit"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Today",
+       "value": "74"
+      },
+      {
+       "label": "Expired",
+       "value": "3"
+      },
+      {
+       "label": "Guests",
+       "value": "5"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Recent",
+     "items": [
+      {
+       "title": "Gurpreet S",
+       "subtitle": "Valid · 2 days left",
+       "emoji": "✅",
+       "meta": "6:10am"
+      },
+      {
+       "title": "Harleen B",
+       "subtitle": "Expired 3 days",
+       "emoji": "⚠️",
+       "meta": "6:14am"
+      },
+      {
+       "emoji": "✅",
+       "title": "Simran Kaur",
+       "subtitle": "Monthly · 3 days left",
+       "meta": "6:20am"
+      },
+      {
+       "emoji": "✅",
+       "title": "Aman Verma",
+       "subtitle": "Annual · valid",
+       "meta": "6:31am"
+      },
+      {
+       "emoji": "⚠️",
+       "title": "Neha Punia",
+       "subtitle": "Dues ₹1,500",
+       "meta": "6:40am"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Time",
+      "Member",
+      "Plan",
+      "Result"
+     ],
+     "rows": [
+      [
+       "6:10",
+       "Gurpreet S",
+       "Quarterly",
+       "Valid"
+      ],
+      [
+       "6:14",
+       "Harleen B",
+       "Monthly",
+       "Expired"
+      ],
+      [
+       "6:20",
+       "Simran K",
+       "Monthly",
+       "Valid"
+      ],
+      [
+       "6:31",
+       "Aman V",
+       "Annual",
+       "Valid"
+      ],
+      [
+       "6:40",
+       "Neha P",
+       "Monthly",
+       "Dues"
+      ]
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Check-ins by hour",
+     "kind": "bar",
+     "values": [
+      8,
+      20,
+      16,
+      9,
+      5,
+      6,
+      14,
+      22,
+      15
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Open Dashboard"
+    }
+   ]
+  },
+  {
+   "id": "pass",
+   "name": "My pass",
+   "icon": "🎟️",
+   "role": "member",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Gurpreet Singh",
+     "subtitle": "Quarterly · till 4 Dec"
+    },
+    {
+     "type": "streak",
+     "days": 14,
+     "label": "Gym visit streak"
+    },
+    {
+     "type": "hero",
+     "title": "Show QR at the desk",
+     "subtitle": "Valid · 2 days left",
+     "emoji": "📲"
+    },
+    {
+     "type": "progress",
+     "label": "88 of 90 days",
+     "value": 97
+    },
+    {
+     "type": "list",
+     "title": "Plan details",
+     "items": [
+      {
+       "emoji": "🎟️",
+       "title": "Quarterly plan",
+       "subtitle": "Started 5 Sep",
+       "meta": "Active"
+      },
+      {
+       "emoji": "📅",
+       "title": "Valid till",
+       "subtitle": "4 Dec",
+       "meta": "2 days"
+      },
+      {
+       "emoji": "🏋️",
+       "title": "Access",
+       "subtitle": "Gym + cardio + steam",
+       "meta": "All"
+      },
+      {
+       "emoji": "🧾",
+       "title": "Paid",
+       "subtitle": "UPI · ₹3,999",
+       "meta": "Done"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Renew",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "📅",
+       "title": "Monthly",
+       "subtitle": "₹1,500",
+       "meta": "₹1,500"
+      },
+      {
+       "emoji": "🗓️",
+       "title": "Quarterly",
+       "subtitle": "Save 11%",
+       "meta": "₹3,999"
+      },
+      {
+       "emoji": "🏆",
+       "title": "Annual",
+       "subtitle": "Save 33%",
+       "meta": "₹11,999"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Renew before expiry to keep today's rate",
+     "emoji": "🔁",
+     "feature": "renewal-alerts"
+    },
+    {
+     "type": "button",
+     "label": "Renew ₹3,999"
+    }
+   ]
+  },
+  {
+   "id": "payments",
+   "name": "Payments",
+   "icon": "🧾",
+   "role": "member",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Payments",
+     "subtitle": "Invoices"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Paid",
+       "value": "₹9.5k"
+      },
+      {
+       "label": "Dues",
+       "value": "₹0"
+      },
+      {
+       "label": "Invoices",
+       "value": "4"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Quarterly plan",
+       "subtitle": "4 Sep",
+       "emoji": "🧾",
+       "meta": "₹3,999"
+      },
+      {
+       "title": "Monthly plan",
+       "subtitle": "4 Jun",
+       "emoji": "🧾",
+       "meta": "₹1,500"
+      },
+      {
+       "emoji": "🧾",
+       "title": "Annual add-on",
+       "subtitle": "2 Jan",
+       "meta": "₹2,000"
+      },
+      {
+       "emoji": "🧾",
+       "title": "Joining fee",
+       "subtitle": "4 Sep",
+       "meta": "₹500"
+      },
+      {
+       "emoji": "🧾",
+       "title": "Locker",
+       "subtitle": "4 Sep",
+       "meta": "₹300"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Refer a friend, both get 1 week free",
+     "emoji": "🎁",
+     "feature": "offers"
+    },
+    {
+     "type": "cards",
+     "title": "Offers",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "🎁",
+       "title": "Refer a friend",
+       "subtitle": "1 week free",
+       "meta": "Free"
+      },
+      {
+       "emoji": "💪",
+       "title": "Personal training",
+       "subtitle": "5 sessions",
+       "meta": "₹3,500"
+      },
+      {
+       "emoji": "🥤",
+       "title": "Protein bar pack",
+       "subtitle": "Pack of 12",
+       "meta": "₹799"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Download all",
+      "Pay dues",
+      "Update UPI",
+      "Help"
+     ]
+    }
+   ]
+  }
+ ],
+ "highlight": "Owner dashboard, renewal board and QR check-in"
+}

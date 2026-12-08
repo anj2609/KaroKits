@@ -1,0 +1,759 @@
+{
+ "id": "coworking-desk-booking",
+ "name": "Coworking Desk Booking",
+ "tagline": "Book desks and meeting rooms, with day passes and memberships",
+ "description": "Desk and meeting-room booking with day passes and memberships. Members book a hot desk, cabin or meeting room by the hour or day, buy day passes or monthly plans and invite guests. Space managers set resources and prices, see occupancy and handle member billing.",
+ "category": "Bookings & services",
+ "platform": "web",
+ "icon": "🏢",
+ "tags": [
+  "coworking",
+  "desk booking",
+  "meeting room",
+  "day pass",
+  "membership",
+  "hot desk",
+  "office space",
+  "occupancy"
+ ],
+ "keywords": [
+  "coworking space",
+  "shared office",
+  "hot desk",
+  "private cabin",
+  "conference room",
+  "day pass booking",
+  "flexi desk",
+  "startup office",
+  "meeting room hourly",
+  "guest invite",
+  "community manager",
+  "space manager",
+  "floor plan",
+  "invoice members"
+ ],
+ "inspiredBy": [
+  "Skedda",
+  "Nexudus"
+ ],
+ "idealFor": [
+  "Coworking operators",
+  "Business centres",
+  "Startup incubators",
+  "Co-living offices"
+ ],
+ "channels": [
+  "Web"
+ ],
+ "pricing": {
+  "tier": "Growth",
+  "oneTime": 50000,
+  "monthly": 7500,
+  "yearOne": 140000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#0F766E",
+  "accent": "#F59E0B",
+  "mode": "light",
+  "font": "inter",
+  "radius": 8
+ },
+ "stack": [
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay",
+  "Google Calendar"
+ ],
+ "roles": [
+  {
+   "id": "member",
+   "name": "Member",
+   "icon": "🙋",
+   "description": "Books desks and rooms and manages their plan"
+  },
+  {
+   "id": "manager",
+   "name": "Manager",
+   "icon": "🧑‍💼",
+   "description": "Runs spaces, plans and member billing"
+  }
+ ],
+ "features": [
+  {
+   "id": "desk-booking",
+   "name": "Desk & room booking",
+   "icon": "🪑",
+   "description": "Book a desk, cabin or meeting room by hour or day.",
+   "core": true
+  },
+  {
+   "id": "memberships",
+   "name": "Plans & day passes",
+   "icon": "🎟️",
+   "description": "Monthly, flexi and day-pass plans with included hours.",
+   "core": true
+  },
+  {
+   "id": "floor-map",
+   "name": "Floor plan",
+   "icon": "🗺️",
+   "description": "Pick a specific desk on the floor plan."
+  },
+  {
+   "id": "room-credits",
+   "name": "Meeting-room credits",
+   "icon": "⏱️",
+   "description": "Plans include free hours; extra is billed.",
+   "screen": "rooms"
+  },
+  {
+   "id": "guest-invites",
+   "name": "Guest invites",
+   "icon": "✉️",
+   "description": "Invite visitors with a pass and notify reception."
+  },
+  {
+   "id": "invoices",
+   "name": "Member invoices",
+   "icon": "🧾",
+   "description": "Auto GST invoices and payment links each month.",
+   "screen": "billing"
+  },
+  {
+   "id": "occupancy",
+   "name": "Occupancy dashboard",
+   "icon": "📊",
+   "description": "Desks booked, peak days and revenue per space.",
+   "screen": "overview"
+  },
+  {
+   "id": "calendar-sync",
+   "name": "Calendar sync",
+   "icon": "🔄",
+   "description": "Bookings land in Google or Outlook calendar."
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Book",
+   "icon": "🪑",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Hi Tara",
+     "subtitle": "Hub 91 · Koramangala",
+     "avatar": "🙋"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Hot desk",
+      "Cabin",
+      "Meeting room",
+      "Day pass"
+     ]
+    },
+    {
+     "type": "qr",
+     "label": "Day pass",
+     "code": "KARO-COWORK-0912",
+     "sub": "Scan at the door, valid today"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Free desks",
+       "value": "24"
+      },
+      {
+       "label": "Cabins",
+       "value": "2"
+      },
+      {
+       "label": "Rooms",
+       "value": "4"
+      },
+      {
+       "label": "Members",
+       "value": "212"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Available today",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Hot desk",
+       "subtitle": "Floor 2 · 14 free",
+       "emoji": "🪑",
+       "meta": "₹399"
+      },
+      {
+       "title": "Private cabin",
+       "subtitle": "4 seats · 2 free",
+       "emoji": "🚪",
+       "meta": "₹1,800"
+      },
+      {
+       "title": "Meeting room A",
+       "subtitle": "8 seats",
+       "emoji": "🗣️",
+       "meta": "₹500/hr"
+      },
+      {
+       "emoji": "🎙️",
+       "title": "Podcast booth",
+       "subtitle": "2 seats",
+       "meta": "₹700/hr"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Space",
+      "Floor",
+      "Free",
+      "Price"
+     ],
+     "rows": [
+      [
+       "Hot desk",
+       "2",
+       "14",
+       "₹399"
+      ],
+      [
+       "Fixed desk",
+       "1",
+       "3",
+       "₹6,500/mo"
+      ],
+      [
+       "Cabin 4-seat",
+       "3",
+       "2",
+       "₹1,800"
+      ],
+      [
+       "Meeting room A",
+       "1",
+       "3 slots",
+       "₹500/hr"
+      ],
+      [
+       "Phone booth",
+       "2",
+       "2",
+       "₹150/hr"
+      ]
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Day pass: ₹399, includes Wi-Fi + coffee",
+     "emoji": "🎟️"
+    },
+    {
+     "type": "button",
+     "label": "Open Floor to pick a desk"
+    }
+   ]
+  },
+  {
+   "id": "floor",
+   "name": "Floor",
+   "icon": "🗺️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Floor 2",
+     "subtitle": "Mon 2 Dec"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Floor 1",
+      "Floor 2",
+      "Floor 3"
+     ]
+    },
+    {
+     "type": "map",
+     "label": "Desks D4, D7 and D9 free",
+     "feature": "floor-map"
+    },
+    {
+     "type": "seats",
+     "title": "Choose your desk",
+     "rows": 6,
+     "cols": 8,
+     "taken": [
+      1,
+      2,
+      9,
+      10,
+      17,
+      25,
+      26,
+      33,
+      41
+     ],
+     "price": 0,
+     "unit": "desk"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Free",
+       "value": "24"
+      },
+      {
+       "label": "Booked",
+       "value": "86"
+      },
+      {
+       "label": "Cabins",
+       "value": "2"
+      }
+     ]
+    },
+    {
+     "type": "calendar",
+     "title": "Time",
+     "slots": [
+      "9am-1pm",
+      "9am-6pm",
+      "2pm-6pm",
+      "Full day"
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Desk",
+      "Zone",
+      "Amenity",
+      "Price"
+     ],
+     "rows": [
+      [
+       "D4",
+       "Window",
+       "Monitor",
+       "₹399"
+      ],
+      [
+       "D7",
+       "Quiet",
+       "Standing",
+       "₹399"
+      ],
+      [
+       "D9",
+       "Quiet",
+       "Locker",
+       "₹399"
+      ],
+      [
+       "D12",
+       "Common",
+       "Charger",
+       "₹399"
+      ],
+      [
+       "D15",
+       "Window",
+       "Monitor",
+       "₹449"
+      ]
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Book desk D7 · ₹399"
+    }
+   ]
+  },
+  {
+   "id": "rooms",
+   "name": "Rooms",
+   "icon": "⏱️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Meeting rooms",
+     "subtitle": "Credits: 6 hrs left"
+    },
+    {
+     "type": "calendar",
+     "title": "Room A today",
+     "slots": [
+      "11-12",
+      "12-1",
+      "3-4",
+      "4-5"
+     ]
+    },
+    {
+     "type": "countdown",
+     "label": "Meeting room ends in",
+     "minutes": 40,
+     "sub": "Board Room, 4 seats"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Credits left",
+       "value": "6 hrs"
+      },
+      {
+       "label": "Used",
+       "value": "4 hrs"
+      },
+      {
+       "label": "Rooms",
+       "value": "4"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "6 of 10 included hours left",
+     "value": 60
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Room",
+      "Seats",
+      "Today",
+      "Rate"
+     ],
+     "rows": [
+      [
+       "Room A",
+       "8",
+       "3 free",
+       "₹500/hr"
+      ],
+      [
+       "Room B",
+       "4",
+       "2 free",
+       "₹300/hr"
+      ],
+      [
+       "Room C",
+       "12",
+       "1 free",
+       "₹800/hr"
+      ],
+      [
+       "Boardroom",
+       "16",
+       "Booked",
+       "₹1,200/hr"
+      ],
+      [
+       "Phone booth",
+       "1",
+       "6 free",
+       "₹150/hr"
+      ]
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Invite a guest",
+     "feature": "guest-invites"
+    },
+    {
+     "type": "button",
+     "label": "Back to Book"
+    }
+   ]
+  },
+  {
+   "id": "overview",
+   "name": "Overview",
+   "icon": "📊",
+   "role": "manager",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Space overview",
+     "subtitle": "Hub 91"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Occupancy",
+       "value": "78%"
+      },
+      {
+       "label": "Members",
+       "value": "212"
+      },
+      {
+       "label": "Day passes",
+       "value": "34"
+      },
+      {
+       "label": "MRR",
+       "value": "₹8.4L"
+      }
+     ]
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Desks in use",
+       "value": 64,
+       "live": true
+      },
+      {
+       "label": "Members in",
+       "value": 88,
+       "live": true
+      },
+      {
+       "label": "Rooms booked",
+       "value": 9
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Desks booked this week",
+     "kind": "bar",
+     "values": [
+      110,
+      128,
+      134,
+      140,
+      122,
+      40,
+      12,
+      118,
+      130,
+      138
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Member",
+      "Plan",
+      "Renews",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Tara S",
+       "Flexi",
+       "Dec 14",
+       "Active"
+      ],
+      [
+       "Vihaan Labs",
+       "Cabin",
+       "Dec 1",
+       "Due"
+      ],
+      [
+       "Rahul Mehta",
+       "Hot desk",
+       "Dec 20",
+       "Active"
+      ],
+      [
+       "Zen Studio",
+       "Cabin",
+       "Dec 5",
+       "Active"
+      ],
+      [
+       "Anita Joshi",
+       "Fixed",
+       "Dec 1",
+       "Due"
+      ],
+      [
+       "Kiran Foods",
+       "Cabin",
+       "Dec 28",
+       "Active"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Needs action",
+     "items": [
+      {
+       "emoji": "⚠️",
+       "title": "Vihaan Labs",
+       "subtitle": "Renewal due today",
+       "meta": "₹7,200"
+      },
+      {
+       "emoji": "📬",
+       "title": "Guest check-in",
+       "subtitle": "3 guests today",
+       "meta": "Review"
+      },
+      {
+       "emoji": "🛠️",
+       "title": "Room B projector",
+       "subtitle": "Ticket open",
+       "meta": "Fix"
+      },
+      {
+       "emoji": "🪑",
+       "title": "D12 charger",
+       "subtitle": "Report filed",
+       "meta": "Fix"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Occupancy peaks Tuesday and Wednesday",
+     "emoji": "📈"
+    }
+   ]
+  },
+  {
+   "id": "billing",
+   "name": "Billing",
+   "icon": "🧾",
+   "role": "manager",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Invoices",
+     "subtitle": "December"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Raised",
+       "value": "₹9.1L"
+      },
+      {
+       "label": "Paid",
+       "value": "₹7.6L"
+      },
+      {
+       "label": "Overdue",
+       "value": "6"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Collections per week (₹L)",
+     "kind": "bar",
+     "values": [
+      1.8,
+      2.1,
+      2.4,
+      1.9,
+      2.2,
+      2.6,
+      2.3,
+      2.7
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Member",
+      "Plan",
+      "Amount",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Vihaan Labs",
+       "Cabin",
+       "₹7,200",
+       "Overdue"
+      ],
+      [
+       "Rohit Menon",
+       "Flexi",
+       "₹3,500",
+       "Overdue"
+      ],
+      [
+       "Zen Studio",
+       "Cabin",
+       "₹14,400",
+       "Paid"
+      ],
+      [
+       "Tara Sharma",
+       "Flexi",
+       "₹3,500",
+       "Paid"
+      ],
+      [
+       "Kiran Foods",
+       "Cabin",
+       "₹9,000",
+       "Pending"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Due",
+     "items": [
+      {
+       "title": "Vihaan Labs",
+       "subtitle": "Cabin · 4 seats",
+       "emoji": "🏢",
+       "meta": "₹7,200"
+      },
+      {
+       "title": "Rohit Menon",
+       "subtitle": "Flexi desk",
+       "emoji": "🙋",
+       "meta": "₹3,500"
+      },
+      {
+       "emoji": "🏢",
+       "title": "Zen Studio",
+       "subtitle": "Cabin · 8 seats",
+       "meta": "₹14,400"
+      },
+      {
+       "emoji": "🙋",
+       "title": "Anita Joshi",
+       "subtitle": "Fixed desk",
+       "meta": "₹6,500"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Send reminders"
+    }
+   ]
+  }
+ ],
+ "highlight": "Pick a desk on the floor map, QR day pass"
+}

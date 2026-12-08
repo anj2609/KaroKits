@@ -1,0 +1,700 @@
+{
+ "id": "ai-assistant-app",
+ "name": "AI Assistant App",
+ "tagline": "Your own branded AI assistant that answers in Hindi, English and more",
+ "highlight": "Streaming AI answers in Hindi and English with follow-ups",
+ "description": "Branded AI assistant for a business or creator, in Indian languages. The owner trains it on their own content, sets its tone and watches the monthly usage cap in the admin panel, while users chat, talk in Hindi or Hinglish and save the answers they like.",
+ "category": "AI",
+ "platform": "mobile",
+ "icon": "🤖",
+ "tags": [
+  "ai assistant",
+  "chatbot app",
+  "ai chat",
+  "hindi ai",
+  "branded ai",
+  "voice assistant",
+  "creator ai",
+  "ask anything"
+ ],
+ "keywords": [
+  "own chatgpt",
+  "ai app for my brand",
+  "hinglish chatbot",
+  "ai saathi",
+  "ai sahayak",
+  "creator ai app",
+  "coach ai bot",
+  "ai guru",
+  "multilingual assistant",
+  "voice chat ai",
+  "custom ai persona",
+  "ai with my knowledge",
+  "answers with sources",
+  "token usage cap",
+  "ai for my audience"
+ ],
+ "inspiredBy": [
+  "ChatGPT",
+  "Perplexity"
+ ],
+ "idealFor": [
+  "Finance and career creators",
+  "Coaches with a large audience",
+  "Consultancies offering an AI advisor",
+  "Brands that want an app-store AI of their own"
+ ],
+ "channels": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "pricing": {
+  "tier": "AI",
+  "oneTime": 75000,
+  "monthly": 10000,
+  "yearOne": 195000,
+  "trial": "1 day"
+ },
+ "theme": {
+  "primary": "#6366F1",
+  "accent": "#22D3EE",
+  "mode": "dark",
+  "font": "inter",
+  "radius": 18
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Claude API",
+  "Razorpay",
+  "Firebase Cloud Messaging"
+ ],
+ "roles": [
+  {
+   "id": "user",
+   "name": "User",
+   "icon": "🙋",
+   "description": "Chats or talks to the assistant and saves useful answers"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Trains the assistant, sets its tone and watches the monthly usage cap",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "chat",
+   "name": "Ask-anything chat",
+   "icon": "💬",
+   "description": "Streaming answers with follow-up questions.",
+   "core": true
+  },
+  {
+   "id": "languages",
+   "name": "Indian languages",
+   "icon": "🌐",
+   "description": "Understands Hindi, Hinglish, Tamil, Telugu, Marathi and English.",
+   "core": true
+  },
+  {
+   "id": "voice",
+   "name": "Voice mode",
+   "icon": "🎙️",
+   "description": "Speak a question and hear the reply.",
+   "screen": "voice"
+  },
+  {
+   "id": "sources",
+   "name": "Answers with sources",
+   "icon": "🔗",
+   "description": "Cites the brand's own posts and videos."
+  },
+  {
+   "id": "saved",
+   "name": "Saved answers",
+   "icon": "⭐",
+   "description": "Star answers and find them later.",
+   "screen": "saved"
+  },
+  {
+   "id": "starters",
+   "name": "Starter prompts",
+   "icon": "✨",
+   "description": "One-tap questions picked by the owner."
+  },
+  {
+   "id": "brain",
+   "name": "Brand knowledge & tone",
+   "icon": "🧠",
+   "description": "Upload content and set how the assistant talks.",
+   "screen": "brain"
+  },
+  {
+   "id": "usage",
+   "name": "Usage cap & limits",
+   "icon": "📊",
+   "description": "Monthly cap, per-user limits and overage alerts.",
+   "screen": "usage"
+  }
+ ],
+ "screens": [
+  {
+   "id": "chat",
+   "name": "Chat",
+   "icon": "💬",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Paisa Saathi",
+     "subtitle": "Hinglish · Online",
+     "avatar": "🤖"
+    },
+    {
+     "type": "chat",
+     "messages": [
+      {
+       "from": "me",
+       "text": "SIP aur FD mein kya better hai 5 saal ke liye?"
+      },
+      {
+       "from": "them",
+       "text": "5 saal ke liye SIP mein ~12% tak possible hai par risk hai. FD ~7% fixed hai. Aapka goal kya hai?"
+      },
+      {
+       "from": "me",
+       "text": "Bachche ki fees, ₹30k per month"
+      }
+     ],
+     "feature": "sources"
+    },
+    {
+     "type": "ai",
+     "prompt": "Mujhe GST return kab file karna hai?",
+     "answer": "GSTR-3B har mahine ki 20 tareekh tak file karna hota hai, aur GSTR-1 11 tareekh tak. Late fee ₹50 per din lagti hai.",
+     "suggestions": [
+      {
+       "q": "GSTR-1 kya hai?",
+       "a": "GSTR-1 aapki sales ka detail hai, jisme har invoice dikhta hai."
+      },
+      {
+       "q": "Late fee kitni?",
+       "a": "₹50 per din, nil return par ₹20 per din."
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Source: Ria's video, 'SIP vs FD' (4:12)",
+     "emoji": "🔗",
+     "feature": "sources"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Tax saving tips",
+      "Emergency fund",
+      "Mutual funds 101"
+     ],
+     "feature": "starters"
+    },
+    {
+     "type": "progress",
+     "label": "Daily messages: 12 of 40 used",
+     "value": 30
+    },
+    {
+     "type": "cards",
+     "title": "Popular topics",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "🛡️",
+       "title": "Insurance",
+       "subtitle": "Term vs health",
+       "meta": "24 qs"
+      },
+      {
+       "emoji": "🧾",
+       "title": "Tax saving",
+       "subtitle": "80C, NPS",
+       "meta": "31 qs"
+      },
+      {
+       "emoji": "🏠",
+       "title": "Home loans",
+       "subtitle": "EMI and rates",
+       "meta": "18 qs"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Ask Paisa Saathi anything"
+     ],
+     "submit": "Send"
+    },
+    {
+     "type": "button",
+     "label": "Open Voice"
+    }
+   ]
+  },
+  {
+   "id": "voice",
+   "name": "Voice",
+   "icon": "🎙️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Voice assistant",
+     "subtitle": "Hindi · English · Marathi",
+     "avatar": "🎙️"
+    },
+    {
+     "type": "record",
+     "label": "Tap and speak in Hindi",
+     "transcript": "Kal subah dus baje Pune ke liye train ticket book karna aur Rohan ko reminder bhejna ki meeting teen baje hai."
+    },
+    {
+     "type": "hero",
+     "title": "Boliye, main sun raha hoon",
+     "subtitle": "Hindi · Tap to speak",
+     "cta": "Start talking",
+     "emoji": "🎙️"
+    },
+    {
+     "type": "banner",
+     "text": "Listening… 'Home loan ka EMI kaise kam karun'",
+     "emoji": "🎧"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "हिंदी",
+      "मराठी",
+      "தமிழ்",
+      "English"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Recent voice chats",
+     "items": [
+      {
+       "title": "Home loan EMI",
+       "subtitle": "2 min ago",
+       "emoji": "🏠",
+       "meta": "0:48"
+      },
+      {
+       "title": "Tax on FD interest",
+       "subtitle": "Yesterday",
+       "emoji": "🧾",
+       "meta": "1:10"
+      },
+      {
+       "emoji": "🛡️",
+       "title": "Term insurance cover",
+       "subtitle": "3 days ago",
+       "meta": "0:55"
+      },
+      {
+       "emoji": "💰",
+       "title": "SIP amount planning",
+       "subtitle": "Last week",
+       "meta": "1:32"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Voice chats",
+       "value": "24"
+      },
+      {
+       "label": "Avg length",
+       "value": "1:05"
+      },
+      {
+       "label": "Languages",
+       "value": "3"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Go to Saved"
+    }
+   ]
+  },
+  {
+   "id": "saved",
+   "name": "Saved",
+   "icon": "⭐",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Saved answers",
+     "subtitle": "12 saved"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search saved answers"
+    },
+    {
+     "type": "checklist",
+     "title": "Tasks from your chats",
+     "items": [
+      "Send GST invoice to Mehta Traders",
+      "Book Pune train ticket",
+      "Remind Rohan about 3 PM meeting"
+     ],
+     "done": [
+      0
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "All",
+      "Money",
+      "Tax",
+      "Insurance"
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Emergency fund: how much?",
+       "subtitle": "6 months of expenses",
+       "emoji": "⭐",
+       "meta": "Sun"
+      },
+      {
+       "title": "Old vs new tax regime",
+       "subtitle": "Compare with your salary",
+       "emoji": "⭐",
+       "meta": "Fri"
+      },
+      {
+       "title": "Gold ETF or physical gold",
+       "subtitle": "Costs and taxes",
+       "emoji": "⭐",
+       "meta": "Mon"
+      },
+      {
+       "emoji": "⭐",
+       "title": "Term insurance: how much?",
+       "subtitle": "10x yearly income",
+       "meta": "Thu"
+      },
+      {
+       "emoji": "⭐",
+       "title": "PPF vs ELSS",
+       "subtitle": "Lock-in and returns",
+       "meta": "Wed"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Collections",
+     "layout": "grid",
+     "items": [
+      {
+       "emoji": "💰",
+       "title": "Investing",
+       "subtitle": "5 answers",
+       "meta": "Open"
+      },
+      {
+       "emoji": "🧾",
+       "title": "Tax",
+       "subtitle": "4 answers",
+       "meta": "Open"
+      },
+      {
+       "emoji": "🛡️",
+       "title": "Insurance",
+       "subtitle": "3 answers",
+       "meta": "Open"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Share any answer on WhatsApp in one tap",
+     "emoji": "💬"
+    },
+    {
+     "type": "button",
+     "label": "Back to Chat"
+    }
+   ]
+  },
+  {
+   "id": "usage",
+   "name": "Usage",
+   "icon": "📊",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "AI usage",
+     "subtitle": "December · resets in 12 days"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Questions today",
+       "value": 5820,
+       "live": true
+      },
+      {
+       "label": "Active users",
+       "value": 412,
+       "live": true
+      },
+      {
+       "label": "Hindi share",
+       "value": 63,
+       "suffix": "%"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Monthly cap: 6.2M of 10M tokens",
+     "value": 62
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Chats",
+       "value": "18.4k"
+      },
+      {
+       "label": "Active users",
+       "value": "3,120"
+      },
+      {
+       "label": "Overage",
+       "value": "₹0"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Messages per day (k)",
+     "kind": "line",
+     "values": [
+      4.1,
+      5.2,
+      5.8,
+      6.4,
+      7.9,
+      8.8,
+      9.6
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "User",
+      "Chats",
+      "Language",
+      "Tokens"
+     ],
+     "rows": [
+      [
+       "Ritu Sharma",
+       "142",
+       "Hindi",
+       "84k"
+      ],
+      [
+       "Amit Patil",
+       "118",
+       "Marathi",
+       "71k"
+      ],
+      [
+       "Farhan Ali",
+       "96",
+       "English",
+       "66k"
+      ],
+      [
+       "Sneha Iyer",
+       "88",
+       "Hinglish",
+       "59k"
+      ],
+      [
+       "Vivek Gupta",
+       "74",
+       "Hindi",
+       "48k"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Limits",
+     "items": [
+      {
+       "title": "Per-user daily cap",
+       "subtitle": "40 messages",
+       "emoji": "🙋",
+       "meta": "Edit"
+      },
+      {
+       "title": "Alert at 80% of cap",
+       "subtitle": "Email + WhatsApp",
+       "emoji": "🔔",
+       "meta": "On"
+      },
+      {
+       "emoji": "🧾",
+       "title": "Block topics",
+       "subtitle": "Politics, legal advice",
+       "meta": "Edit"
+      },
+      {
+       "emoji": "🌐",
+       "title": "Languages enabled",
+       "subtitle": "Hindi, Marathi, English",
+       "meta": "Edit"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brain",
+   "name": "Knowledge",
+   "icon": "🧠",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Brand knowledge",
+     "subtitle": "148 items trained"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Items",
+       "value": "148"
+      },
+      {
+       "label": "Answers/day",
+       "value": "620"
+      },
+      {
+       "label": "Accuracy",
+       "value": "94%"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Sources",
+     "items": [
+      {
+       "title": "YouTube videos",
+       "subtitle": "96 transcripts",
+       "emoji": "▶️",
+       "meta": "Synced"
+      },
+      {
+       "title": "Newsletter posts",
+       "subtitle": "42 articles",
+       "emoji": "📰",
+       "meta": "Synced"
+      },
+      {
+       "title": "PDF guides",
+       "subtitle": "10 files",
+       "emoji": "📄",
+       "meta": "Add"
+      },
+      {
+       "emoji": "💬",
+       "title": "FAQs",
+       "subtitle": "24 Q&A pairs",
+       "meta": "Edit"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Source",
+      "Items",
+      "Last sync",
+      "Status"
+     ],
+     "rows": [
+      [
+       "YouTube",
+       "96",
+       "Today",
+       "Synced"
+      ],
+      [
+       "Newsletter",
+       "42",
+       "Yesterday",
+       "Synced"
+      ],
+      [
+       "PDF guides",
+       "10",
+       "2 days ago",
+       "Synced"
+      ],
+      [
+       "FAQ sheet",
+       "24",
+       "Today",
+       "Synced"
+      ],
+      [
+       "Blog posts",
+       "18",
+       "3 days ago",
+       "Pending"
+      ]
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Assistant name",
+      "Tone (friendly, formal)",
+      "Topics to avoid"
+     ],
+     "submit": "Save settings"
+    },
+    {
+     "type": "banner",
+     "text": "Disclaimer shown on every answer",
+     "emoji": "⚠️"
+    }
+   ]
+  }
+ ]
+}

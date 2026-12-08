@@ -1,0 +1,791 @@
+{
+ "id": "drop-pre-order-store",
+ "name": "Drop & Pre-order Store",
+ "tagline": "Limited drops with countdown, waitlist and pre-orders",
+ "description": "Limited product drops with countdown, waitlist and pre-orders. A store built around timed releases: sneakers, streetwear or small-batch products go live at a set time with limited stock. Shoppers join the waitlist or pre-order; the owner schedules drops and releases waitlist spots.",
+ "category": "Commerce",
+ "platform": "web",
+ "icon": "🔥",
+ "tags": [
+  "drop",
+  "limited edition",
+  "countdown",
+  "waitlist",
+  "pre-order",
+  "launch",
+  "streetwear",
+  "hype"
+ ],
+ "keywords": [
+  "product drop",
+  "limited stock",
+  "sold out",
+  "notify me",
+  "early access",
+  "pre booking",
+  "sneakers",
+  "merch drop",
+  "festival edition",
+  "batch launch",
+  "queue to buy",
+  "one per customer",
+  "restock alert",
+  "exclusive launch"
+ ],
+ "inspiredBy": [
+  "Shopify",
+  "Supreme"
+ ],
+ "idealFor": [
+  "Streetwear and sneaker brands",
+  "Merch and creator stores",
+  "Small-batch food and skincare makers",
+  "Artists selling limited prints"
+ ],
+ "channels": [
+  "Web"
+ ],
+ "pricing": {
+  "tier": "Growth",
+  "oneTime": 50000,
+  "monthly": 7500,
+  "yearOne": 140000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#EF4444",
+  "accent": "#FACC15",
+  "mode": "dark",
+  "font": "mono",
+  "radius": 4
+ },
+ "stack": [
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay",
+  "Redis"
+ ],
+ "roles": [
+  {
+   "id": "customer",
+   "name": "Customer",
+   "icon": "🙋",
+   "description": "Joins drops, waitlists and buys at launch"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Schedules drops and manages stock and waitlists"
+  }
+ ],
+ "features": [
+  {
+   "id": "drops",
+   "name": "Upcoming & live drops",
+   "icon": "🔥",
+   "description": "Home shows the next release and what is live.",
+   "core": true
+  },
+  {
+   "id": "checkout",
+   "name": "Fast checkout",
+   "icon": "⚡",
+   "description": "Held cart for 5 minutes with UPI and cards.",
+   "core": true
+  },
+  {
+   "id": "countdown",
+   "name": "Launch countdown",
+   "icon": "⏳",
+   "description": "Timer on each drop page until it opens."
+  },
+  {
+   "id": "waitlist",
+   "name": "Waitlist & notify me",
+   "icon": "📩",
+   "description": "Sign up and get an alert when stock returns."
+  },
+  {
+   "id": "preorder",
+   "name": "Pre-orders",
+   "icon": "🗓️",
+   "description": "Pay now, ship when the batch is ready."
+  },
+  {
+   "id": "limit",
+   "name": "One-per-customer limits",
+   "icon": "🔒",
+   "description": "Stops bots and bulk buying."
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Drops",
+   "icon": "🔥",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Next drop",
+     "subtitle": "Saturday, 7 pm"
+    },
+    {
+     "type": "countdown",
+     "label": "Drop goes live in",
+     "minutes": 360,
+     "sub": "Waitlist members get early access"
+    },
+    {
+     "type": "carousel",
+     "items": [
+      {
+       "title": "Sneaker drop 04",
+       "subtitle": "Only 200 pairs",
+       "emoji": "👟",
+       "tag": "DROP"
+      },
+      {
+       "title": "Streetwear tee",
+       "subtitle": "Pre-order now",
+       "emoji": "👕",
+       "tag": "PRE-ORDER"
+      },
+      {
+       "title": "Cap collab",
+       "subtitle": "Waitlist open",
+       "emoji": "🧢",
+       "tag": "SOON"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "All drops",
+      "Hoodies",
+      "Tees",
+      "Caps",
+      "Accessories"
+     ]
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Cargo Tee",
+       "subtitle": "8 left",
+       "emoji": "👕",
+       "meta": "₹1,499"
+      },
+      {
+       "title": "Logo Cap",
+       "subtitle": "Sold out",
+       "emoji": "🧢",
+       "meta": "₹799"
+      },
+      {
+       "title": "Monsoon Hoodie",
+       "subtitle": "52 left",
+       "emoji": "🧥",
+       "meta": "₹3,499"
+      },
+      {
+       "title": "Utility Vest",
+       "subtitle": "14 left",
+       "emoji": "🦺",
+       "meta": "₹2,799"
+      }
+     ],
+     "title": "Live now"
+    },
+    {
+     "type": "cards",
+     "title": "Coming up",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Cargo Pants",
+       "subtitle": "12 Jan",
+       "emoji": "👖",
+       "meta": "₹2,299"
+      },
+      {
+       "title": "Windbreaker",
+       "subtitle": "25 Jan",
+       "emoji": "🧥",
+       "meta": "₹3,999"
+      },
+      {
+       "title": "Beanie",
+       "subtitle": "1 Feb",
+       "emoji": "🧢",
+       "meta": "₹699"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "One per customer",
+     "emoji": "🔒",
+     "feature": "limit"
+    },
+    {
+     "type": "list",
+     "title": "Past drops",
+     "items": [
+      {
+       "title": "Logo Cap",
+       "subtitle": "Sold out in 4 min",
+       "emoji": "🧢",
+       "meta": "Sold out"
+      },
+      {
+       "title": "Varsity Jacket",
+       "subtitle": "Sold out in 11 min",
+       "emoji": "🧥",
+       "meta": "Sold out"
+      },
+      {
+       "title": "Cargo Tee",
+       "subtitle": "Sold out in 38 min",
+       "emoji": "👕",
+       "meta": "Sold out"
+      },
+      {
+       "title": "Beanie",
+       "subtitle": "Sold out in 6 min",
+       "emoji": "🧢",
+       "meta": "Sold out"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Open Drop page"
+    }
+   ]
+  },
+  {
+   "id": "product",
+   "name": "Drop page",
+   "icon": "🧥",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Monsoon Hoodie",
+     "subtitle": "Opens in 02:14:09"
+    },
+    {
+     "type": "poll",
+     "question": "Vote the next colourway",
+     "options": [
+      "Sand",
+      "Olive",
+      "Charcoal"
+     ],
+     "votes": [
+      88,
+      142,
+      65
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Price",
+       "value": "₹3,499"
+      },
+      {
+       "label": "Pieces",
+       "value": "120"
+      },
+      {
+       "label": "Ships",
+       "value": "20 Dec"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "68 of 120 reserved",
+     "value": 56
+    },
+    {
+     "type": "list",
+     "title": "Details",
+     "items": [
+      {
+       "title": "Fabric",
+       "subtitle": "450 GSM fleece",
+       "emoji": "🧵",
+       "meta": "Heavy"
+      },
+      {
+       "title": "Fit",
+       "subtitle": "Oversized",
+       "emoji": "📏",
+       "meta": "Unisex"
+      },
+      {
+       "title": "Made in",
+       "subtitle": "Tirupur",
+       "emoji": "🏭",
+       "meta": "India"
+      },
+      {
+       "title": "Care",
+       "subtitle": "Cold wash",
+       "emoji": "🧼",
+       "meta": "Easy"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Logo Cap",
+       "subtitle": "Position 14",
+       "emoji": "🧢",
+       "meta": "Joined"
+      },
+      {
+       "title": "Cargo Tee",
+       "subtitle": "Position 41",
+       "emoji": "👕",
+       "meta": "Waiting"
+      },
+      {
+       "title": "Windbreaker",
+       "subtitle": "Position 88",
+       "emoji": "🧥",
+       "meta": "Waiting"
+      },
+      {
+       "title": "Beanie",
+       "subtitle": "Position 6",
+       "emoji": "🧢",
+       "meta": "Joined"
+      }
+     ],
+     "title": "Your waitlist",
+     "feature": "waitlist"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Monsoon Hoodie · L",
+       "subtitle": "Ships 20 Dec",
+       "emoji": "🧥",
+       "meta": "Paid"
+      },
+      {
+       "title": "Utility Vest · M",
+       "subtitle": "Ships 12 Jan",
+       "emoji": "🦺",
+       "meta": "Paid"
+      },
+      {
+       "title": "Cargo Pants · 32",
+       "subtitle": "Ships 20 Jan",
+       "emoji": "👖",
+       "meta": "Paid"
+      },
+      {
+       "title": "Logo Cap",
+       "subtitle": "Ships 20 Dec",
+       "emoji": "🧢",
+       "meta": "Paid"
+      }
+     ],
+     "title": "My pre-orders",
+     "feature": "preorder"
+    },
+    {
+     "type": "button",
+     "label": "Buy now and go to Checkout"
+    }
+   ]
+  },
+  {
+   "id": "checkout",
+   "name": "Checkout",
+   "icon": "⚡",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Checkout",
+     "subtitle": "Cart held for 04:32"
+    },
+    {
+     "type": "countdown",
+     "label": "Cart held for",
+     "minutes": 10,
+     "sub": "Complete payment to secure it"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Monsoon Hoodie · L",
+       "subtitle": "1 qty",
+       "emoji": "🧥",
+       "meta": "₹3,499"
+      },
+      {
+       "title": "Shipping",
+       "subtitle": "Free",
+       "emoji": "🚚",
+       "meta": "₹0"
+      },
+      {
+       "title": "Gift wrap",
+       "subtitle": "Optional",
+       "emoji": "🎁",
+       "meta": "₹99"
+      },
+      {
+       "title": "Order protection",
+       "subtitle": "Optional",
+       "emoji": "🛡️",
+       "meta": "₹49"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Name",
+      "Address",
+      "Phone"
+     ],
+     "submit": "Continue"
+    },
+    {
+     "type": "list",
+     "title": "Pay with",
+     "items": [
+      {
+       "title": "UPI",
+       "subtitle": "GPay · Rohan",
+       "emoji": "📲",
+       "meta": "Default"
+      },
+      {
+       "title": "Card",
+       "subtitle": "HDFC ••4412",
+       "emoji": "💳",
+       "meta": "Saved"
+      },
+      {
+       "title": "Pay later",
+       "subtitle": "3 EMI of ₹1,167",
+       "emoji": "🗓️",
+       "meta": "Split"
+      },
+      {
+       "title": "Net banking",
+       "subtitle": "All major banks",
+       "emoji": "🏦",
+       "meta": "Bank"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Cart held for 04:32",
+     "value": 45
+    },
+    {
+     "type": "banner",
+     "text": "Pre-order ships by 20 Dec",
+     "emoji": "🚚"
+    },
+    {
+     "type": "button",
+     "label": "Pay ₹3,499 and back to Drops"
+    }
+   ]
+  },
+  {
+   "id": "manage",
+   "name": "Manage drops",
+   "icon": "🛠️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Drop manager"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Waitlist",
+       "value": 2840,
+       "live": true
+      },
+      {
+       "label": "Pre-orders",
+       "value": 416,
+       "live": true
+      },
+      {
+       "label": "Stock left",
+       "value": 84,
+       "live": true
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Live",
+       "value": "1"
+      },
+      {
+       "label": "Waitlist",
+       "value": "1,240"
+      },
+      {
+       "label": "Pre-orders",
+       "value": "386"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Reservations per hour",
+     "kind": "line",
+     "values": [
+      5,
+      12,
+      30,
+      48,
+      40,
+      25,
+      18,
+      32,
+      44
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Monsoon Hoodie",
+       "subtitle": "Sat 7 pm",
+       "emoji": "🔥",
+       "meta": "Edit"
+      },
+      {
+       "title": "Cargo Pants",
+       "subtitle": "Jan 12",
+       "emoji": "🗓️",
+       "meta": "Edit"
+      },
+      {
+       "title": "Utility Vest",
+       "subtitle": "Fri 8 pm",
+       "emoji": "🦺",
+       "meta": "Edit"
+      },
+      {
+       "title": "Windbreaker",
+       "subtitle": "25 Jan",
+       "emoji": "🧥",
+       "meta": "Edit"
+      },
+      {
+       "title": "Beanie",
+       "subtitle": "1 Feb",
+       "emoji": "🧢",
+       "meta": "Edit"
+      }
+     ],
+     "title": "Schedule"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Drop",
+      "Reserved",
+      "Waitlist",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Monsoon Hoodie",
+       "68",
+       "1,240",
+       "Live"
+      ],
+      [
+       "Utility Vest",
+       "0",
+       "420",
+       "Scheduled"
+      ],
+      [
+       "Cargo Tee",
+       "112",
+       "310",
+       "Sold out"
+      ],
+      [
+       "Logo Cap",
+       "200",
+       "980",
+       "Sold out"
+      ],
+      [
+       "Cargo Pants",
+       "0",
+       "150",
+       "Draft"
+      ]
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Release 50 waitlist spots"
+    }
+   ]
+  },
+  {
+   "id": "stock",
+   "name": "Stock",
+   "icon": "📦",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Stock & orders"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Pieces left",
+       "value": "74"
+      },
+      {
+       "label": "Open orders",
+       "value": "128"
+      },
+      {
+       "label": "Returns",
+       "value": "4"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Drop",
+      "Left",
+      "Waitlist"
+     ],
+     "rows": [
+      [
+       "Monsoon Hoodie",
+       "52",
+       "1,240"
+      ],
+      [
+       "Cargo Tee",
+       "8",
+       "310"
+      ],
+      [
+       "Utility Vest",
+       "40",
+       "420"
+      ],
+      [
+       "Logo Cap",
+       "0",
+       "980"
+      ],
+      [
+       "Cargo Pants",
+       "0",
+       "150"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "#D771 · Hoodie L",
+       "subtitle": "Paid",
+       "emoji": "🧥",
+       "meta": "₹3,499"
+      },
+      {
+       "title": "#D772 · Cargo Tee M",
+       "subtitle": "Paid",
+       "emoji": "👕",
+       "meta": "₹1,499"
+      },
+      {
+       "title": "#D773 · Hoodie M",
+       "subtitle": "Paid",
+       "emoji": "🧥",
+       "meta": "₹3,499"
+      },
+      {
+       "title": "#D774 · Cap",
+       "subtitle": "Paid",
+       "emoji": "🧢",
+       "meta": "₹799"
+      },
+      {
+       "title": "#D775 · Tee L",
+       "subtitle": "Paid",
+       "emoji": "👕",
+       "meta": "₹1,499"
+      }
+     ],
+     "title": "Latest orders"
+    },
+    {
+     "type": "chart",
+     "title": "Orders by size",
+     "kind": "bar",
+     "values": [
+      8,
+      22,
+      40,
+      31,
+      14,
+      9,
+      5,
+      3
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Close drop"
+    }
+   ]
+  }
+ ],
+ "highlight": "Live drop countdown with waitlist and vote"
+}

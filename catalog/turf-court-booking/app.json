@@ -1,0 +1,761 @@
+{
+ "id": "turf-court-booking",
+ "name": "Turf & Court Booking",
+ "tagline": "Hourly slots for turfs, courts and gaming cafés, paid by UPI",
+ "description": "Hourly slot booking for turfs, courts and gaming cafés. Players see a live grid of hourly slots for each turf, court or gaming station, pay a booking amount by UPI and get a confirmation. Venue owners set prices, peak rates and blocks, and see utilisation and revenue.",
+ "category": "Bookings & services",
+ "platform": "mobile",
+ "icon": "⚽",
+ "tags": [
+  "turf booking",
+  "sports",
+  "hourly slots",
+  "courts",
+  "gaming cafe",
+  "venue",
+  "upi",
+  "peak pricing"
+ ],
+ "keywords": [
+  "cricket turf",
+  "football turf",
+  "box cricket",
+  "badminton court",
+  "pickleball",
+  "tennis court",
+  "ps5 cafe",
+  "pc gaming cafe",
+  "book by hour",
+  "playground",
+  "sports arena",
+  "slot grid",
+  "weekend pricing",
+  "team booking"
+ ],
+ "inspiredBy": [
+  "Playo",
+  "Hudle"
+ ],
+ "idealFor": [
+  "Turf and box-cricket owners",
+  "Badminton and pickleball courts",
+  "Gaming cafes",
+  "Sports complexes"
+ ],
+ "channels": [
+  "Web",
+  "Android"
+ ],
+ "pricing": {
+  "tier": "Growth",
+  "oneTime": 50000,
+  "monthly": 7500,
+  "yearOne": 140000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#15803D",
+  "accent": "#FDE047",
+  "mode": "light",
+  "font": "grotesk",
+  "radius": 12
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay",
+  "Firebase Cloud Messaging"
+ ],
+ "roles": [
+  {
+   "id": "player",
+   "name": "Player",
+   "icon": "🙋",
+   "description": "Picks a venue and hour, pays and shows the booking"
+  },
+  {
+   "id": "venue-owner",
+   "name": "Venue Owner",
+   "icon": "🏟️",
+   "description": "Sets prices, blocks slots and tracks revenue",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "slot-grid",
+   "name": "Hourly slot grid",
+   "icon": "🗓️",
+   "description": "Live availability for each turf, court or station.",
+   "core": true
+  },
+  {
+   "id": "advance-payment",
+   "name": "Advance by UPI",
+   "icon": "💸",
+   "description": "Pay 30–50% to lock the slot; balance at the venue.",
+   "core": true
+  },
+  {
+   "id": "peak-pricing",
+   "name": "Peak & weekend pricing",
+   "icon": "📈",
+   "description": "Different rates for evenings and weekends."
+  },
+  {
+   "id": "multi-court",
+   "name": "Multiple courts",
+   "icon": "🥅",
+   "description": "Football 5-a-side, 7-a-side and nets under one venue."
+  },
+  {
+   "id": "recurring",
+   "name": "Weekly recurring slots",
+   "icon": "🔁",
+   "description": "Teams keep the same slot every week.",
+   "screen": "mybookings"
+  },
+  {
+   "id": "split-pay",
+   "name": "Split payment",
+   "icon": "👥",
+   "description": "Share a payment link so teammates pay their part."
+  },
+  {
+   "id": "utilisation",
+   "name": "Utilisation report",
+   "icon": "📊",
+   "description": "Booked hours vs empty hours by day.",
+   "screen": "insights"
+  },
+  {
+   "id": "blocks",
+   "name": "Maintenance blocks",
+   "icon": "🚧",
+   "description": "Owner blocks slots for rain, leagues or repairs.",
+   "screen": "manage"
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Venues",
+   "icon": "⚽",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Play today",
+     "subtitle": "Kharghar, Navi Mumbai",
+     "avatar": "🙋"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search turf, court or venue"
+    },
+    {
+     "type": "countdown",
+     "label": "Prime time offer ends in",
+     "minutes": 90,
+     "sub": "Flat ₹200 off 6 to 9 PM slots"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Football",
+      "Cricket",
+      "Badminton",
+      "Gaming"
+     ]
+    },
+    {
+     "type": "hero",
+     "title": "Weekday 6-8am from ₹600/hr",
+     "subtitle": "Early-bird price at Smash Courts",
+     "cta": "Open Slots",
+     "emoji": "🏸"
+    },
+    {
+     "type": "cards",
+     "title": "Near you",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Kick Off Turf",
+       "subtitle": "5-a-side · 1.2 km",
+       "emoji": "⚽",
+       "meta": "₹1,200/hr"
+      },
+      {
+       "title": "Net Run Box",
+       "subtitle": "Box cricket · 2.8 km",
+       "emoji": "🏏",
+       "meta": "₹900/hr"
+      },
+      {
+       "title": "Smash Courts",
+       "subtitle": "Badminton · 3 km",
+       "emoji": "🏸",
+       "meta": "₹400/hr"
+      },
+      {
+       "emoji": "🎮",
+       "title": "Level Up Gaming",
+       "subtitle": "PS5 · 4 seats",
+       "meta": "₹250/hr"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Book again",
+     "items": [
+      {
+       "emoji": "⚽",
+       "title": "Kick Off Turf · Turf A",
+       "subtitle": "Last: Sat 7pm",
+       "meta": "₹1,500"
+      },
+      {
+       "emoji": "🏸",
+       "title": "Smash Courts · Court 2",
+       "subtitle": "Last: Mon 6am",
+       "meta": "₹400"
+      },
+      {
+       "emoji": "🏏",
+       "title": "Net Run Box",
+       "subtitle": "Last: 24 Nov",
+       "meta": "₹900"
+      },
+      {
+       "emoji": "🎳",
+       "title": "Strike Zone",
+       "subtitle": "Last: 10 Nov",
+       "meta": "₹350"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Split the bill: friends pay by UPI link",
+     "emoji": "👥",
+     "feature": "split-pay"
+    },
+    {
+     "type": "button",
+     "label": "Book Slots at Kick Off Turf"
+    }
+   ]
+  },
+  {
+   "id": "slots",
+   "name": "Slots",
+   "icon": "🗓️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Kick Off Turf",
+     "subtitle": "Today · Turf A (5-a-side)"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Turf A",
+      "Turf B",
+      "7-a-side"
+     ],
+     "feature": "multi-court"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Today",
+      "Tomorrow",
+      "Sat",
+      "Sun"
+     ]
+    },
+    {
+     "type": "seats",
+     "title": "Pick hours, Turf 1",
+     "rows": 6,
+     "cols": 8,
+     "taken": [
+      3,
+      4,
+      10,
+      11,
+      12,
+      20,
+      21,
+      30
+     ],
+     "price": 1200,
+     "unit": "hour"
+    },
+    {
+     "type": "calendar",
+     "title": "Pick hours",
+     "slots": [
+      "6-7pm ₹1,200",
+      "7-8pm ₹1,500",
+      "8-9pm ₹1,500",
+      "9-10pm ₹1,200",
+      "10-11pm ₹1,000"
+     ],
+     "feature": "peak-pricing"
+    },
+    {
+     "type": "list",
+     "title": "Booking summary",
+     "items": [
+      {
+       "emoji": "⚽",
+       "title": "Turf A · 5-a-side",
+       "subtitle": "Today 7-8pm",
+       "meta": "₹1,500"
+      },
+      {
+       "emoji": "🧾",
+       "title": "Convenience fee",
+       "subtitle": "Platform",
+       "meta": "₹30"
+      },
+      {
+       "emoji": "💸",
+       "title": "Pay now",
+       "subtitle": "Advance by UPI",
+       "meta": "₹600"
+      },
+      {
+       "emoji": "🏠",
+       "title": "Pay at venue",
+       "subtitle": "Balance",
+       "meta": "₹930"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Venue facilities",
+     "items": [
+      {
+       "emoji": "🚿",
+       "title": "Changing rooms",
+       "subtitle": "Showers available",
+       "meta": "Yes"
+      },
+      {
+       "emoji": "🅿️",
+       "title": "Parking",
+       "subtitle": "40 bikes, 12 cars",
+       "meta": "Free"
+      },
+      {
+       "emoji": "💧",
+       "title": "Drinking water",
+       "subtitle": "Cooler on site",
+       "meta": "Yes"
+      },
+      {
+       "emoji": "💡",
+       "title": "Floodlights",
+       "subtitle": "Night play",
+       "meta": "On"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Pay ₹600 advance"
+    }
+   ]
+  },
+  {
+   "id": "mybookings",
+   "name": "Bookings",
+   "icon": "🎫",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "My bookings",
+     "subtitle": "Upcoming"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Upcoming",
+      "Past",
+      "Recurring"
+     ]
+    },
+    {
+     "type": "poll",
+     "question": "Who's in for Sunday 7 AM?",
+     "options": [
+      "I'm in",
+      "Maybe",
+      "Can't make it"
+     ],
+     "votes": [
+      7,
+      3,
+      2
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Kick Off Turf",
+       "subtitle": "Sat 7-8pm · Turf A",
+       "emoji": "⚽",
+       "meta": "Paid"
+      },
+      {
+       "title": "Smash Courts",
+       "subtitle": "Mon 6-7am · Court 2",
+       "emoji": "🏸",
+       "meta": "Weekly"
+      },
+      {
+       "emoji": "🏏",
+       "title": "Net Run Box",
+       "subtitle": "Sun 5-6pm · Box 1",
+       "meta": "Paid"
+      },
+      {
+       "emoji": "⚽",
+       "title": "Kick Off Turf",
+       "subtitle": "Fri 8-9pm · Turf B",
+       "meta": "Split"
+      },
+      {
+       "emoji": "🎮",
+       "title": "Level Up Gaming",
+       "subtitle": "Mon 9-10pm",
+       "meta": "Paid"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Send a link so friends pay ₹150 each",
+     "emoji": "👥",
+     "feature": "split-pay"
+    },
+    {
+     "type": "cards",
+     "title": "Split with friends",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "👥",
+       "title": "Sat football",
+       "subtitle": "₹150 each · 6 players",
+       "meta": "4 paid"
+      },
+      {
+       "emoji": "👥",
+       "title": "Fri 7-a-side",
+       "subtitle": "₹130 each · 10 players",
+       "meta": "7 paid"
+      },
+      {
+       "emoji": "👥",
+       "title": "Sun cricket",
+       "subtitle": "₹100 each · 8 players",
+       "meta": "8 paid"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Weekly Smash Courts: 3 of 4 played",
+     "value": 75
+    },
+    {
+     "type": "button",
+     "label": "Back to Venues"
+    }
+   ]
+  },
+  {
+   "id": "manage",
+   "name": "Manage",
+   "icon": "🚧",
+   "role": "venue-owner",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Today’s grid",
+     "subtitle": "Kick Off Turf"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Booked",
+       "value": "14"
+      },
+      {
+       "label": "Free",
+       "value": "6"
+      },
+      {
+       "label": "Blocked",
+       "value": "2"
+      },
+      {
+       "label": "Revenue",
+       "value": "₹16.8k"
+      }
+     ]
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Bookings today",
+       "value": 34,
+       "live": true
+      },
+      {
+       "label": "Turf utilisation %",
+       "value": 78
+      },
+      {
+       "label": "Revenue",
+       "value": 41200,
+       "prefix": "₹",
+       "live": true
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Time",
+      "Turf A",
+      "Turf B",
+      "Turf C"
+     ],
+     "rows": [
+      [
+       "6pm",
+       "Booked",
+       "Free",
+       "Booked"
+      ],
+      [
+       "7pm",
+       "Booked",
+       "Booked",
+       "Free"
+      ],
+      [
+       "8pm",
+       "Free",
+       "Blocked",
+       "Free"
+      ],
+      [
+       "9pm",
+       "Free",
+       "Booked",
+       "Free"
+      ],
+      [
+       "10pm",
+       "Free",
+       "Free",
+       "Blocked"
+      ],
+      [
+       "11pm",
+       "Blocked",
+       "Free",
+       "Free"
+      ]
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Booked slots per hour",
+     "kind": "bar",
+     "values": [
+      2,
+      3,
+      2,
+      1,
+      3,
+      3,
+      3,
+      2,
+      1
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Block requests",
+     "items": [
+      {
+       "emoji": "🚧",
+       "title": "Turf B · Sat 6-8pm",
+       "subtitle": "Tournament",
+       "meta": "Approve"
+      },
+      {
+       "emoji": "🚧",
+       "title": "Turf A · Mon 8-10am",
+       "subtitle": "Maintenance",
+       "meta": "Approve"
+      },
+      {
+       "emoji": "🚧",
+       "title": "Court 2 · Tue",
+       "subtitle": "Net replacement",
+       "meta": "Approve"
+      },
+      {
+       "emoji": "🚧",
+       "title": "Turf C · Sun 5pm",
+       "subtitle": "Birthday event",
+       "meta": "Review"
+      }
+     ],
+     "feature": "blocks"
+    },
+    {
+     "type": "button",
+     "label": "Block slots"
+    }
+   ]
+  },
+  {
+   "id": "insights",
+   "name": "Insights",
+   "icon": "📊",
+   "role": "venue-owner",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "This week",
+     "subtitle": "Revenue"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Revenue",
+       "value": "₹64k"
+      },
+      {
+       "label": "Booked hrs",
+       "value": "128"
+      },
+      {
+       "label": "Utilisation",
+       "value": "71%"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Bookings by day",
+     "kind": "bar",
+     "values": [
+      14,
+      12,
+      15,
+      16,
+      22,
+      34,
+      36,
+      28,
+      31
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Court",
+      "Booked hrs",
+      "Revenue",
+      "Util."
+     ],
+     "rows": [
+      [
+       "Turf A",
+       "46",
+       "₹56k",
+       "78%"
+      ],
+      [
+       "Turf B",
+       "41",
+       "₹49k",
+       "70%"
+      ],
+      [
+       "Turf C",
+       "38",
+       "₹34k",
+       "64%"
+      ],
+      [
+       "Court 1",
+       "22",
+       "₹9k",
+       "52%"
+      ],
+      [
+       "Court 2",
+       "25",
+       "₹10k",
+       "58%"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Peak pricing",
+     "items": [
+      {
+       "emoji": "🌙",
+       "title": "Weekday 7-10pm",
+       "subtitle": "₹1,500/hr",
+       "meta": "Edit"
+      },
+      {
+       "emoji": "☀️",
+       "title": "Weekday 6-9am",
+       "subtitle": "₹1,000/hr",
+       "meta": "Edit"
+      },
+      {
+       "emoji": "🎉",
+       "title": "Weekend all day",
+       "subtitle": "₹1,800/hr",
+       "meta": "Edit"
+      },
+      {
+       "emoji": "🕑",
+       "title": "Weekday 12-4pm",
+       "subtitle": "₹900/hr",
+       "meta": "Edit"
+      }
+     ],
+     "feature": "peak-pricing"
+    },
+    {
+     "type": "banner",
+     "text": "Court 2 is 52% used: try a morning offer",
+     "emoji": "💡"
+    }
+   ]
+  }
+ ],
+ "highlight": "Tap slots on the court grid, split pay with friends"
+}

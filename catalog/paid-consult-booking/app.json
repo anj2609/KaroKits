@@ -1,0 +1,702 @@
+{
+ "id": "paid-consult-booking",
+ "name": "Paid Consult Booking",
+ "tagline": "Sell paid 1:1 calls with UPI payment and auto meeting links",
+ "highlight": "Next-slot countdown, AI service picker, QR session pass",
+ "description": "A booking page for experts: clients pick a service, choose a calendar slot, pay by UPI and get a meeting link automatically. The expert manages services, availability and payouts from a simple dashboard.",
+ "category": "Websites & creators",
+ "platform": "web",
+ "icon": "📞",
+ "tags": [
+  "consultation",
+  "1:1 call",
+  "booking",
+  "calendar",
+  "paid slots",
+  "expert",
+  "meeting link",
+  "upi"
+ ],
+ "keywords": [
+  "expert booking page",
+  "mentor booking",
+  "astrologer booking",
+  "career counselling",
+  "lawyer consult",
+  "ca consultation",
+  "doctor video call",
+  "fitness coach call",
+  "google meet link",
+  "time slots",
+  "appointment",
+  "session booking",
+  "pay before call",
+  "advice call"
+ ],
+ "inspiredBy": [
+  "Topmate",
+  "Calendly"
+ ],
+ "idealFor": [
+  "Career mentors and coaches",
+  "CAs, lawyers and consultants",
+  "Astrologers and counsellors",
+  "Industry experts and trainers"
+ ],
+ "channels": [
+  "Web"
+ ],
+ "pricing": {
+  "tier": "Growth",
+  "oneTime": 50000,
+  "monthly": 7500,
+  "yearOne": 140000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#2563EB",
+  "accent": "#F97316",
+  "mode": "light",
+  "font": "jakarta",
+  "radius": 12
+ },
+ "stack": [
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay UPI",
+  "Google Calendar"
+ ],
+ "roles": [
+  {
+   "id": "visitor",
+   "name": "Client",
+   "icon": "📱",
+   "description": "Picks a service, books a slot and pays",
+   "platform": "mobile"
+  },
+  {
+   "id": "expert",
+   "name": "Expert",
+   "icon": "🧠",
+   "description": "Sets services and availability, takes calls and gets paid",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "services",
+   "name": "Paid services",
+   "icon": "💼",
+   "description": "15, 30 or 60-minute calls with their own prices.",
+   "core": true
+  },
+  {
+   "id": "slots",
+   "name": "Calendar slots",
+   "icon": "🗓️",
+   "description": "Clients only see your free times.",
+   "core": true
+  },
+  {
+   "id": "links",
+   "name": "Auto meeting links",
+   "icon": "🎥",
+   "description": "Google Meet link sent after payment."
+  },
+  {
+   "id": "reminders",
+   "name": "WhatsApp reminders",
+   "icon": "🔔",
+   "description": "Reminders to both sides before the call."
+  },
+  {
+   "id": "packages",
+   "name": "Session packs",
+   "icon": "🎟️",
+   "description": "Sell 3 calls for less."
+  },
+  {
+   "id": "intake",
+   "name": "Intake questions",
+   "icon": "📝",
+   "description": "Ask what the call is about before booking."
+  },
+  {
+   "id": "payouts",
+   "name": "Earnings & payouts",
+   "icon": "💰",
+   "description": "See paid bookings and weekly payouts.",
+   "screen": "earnings"
+  },
+  {
+   "id": "reviews",
+   "name": "Client reviews",
+   "icon": "⭐",
+   "description": "Show ratings from past calls."
+  }
+ ],
+ "screens": [
+  {
+   "id": "profile",
+   "name": "Expert",
+   "icon": "📞",
+   "blocks": [
+    {
+     "type": "profile",
+     "name": "Rohan Gupta",
+     "subtitle": "Career coach · 12 yrs in tech",
+     "emoji": "🧠"
+    },
+    {
+     "label": "Next free slot opens in",
+     "minutes": 45,
+     "sub": "Today, 4:00 pm",
+     "feature": "slots",
+     "type": "countdown"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Calls",
+       "value": "640"
+      },
+      {
+       "label": "Rating",
+       "value": "4.9"
+      },
+      {
+       "label": "Reply",
+       "value": "2 hrs"
+      }
+     ]
+    },
+    {
+     "prompt": "Which service suits me?",
+     "answer": "If you are switching careers, start with the 45-minute Career Strategy call. For a CV or portfolio fix, the 30-minute Resume Review is faster and cheaper.",
+     "suggestions": [
+      {
+       "q": "What does it cost?",
+       "a": "Resume Review is ₹799 and Career Strategy is ₹1,499, both with a free reschedule."
+      },
+      {
+       "q": "Can I get a recording?",
+       "a": "Yes, the recording link is sent within an hour of the call."
+      }
+     ],
+     "type": "ai"
+    },
+    {
+     "type": "list",
+     "title": "Book a call",
+     "items": [
+      {
+       "title": "Quick chat",
+       "subtitle": "15 min",
+       "emoji": "⚡",
+       "meta": "₹299"
+      },
+      {
+       "title": "Resume review",
+       "subtitle": "30 min",
+       "emoji": "📄",
+       "meta": "₹799"
+      },
+      {
+       "title": "Career roadmap",
+       "subtitle": "60 min",
+       "emoji": "🧭",
+       "meta": "₹1,499"
+      },
+      {
+       "title": "Mock interview",
+       "subtitle": "45 min",
+       "emoji": "🎤",
+       "meta": "₹1,199"
+      }
+     ],
+     "feature": "services"
+    },
+    {
+     "type": "list",
+     "title": "Session packs",
+     "items": [
+      {
+       "title": "3 calls",
+       "subtitle": "Valid 60 days",
+       "emoji": "🎟️",
+       "meta": "₹3,299"
+      },
+      {
+       "title": "5 calls",
+       "subtitle": "Valid 90 days",
+       "emoji": "🎟️",
+       "meta": "₹5,199"
+      }
+     ],
+     "feature": "packages"
+    },
+    {
+     "type": "list",
+     "title": "Reviews",
+     "items": [
+      {
+       "title": "\"Clear and honest advice\"",
+       "subtitle": "Isha, Pune",
+       "emoji": "⭐",
+       "meta": "★ 5"
+      },
+      {
+       "title": "\"Got 2 offers in a month\"",
+       "subtitle": "Karan, Noida",
+       "emoji": "⭐",
+       "meta": "★ 5"
+      },
+      {
+       "title": "\"Worth every rupee\"",
+       "subtitle": "Meera, Chennai",
+       "emoji": "⭐",
+       "meta": "★ 5"
+      }
+     ],
+     "feature": "reviews"
+    },
+    {
+     "type": "cards",
+     "title": "Free resources",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Resume template",
+       "subtitle": "Free download",
+       "emoji": "📄",
+       "meta": "Free"
+      },
+      {
+       "title": "Interview podcast",
+       "subtitle": "12 episodes",
+       "emoji": "🎧",
+       "meta": "Free"
+      },
+      {
+       "title": "Salary guide",
+       "subtitle": "PDF",
+       "emoji": "📋",
+       "meta": "Free"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Choose a time"
+    }
+   ]
+  },
+  {
+   "id": "slots",
+   "name": "Pick a time",
+   "icon": "🗓️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Resume review",
+     "subtitle": "30 min · ₹799",
+     "avatar": "📄"
+    },
+    {
+     "type": "progress",
+     "label": "Step 1 of 3: Pick a time",
+     "value": 33
+    },
+    {
+     "type": "calendar",
+     "title": "Available slots",
+     "slots": [
+      "Mon 10:00",
+      "Mon 11:30",
+      "Tue 16:00",
+      "Wed 18:30",
+      "Thu 10:00",
+      "Fri 17:00"
+     ],
+     "feature": "slots"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Today",
+      "This week",
+      "Weekend",
+      "Evenings"
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "What do you want to discuss?",
+      "Upload resume link"
+     ],
+     "submit": "Continue",
+     "feature": "intake"
+    },
+    {
+     "type": "list",
+     "title": "Booking summary",
+     "items": [
+      {
+       "title": "Resume review",
+       "subtitle": "30 min · IST",
+       "emoji": "📄",
+       "meta": "₹799"
+      },
+      {
+       "title": "Platform fee",
+       "subtitle": "Includes GST",
+       "emoji": "🧾",
+       "meta": "₹0"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Pay ₹799 with UPI"
+    },
+    {
+     "type": "button",
+     "label": "View Confirmed booking"
+    }
+   ]
+  },
+  {
+   "id": "confirm",
+   "name": "Confirmed",
+   "icon": "✅",
+   "blocks": [
+    {
+     "type": "banner",
+     "text": "Booked: Tue 16:00",
+     "emoji": "✅"
+    },
+    {
+     "label": "Session pass",
+     "code": "MEET-4821",
+     "sub": "Show at the join step",
+     "feature": "links",
+     "type": "qr"
+    },
+    {
+     "type": "list",
+     "title": "Your session",
+     "items": [
+      {
+       "title": "Resume review",
+       "subtitle": "Tue, 4:00 pm IST",
+       "emoji": "📄",
+       "meta": "30 min"
+      },
+      {
+       "title": "Meeting link",
+       "subtitle": "meet.google.com/abc-defg",
+       "emoji": "🎥",
+       "meta": "Copy"
+      },
+      {
+       "title": "Coach",
+       "subtitle": "Rohan Gupta",
+       "emoji": "🧑",
+       "meta": "★ 4.9"
+      },
+      {
+       "title": "Paid",
+       "subtitle": "UPI · ref 4821903",
+       "emoji": "🧾",
+       "meta": "₹799"
+      }
+     ]
+    },
+    {
+     "type": "calendar",
+     "title": "Add to your calendar",
+     "slots": [
+      "Tue 16:00",
+      "Reminder Tue 15:00"
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "We will remind you on WhatsApp",
+     "emoji": "🔔",
+     "feature": "reminders"
+    },
+    {
+     "title": "Before the call",
+     "items": [
+      "Share your CV link",
+      "Write 3 questions",
+      "Test mic and camera",
+      "Join 5 minutes early"
+     ],
+     "done": [
+      0
+     ],
+     "feature": "intake",
+     "type": "checklist"
+    },
+    {
+     "type": "button",
+     "label": "Back to Expert profile"
+    }
+   ]
+  },
+  {
+   "id": "bookings",
+   "name": "Bookings",
+   "icon": "📅",
+   "role": "expert",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Today",
+     "subtitle": "3 calls · 1h 45m",
+     "avatar": "📅"
+    },
+    {
+     "items": [
+      {
+       "label": "Calls today",
+       "value": 6,
+       "live": true
+      },
+      {
+       "label": "Earned this week",
+       "value": 18400,
+       "prefix": "₹",
+       "live": true
+      },
+      {
+       "label": "Reviews",
+       "value": 128
+      }
+     ],
+     "type": "counter"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Today",
+       "value": "3"
+      },
+      {
+       "label": "This week",
+       "value": "14"
+      },
+      {
+       "label": "Earned",
+       "value": "₹9.8k"
+      },
+      {
+       "label": "No-shows",
+       "value": "1"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Client",
+      "Service",
+      "Time",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Isha Sharma",
+       "Resume review",
+       "4 pm",
+       "Paid"
+      ],
+      [
+       "Karan V",
+       "Quick chat",
+       "5 pm",
+       "Paid"
+      ],
+      [
+       "Meera D",
+       "Roadmap",
+       "7 pm",
+       "Paid"
+      ],
+      [
+       "Nikhil R",
+       "Mock interview",
+       "Tue 11 am",
+       "Paid"
+      ],
+      [
+       "Pooja S",
+       "Quick chat",
+       "Tue 3 pm",
+       "Pending"
+      ]
+     ]
+    },
+    {
+     "type": "calendar",
+     "title": "Weekly availability",
+     "slots": [
+      "Mon 9-1",
+      "Tue 4-8",
+      "Thu 10-2",
+      "Sat 10-12"
+     ],
+     "feature": "slots"
+    },
+    {
+     "type": "list",
+     "title": "Services",
+     "items": [
+      {
+       "title": "Quick chat",
+       "subtitle": "15 min",
+       "emoji": "⚡",
+       "meta": "₹299"
+      },
+      {
+       "title": "Resume review",
+       "subtitle": "30 min",
+       "emoji": "📄",
+       "meta": "₹799"
+      },
+      {
+       "title": "Career roadmap",
+       "subtitle": "60 min",
+       "emoji": "🧭",
+       "meta": "₹1,499"
+      }
+     ],
+     "feature": "services"
+    },
+    {
+     "type": "button",
+     "label": "Edit availability"
+    }
+   ]
+  },
+  {
+   "id": "earnings",
+   "name": "Earnings",
+   "icon": "💰",
+   "role": "expert",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Earnings",
+     "subtitle": "This month",
+     "avatar": "💰"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Paid",
+       "value": "₹41.2k"
+      },
+      {
+       "label": "Calls",
+       "value": "58"
+      },
+      {
+       "label": "Payout",
+       "value": "Fri"
+      },
+      {
+       "label": "Avg",
+       "value": "₹710"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Weekly earnings",
+     "kind": "bar",
+     "values": [
+      4000,
+      6200,
+      5100,
+      7400,
+      8800,
+      9700,
+      8200,
+      9100
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Date",
+      "Client",
+      "Service",
+      "Amount"
+     ],
+     "rows": [
+      [
+       "3 Nov",
+       "Isha S",
+       "Resume review",
+       "₹799"
+      ],
+      [
+       "3 Nov",
+       "Karan V",
+       "Quick chat",
+       "₹299"
+      ],
+      [
+       "2 Nov",
+       "Nikhil R",
+       "Mock interview",
+       "₹1,199"
+      ],
+      [
+       "1 Nov",
+       "Pooja S",
+       "Roadmap",
+       "₹1,499"
+      ],
+      [
+       "31 Oct",
+       "Aman T",
+       "3-call pack",
+       "₹3,299"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Payouts",
+     "items": [
+      {
+       "title": "Fri 7 Nov",
+       "subtitle": "HDFC ••4021",
+       "emoji": "🏦",
+       "meta": "₹9,800"
+      },
+      {
+       "title": "Fri 31 Oct",
+       "subtitle": "HDFC ••4021",
+       "emoji": "🏦",
+       "meta": "₹11,200"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "View payout history"
+    }
+   ]
+  }
+ ]
+}

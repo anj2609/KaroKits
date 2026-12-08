@@ -1,0 +1,740 @@
+{
+ "id": "ai-meeting-notes",
+ "name": "AI Meeting Notes",
+ "tagline": "Records meetings, transcribes by speaker and lists action items",
+ "highlight": "Record a call, get a speaker transcript and action board",
+ "description": "Records, transcribes and summarises meetings. A bot joins Google Meet, Zoom or Teams calls from your calendar, writes a speaker-wise transcript, summary and assigned action items for the team. The admin controls integrations, retention and the monthly AI usage cap. Built for team meetings rather than personal voice memos.",
+ "category": "AI",
+ "platform": "web",
+ "icon": "🗒️",
+ "tags": [
+  "meeting notes",
+  "meeting recorder",
+  "action items",
+  "speaker transcript",
+  "meeting summary",
+  "calendar bot",
+  "google meet",
+  "team"
+ ],
+ "keywords": [
+  "minutes of meeting",
+  "mom automatically",
+  "zoom recorder",
+  "google meet notes",
+  "teams meeting summary",
+  "client call notes",
+  "sales call recording",
+  "standup notes",
+  "who said what",
+  "assign action items",
+  "hindi english meetings",
+  "interview recording",
+  "board meeting minutes",
+  "meeting search",
+  "share notes after call"
+ ],
+ "inspiredBy": [
+  "Otter.ai",
+  "Fireflies"
+ ],
+ "idealFor": [
+  "Agencies and consultancies with client calls",
+  "Sales and customer success teams",
+  "Startups with daily standups",
+  "Founders who attend back-to-back meetings"
+ ],
+ "channels": [
+  "Web"
+ ],
+ "pricing": {
+  "tier": "AI",
+  "oneTime": 75000,
+  "monthly": 10000,
+  "yearOne": 195000,
+  "trial": "1 day"
+ },
+ "theme": {
+  "primary": "#EA580C",
+  "accent": "#0EA5E9",
+  "mode": "light",
+  "font": "grotesk",
+  "radius": 12
+ },
+ "stack": [
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Claude API",
+  "Google and Microsoft calendar APIs",
+  "Razorpay"
+ ],
+ "roles": [
+  {
+   "id": "team-member",
+   "name": "Team member",
+   "icon": "🧑‍💻",
+   "description": "Reviews meeting transcripts, summaries and action items"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Manages integrations, retention and the monthly usage cap"
+  }
+ ],
+ "features": [
+  {
+   "id": "join",
+   "name": "Auto-join from calendar",
+   "icon": "📅",
+   "description": "The note-taker joins Meet, Zoom and Teams calls itself.",
+   "core": true
+  },
+  {
+   "id": "transcript",
+   "name": "Speaker-wise transcript",
+   "icon": "📝",
+   "description": "Who said what, with timestamps and Hinglish support.",
+   "core": true
+  },
+  {
+   "id": "summary",
+   "name": "Summary & decisions",
+   "icon": "✨",
+   "description": "Short summary, decisions and open questions."
+  },
+  {
+   "id": "actions",
+   "name": "Action items & owners",
+   "icon": "✅",
+   "description": "Tasks with owners and due dates, sent after the call.",
+   "screen": "actions"
+  },
+  {
+   "id": "search",
+   "name": "Search all meetings",
+   "icon": "🔍",
+   "description": "Find any topic, name or number across calls."
+  },
+  {
+   "id": "share",
+   "name": "Share to Slack & email",
+   "icon": "📤",
+   "description": "Send notes to attendees automatically."
+  },
+  {
+   "id": "integrations",
+   "name": "Integrations & retention",
+   "icon": "🔌",
+   "description": "Connect calendars and set how long recordings stay.",
+   "screen": "settings"
+  },
+  {
+   "id": "usage",
+   "name": "Usage cap & seats",
+   "icon": "📊",
+   "description": "Monthly recording-hours cap and seat count.",
+   "screen": "usage"
+  }
+ ],
+ "screens": [
+  {
+   "id": "meetings",
+   "name": "Meetings",
+   "icon": "📅",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Meetings",
+     "subtitle": "Today · 3 recorded"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search all meetings",
+     "feature": "search"
+    },
+    {
+     "type": "countdown",
+     "label": "Next: Sprint planning",
+     "minutes": 42,
+     "sub": "Zoom · 6 attendees"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Today",
+       "value": "3"
+      },
+      {
+       "label": "This week",
+       "value": "14"
+      },
+      {
+       "label": "Hours",
+       "value": "9"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "All",
+      "Client",
+      "Internal",
+      "Vendor"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Today",
+     "items": [
+      {
+       "title": "Client sync: Acme Foods",
+       "subtitle": "10:00 · 42 min · 4 people",
+       "emoji": "🎥",
+       "meta": "Notes"
+      },
+      {
+       "title": "Sprint planning",
+       "subtitle": "12:30 · 55 min · 7 people",
+       "emoji": "🎥",
+       "meta": "Notes"
+      },
+      {
+       "title": "Vendor call: PackWell",
+       "subtitle": "4:00 pm · Joining",
+       "emoji": "🔴",
+       "meta": "Live"
+      },
+      {
+       "emoji": "🎥",
+       "title": "Design review",
+       "subtitle": "Yesterday · 35 min",
+       "meta": "Notes"
+      },
+      {
+       "emoji": "🎥",
+       "title": "HR townhall",
+       "subtitle": "Yesterday · 1 hr",
+       "meta": "Notes"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Bot will join 4:00 pm Vendor call",
+     "emoji": "🤖"
+    },
+    {
+     "type": "record",
+     "label": "Record this meeting",
+     "transcript": "Rahul: Release ko Friday tak le jaate hain. Neha: QA do din lagega. Rahul: Theek hai, Neha test karegi aur Amit deployment dekhega."
+    },
+    {
+     "type": "button",
+     "label": "Open Action items"
+    }
+   ]
+  },
+  {
+   "id": "detail",
+   "name": "Transcript",
+   "icon": "📝",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Client sync: Acme Foods",
+     "subtitle": "42 min · Hindi + English"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Duration",
+       "value": "42 min"
+      },
+      {
+       "label": "Speakers",
+       "value": "4"
+      },
+      {
+       "label": "Actions",
+       "value": "6"
+      }
+     ]
+    },
+    {
+     "type": "ai",
+     "prompt": "Summarise this meeting",
+     "answer": "The team agreed to ship the release by Friday. Neha will complete QA in 2 days and Amit will handle deployment. One risk: payment gateway testing is pending.",
+     "suggestions": [
+      {
+       "q": "Action items?",
+       "a": "Neha: QA by Wed. Amit: deploy Friday."
+      },
+      {
+       "q": "Decisions?",
+       "a": "Friday release approved; no scope changes."
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Talk time: Acme side 58%",
+     "value": 58
+    },
+    {
+     "type": "list",
+     "title": "Summary",
+     "items": [
+      {
+       "title": "Launch moved to 15 Jan",
+       "subtitle": "Agreed by Acme",
+       "emoji": "📌"
+      },
+      {
+       "title": "Budget approved: ₹4.5L",
+       "subtitle": "Decision",
+       "emoji": "💰"
+      },
+      {
+       "emoji": "📅",
+       "title": "Samples by Friday",
+       "subtitle": "Meera"
+      },
+      {
+       "emoji": "🧾",
+       "title": "Quote revision",
+       "subtitle": "Rahul"
+      }
+     ],
+     "feature": "summary"
+    },
+    {
+     "type": "chat",
+     "messages": [
+      {
+       "from": "them",
+       "text": "Meera: Packaging samples reach by Friday."
+      },
+      {
+       "from": "them",
+       "text": "Rahul: Then we can lock the launch date."
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Share notes",
+      "Download",
+      "Copy link"
+     ],
+     "feature": "share"
+    },
+    {
+     "type": "cards",
+     "title": "Related meetings",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "🎥",
+       "title": "Acme kickoff",
+       "subtitle": "12 Nov · 38 min",
+       "meta": "Notes"
+      },
+      {
+       "emoji": "🎥",
+       "title": "Packaging review",
+       "subtitle": "20 Nov · 25 min",
+       "meta": "Notes"
+      },
+      {
+       "emoji": "🎥",
+       "title": "Budget call",
+       "subtitle": "28 Nov · 30 min",
+       "meta": "Notes"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Go to Action items"
+    }
+   ]
+  },
+  {
+   "id": "actions",
+   "name": "Action items",
+   "icon": "✅",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Action items",
+     "subtitle": "6 open"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "All",
+      "Mine",
+      "Overdue",
+      "Done"
+     ]
+    },
+    {
+     "type": "kanban",
+     "columns": [
+      {
+       "title": "To do",
+       "cards": [
+        "Neha: QA test cases",
+        "Amit: staging setup"
+       ]
+      },
+      {
+       "title": "In progress",
+       "cards": [
+        "Rahul: release notes"
+       ]
+      },
+      {
+       "title": "Done",
+       "cards": [
+        "Priya: design sign-off"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Open",
+       "value": "6"
+      },
+      {
+       "label": "Due today",
+       "value": "2"
+      },
+      {
+       "label": "Done",
+       "value": "14"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Send revised quote",
+       "subtitle": "Rahul · Due Fri",
+       "emoji": "⬜",
+       "meta": "Open"
+      },
+      {
+       "title": "Share packaging samples",
+       "subtitle": "Meera · Due Fri",
+       "emoji": "⬜",
+       "meta": "Open"
+      },
+      {
+       "title": "Update launch plan",
+       "subtitle": "Aman · Due Mon",
+       "emoji": "✅",
+       "meta": "Done"
+      },
+      {
+       "emoji": "⬜",
+       "title": "Book venue for launch",
+       "subtitle": "Meera · Due Tue",
+       "meta": "Open"
+      },
+      {
+       "emoji": "⬜",
+       "title": "Confirm PackWell quote",
+       "subtitle": "Rahul · Due Wed",
+       "meta": "Open"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Completed this week",
+     "value": 58
+    },
+    {
+     "type": "chart",
+     "title": "Completed per day",
+     "kind": "bar",
+     "values": [
+      2,
+      4,
+      3,
+      5,
+      6,
+      3,
+      4
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Back to Meetings"
+    }
+   ]
+  },
+  {
+   "id": "settings",
+   "name": "Integrations",
+   "icon": "🔌",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Integrations",
+     "subtitle": "Workspace: Brightleaf Agency"
+    },
+    {
+     "type": "checklist",
+     "title": "Workspace setup",
+     "items": [
+      "Connect Google Calendar",
+      "Add Zoom bot",
+      "Set retention to 90 days",
+      "Invite team"
+     ],
+     "done": [
+      0
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Connected",
+       "value": "3"
+      },
+      {
+       "label": "Users",
+       "value": "12"
+      },
+      {
+       "label": "Storage",
+       "value": "62%"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Google Calendar",
+       "subtitle": "12 users connected",
+       "emoji": "📅",
+       "meta": "On"
+      },
+      {
+       "title": "Zoom",
+       "subtitle": "Connected",
+       "emoji": "🎥",
+       "meta": "On"
+      },
+      {
+       "title": "Microsoft Teams",
+       "subtitle": "Not connected",
+       "emoji": "🧩",
+       "meta": "Add"
+      },
+      {
+       "title": "Slack",
+       "subtitle": "#meeting-notes",
+       "emoji": "💬",
+       "meta": "On"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "User",
+      "Calendar",
+      "Meetings",
+      "Role"
+     ],
+     "rows": [
+      [
+       "Rahul Mehta",
+       "Google",
+       "86",
+       "Admin"
+      ],
+      [
+       "Meera Shah",
+       "Google",
+       "74",
+       "Member"
+      ],
+      [
+       "Aman Verma",
+       "Outlook",
+       "61",
+       "Member"
+      ],
+      [
+       "Sana Khan",
+       "Google",
+       "48",
+       "Member"
+      ],
+      [
+       "Dev Patel",
+       "Google",
+       "39",
+       "Viewer"
+      ]
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Keep recordings for",
+      "Languages"
+     ],
+     "submit": "Save"
+    },
+    {
+     "type": "banner",
+     "text": "Microsoft Teams needs admin consent to connect",
+     "emoji": "🧩"
+    }
+   ]
+  },
+  {
+   "id": "usage",
+   "name": "Usage",
+   "icon": "📊",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "AI usage",
+     "subtitle": "December"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Meetings recorded",
+       "value": 412,
+       "live": true
+      },
+      {
+       "label": "Hours transcribed",
+       "value": 286,
+       "live": true
+      },
+      {
+       "label": "Cap used",
+       "value": 58,
+       "suffix": "%"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Monthly cap: 310 of 500 recorded hours",
+     "value": 62
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Meetings",
+       "value": "412"
+      },
+      {
+       "label": "Hours",
+       "value": "310"
+      },
+      {
+       "label": "Seats",
+       "value": "12 of 15"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Hours per week",
+     "kind": "bar",
+     "values": [
+      62,
+      78,
+      85,
+      85,
+      90,
+      96,
+      102,
+      108
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Team",
+      "Hours",
+      "Meetings"
+     ],
+     "rows": [
+      [
+       "Sales",
+       "120",
+       "168"
+      ],
+      [
+       "Product",
+       "96",
+       "122"
+      ],
+      [
+       "Ops",
+       "42",
+       "60"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Limits",
+     "items": [
+      {
+       "emoji": "⏱️",
+       "title": "Max meeting length",
+       "subtitle": "3 hours",
+       "meta": "Edit"
+      },
+      {
+       "emoji": "🔔",
+       "title": "Alert at 80% of cap",
+       "subtitle": "Email admin",
+       "meta": "On"
+      },
+      {
+       "emoji": "👥",
+       "title": "Seats",
+       "subtitle": "15 users",
+       "meta": "Edit"
+      },
+      {
+       "emoji": "🗑️",
+       "title": "Keep recordings",
+       "subtitle": "90 days",
+       "meta": "Edit"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

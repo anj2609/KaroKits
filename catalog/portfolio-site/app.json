@@ -1,0 +1,775 @@
+{
+ "id": "portfolio-site",
+ "name": "Portfolio Site",
+ "tagline": "A personal portfolio with projects, resume and contact form",
+ "highlight": "Before/after project slider and live enquiry board",
+ "description": "A clean personal site that shows your projects, skills and work history, with a downloadable resume and a contact form that lands in your inbox. You edit projects and see enquiries from a simple dashboard; recruiters and clients browse on any phone.",
+ "category": "Websites & creators",
+ "platform": "web",
+ "icon": "🧑‍💻",
+ "tags": [
+  "portfolio",
+  "personal website",
+  "projects",
+  "resume",
+  "freelancer",
+  "designer",
+  "developer",
+  "contact form"
+ ],
+ "keywords": [
+  "portfolio website",
+  "personal site",
+  "case studies",
+  "cv download",
+  "developer portfolio",
+  "designer portfolio",
+  "photographer portfolio",
+  "architect portfolio",
+  "hire me",
+  "work samples",
+  "about me page",
+  "freelance profile",
+  "student portfolio",
+  "behance alternative"
+ ],
+ "inspiredBy": [
+  "Wix",
+  "Squarespace"
+ ],
+ "idealFor": [
+  "Freelance designers and developers",
+  "Architects and interior designers",
+  "Students applying for jobs",
+  "Photographers and writers"
+ ],
+ "channels": [
+  "Web"
+ ],
+ "pricing": {
+  "tier": "Starter",
+  "oneTime": 25000,
+  "monthly": 5000,
+  "yearOne": 85000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#0EA5E9",
+  "accent": "#F59E0B",
+  "mode": "light",
+  "font": "serif",
+  "radius": 8
+ },
+ "stack": [
+  "Next.js",
+  "Node.js",
+  "PostgreSQL"
+ ],
+ "roles": [
+  {
+   "id": "visitor",
+   "name": "Visitor",
+   "icon": "📱",
+   "description": "Browses projects, downloads the resume and gets in touch",
+   "platform": "mobile"
+  },
+  {
+   "id": "owner",
+   "name": "Owner",
+   "icon": "🧑‍💼",
+   "description": "Adds projects, updates the resume and reads enquiries",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "projects",
+   "name": "Project showcase",
+   "icon": "🖼️",
+   "description": "Case study pages with images, role and results.",
+   "core": true
+  },
+  {
+   "id": "contact",
+   "name": "Contact form",
+   "icon": "✉️",
+   "description": "Enquiries arrive by email and in your inbox.",
+   "core": true
+  },
+  {
+   "id": "resume",
+   "name": "Resume download",
+   "icon": "📄",
+   "description": "One-tap PDF of your latest resume.",
+   "screen": "resume"
+  },
+  {
+   "id": "testimonials",
+   "name": "Testimonials",
+   "icon": "💬",
+   "description": "Quotes from past clients and managers."
+  },
+  {
+   "id": "skills",
+   "name": "Skills & timeline",
+   "icon": "📈",
+   "description": "Skill bars and work history on one page."
+  },
+  {
+   "id": "blog",
+   "name": "Writing section",
+   "icon": "✍️",
+   "description": "Short posts to show how you think."
+  },
+  {
+   "id": "inbox",
+   "name": "Enquiry inbox",
+   "icon": "📥",
+   "description": "See, tag and reply to every enquiry.",
+   "screen": "inbox"
+  },
+  {
+   "id": "domain",
+   "name": "Custom domain",
+   "icon": "🌐",
+   "description": "yourname.in with free SSL."
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Home",
+   "icon": "🏠",
+   "blocks": [
+    {
+     "type": "hero",
+     "title": "Hi, I'm Kabir Mehta",
+     "subtitle": "Product designer in Pune",
+     "cta": "See my work",
+     "emoji": "🎨"
+    },
+    {
+     "label": "Kirana app: before and after",
+     "before": "Paper ledger",
+     "after": "Live orders app",
+     "beforeEmoji": "📒",
+     "afterEmoji": "📱",
+     "type": "compare"
+    },
+    {
+     "type": "cards",
+     "title": "Selected projects",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Fintech app redesign",
+       "subtitle": "UX · 2024",
+       "emoji": "💳",
+       "meta": "Case"
+      },
+      {
+       "title": "Kirana ordering app",
+       "subtitle": "Mobile · 2023",
+       "emoji": "🛒",
+       "meta": "Case"
+      },
+      {
+       "title": "EdTech dashboard",
+       "subtitle": "Web · 2023",
+       "emoji": "📊",
+       "meta": "Case"
+      },
+      {
+       "title": "Rail booking flow",
+       "subtitle": "UX · 2022",
+       "emoji": "🚆",
+       "meta": "Case"
+      }
+     ],
+     "feature": "projects"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Figma",
+      "Prototyping",
+      "User research",
+      "Design systems",
+      "Webflow"
+     ],
+     "feature": "skills"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Years",
+       "value": "7"
+      },
+      {
+       "label": "Projects",
+       "value": "42"
+      },
+      {
+       "label": "Clients",
+       "value": "19"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Kind words",
+     "items": [
+      {
+       "title": "\"Kabir shipped on time\"",
+       "subtitle": "Neha, PayEasy",
+       "emoji": "💬",
+       "meta": "★ 5"
+      },
+      {
+       "title": "\"Rare eye for detail\"",
+       "subtitle": "Sameer, Zeta Labs",
+       "emoji": "💬",
+       "meta": "★ 5"
+      },
+      {
+       "title": "\"Made our app simple\"",
+       "subtitle": "Lata, Kirana Co",
+       "emoji": "💬",
+       "meta": "★ 5"
+      }
+     ],
+     "feature": "testimonials"
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Name",
+      "Email",
+      "Project details"
+     ],
+     "submit": "Send message",
+     "feature": "contact"
+    },
+    {
+     "type": "button",
+     "label": "Open Resume"
+    }
+   ]
+  },
+  {
+   "id": "project",
+   "name": "Case study",
+   "icon": "🖼️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Kirana ordering app",
+     "subtitle": "Mobile · 2023 · 5 months",
+     "avatar": "🛒"
+    },
+    {
+     "items": [
+      {
+       "title": "Order screen",
+       "subtitle": "Tap to add items",
+       "emoji": "🛒",
+       "tag": "Flutter"
+      },
+      {
+       "title": "Udhaar ledger",
+       "subtitle": "Track credit by customer",
+       "emoji": "📒",
+       "tag": "Feature"
+      },
+      {
+       "title": "Owner dashboard",
+       "subtitle": "Daily sales at a glance",
+       "emoji": "📊",
+       "tag": "Admin"
+      }
+     ],
+     "type": "carousel"
+    },
+    {
+     "type": "cards",
+     "title": "Summary",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Problem",
+       "subtitle": "Orders lost on WhatsApp",
+       "emoji": "❓",
+       "meta": "Why"
+      },
+      {
+       "title": "Goal",
+       "subtitle": "One-tap reorder",
+       "emoji": "🎯",
+       "meta": "What"
+      },
+      {
+       "title": "Result",
+       "subtitle": "2x repeat orders",
+       "emoji": "📈",
+       "meta": "Impact"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Project facts",
+     "items": [
+      {
+       "title": "Role",
+       "subtitle": "Lead designer",
+       "emoji": "🎯"
+      },
+      {
+       "title": "Team",
+       "subtitle": "3 people",
+       "emoji": "👥"
+      },
+      {
+       "title": "Tools",
+       "subtitle": "Figma, Maze",
+       "emoji": "🧰"
+      },
+      {
+       "title": "Timeline",
+       "subtitle": "20 weeks",
+       "emoji": "🗓️"
+      },
+      {
+       "title": "Client",
+       "subtitle": "Kirana Co, Indore",
+       "emoji": "📍"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Usability test pass rate: 92%",
+     "value": 92
+    },
+    {
+     "type": "chart",
+     "title": "Weekly orders after launch",
+     "kind": "bar",
+     "values": [
+      120,
+      180,
+      260,
+      340,
+      410,
+      520,
+      610
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Writing",
+     "items": [
+      {
+       "title": "Designing for low-end phones",
+       "subtitle": "6 min read",
+       "emoji": "✍️",
+       "meta": "Blog"
+      },
+      {
+       "title": "Hindi-first UI lessons",
+       "subtitle": "5 min read",
+       "emoji": "✍️",
+       "meta": "Blog"
+      }
+     ],
+     "feature": "blog"
+    },
+    {
+     "type": "button",
+     "label": "Start a project with me"
+    }
+   ]
+  },
+  {
+   "id": "resume",
+   "name": "Resume",
+   "icon": "📄",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Resume",
+     "subtitle": "Updated 12 Nov",
+     "avatar": "📄"
+    },
+    {
+     "type": "list",
+     "title": "Experience",
+     "items": [
+      {
+       "title": "Senior Designer",
+       "subtitle": "Zeta Labs · 2022 to now",
+       "emoji": "💼",
+       "meta": "3 yrs"
+      },
+      {
+       "title": "Designer",
+       "subtitle": "Studio Nine · 2019 to 2022",
+       "emoji": "💼",
+       "meta": "3 yrs"
+      },
+      {
+       "title": "Design intern",
+       "subtitle": "Pixel Hut · 2018",
+       "emoji": "💼",
+       "meta": "6 mo"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Education",
+     "items": [
+      {
+       "title": "B.Des, MIT-ID",
+       "subtitle": "Pune · 2019",
+       "emoji": "🎓",
+       "meta": "8.4 CGPA"
+      },
+      {
+       "title": "HCI certificate",
+       "subtitle": "IIT Bombay · 2021",
+       "emoji": "🏅",
+       "meta": "A"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Figma",
+      "Research",
+      "Systems",
+      "Prototyping",
+      "Workshops"
+     ],
+     "feature": "skills"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Awards",
+       "value": "3"
+      },
+      {
+       "label": "Talks",
+       "value": "6"
+      },
+      {
+       "label": "Mentees",
+       "value": "12"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Open to freelance from January",
+     "emoji": "🟢"
+    },
+    {
+     "type": "button",
+     "label": "Download PDF"
+    }
+   ]
+  },
+  {
+   "id": "inbox",
+   "name": "Inbox",
+   "icon": "📥",
+   "role": "owner",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Enquiries",
+     "subtitle": "3 new",
+     "avatar": "📥"
+    },
+    {
+     "items": [
+      {
+       "label": "New enquiries",
+       "value": 14,
+       "live": true
+      },
+      {
+       "label": "Replied",
+       "value": 96
+      },
+      {
+       "label": "Projects won",
+       "value": 7
+      }
+     ],
+     "type": "counter"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "New",
+       "value": "3"
+      },
+      {
+       "label": "This month",
+       "value": "14"
+      },
+      {
+       "label": "Replied",
+       "value": "11"
+      },
+      {
+       "label": "Booked",
+       "value": "4"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "From",
+      "Topic",
+      "Budget",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Aarti S",
+       "App redesign",
+       "₹1.2L",
+       "New"
+      ],
+      [
+       "Dev Foods",
+       "Branding",
+       "₹60k",
+       "New"
+      ],
+      [
+       "Ravi K",
+       "Mentoring",
+       "₹8k",
+       "Replied"
+      ],
+      [
+       "Zeta Labs",
+       "Design system",
+       "₹2.5L",
+       "Call"
+      ],
+      [
+       "Nikita P",
+       "Landing page",
+       "₹25k",
+       "Replied"
+      ],
+      [
+       "Sunil M",
+       "UX audit",
+       "₹40k",
+       "New"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      {
+       "title": "New",
+       "cards": [
+        "Bakery app, Pune",
+        "Clinic website"
+       ]
+      },
+      {
+       "title": "In talks",
+       "cards": [
+        "Gym booking app"
+       ]
+      },
+      {
+       "title": "Won",
+       "cards": [
+        "Kirana ordering app"
+       ]
+      }
+     ],
+     "type": "kanban"
+    },
+    {
+     "type": "chart",
+     "title": "Enquiries per week",
+     "kind": "bar",
+     "values": [
+      2,
+      4,
+      3,
+      6,
+      5,
+      7,
+      4,
+      8
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Reply templates",
+     "items": [
+      {
+       "title": "Thanks, let's talk",
+       "subtitle": "Auto reply",
+       "emoji": "✉️",
+       "meta": "On"
+      },
+      {
+       "title": "Share call slots",
+       "subtitle": "Calendar link",
+       "emoji": "📅",
+       "meta": "On"
+      },
+      {
+       "title": "Send rate card",
+       "subtitle": "PDF",
+       "emoji": "💸",
+       "meta": "Off"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Open reply drafts"
+    }
+   ]
+  },
+  {
+   "id": "editor",
+   "name": "Projects",
+   "icon": "🛠️",
+   "role": "owner",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Manage projects",
+     "subtitle": "6 published · 2 drafts",
+     "avatar": "🛠️"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Published",
+       "value": "6"
+      },
+      {
+       "label": "Drafts",
+       "value": "2"
+      },
+      {
+       "label": "Views",
+       "value": "3.4k"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Projects",
+     "items": [
+      {
+       "title": "Fintech redesign",
+       "subtitle": "Published",
+       "emoji": "🖼️",
+       "meta": "Live"
+      },
+      {
+       "title": "Kirana app",
+       "subtitle": "Published",
+       "emoji": "🖼️",
+       "meta": "Live"
+      },
+      {
+       "title": "Travel app",
+       "subtitle": "Draft",
+       "emoji": "📝",
+       "meta": "Draft"
+      },
+      {
+       "title": "EdTech dashboard",
+       "subtitle": "Published",
+       "emoji": "🖼️",
+       "meta": "Live"
+      },
+      {
+       "title": "Rail booking",
+       "subtitle": "Published",
+       "emoji": "🖼️",
+       "meta": "Live"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Project",
+      "Views",
+      "Enquiries",
+      "Updated"
+     ],
+     "rows": [
+      [
+       "Fintech redesign",
+       "1,240",
+       "6",
+       "2 Nov"
+      ],
+      [
+       "Kirana app",
+       "980",
+       "5",
+       "28 Oct"
+      ],
+      [
+       "EdTech dashboard",
+       "610",
+       "2",
+       "12 Oct"
+      ],
+      [
+       "Rail booking",
+       "420",
+       "1",
+       "3 Oct"
+      ],
+      [
+       "Travel app",
+       "0",
+       "0",
+       "Draft"
+      ]
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Title",
+      "Category",
+      "Cover image"
+     ],
+     "submit": "Save project"
+    },
+    {
+     "type": "button",
+     "label": "Add project"
+    }
+   ]
+  }
+ ]
+}

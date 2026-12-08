@@ -1,0 +1,764 @@
+{
+ "id": "property-listings-site",
+ "name": "Property Listings Site",
+ "tagline": "Broker listings with lead capture and site-visit booking",
+ "description": "Broker listings with lead capture and site-visit booking. A property portal for a broker or real-estate agency: searchable listings for sale and rent, photos and maps, enquiry forms that capture leads, and site-visit booking. Visitors browse and enquire; the broker manages listings, follow-ups and visits.",
+ "category": "Property & travel",
+ "platform": "web",
+ "icon": "🏢",
+ "tags": [
+  "property listings",
+  "real estate",
+  "broker",
+  "lead capture",
+  "site visit",
+  "buy flat",
+  "plot",
+  "commercial"
+ ],
+ "keywords": [
+  "property website",
+  "real estate agent",
+  "dealer listings",
+  "flats for sale",
+  "plots for sale",
+  "commercial space",
+  "shop for rent",
+  "property portal",
+  "lead enquiry form",
+  "site visit booking",
+  "broker crm lite",
+  "builder floors",
+  "farm land",
+  "property portal",
+  "whatsapp enquiry"
+ ],
+ "inspiredBy": [
+  "99acres",
+  "MagicBricks"
+ ],
+ "idealFor": [
+  "Real-estate brokers and agents",
+  "Local property dealers",
+  "Builders with a few projects",
+  "Commercial leasing agents"
+ ],
+ "channels": [
+  "Web"
+ ],
+ "pricing": {
+  "tier": "Growth",
+  "oneTime": 50000,
+  "monthly": 7500,
+  "yearOne": 140000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#1E40AF",
+  "accent": "#F97316",
+  "mode": "light",
+  "font": "grotesk",
+  "radius": 6
+ },
+ "stack": [
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Google Maps",
+  "WhatsApp Cloud API"
+ ],
+ "roles": [
+  {
+   "id": "visitor",
+   "name": "Visitor",
+   "icon": "🔍",
+   "description": "Searches properties, enquires and books a visit"
+  },
+  {
+   "id": "broker",
+   "name": "Broker",
+   "icon": "🧑‍💼",
+   "description": "Manages listings, leads and visits"
+  }
+ ],
+ "features": [
+  {
+   "id": "search",
+   "name": "Search & filters",
+   "icon": "🔍",
+   "description": "Buy or rent, budget, BHK, area and property type.",
+   "core": true
+  },
+  {
+   "id": "listings",
+   "name": "Listing pages",
+   "icon": "🏠",
+   "description": "Photos, price, area, amenities and location.",
+   "core": true
+  },
+  {
+   "id": "enquiry",
+   "name": "Lead capture",
+   "icon": "📨",
+   "description": "Enquiry forms with WhatsApp alerts to the broker."
+  },
+  {
+   "id": "visits",
+   "name": "Site-visit booking",
+   "icon": "📅",
+   "description": "Visitors choose a date and time slot.",
+   "screen": "visit"
+  },
+  {
+   "id": "map",
+   "name": "Map & nearby",
+   "icon": "🗺️",
+   "description": "Map view with schools, metro and hospitals nearby."
+  },
+  {
+   "id": "leads",
+   "name": "Lead pipeline",
+   "icon": "📊",
+   "description": "New, contacted, visited and closed leads.",
+   "screen": "leads"
+  },
+  {
+   "id": "manage",
+   "name": "Listing manager",
+   "icon": "🧰",
+   "description": "Add, edit, feature and mark sold in minutes.",
+   "screen": "manage"
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Search",
+   "icon": "🔍",
+   "blocks": [
+    {
+     "type": "hero",
+     "title": "Find your home in Gurugram",
+     "subtitle": "1,840 verified properties",
+     "cta": "Search",
+     "emoji": "🏙️"
+    },
+    {
+     "type": "swipe",
+     "title": "Shortlist properties",
+     "items": [
+      {
+       "title": "3 BHK, Baner",
+       "subtitle": "₹1.35 Cr · 1,450 sq ft",
+       "emoji": "🏢",
+       "meta": "Ready"
+      },
+      {
+       "title": "2 BHK, Wakad",
+       "subtitle": "₹82 L · near metro",
+       "emoji": "🏠",
+       "meta": "RERA"
+      },
+      {
+       "title": "Plot, Lonavala",
+       "subtitle": "₹48 L · 2,000 sq ft",
+       "emoji": "🌳",
+       "meta": "Clear title"
+      },
+      {
+       "title": "Villa, Hinjewadi",
+       "subtitle": "₹2.1 Cr · 3,200 sq ft",
+       "emoji": "🏡",
+       "meta": "New"
+      }
+     ],
+     "left": "Skip",
+     "right": "Shortlist"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Buy",
+      "Rent",
+      "Commercial",
+      "Plots",
+      "Under ₹1 Cr"
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Featured",
+     "layout": "grid",
+     "items": [
+      {
+       "title": "3 BHK · Sector 56",
+       "subtitle": "1,650 sqft",
+       "emoji": "🏢",
+       "meta": "₹1.7 Cr"
+      },
+      {
+       "title": "2 BHK · Golf Course Rd",
+       "subtitle": "Furnished",
+       "emoji": "🛋️",
+       "meta": "₹55k/mo"
+      },
+      {
+       "title": "Plot · Sohna",
+       "subtitle": "200 sq yd",
+       "emoji": "🌳",
+       "meta": "₹92 L"
+      },
+      {
+       "title": "Shop · Sector 29",
+       "subtitle": "420 sqft",
+       "emoji": "🏪",
+       "meta": "₹1.1 Cr"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Properties",
+       "value": "1,840"
+      },
+      {
+       "label": "Brokers",
+       "value": "120"
+      },
+      {
+       "label": "Cities",
+       "value": "6"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "2 BHK · Sector 82",
+       "subtitle": "Semi-furnished",
+       "emoji": "🏢",
+       "meta": "₹68 L"
+      },
+      {
+       "title": "4 BHK Villa · Sohna Rd",
+       "subtitle": "Gated society",
+       "emoji": "🏡",
+       "meta": "₹3.2 Cr"
+      },
+      {
+       "title": "Office · Cyber City",
+       "subtitle": "1,200 sqft",
+       "emoji": "🏬",
+       "meta": "₹1.4 L/mo"
+      },
+      {
+       "title": "Plot · Manesar",
+       "subtitle": "300 sq yd",
+       "emoji": "🌳",
+       "meta": "₹1.1 Cr"
+      }
+     ],
+     "title": "Newly listed"
+    },
+    {
+     "type": "banner",
+     "text": "Zero brokerage on owner-listed homes",
+     "emoji": "🏷️"
+    },
+    {
+     "type": "button",
+     "label": "View Listing details"
+    }
+   ]
+  },
+  {
+   "id": "detail",
+   "name": "Listing",
+   "icon": "🏠",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "3 BHK · Sector 56",
+     "subtitle": "₹1.7 Cr · Ready to move"
+    },
+    {
+     "type": "ai",
+     "prompt": "What rent can I expect?",
+     "answer": "Similar 2 BHK flats in this area rent for ₹22,000-₹26,000 a month. Furnished units fetch about ₹3,000 more.",
+     "suggestions": [
+      {
+       "q": "EMI estimate?",
+       "a": "On ₹82 L with 20% down at 8.5% for 20 years, EMI is about ₹57,000."
+      },
+      {
+       "q": "Good time to buy?",
+       "a": "Prices here rose 6% in a year, so shortlist and visit this month."
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Living room",
+       "subtitle": "Balcony view",
+       "emoji": "🛋️"
+      },
+      {
+       "title": "Kitchen",
+       "subtitle": "Modular",
+       "emoji": "🍳"
+      },
+      {
+       "title": "Bedroom",
+       "subtitle": "Walk-in wardrobe",
+       "emoji": "🛏️"
+      }
+     ],
+     "title": "Gallery"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Area",
+       "value": "1,650 sqft"
+      },
+      {
+       "label": "Floor",
+       "value": "9/22"
+      },
+      {
+       "label": "Facing",
+       "value": "East"
+      }
+     ]
+    },
+    {
+     "type": "map",
+     "label": "Metro 1.2 km · Schools 600 m",
+     "feature": "map"
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Name",
+      "Phone",
+      "Message"
+     ],
+     "submit": "Send enquiry",
+     "feature": "enquiry"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Power backup",
+       "subtitle": "24x7",
+       "emoji": "🔋",
+       "meta": "Yes"
+      },
+      {
+       "title": "Gym and pool",
+       "subtitle": "Clubhouse",
+       "emoji": "🏊",
+       "meta": "Yes"
+      },
+      {
+       "title": "Covered parking",
+       "subtitle": "2 cars",
+       "emoji": "🚗",
+       "meta": "Yes"
+      },
+      {
+       "title": "Security",
+       "subtitle": "CCTV and guards",
+       "emoji": "💂",
+       "meta": "Yes"
+      }
+     ],
+     "title": "Amenities"
+    },
+    {
+     "type": "banner",
+     "text": "RERA registered project",
+     "emoji": "✅"
+    },
+    {
+     "type": "button",
+     "label": "Book a site Visit"
+    }
+   ]
+  },
+  {
+   "id": "visit",
+   "name": "Visit",
+   "icon": "📅",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Book a site visit",
+     "subtitle": "3 BHK · Sector 56"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Slots free",
+       "value": "4"
+      },
+      {
+       "label": "Duration",
+       "value": "45 min"
+      },
+      {
+       "label": "Visits today",
+       "value": "12"
+      }
+     ]
+    },
+    {
+     "type": "calendar",
+     "title": "Saturday, 7 Dec",
+     "slots": [
+      "10:30",
+      "12:00",
+      "3:00",
+      "5:30"
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Name",
+      "Phone"
+     ],
+     "submit": "Confirm visit"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Carry",
+       "subtitle": "Photo ID",
+       "emoji": "🪪",
+       "meta": "Needed"
+      },
+      {
+       "title": "Meeting point",
+       "subtitle": "Society main gate",
+       "emoji": "📍",
+       "meta": "Sector 56"
+      },
+      {
+       "title": "Broker",
+       "subtitle": "Neeraj Sharma",
+       "emoji": "🧑‍💼",
+       "meta": "Call"
+      },
+      {
+       "title": "Parking",
+       "subtitle": "Visitor parking available",
+       "emoji": "🅿️",
+       "meta": "Free"
+      }
+     ],
+     "title": "Before you visit"
+    },
+    {
+     "type": "banner",
+     "text": "Free cancellation up to 2 hours before",
+     "emoji": "✅"
+    },
+    {
+     "type": "button",
+     "label": "Back to Search"
+    }
+   ]
+  },
+  {
+   "id": "leads",
+   "name": "Leads",
+   "icon": "📊",
+   "role": "broker",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Lead pipeline",
+     "subtitle": "This week"
+    },
+    {
+     "type": "kanban",
+     "columns": [
+      {
+       "title": "New",
+       "cards": [
+        "Ravi - 2 BHK Wakad",
+        "Sunita - Plot"
+       ]
+      },
+      {
+       "title": "Visit",
+       "cards": [
+        "Amit - 3 BHK Baner"
+       ]
+      },
+      {
+       "title": "Closing",
+       "cards": [
+        "Nikhil - Villa"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "New",
+       "value": "34"
+      },
+      {
+       "label": "Visits",
+       "value": "12"
+      },
+      {
+       "label": "Closed",
+       "value": "3"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Lead",
+      "Property",
+      "Stage",
+      "Follow-up"
+     ],
+     "rows": [
+      [
+       "Ravi Bhatia",
+       "3 BHK S56",
+       "New",
+       "Today"
+      ],
+      [
+       "Nisha Rao",
+       "Plot Sohna",
+       "Visit set",
+       "Sat"
+      ],
+      [
+       "Amit G",
+       "Shop S29",
+       "Negotiation",
+       "Mon"
+      ],
+      [
+       "Pooja Sethi",
+       "2 BHK S82",
+       "New",
+       "Today"
+      ],
+      [
+       "Gaurav K",
+       "Villa Sohna",
+       "Visit set",
+       "Sun"
+      ],
+      [
+       "Seema J",
+       "Office CC",
+       "Closed",
+       "—"
+      ]
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Leads per day",
+     "kind": "bar",
+     "values": [
+      8,
+      12,
+      9,
+      15,
+      11,
+      14,
+      10,
+      18
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Ravi Bhatia",
+       "subtitle": "Call at 11 am",
+       "emoji": "📞",
+       "meta": "Call"
+      },
+      {
+       "title": "Nisha Rao",
+       "subtitle": "Send brochure",
+       "emoji": "📄",
+       "meta": "Send"
+      },
+      {
+       "title": "Amit G",
+       "subtitle": "Negotiation call",
+       "emoji": "🤝",
+       "meta": "3 pm"
+      },
+      {
+       "title": "Pooja Sethi",
+       "subtitle": "Fix site visit",
+       "emoji": "📅",
+       "meta": "5 pm"
+      }
+     ],
+     "title": "Follow-ups today"
+    },
+    {
+     "type": "banner",
+     "text": "12 leads have had no reply for 2 days",
+     "emoji": "⏰"
+    }
+   ]
+  },
+  {
+   "id": "manage",
+   "name": "Listings",
+   "icon": "🧰",
+   "role": "broker",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "My listings",
+     "subtitle": "42 live · 6 sold"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Listings live",
+       "value": 86,
+       "live": true
+      },
+      {
+       "label": "Leads this week",
+       "value": 142,
+       "live": true
+      },
+      {
+       "label": "Site visits",
+       "value": 23
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Live",
+       "value": "42"
+      },
+      {
+       "label": "Views",
+       "value": "5.2k"
+      },
+      {
+       "label": "Enquiries",
+       "value": "88"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "3 BHK · Sector 56",
+       "subtitle": "412 views · 9 enquiries",
+       "emoji": "🏢",
+       "meta": "Live"
+      },
+      {
+       "title": "Plot · Sohna",
+       "subtitle": "188 views · 4 enquiries",
+       "emoji": "🌳",
+       "meta": "Live"
+      },
+      {
+       "title": "2 BHK · Sector 82",
+       "subtitle": "220 views · 6 enquiries",
+       "emoji": "🏢",
+       "meta": "Live"
+      },
+      {
+       "title": "Office · Cyber City",
+       "subtitle": "96 views · 2 enquiries",
+       "emoji": "🏬",
+       "meta": "Live"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Listing",
+      "Views",
+      "Leads",
+      "Status"
+     ],
+     "rows": [
+      [
+       "3 BHK Sector 56",
+       "412",
+       "9",
+       "Live"
+      ],
+      [
+       "Plot Sohna",
+       "188",
+       "4",
+       "Live"
+      ],
+      [
+       "2 BHK Sector 82",
+       "220",
+       "6",
+       "Live"
+      ],
+      [
+       "Shop Sector 29",
+       "140",
+       "3",
+       "Live"
+      ],
+      [
+       "Villa Sohna Rd",
+       "96",
+       "2",
+       "Paused"
+      ]
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Renew 6 listings expiring this week",
+     "emoji": "⏳"
+    },
+    {
+     "type": "button",
+     "label": "Add new listing"
+    }
+   ]
+  }
+ ],
+ "highlight": "Swipe shortlist, AI rent estimate, lead kanban"
+}

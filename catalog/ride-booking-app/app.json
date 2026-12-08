@@ -1,0 +1,840 @@
+{
+ "id": "ride-booking-app",
+ "name": "Ride Booking App",
+ "tagline": "Cab rides with fare estimates, live tracking and OTP pickup",
+ "description": "Book rides with fare estimates, live driver tracking, OTP pickup and UPI payments. Riders, drivers and your ops team each get their own app, so you can run a city cab service from day one.",
+ "category": "Mobility & delivery",
+ "platform": "mobile",
+ "icon": "🚕",
+ "tags": [
+  "ride",
+  "cab",
+  "taxi",
+  "driver",
+  "booking",
+  "tracking",
+  "fare",
+  "transport"
+ ],
+ "keywords": [
+  "ride hailing",
+  "cab booking",
+  "taxi service",
+  "chauffeur",
+  "airport transfer",
+  "outstation",
+  "car pooling",
+  "fleet",
+  "otp pickup",
+  "surge",
+  "commute",
+  "drivers app",
+  "city rides",
+  "travels"
+ ],
+ "inspiredBy": [
+  "Uber",
+  "Ola"
+ ],
+ "idealFor": [
+  "City cab operators",
+  "Travel agencies with a fleet",
+  "Airport transfer services",
+  "Corporate commute providers"
+ ],
+ "channels": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "pricing": {
+  "tier": "Mobile Pro",
+  "oneTime": 150000,
+  "monthly": 10000,
+  "yearOne": 270000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#111827",
+  "accent": "#FACC15",
+  "mode": "light",
+  "font": "grotesk",
+  "radius": 16
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Google Maps",
+  "Razorpay"
+ ],
+ "roles": [
+  {
+   "id": "rider",
+   "name": "Rider",
+   "icon": "🙋",
+   "description": "Books a ride, tracks the driver and pays"
+  },
+  {
+   "id": "driver",
+   "name": "Driver",
+   "icon": "🧑‍✈️",
+   "description": "Accepts trips, navigates and sees earnings"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Runs the fleet, fares and payouts",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "booking",
+   "name": "Ride booking",
+   "icon": "📍",
+   "description": "Pickup, drop and ride type in a few taps.",
+   "core": true
+  },
+  {
+   "id": "fares",
+   "name": "Fare estimates",
+   "icon": "🧾",
+   "description": "Upfront price for every ride type.",
+   "core": true
+  },
+  {
+   "id": "tracking",
+   "name": "Live tracking",
+   "icon": "🛰️",
+   "description": "Riders watch the driver arrive on the map.",
+   "screen": "trip"
+  },
+  {
+   "id": "otp",
+   "name": "OTP pickup",
+   "icon": "🔢",
+   "description": "A 4-digit code makes sure the right rider gets in."
+  },
+  {
+   "id": "upi",
+   "name": "UPI & cash payments",
+   "icon": "💸",
+   "description": "Pay by UPI, card or cash at the end of the trip."
+  },
+  {
+   "id": "scheduled",
+   "name": "Scheduled rides",
+   "icon": "🗓️",
+   "description": "Book airport and outstation rides in advance."
+  },
+  {
+   "id": "sos",
+   "name": "SOS & trip sharing",
+   "icon": "🆘",
+   "description": "Share live trip and alert contacts in one tap."
+  },
+  {
+   "id": "earnings",
+   "name": "Driver earnings",
+   "icon": "💰",
+   "description": "Daily earnings, incentives and payouts for drivers.",
+   "screen": "earnings"
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Ride",
+   "icon": "🚕",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Where to, Arjun?",
+     "subtitle": "Pickup: Koramangala 5th Block",
+     "avatar": "🙋"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search destination"
+    },
+    {
+     "type": "tracker",
+     "steps": [
+      "Driver assigned",
+      "Arriving",
+      "Picked up",
+      "On the trip",
+      "Dropped"
+     ],
+     "current": 1,
+     "eta": "4 min",
+     "mover": "🚖",
+     "title": "Trip to Jaipur Airport"
+    },
+    {
+     "type": "map",
+     "label": "6 cabs nearby · 3 min away"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Now",
+      "Schedule",
+      "Outstation",
+      "Rentals"
+     ],
+     "feature": "scheduled"
+    },
+    {
+     "type": "list",
+     "title": "Recent places",
+     "items": [
+      {
+       "title": "Kempegowda Airport",
+       "subtitle": "Terminal 2",
+       "emoji": "✈️",
+       "meta": "₹780"
+      },
+      {
+       "title": "Office · Whitefield",
+       "subtitle": "ITPL Main Road",
+       "emoji": "🏢",
+       "meta": "₹340"
+      },
+      {
+       "title": "Home · Jayanagar",
+       "subtitle": "4th Block",
+       "emoji": "🏠",
+       "meta": "₹260"
+      },
+      {
+       "title": "Mantri Square",
+       "subtitle": "Malleshwaram",
+       "emoji": "🛍️",
+       "meta": "₹290"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Offers for you",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Airport ride",
+       "subtitle": "Flat ₹100 off",
+       "emoji": "✈️",
+       "meta": "FLY100"
+      },
+      {
+       "title": "UPI rides",
+       "subtitle": "₹50 cashback",
+       "emoji": "💸",
+       "meta": "UPI50"
+      },
+      {
+       "title": "Weekly pass",
+       "subtitle": "10 rides ₹799",
+       "emoji": "🎫",
+       "meta": "PASS"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Pay by UPI and get ₹50 off your next ride",
+     "emoji": "💸"
+    },
+    {
+     "type": "button",
+     "label": "See Choose"
+    }
+   ]
+  },
+  {
+   "id": "choose",
+   "name": "Choose",
+   "icon": "🧾",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Choose a ride",
+     "subtitle": "Koramangala → Airport · 38 km"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Fastest",
+      "Cheapest",
+      "AC only",
+      "Luggage"
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Auto",
+       "subtitle": "3 seats · 4 min",
+       "emoji": "🛺",
+       "meta": "₹520"
+      },
+      {
+       "title": "Mini",
+       "subtitle": "4 seats · 3 min",
+       "emoji": "🚗",
+       "meta": "₹780"
+      },
+      {
+       "title": "Sedan",
+       "subtitle": "4 seats · AC · 6 min",
+       "emoji": "🚘",
+       "meta": "₹960"
+      },
+      {
+       "title": "SUV",
+       "subtitle": "6 seats · 9 min",
+       "emoji": "🚙",
+       "meta": "₹1,340"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Auto",
+       "subtitle": "3 seats · 4 min",
+       "emoji": "🛺",
+       "meta": "₹520"
+      },
+      {
+       "title": "Mini",
+       "subtitle": "4 seats · 3 min",
+       "emoji": "🚗",
+       "meta": "₹780"
+      },
+      {
+       "title": "Sedan",
+       "subtitle": "4 seats · AC · 6 min",
+       "emoji": "🚘",
+       "meta": "₹960"
+      },
+      {
+       "title": "SUV",
+       "subtitle": "6 seats · 9 min",
+       "emoji": "🚙",
+       "meta": "₹1,340"
+      },
+      {
+       "title": "Prime Sedan",
+       "subtitle": "4 seats · Top rated",
+       "emoji": "🚖",
+       "meta": "₹1,050"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Pay with",
+     "items": [
+      {
+       "title": "UPI",
+       "subtitle": "GPay · Arjun",
+       "emoji": "📲",
+       "meta": "Default"
+      },
+      {
+       "title": "Cash",
+       "subtitle": "Pay driver",
+       "emoji": "💵",
+       "meta": "Cash"
+      },
+      {
+       "title": "Card",
+       "subtitle": "HDFC ••4412",
+       "emoji": "💳",
+       "meta": "Saved"
+      },
+      {
+       "title": "Wallet",
+       "subtitle": "₹240 balance",
+       "emoji": "👛",
+       "meta": "Wallet"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Pay by UPI and get ₹50 off",
+     "emoji": "💸",
+     "feature": "upi"
+    },
+    {
+     "type": "button",
+     "label": "Book Mini · ₹780 and see Trip"
+    }
+   ]
+  },
+  {
+   "id": "trip",
+   "name": "Trip",
+   "icon": "🛰️",
+   "blocks": [
+    {
+     "type": "map",
+     "label": "Ramesh is 2 min away"
+    },
+    {
+     "type": "qr",
+     "label": "Trip OTP pass",
+     "code": "TRIP-OTP-6150",
+     "sub": "Tell the driver 6150 to start"
+    },
+    {
+     "type": "profile",
+     "name": "Ramesh K",
+     "subtitle": "White Swift · KA 05 MK 2231 · ★ 4.9",
+     "emoji": "🧑‍✈️"
+    },
+    {
+     "type": "banner",
+     "text": "Share OTP 4821 with your driver",
+     "emoji": "🔢",
+     "feature": "otp"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Call",
+      "Chat",
+      "Share trip",
+      "SOS"
+     ],
+     "feature": "sos"
+    },
+    {
+     "type": "progress",
+     "label": "Driver is arriving",
+     "value": 70
+    },
+    {
+     "type": "list",
+     "title": "Trip details",
+     "items": [
+      {
+       "title": "Pickup",
+       "subtitle": "Koramangala 5th Block",
+       "emoji": "📍",
+       "meta": "Now"
+      },
+      {
+       "title": "Drop",
+       "subtitle": "Kempegowda Airport",
+       "emoji": "🏁",
+       "meta": "38 km"
+      },
+      {
+       "title": "Fare",
+       "subtitle": "Pay by UPI",
+       "emoji": "💸",
+       "meta": "₹780"
+      },
+      {
+       "title": "Rider",
+       "subtitle": "Arjun · ★ 4.8",
+       "emoji": "🙋",
+       "meta": "Rated"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Back to Ride"
+    }
+   ]
+  },
+  {
+   "id": "requests",
+   "name": "Requests",
+   "icon": "🔔",
+   "role": "driver",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "You're online",
+     "subtitle": "Indiranagar · High demand",
+     "avatar": "🟢"
+    },
+    {
+     "type": "swipe",
+     "title": "New ride requests",
+     "items": [
+      {
+       "title": "Malviya Nagar to Airport",
+       "subtitle": "12 km · 25 min",
+       "emoji": "🚖",
+       "meta": "₹320"
+      },
+      {
+       "title": "C-Scheme to Sindhi Camp",
+       "subtitle": "5 km · 14 min",
+       "emoji": "🚖",
+       "meta": "₹140"
+      },
+      {
+       "title": "Vaishali to Jawahar Circle",
+       "subtitle": "8 km · 20 min",
+       "emoji": "🚖",
+       "meta": "₹210"
+      },
+      {
+       "title": "Station to Amer Fort",
+       "subtitle": "11 km · 28 min",
+       "emoji": "🚖",
+       "meta": "₹290"
+      }
+     ],
+     "left": "Decline",
+     "right": "Accept"
+    },
+    {
+     "type": "hero",
+     "title": "New trip · 1.2 km away",
+     "subtitle": "Indiranagar → MG Road · ₹210",
+     "cta": "Accept",
+     "emoji": "🚗"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Today",
+       "value": "₹1,840"
+      },
+      {
+       "label": "Trips",
+       "value": "9"
+      },
+      {
+       "label": "Rating",
+       "value": "4.9"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Today",
+     "items": [
+      {
+       "title": "HSR → Airport",
+       "subtitle": "8:40 am · UPI",
+       "emoji": "✅",
+       "meta": "₹910"
+      },
+      {
+       "title": "BTM → Jayanagar",
+       "subtitle": "10:15 am · Cash",
+       "emoji": "✅",
+       "meta": "₹180"
+      },
+      {
+       "title": "MG Road → Whitefield",
+       "subtitle": "11:05 am · Cash",
+       "emoji": "✅",
+       "meta": "₹480"
+      },
+      {
+       "title": "Airport → Hebbal",
+       "subtitle": "2:30 pm · UPI",
+       "emoji": "✅",
+       "meta": "₹620"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Hourly demand",
+     "kind": "bar",
+     "values": [
+      10,
+      22,
+      38,
+      52,
+      40,
+      28,
+      35,
+      60
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Surge zone: Whitefield, 1.4x",
+     "emoji": "📈"
+    },
+    {
+     "type": "button",
+     "label": "View Earnings"
+    }
+   ]
+  },
+  {
+   "id": "earnings",
+   "name": "Earnings",
+   "icon": "💰",
+   "role": "driver",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Earnings",
+     "subtitle": "This week"
+    },
+    {
+     "type": "streak",
+     "days": 5,
+     "label": "Daily trips streak"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Earned",
+       "value": "₹14.2k"
+      },
+      {
+       "label": "Trips",
+       "value": "61"
+      },
+      {
+       "label": "Online",
+       "value": "38h"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Daily earnings",
+     "kind": "bar",
+     "values": [
+      1800,
+      2200,
+      1900,
+      2600,
+      2400,
+      3100,
+      2700
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Incentive: 9 more trips for ₹500",
+     "value": 72
+    },
+    {
+     "type": "list",
+     "title": "Payouts",
+     "items": [
+      {
+       "title": "Weekly payout",
+       "subtitle": "Every Monday",
+       "emoji": "💰",
+       "meta": "₹14.2k"
+      },
+      {
+       "title": "Incentives",
+       "subtitle": "This week",
+       "emoji": "🎁",
+       "meta": "₹500"
+      },
+      {
+       "title": "Cash collected",
+       "subtitle": "To deposit",
+       "emoji": "💵",
+       "meta": "₹3.1k"
+      },
+      {
+       "title": "Fuel card",
+       "subtitle": "Rebate",
+       "emoji": "⛽",
+       "meta": "₹180"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Next payout on Monday to HDFC ••8821",
+     "emoji": "🏦"
+    },
+    {
+     "type": "button",
+     "label": "Withdraw now"
+    }
+   ]
+  },
+  {
+   "id": "ops",
+   "name": "Operations",
+   "icon": "🛠️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "City operations",
+     "subtitle": "Bengaluru · live"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Rides today",
+       "value": 5240,
+       "live": true
+      },
+      {
+       "label": "Drivers online",
+       "value": 780,
+       "live": true
+      },
+      {
+       "label": "Revenue",
+       "value": 684000,
+       "prefix": "₹",
+       "live": true
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Rides today",
+       "value": "1,284"
+      },
+      {
+       "label": "Drivers online",
+       "value": "312"
+      },
+      {
+       "label": "Avg pickup",
+       "value": "4.2 min"
+      },
+      {
+       "label": "Revenue",
+       "value": "₹6.8L"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Rides per hour",
+     "kind": "line",
+     "values": [
+      20,
+      35,
+      80,
+      140,
+      120,
+      90,
+      85,
+      110,
+      160,
+      150,
+      95,
+      60
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Driver",
+      "Trips",
+      "Rating",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Ramesh K",
+       "14",
+       "4.9",
+       "On trip"
+      ],
+      [
+       "Salma B",
+       "11",
+       "4.8",
+       "Online"
+      ],
+      [
+       "Vikram S",
+       "9",
+       "4.7",
+       "Offline"
+      ],
+      [
+       "Anwar S",
+       "10",
+       "4.7",
+       "On trip"
+      ],
+      [
+       "Lakshmi N",
+       "9",
+       "4.9",
+       "Online"
+      ],
+      [
+       "Pradeep V",
+       "8",
+       "4.6",
+       "Online"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Fare settings",
+     "items": [
+      {
+       "title": "Base fare · Mini",
+       "subtitle": "₹50 + ₹14/km",
+       "emoji": "🚗",
+       "meta": "Edit"
+      },
+      {
+       "title": "Surge",
+       "subtitle": "Max 1.5x",
+       "emoji": "📈",
+       "meta": "On"
+      },
+      {
+       "title": "Night charge",
+       "subtitle": "After 11 pm",
+       "emoji": "🌙",
+       "meta": "1.2x"
+      },
+      {
+       "title": "Cancel fee",
+       "subtitle": "After 3 min",
+       "emoji": "❌",
+       "meta": "₹30"
+      },
+      {
+       "title": "Waiting",
+       "subtitle": "After 5 min",
+       "emoji": "⏱️",
+       "meta": "₹2/min"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "14 drivers pending document review",
+     "emoji": "🪪"
+    }
+   ]
+  }
+ ],
+ "highlight": "Book a cab, share OTP, track the trip live"
+}

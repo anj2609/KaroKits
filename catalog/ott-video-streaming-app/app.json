@@ -1,0 +1,810 @@
+{
+ "id": "ott-video-streaming-app",
+ "name": "OTT Video Streaming App",
+ "tagline": "Your own subscription video app for series, films and shows",
+ "highlight": "Premiere carousel, in-app player and finale countdown",
+ "description": "Subscription video app for a regional studio or creator, with downloads. The studio owner uploads series and films, sets plans and tracks subscribers from the web admin, while viewers binge, download for offline and pick up where they left off.",
+ "category": "Media & events",
+ "platform": "mobile",
+ "icon": "🎬",
+ "tags": [
+  "ott",
+  "video streaming",
+  "web series",
+  "subscription",
+  "regional films",
+  "downloads",
+  "originals",
+  "binge"
+ ],
+ "keywords": [
+  "ott platform",
+  "own ott app",
+  "regional ott",
+  "bhojpuri films",
+  "marathi web series",
+  "film studio app",
+  "production house",
+  "short films",
+  "webseries app",
+  "download offline video",
+  "monthly subscription video",
+  "movie app",
+  "creator tv",
+  "chhoti film",
+  "episodes and seasons"
+ ],
+ "inspiredBy": [
+  "Netflix",
+  "JioHotstar",
+  "STAGE"
+ ],
+ "idealFor": [
+  "Regional film studios",
+  "Web series producers",
+  "Comedy and stage-show creators",
+  "Production houses with a back catalogue"
+ ],
+ "channels": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "pricing": {
+  "tier": "Mobile Pro",
+  "oneTime": 150000,
+  "monthly": 10000,
+  "yearOne": 270000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#E11D48",
+  "accent": "#FBBF24",
+  "mode": "dark",
+  "font": "inter",
+  "radius": 12
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "HLS video CDN",
+  "Razorpay",
+  "Firebase Cloud Messaging"
+ ],
+ "roles": [
+  {
+   "id": "viewer",
+   "name": "Viewer",
+   "icon": "🍿",
+   "description": "Watches series and films, downloads episodes and subscribes"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Uploads titles, manages plans and sees subscriber revenue",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "catalogue",
+   "name": "Series & films catalogue",
+   "icon": "🎞️",
+   "description": "Seasons, episodes, trailers and language rows.",
+   "core": true
+  },
+  {
+   "id": "plans",
+   "name": "Subscription plans",
+   "icon": "💳",
+   "description": "Monthly and yearly passes paid by UPI or card.",
+   "core": true
+  },
+  {
+   "id": "downloads",
+   "name": "Offline downloads",
+   "icon": "⬇️",
+   "description": "Save episodes to watch without data.",
+   "screen": "downloads"
+  },
+  {
+   "id": "continue",
+   "name": "Continue watching",
+   "icon": "▶️",
+   "description": "Resume exactly where the viewer stopped."
+  },
+  {
+   "id": "watchlist",
+   "name": "My list",
+   "icon": "➕",
+   "description": "Save titles to watch later."
+  },
+  {
+   "id": "kids",
+   "name": "Profiles & kids mode",
+   "icon": "👨‍👩‍👧",
+   "description": "Separate profiles with a child-safe row."
+  },
+  {
+   "id": "push",
+   "name": "New episode alerts",
+   "icon": "🔔",
+   "description": "Push alerts when the next episode drops."
+  },
+  {
+   "id": "revenue",
+   "name": "Revenue & subscribers",
+   "icon": "📈",
+   "description": "Admin sees active subscribers and churn.",
+   "screen": "revenue"
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Home",
+   "icon": "🏠",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Namaste, Karan",
+     "subtitle": "Profile: Karan",
+     "avatar": "🍿"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search shows, films, actors"
+    },
+    {
+     "type": "carousel",
+     "items": [
+      {
+       "title": "Gaon Ki Raat",
+       "subtitle": "New thriller · 8 episodes",
+       "emoji": "🎬",
+       "tag": "NEW"
+      },
+      {
+       "title": "Kabaddi Kings",
+       "subtitle": "Season 2 now streaming",
+       "emoji": "🏆",
+       "tag": "S2"
+      },
+      {
+       "title": "Mela Diaries",
+       "subtitle": "Free this weekend",
+       "emoji": "🎪",
+       "tag": "FREE"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "All",
+      "Hindi",
+      "Bhojpuri",
+      "Marathi",
+      "Punjabi",
+      "Kids"
+     ],
+     "feature": "kids"
+    },
+    {
+     "type": "hero",
+     "title": "Gaon Ki Raat · S2",
+     "subtitle": "New episode out tonight · Hindi",
+     "cta": "Play",
+     "emoji": "🎬"
+    },
+    {
+     "type": "list",
+     "title": "Continue watching",
+     "items": [
+      {
+       "title": "Chacha Vidhayak Hain",
+       "subtitle": "S1 E6 · 18 min left",
+       "emoji": "▶️",
+       "meta": "62%"
+      },
+      {
+       "title": "Dhanbad Diaries",
+       "subtitle": "S1 E2 · 31 min left",
+       "emoji": "▶️",
+       "meta": "30%"
+      },
+      {
+       "emoji": "▶️",
+       "title": "Bhaiya Ji Online",
+       "subtitle": "S1 E9 · 12 min left",
+       "meta": "85%"
+      },
+      {
+       "emoji": "▶️",
+       "title": "Sasural Simar",
+       "subtitle": "S2 E3 · 26 min left",
+       "meta": "40%"
+      }
+     ],
+     "feature": "continue"
+    },
+    {
+     "type": "cards",
+     "title": "Trending in Bhojpuri",
+     "items": [
+      {
+       "title": "Mati Ke Lal",
+       "subtitle": "Drama · 8 eps",
+       "emoji": "🌾",
+       "meta": "U/A"
+      },
+      {
+       "title": "Pardesi Babu",
+       "subtitle": "Romance · Film",
+       "emoji": "💔",
+       "meta": "U/A"
+      },
+      {
+       "title": "Chhath Wali Gali",
+       "subtitle": "Family · 6 eps",
+       "emoji": "🪔",
+       "meta": "U"
+      },
+      {
+       "emoji": "🎭",
+       "title": "Naya Daur",
+       "subtitle": "Drama · 10 eps",
+       "meta": "U/A"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Top 5 today",
+     "items": [
+      {
+       "emoji": "🥇",
+       "title": "Gaon Ki Raat",
+       "subtitle": "Series · Hindi",
+       "meta": "4.8"
+      },
+      {
+       "emoji": "🥈",
+       "title": "Mati Ke Lal",
+       "subtitle": "Film · Bhojpuri",
+       "meta": "4.6"
+      },
+      {
+       "emoji": "🥉",
+       "title": "Dhanbad Diaries",
+       "subtitle": "Series · Hindi",
+       "meta": "4.5"
+      },
+      {
+       "emoji": "🔥",
+       "title": "Pardesi Babu",
+       "subtitle": "Film · Bhojpuri",
+       "meta": "4.4"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Go to Downloads"
+    }
+   ]
+  },
+  {
+   "id": "watch",
+   "name": "Watch",
+   "icon": "📺",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Gaon Ki Raat",
+     "subtitle": "Drama · 2024 · U/A",
+     "avatar": "🍿"
+    },
+    {
+     "type": "player",
+     "title": "Gaon Ki Raat · Ep 3",
+     "subtitle": "Thriller · Hindi · U/A 13+",
+     "emoji": "🎬",
+     "duration": "42:10",
+     "queue": [
+      {
+       "title": "Ep 4 · Raat Ka Raaz",
+       "subtitle": "41 min",
+       "emoji": "🎞️"
+      },
+      {
+       "title": "Ep 5 · Purani Haveli",
+       "subtitle": "44 min",
+       "emoji": "🏚️"
+      }
+     ]
+    },
+    {
+     "type": "hero",
+     "title": "Gaon Ki Raat · S2 E4",
+     "subtitle": "42 min · Hindi, Subtitles: English",
+     "cta": "Play episode",
+     "emoji": "▶️"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Episodes",
+      "Trailers",
+      "More like this"
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Watched 12 of 42 min",
+     "value": 29,
+     "feature": "continue"
+    },
+    {
+     "type": "list",
+     "title": "Season 2",
+     "items": [
+      {
+       "title": "E3 · Panchayat Chunav",
+       "subtitle": "41 min",
+       "emoji": "📺",
+       "meta": "Watched"
+      },
+      {
+       "title": "E4 · Raat Ka Raaz",
+       "subtitle": "42 min",
+       "emoji": "📺",
+       "meta": "New"
+      },
+      {
+       "title": "E5 · Mela",
+       "subtitle": "39 min",
+       "emoji": "📺",
+       "meta": "Fri"
+      },
+      {
+       "emoji": "📺",
+       "title": "E6 · Gaddar",
+       "subtitle": "40 min",
+       "meta": "Sat"
+      },
+      {
+       "emoji": "📺",
+       "title": "E7 · Faisla",
+       "subtitle": "44 min",
+       "meta": "Sun"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "More like this",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "🌾",
+       "title": "Mati Ke Lal",
+       "subtitle": "Drama · 8 eps",
+       "meta": "U/A"
+      },
+      {
+       "emoji": "🪔",
+       "title": "Chhath Wali Gali",
+       "subtitle": "Family · 6 eps",
+       "meta": "U"
+      },
+      {
+       "emoji": "🎬",
+       "title": "Dhanbad Diaries",
+       "subtitle": "Crime · 7 eps",
+       "meta": "A"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Add to my list",
+     "feature": "watchlist"
+    },
+    {
+     "type": "button",
+     "label": "Open Downloads"
+    }
+   ]
+  },
+  {
+   "id": "downloads",
+   "name": "Downloads",
+   "icon": "⬇️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Downloads",
+     "subtitle": "1.4 GB used of 4 GB"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "All",
+      "Series",
+      "Films",
+      "Kids"
+     ],
+     "feature": "kids"
+    },
+    {
+     "type": "countdown",
+     "label": "Kabaddi Kings finale",
+     "minutes": 180,
+     "sub": "Premieres tonight 9 PM"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Gaon Ki Raat · E3",
+       "subtitle": "Ready · 320 MB",
+       "emoji": "✅",
+       "meta": "Play"
+      },
+      {
+       "title": "Gaon Ki Raat · E4",
+       "subtitle": "Downloading… 64%",
+       "emoji": "⏬",
+       "meta": "Pause"
+      },
+      {
+       "title": "Mati Ke Lal · Film",
+       "subtitle": "Ready · 780 MB",
+       "emoji": "✅",
+       "meta": "Play"
+      },
+      {
+       "emoji": "✅",
+       "title": "Dhanbad Diaries · E1",
+       "subtitle": "Ready · 290 MB",
+       "meta": "Play"
+      },
+      {
+       "emoji": "⏬",
+       "title": "Chacha Vidhayak Hain · E7",
+       "subtitle": "Queued · 310 MB",
+       "meta": "Wait"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Saved",
+       "value": "5 titles"
+      },
+      {
+       "label": "Used",
+       "value": "1.4 GB"
+      },
+      {
+       "label": "Free",
+       "value": "2.6 GB"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Storage used",
+     "value": 35
+    },
+    {
+     "type": "cards",
+     "title": "Recommended to save",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "🌾",
+       "title": "Mati Ke Lal",
+       "subtitle": "Drama · 8 eps",
+       "meta": "780 MB"
+      },
+      {
+       "emoji": "🪔",
+       "title": "Chhath Wali Gali",
+       "subtitle": "Family · 6 eps",
+       "meta": "1.2 GB"
+      },
+      {
+       "emoji": "🎬",
+       "title": "Pardesi Babu",
+       "subtitle": "Film · Bhojpuri",
+       "meta": "1.1 GB"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Downloads expire in 30 days",
+     "emoji": "⏳"
+    },
+    {
+     "type": "button",
+     "label": "Browse Home"
+    }
+   ]
+  },
+  {
+   "id": "catalogue",
+   "name": "Catalogue",
+   "icon": "🎞️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Catalogue",
+     "subtitle": "48 titles · 6 languages"
+    },
+    {
+     "type": "kanban",
+     "columns": [
+      {
+       "title": "Uploaded",
+       "cards": [
+        "Mela Diaries Ep 6",
+        "Trailer cut 2"
+       ]
+      },
+      {
+       "title": "Transcoding",
+       "cards": [
+        "Gaon Ki Raat Ep 9"
+       ]
+      },
+      {
+       "title": "Scheduled",
+       "cards": [
+        "Kabaddi Kings Ep 10"
+       ]
+      },
+      {
+       "title": "Live",
+       "cards": [
+        "Gaon Ki Raat Ep 8"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Titles",
+       "value": "48"
+      },
+      {
+       "label": "Episodes",
+       "value": "312"
+      },
+      {
+       "label": "Drafts",
+       "value": "5"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Title",
+      "Type",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Gaon Ki Raat",
+       "Series",
+       "Live"
+      ],
+      [
+       "Mati Ke Lal",
+       "Film",
+       "Live"
+      ],
+      [
+       "Bhaiya Ji Online",
+       "Series",
+       "Draft"
+      ],
+      [
+       "Chacha Vidhayak Hain",
+       "Series",
+       "Live"
+      ],
+      [
+       "Pardesi Babu",
+       "Film",
+       "Live"
+      ],
+      [
+       "Dhanbad Diaries",
+       "Series",
+       "Live"
+      ]
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Episodes uploaded per month",
+     "kind": "bar",
+     "values": [
+      12,
+      18,
+      22,
+      30,
+      26,
+      34,
+      40,
+      38
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Review queue",
+     "items": [
+      {
+       "emoji": "🎞️",
+       "title": "Bhaiya Ji Online · E10",
+       "subtitle": "Awaiting subtitles",
+       "meta": "Review"
+      },
+      {
+       "emoji": "🎞️",
+       "title": "Naya Daur · E1",
+       "subtitle": "Awaiting thumbnail",
+       "meta": "Review"
+      },
+      {
+       "emoji": "🎞️",
+       "title": "Sasural Simar · E4",
+       "subtitle": "Ready to publish",
+       "meta": "Publish"
+      },
+      {
+       "emoji": "🎞️",
+       "title": "Mela Special",
+       "subtitle": "Age rating pending",
+       "meta": "Rate"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Upload new episode"
+    }
+   ]
+  },
+  {
+   "id": "revenue",
+   "name": "Revenue",
+   "icon": "📈",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Subscribers",
+     "subtitle": "This month"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Active",
+       "value": "12,480"
+      },
+      {
+       "label": "New",
+       "value": "1,920"
+      },
+      {
+       "label": "Churn",
+       "value": "4.1%"
+      },
+      {
+       "label": "Revenue",
+       "value": "₹18.6L"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Daily watch hours",
+     "kind": "line",
+     "values": [
+      820,
+      900,
+      870,
+      1100,
+      1250,
+      1400,
+      1320
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Plans",
+     "items": [
+      {
+       "title": "Monthly",
+       "subtitle": "₹99 · UPI, card",
+       "emoji": "💳",
+       "meta": "6,200"
+      },
+      {
+       "title": "Yearly",
+       "subtitle": "₹799 · save 33%",
+       "emoji": "💳",
+       "meta": "4,100"
+      },
+      {
+       "title": "Festival pass",
+       "subtitle": "₹49 · 7 days",
+       "emoji": "🎉",
+       "meta": "2,180"
+      },
+      {
+       "emoji": "📺",
+       "title": "Family plan",
+       "subtitle": "₹149 · 4 screens",
+       "meta": "1,100"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Month",
+      "Subscribers",
+      "Revenue",
+      "Churn"
+     ],
+     "rows": [
+      [
+       "Jul",
+       "8,900",
+       "₹12.4L",
+       "4.8%"
+      ],
+      [
+       "Aug",
+       "9,700",
+       "₹13.9L",
+       "4.5%"
+      ],
+      [
+       "Sep",
+       "10,600",
+       "₹15.1L",
+       "4.4%"
+      ],
+      [
+       "Oct",
+       "11,300",
+       "₹16.8L",
+       "4.2%"
+      ],
+      [
+       "Nov",
+       "12,480",
+       "₹18.6L",
+       "4.1%"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

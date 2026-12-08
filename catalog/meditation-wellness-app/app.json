@@ -1,0 +1,782 @@
+{
+ "id": "meditation-wellness-app",
+ "name": "Meditation & Wellness App",
+ "tagline": "Guided audio sessions, daily streaks and sleep stories",
+ "description": "Guided audio sessions, streaks and subscriptions. Users listen to guided meditations, breathing exercises and sleep stories, build a daily streak and subscribe for the full library. The admin uploads audio, schedules featured series and tracks subscribers.",
+ "category": "Health & fitness",
+ "platform": "mobile",
+ "icon": "🧘‍♂️",
+ "tags": [
+  "meditation",
+  "wellness",
+  "guided audio",
+  "mindfulness",
+  "sleep",
+  "streaks",
+  "subscription",
+  "breathing"
+ ],
+ "keywords": [
+  "dhyan",
+  "yoga nidra",
+  "sleep stories",
+  "stress relief",
+  "anxiety",
+  "mental wellness",
+  "breathwork",
+  "pranayama",
+  "mantra",
+  "relaxation music",
+  "sleep meditation",
+  "daily mindfulness",
+  "mood check",
+  "wellness subscription"
+ ],
+ "inspiredBy": [
+  "Calm",
+  "Headspace"
+ ],
+ "idealFor": [
+  "Wellness and yoga brands",
+  "Spiritual teachers",
+  "Corporate wellbeing programmes",
+  "Therapists with audio content"
+ ],
+ "channels": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "pricing": {
+  "tier": "Mobile Lite",
+  "oneTime": 100000,
+  "monthly": 7500,
+  "yearOne": 190000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#5B7DB1",
+  "accent": "#A7F3D0",
+  "mode": "light",
+  "font": "rounded",
+  "radius": 24
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Audio CDN",
+  "Razorpay",
+  "Firebase Cloud Messaging"
+ ],
+ "roles": [
+  {
+   "id": "user",
+   "name": "User",
+   "icon": "🙋",
+   "description": "Listens to sessions, tracks streaks and subscribes"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Uploads audio and manages subscriptions",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "guided-sessions",
+   "name": "Guided sessions",
+   "icon": "🎧",
+   "description": "Meditations by length, goal and teacher with background audio.",
+   "core": true
+  },
+  {
+   "id": "subscription",
+   "name": "Subscriptions",
+   "icon": "💎",
+   "description": "Free taster plus monthly and yearly plans by UPI.",
+   "core": true
+  },
+  {
+   "id": "streaks",
+   "name": "Day streak",
+   "icon": "🔥",
+   "description": "Track consecutive days and minutes meditated.",
+   "screen": "streaks"
+  },
+  {
+   "id": "sleep",
+   "name": "Sleep stories",
+   "icon": "🌙",
+   "description": "Long-form audio with a sleep timer."
+  },
+  {
+   "id": "mood",
+   "name": "Mood check-in",
+   "icon": "😊",
+   "description": "One-tap daily mood with a weekly summary."
+  },
+  {
+   "id": "reminders",
+   "name": "Daily reminders",
+   "icon": "🔔",
+   "description": "A gentle push at the user’s chosen time."
+  },
+  {
+   "id": "offline",
+   "name": "Offline downloads",
+   "icon": "⬇️",
+   "description": "Premium users save sessions to listen without data."
+  },
+  {
+   "id": "content-studio",
+   "name": "Content studio",
+   "icon": "🗂️",
+   "description": "Admin uploads audio and schedules featured series.",
+   "screen": "studio"
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Today",
+   "icon": "🧘‍♂️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Good evening, Isha",
+     "subtitle": "Take 5 minutes for you",
+     "avatar": "🙋‍♀️"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "For you",
+      "Sleep",
+      "Anxiety",
+      "Focus",
+      "Breathwork",
+      "Kids"
+     ]
+    },
+    {
+     "type": "timer",
+     "label": "Box breathing",
+     "seconds": 120,
+     "kind": "breathe"
+    },
+    {
+     "type": "hero",
+     "title": "Daily reset · 10 min",
+     "subtitle": "Breath and body scan · Aarav",
+     "emoji": "🎧",
+     "cta": "Play"
+    },
+    {
+     "type": "cards",
+     "title": "For you",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Sleep better",
+       "subtitle": "7 sessions",
+       "emoji": "🌙",
+       "meta": "Premium"
+      },
+      {
+       "title": "Morning focus",
+       "subtitle": "5 min",
+       "emoji": "☀️",
+       "meta": "Free"
+      },
+      {
+       "title": "Let go of stress",
+       "subtitle": "10 min",
+       "emoji": "🌿",
+       "meta": "Free"
+      },
+      {
+       "emoji": "🎵",
+       "title": "Om chanting",
+       "subtitle": "8 min",
+       "meta": "Free"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Continue",
+     "items": [
+      {
+       "emoji": "🎧",
+       "title": "Box breathing",
+       "subtitle": "Day 3 of 7 · 5 min",
+       "meta": "Resume"
+      },
+      {
+       "emoji": "🌙",
+       "title": "Monsoon train",
+       "subtitle": "Left at 12 min",
+       "meta": "Resume"
+      },
+      {
+       "emoji": "🧘",
+       "title": "Intro to meditation",
+       "subtitle": "Day 2 of 7",
+       "meta": "Next"
+      },
+      {
+       "emoji": "☀️",
+       "title": "Gratitude journal",
+       "subtitle": "2 min",
+       "meta": "Today"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "How are you feeling today?",
+     "emoji": "😊",
+     "feature": "mood"
+    },
+    {
+     "type": "button",
+     "label": "Open Library"
+    }
+   ]
+  },
+  {
+   "id": "library",
+   "name": "Library",
+   "icon": "🎧",
+   "blocks": [
+    {
+     "type": "search",
+     "placeholder": "Search meditations"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Sleep",
+      "Anxiety",
+      "Focus",
+      "Breathwork",
+      "Mantra"
+     ]
+    },
+    {
+     "type": "player",
+     "title": "Rain on the Terrace",
+     "subtitle": "Sleep story, Hindi",
+     "emoji": "🌧️",
+     "duration": "18:30",
+     "queue": [
+      {
+       "title": "Morning Calm",
+       "subtitle": "10 min guided",
+       "emoji": "🌅"
+      },
+      {
+       "title": "Body Scan",
+       "subtitle": "15 min guided",
+       "emoji": "🧘"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Sleep stories",
+     "items": [
+      {
+       "title": "The monsoon train",
+       "subtitle": "32 min · Meera",
+       "emoji": "🌙",
+       "meta": "Premium"
+      },
+      {
+       "title": "Forest at night",
+       "subtitle": "28 min · Dev",
+       "emoji": "🌲",
+       "meta": "Premium"
+      },
+      {
+       "emoji": "🌊",
+       "title": "Ocean waves",
+       "subtitle": "45 min · Dev",
+       "meta": "Premium"
+      },
+      {
+       "emoji": "🌧️",
+       "title": "Rain on tin roof",
+       "subtitle": "30 min",
+       "meta": "Free"
+      }
+     ],
+     "feature": "sleep"
+    },
+    {
+     "type": "list",
+     "title": "Beginner",
+     "items": [
+      {
+       "title": "Intro to meditation",
+       "subtitle": "7 days",
+       "emoji": "🧘",
+       "meta": "Free"
+      },
+      {
+       "emoji": "🧘",
+       "title": "Body scan",
+       "subtitle": "10 min",
+       "meta": "Free"
+      },
+      {
+       "emoji": "🌬️",
+       "title": "Box breathing",
+       "subtitle": "5 min",
+       "meta": "Free"
+      },
+      {
+       "emoji": "🙏",
+       "title": "Gratitude",
+       "subtitle": "7 min",
+       "meta": "Free"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Courses",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "🧠",
+       "title": "Manage anxiety",
+       "subtitle": "14 days",
+       "meta": "Premium"
+      },
+      {
+       "emoji": "🎯",
+       "title": "Deep focus",
+       "subtitle": "7 days",
+       "meta": "Premium"
+      },
+      {
+       "emoji": "😴",
+       "title": "Sleep reset",
+       "subtitle": "10 days",
+       "meta": "Premium"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Download sessions to listen offline",
+     "emoji": "⬇️",
+     "feature": "offline"
+    },
+    {
+     "type": "button",
+     "label": "Go to Streak"
+    }
+   ]
+  },
+  {
+   "id": "streaks",
+   "name": "Streak",
+   "icon": "🔥",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Your streak",
+     "subtitle": "21 days in a row"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Streak",
+       "value": "21"
+      },
+      {
+       "label": "Minutes",
+       "value": "412"
+      },
+      {
+       "label": "Sessions",
+       "value": "48"
+      }
+     ]
+    },
+    {
+     "type": "streak",
+     "days": 12,
+     "label": "Daily calm streak"
+    },
+    {
+     "type": "chart",
+     "title": "Minutes per day",
+     "kind": "bar",
+     "values": [
+      10,
+      15,
+      10,
+      20,
+      10,
+      25,
+      15,
+      20,
+      12,
+      18
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Badges",
+     "items": [
+      {
+       "emoji": "🔥",
+       "title": "7-day streak",
+       "subtitle": "Earned 3 Nov",
+       "meta": "Earned"
+      },
+      {
+       "emoji": "🌙",
+       "title": "Sleep starter",
+       "subtitle": "5 sleep stories",
+       "meta": "Earned"
+      },
+      {
+       "emoji": "🧘",
+       "title": "Hundred minutes",
+       "subtitle": "412 min so far",
+       "meta": "Earned"
+      },
+      {
+       "emoji": "🏆",
+       "title": "21-day streak",
+       "subtitle": "Today",
+       "meta": "New"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Daily reminder set for 9:30 pm",
+     "emoji": "🔔",
+     "feature": "reminders"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Back to Today"
+    }
+   ]
+  },
+  {
+   "id": "studio",
+   "name": "Studio",
+   "icon": "🗂️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Content studio",
+     "subtitle": "212 audios live"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Subscribers",
+       "value": "3,640"
+      },
+      {
+       "label": "MRR",
+       "value": "₹2.8L"
+      },
+      {
+       "label": "Plays today",
+       "value": "9.2k"
+      }
+     ]
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Listeners now",
+       "value": 1240,
+       "live": true
+      },
+      {
+       "label": "Sessions played",
+       "value": 18420,
+       "live": true
+      },
+      {
+       "label": "New subscribers",
+       "value": 86
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Plays per day (k)",
+     "kind": "bar",
+     "values": [
+      7.1,
+      7.8,
+      8.4,
+      8.0,
+      9.2,
+      10.1,
+      9.6,
+      9.2
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Audio",
+      "Type",
+      "Plays",
+      "Plan"
+     ],
+     "rows": [
+      [
+       "Daily reset",
+       "Meditation",
+       "12k",
+       "Free"
+      ],
+      [
+       "Monsoon train",
+       "Sleep",
+       "8.4k",
+       "Premium"
+      ],
+      [
+       "Box breathing",
+       "Breath",
+       "6k",
+       "Free"
+      ],
+      [
+       "Mantra morning",
+       "Mantra",
+       "5.2k",
+       "Free"
+      ],
+      [
+       "Rain sounds",
+       "Sleep",
+       "4.8k",
+       "Premium"
+      ],
+      [
+       "Anxiety reset",
+       "Course",
+       "3.1k",
+       "Premium"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Awaiting publish",
+     "items": [
+      {
+       "emoji": "🎙️",
+       "title": "Evening wind-down",
+       "subtitle": "Recorded · 12 min",
+       "meta": "Draft"
+      },
+      {
+       "emoji": "🎙️",
+       "title": "Kids bedtime story",
+       "subtitle": "Review audio",
+       "meta": "Review"
+      },
+      {
+       "emoji": "🎙️",
+       "title": "Hindi body scan",
+       "subtitle": "Translation",
+       "meta": "Pending"
+      },
+      {
+       "emoji": "🖼️",
+       "title": "New cover art",
+       "subtitle": "3 audios",
+       "meta": "Upload"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Upload audio"
+    }
+   ]
+  },
+  {
+   "id": "subscribers",
+   "name": "Subscribers",
+   "icon": "💎",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Subscribers",
+     "subtitle": "November"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Paid",
+       "value": "3,640"
+      },
+      {
+       "label": "Trials",
+       "value": "410"
+      },
+      {
+       "label": "Churn",
+       "value": "3.8%"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "New subscribers",
+     "kind": "bar",
+     "values": [
+      220,
+      260,
+      310,
+      290,
+      340,
+      360,
+      395,
+      410
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Plans",
+     "items": [
+      {
+       "title": "Monthly",
+       "subtitle": "₹199",
+       "emoji": "💎",
+       "meta": "2,210"
+      },
+      {
+       "title": "Yearly",
+       "subtitle": "₹1,499",
+       "emoji": "💎",
+       "meta": "1,430"
+      },
+      {
+       "emoji": "🎁",
+       "title": "Corporate",
+       "subtitle": "₹99/seat",
+       "meta": "520"
+      },
+      {
+       "emoji": "🎓",
+       "title": "Student",
+       "subtitle": "₹99",
+       "meta": "310"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Subscriber",
+      "Plan",
+      "Since",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Isha Kapoor",
+       "Yearly",
+       "Jun 24",
+       "Active"
+      ],
+      [
+       "Rohit Nair",
+       "Monthly",
+       "Oct 24",
+       "Active"
+      ],
+      [
+       "Meera Iyer",
+       "Monthly",
+       "Nov 24",
+       "Trial"
+      ],
+      [
+       "Sandeep P.",
+       "Yearly",
+       "Feb 24",
+       "Active"
+      ],
+      [
+       "Tanvi Shah",
+       "Monthly",
+       "Nov 24",
+       "Failed UPI"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Win-back",
+     "items": [
+      {
+       "emoji": "📩",
+       "title": "Lapsed 30 days",
+       "subtitle": "412 users",
+       "meta": "Send"
+      },
+      {
+       "emoji": "🎁",
+       "title": "Trial ending",
+       "subtitle": "88 users",
+       "meta": "Nudge"
+      },
+      {
+       "emoji": "💳",
+       "title": "Failed UPI",
+       "subtitle": "24 users",
+       "meta": "Retry"
+      },
+      {
+       "emoji": "⭐",
+       "title": "Yearly renewals",
+       "subtitle": "61 this month",
+       "meta": "View"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "highlight": "Guided breathing circle, audio player, streaks"
+}

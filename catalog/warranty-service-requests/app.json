@@ -1,0 +1,837 @@
+{
+  "id": "warranty-service-requests",
+  "name": "Warranty & Service Requests",
+  "tagline": "Register products, check warranty and book repairs in one portal",
+  "description": "Customers register products and raise service requests. Appliance and electronics brands let buyers add a purchase invoice, see warranty status and book a technician visit; service agents manage jobs and admins track claims.",
+  "category": "Business operations",
+  "platform": "web",
+  "icon": "🛡️",
+  "tags": [
+    "warranty",
+    "service request",
+    "product registration",
+    "repair",
+    "amc",
+    "technician",
+    "after sales",
+    "claims"
+  ],
+  "keywords": [
+    "servify alternative",
+    "zoho desk alternative",
+    "warranty card",
+    "serial number",
+    "extended warranty",
+    "appliance service",
+    "electronics repair",
+    "invoice upload",
+    "service centre",
+    "technician visit",
+    "spare parts",
+    "amc renewal",
+    "repair status",
+    "after sales service"
+  ],
+  "inspiredBy": [
+    "Servify",
+    "Zoho Desk"
+  ],
+  "idealFor": [
+    "Appliance and electronics brands",
+    "Dealers with after-sales service",
+    "Solar and inverter installers",
+    "Furniture and gadget retailers"
+  ],
+  "channels": [
+    "Web"
+  ],
+  "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+  },
+  "theme": {
+    "primary": "#0F766E",
+    "accent": "#EF4444",
+    "mode": "light",
+    "font": "jakarta",
+    "radius": 12
+  },
+  "stack": [
+    "Next.js",
+    "Node.js",
+    "PostgreSQL",
+    "WhatsApp Cloud API",
+    "S3-compatible storage"
+  ],
+  "roles": [
+    {
+      "id": "customer",
+      "name": "Customer",
+      "icon": "🙋",
+      "description": "Registers products and raises service requests"
+    },
+    {
+      "id": "service",
+      "name": "Service Team",
+      "icon": "🧑‍🔧",
+      "description": "Handles jobs, visits and claim decisions"
+    }
+  ],
+  "features": [
+    {
+      "id": "register",
+      "name": "Product registration",
+      "icon": "📦",
+      "description": "Add model, serial number and invoice copy.",
+      "core": true
+    },
+    {
+      "id": "requests",
+      "name": "Service requests",
+      "icon": "🛠️",
+      "description": "Raise an issue with photos and preferred slot.",
+      "core": true
+    },
+    {
+      "id": "warranty-check",
+      "name": "Warranty status",
+      "icon": "🛡️",
+      "description": "Instantly see whether a product is in warranty."
+    },
+    {
+      "id": "visit-slots",
+      "name": "Technician visit slots",
+      "icon": "📅",
+      "description": "Pick a home visit slot for the repair.",
+      "screen": "visit"
+    },
+    {
+      "id": "job-board",
+      "name": "Service job board",
+      "icon": "📋",
+      "description": "Agents see, assign and update every job.",
+      "screen": "jobs"
+    },
+    {
+      "id": "amc",
+      "name": "AMC & extended plans",
+      "icon": "🔁",
+      "description": "Offer renewals and extended warranty.",
+      "screen": "plans"
+    }
+  ],
+  "screens": [
+    {
+      "id": "products",
+      "name": "My products",
+      "icon": "📦",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "My products",
+          "subtitle": "Hi Neeraj · 3 registered"
+        },
+        {
+          "type": "tracker",
+          "steps": [
+            "Registered",
+            "Warranty checked",
+            "Visit booked",
+            "Repaired"
+          ],
+          "current": 1,
+          "title": "Samsung AC repair",
+          "eta": "Visit Thu 11 am",
+          "mover": "🔧"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Products",
+              "value": "3"
+            },
+            {
+              "label": "In warranty",
+              "value": "2"
+            },
+            {
+              "label": "Open requests",
+              "value": "1"
+            },
+            {
+              "label": "AMC plans",
+              "value": "1"
+            }
+          ],
+          "feature": "register"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Product",
+            "Serial",
+            "Bought",
+            "Warranty"
+          ],
+          "rows": [
+            [
+              "Voltas 1.5T Split AC",
+              "VT15xx204",
+              "14 Aug 2025",
+              "14 Aug 2027"
+            ],
+            [
+              "Samsung 55\" TV",
+              "SM55xx911",
+              "3 Oct 2024",
+              "Ended"
+            ],
+            [
+              "Kent RO Purifier",
+              "KT-xx7710",
+              "2 Mar 2025",
+              "2 Mar 2027"
+            ],
+            [
+              "Godrej Fridge",
+              "GD2xx338",
+              "11 Jan 2023",
+              "Ended"
+            ],
+            [
+              "Bajaj Mixer",
+              "BJ-xx0925",
+              "20 Dec 2025",
+              "20 Dec 2027"
+            ]
+          ],
+          "feature": "warranty-check"
+        },
+        {
+          "type": "banner",
+          "text": "1 request open: SR-3381 AC not cooling",
+          "emoji": "🛠️",
+          "feature": "requests"
+        },
+        {
+          "type": "button",
+          "label": "Register new product"
+        }
+      ]
+    },
+    {
+      "id": "raise",
+      "name": "Request",
+      "icon": "🛠️",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "New service request",
+          "subtitle": "Voltas 1.5T Split AC"
+        },
+        {
+          "type": "ai",
+          "prompt": "Is my fridge in warranty?",
+          "answer": "Your fridge was bought on 12 Mar 2024, so the 2-year warranty runs until 11 Mar 2026. Compressor cover goes up to 5 years.",
+          "suggestions": [
+            {
+              "q": "What is covered?",
+              "a": "Parts and labour for defects are covered, but physical damage is not."
+            },
+            {
+              "q": "Book a visit?",
+              "a": "The earliest slot is tomorrow 10 am to 12 noon."
+            }
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Warranty",
+              "value": "In"
+            },
+            {
+              "label": "Bought",
+              "value": "14 Aug 2025"
+            },
+            {
+              "label": "Valid till",
+              "value": "14 Aug 2027"
+            },
+            {
+              "label": "Past requests",
+              "value": "0"
+            }
+          ],
+          "feature": "warranty-check"
+        },
+        {
+          "type": "banner",
+          "text": "In warranty · free repair",
+          "emoji": "🛡️",
+          "feature": "warranty-check"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Not cooling",
+            "Water leak",
+            "Noise",
+            "Installation"
+          ]
+        },
+        {
+          "type": "form",
+          "fields": [
+            "Issue type",
+            "Describe the problem",
+            "Photos"
+          ],
+          "submit": "Submit request"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Common issue",
+            "Visit needed",
+            "Avg fix",
+            "Cost"
+          ],
+          "rows": [
+            [
+              "Not cooling",
+              "Yes",
+              "1 day",
+              "Free"
+            ],
+            [
+              "Water leak",
+              "Yes",
+              "1 day",
+              "Free"
+            ],
+            [
+              "Noise",
+              "Yes",
+              "2 days",
+              "Free"
+            ],
+            [
+              "Remote issue",
+              "No",
+              "Same day",
+              "Free"
+            ],
+            [
+              "Installation",
+              "Yes",
+              "2 days",
+              "₹499"
+            ]
+          ]
+        },
+        {
+          "type": "button",
+          "label": "Next: pick a Visit slot"
+        }
+      ]
+    },
+    {
+      "id": "visit",
+      "name": "Visit",
+      "icon": "📅",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Choose a visit slot",
+          "subtitle": "SR-3381"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Request",
+              "value": "SR-3381"
+            },
+            {
+              "label": "Product",
+              "value": "Split AC"
+            },
+            {
+              "label": "Area",
+              "value": "Kothrud"
+            },
+            {
+              "label": "Fee",
+              "value": "Free"
+            }
+          ],
+          "feature": "visit-slots"
+        },
+        {
+          "type": "calendar",
+          "title": "Slots",
+          "slots": [
+            "Tue · 10-12",
+            "Tue · 2-4",
+            "Wed · 10-12",
+            "Wed · 4-6"
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Slot",
+            "Technician",
+            "Distance",
+            "Availability"
+          ],
+          "rows": [
+            [
+              "Tue · 10-12",
+              "Mahesh",
+              "3 km",
+              "Free"
+            ],
+            [
+              "Tue · 2-4",
+              "Rizwan",
+              "5 km",
+              "Free"
+            ],
+            [
+              "Wed · 10-12",
+              "Mahesh",
+              "3 km",
+              "Free"
+            ],
+            [
+              "Wed · 4-6",
+              "Rizwan",
+              "5 km",
+              "2 left"
+            ],
+            [
+              "Thu · 10-12",
+              "Mahesh",
+              "3 km",
+              "Full"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Before the visit",
+          "items": [
+            {
+              "title": "Technician calls first",
+              "subtitle": "Keep phone handy",
+              "emoji": "📞",
+              "meta": "Info"
+            },
+            {
+              "title": "Parts are carried if known",
+              "subtitle": "Free in warranty",
+              "emoji": "🧰",
+              "meta": "Info"
+            },
+            {
+              "title": "Add photos of the issue",
+              "subtitle": "Helps fix faster",
+              "emoji": "📸",
+              "meta": "Add"
+            },
+            {
+              "title": "Pay after the visit",
+              "subtitle": "UPI or cash",
+              "emoji": "💳",
+              "meta": "Later"
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "label": "Confirm technician visit"
+        }
+      ]
+    },
+    {
+      "id": "status",
+      "name": "Status",
+      "icon": "🔎",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "SR-3381 · AC not cooling",
+          "subtitle": "Technician assigned"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Request",
+              "value": "SR-3381"
+            },
+            {
+              "label": "Status",
+              "value": "Booked"
+            },
+            {
+              "label": "Visit",
+              "value": "Wed 10-12"
+            },
+            {
+              "label": "Warranty",
+              "value": "In"
+            }
+          ],
+          "feature": "requests"
+        },
+        {
+          "type": "progress",
+          "label": "Repair progress",
+          "value": 50
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Step",
+            "When",
+            "By",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Request received",
+              "Mon 9:30 am",
+              "System",
+              "Done"
+            ],
+            [
+              "Technician assigned",
+              "Mon 11:00 am",
+              "Mahesh",
+              "Done"
+            ],
+            [
+              "Visit booked",
+              "Mon 11:05 am",
+              "You",
+              "Done"
+            ],
+            [
+              "Repair",
+              "Wed 10-12",
+              "Mahesh",
+              "Pending"
+            ],
+            [
+              "Closed and rated",
+              "After repair",
+              "You",
+              "Pending"
+            ]
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Technician Mahesh: +91 98xxx 40021",
+          "emoji": "📞"
+        },
+        {
+          "type": "button",
+          "label": "See My products"
+        }
+      ]
+    },
+    {
+      "id": "jobs",
+      "name": "Jobs",
+      "icon": "📋",
+      "role": "service",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Service jobs",
+          "subtitle": "Today · 9 visits"
+        },
+        {
+          "type": "kanban",
+          "columns": [
+            {
+              "title": "New",
+              "cards": [
+                "AC not cooling · Pune"
+              ]
+            },
+            {
+              "title": "Visiting",
+              "cards": [
+                "Washer noise · Kothrud"
+              ]
+            },
+            {
+              "title": "Done",
+              "cards": [
+                "TV panel · Baner"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Open",
+              "value": "24"
+            },
+            {
+              "label": "SLA risk",
+              "value": "3"
+            },
+            {
+              "label": "Closed",
+              "value": "180"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "SR",
+            "Product",
+            "Tech",
+            "Status"
+          ],
+          "rows": [
+            [
+              "3381",
+              "Split AC",
+              "Mahesh",
+              "Booked"
+            ],
+            [
+              "3379",
+              "TV",
+              "Rizwan",
+              "On site"
+            ],
+            [
+              "3375",
+              "Purifier",
+              "Mahesh",
+              "Parts"
+            ],
+            [
+              "3377",
+              "Fridge",
+              "Mahesh",
+              "Waiting"
+            ],
+            [
+              "3372",
+              "Mixer",
+              "Rizwan",
+              "Closed"
+            ]
+          ],
+          "feature": "job-board"
+        },
+        {
+          "type": "list",
+          "title": "Needs attention",
+          "items": [
+            {
+              "title": "SR-3375 · Purifier",
+              "subtitle": "Parts delayed",
+              "emoji": "🔴",
+              "meta": "SLA risk"
+            },
+            {
+              "title": "SR-3381 · Split AC",
+              "subtitle": "Visit tomorrow",
+              "emoji": "🟠",
+              "meta": "Today"
+            },
+            {
+              "title": "SR-3377 · Fridge",
+              "subtitle": "Awaiting customer",
+              "emoji": "🟡",
+              "meta": "Wait"
+            },
+            {
+              "title": "SR-3379 · TV",
+              "subtitle": "On site now",
+              "emoji": "🟢",
+              "meta": "Active"
+            }
+          ],
+          "feature": "job-board"
+        },
+        {
+          "type": "chart",
+          "title": "Jobs closed per day",
+          "kind": "bar",
+          "values": [
+            22,
+            28,
+            25,
+            31,
+            27,
+            18,
+            24,
+            29
+          ],
+          "feature": "job-board"
+        },
+        {
+          "type": "banner",
+          "text": "3 jobs are close to SLA",
+          "emoji": "⏱️"
+        },
+        {
+          "type": "button",
+          "label": "Open Plans"
+        }
+      ]
+    },
+    {
+      "id": "plans",
+      "name": "Plans",
+      "icon": "🔁",
+      "role": "service",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "AMC & extended plans",
+          "subtitle": "Renewals due"
+        },
+        {
+          "type": "qr",
+          "label": "AMC visit pass",
+          "code": "AMC-2291-VISIT",
+          "sub": "Show this to the engineer on arrival"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Plans sold",
+              "value": "214"
+            },
+            {
+              "label": "Due (30d)",
+              "value": "38"
+            },
+            {
+              "label": "Renewed",
+              "value": "68%"
+            },
+            {
+              "label": "Revenue",
+              "value": "₹3.2L"
+            }
+          ],
+          "feature": "amc"
+        },
+        {
+          "type": "list",
+          "title": "Due this month",
+          "items": [
+            {
+              "title": "Neeraj · Split AC",
+              "subtitle": "Expires 14 Aug",
+              "emoji": "❄️",
+              "meta": "₹1,499"
+            },
+            {
+              "title": "Suman · RO purifier",
+              "subtitle": "Expires 2 Mar",
+              "emoji": "💧",
+              "meta": "₹899"
+            },
+            {
+              "title": "Rakesh · Smart TV",
+              "subtitle": "Expires 20 Dec",
+              "emoji": "📺",
+              "meta": "₹1,299"
+            },
+            {
+              "title": "Anita · Fridge",
+              "subtitle": "Expires 8 Dec",
+              "emoji": "🧊",
+              "meta": "₹1,099"
+            }
+          ],
+          "feature": "amc"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Plan",
+            "Covers",
+            "Price",
+            "Sold"
+          ],
+          "rows": [
+            [
+              "AMC Basic",
+              "2 services",
+              "₹999",
+              "92"
+            ],
+            [
+              "AMC Plus",
+              "4 services + parts",
+              "₹1,899",
+              "61"
+            ],
+            [
+              "Extended warranty",
+              "Repairs 1 yr",
+              "₹1,499",
+              "38"
+            ],
+            [
+              "RO care",
+              "3 filter changes",
+              "₹899",
+              "23"
+            ],
+            [
+              "TV protect",
+              "Panel cover",
+              "₹1,299",
+              "0"
+            ]
+          ]
+        },
+        {
+          "type": "chart",
+          "title": "Renewals per month",
+          "kind": "bar",
+          "values": [
+            12,
+            18,
+            15,
+            22,
+            17,
+            25,
+            20,
+            28
+          ]
+        },
+        {
+          "type": "button",
+          "label": "Send renewal offers"
+        }
+      ]
+    }
+  ],
+  "highlight": "Warranty check and live repair tracker"
+}

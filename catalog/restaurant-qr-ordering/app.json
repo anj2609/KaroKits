@@ -1,0 +1,797 @@
+{
+ "id": "restaurant-qr-ordering",
+ "name": "Restaurant QR Ordering",
+ "tagline": "Diners scan the table QR, order and pay; kitchen sees it instantly",
+ "description": "QR table ordering, kitchen display and bills. For dine-in restaurants and cafes: each table has a QR that opens the menu, so guests order and pay from their seat with no app download. The kitchen display shows tickets as they come in and the owner gets bills and table status.",
+ "category": "Food & hospitality",
+ "platform": "mobile",
+ "icon": "📱",
+ "tags": [
+  "qr menu",
+  "table ordering",
+  "dine in",
+  "kitchen display",
+  "bill",
+  "restaurant",
+  "scan to order",
+  "no app download"
+ ],
+ "keywords": [
+  "scan and order",
+  "table qr code",
+  "digital menu",
+  "cafe ordering",
+  "order from table",
+  "waiter call",
+  "kot screen",
+  "split bill",
+  "pay at table",
+  "restaurant tech",
+  "fine dining",
+  "food court",
+  "menu qr",
+  "self ordering"
+ ],
+ "inspiredBy": [
+  "Petpooja",
+  "Dineout"
+ ],
+ "idealFor": [
+  "Dine-in restaurants and cafes",
+  "Food courts and canteens",
+  "Bars and lounges",
+  "Small hotels with a restaurant"
+ ],
+ "channels": [
+  "Web",
+  "Android"
+ ],
+ "pricing": {
+  "tier": "Growth",
+  "oneTime": 50000,
+  "monthly": 7500,
+  "yearOne": 140000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#B91C1C",
+  "accent": "#FBBF24",
+  "mode": "light",
+  "font": "rounded",
+  "radius": 14
+ },
+ "stack": [
+  "Next.js",
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay",
+  "WebSockets"
+ ],
+ "roles": [
+  {
+   "id": "diner",
+   "name": "Diner",
+   "icon": "🙋",
+   "description": "Scans the QR, orders, calls the waiter and pays"
+  },
+  {
+   "id": "restaurant",
+   "name": "Restaurant",
+   "icon": "👨‍🍳",
+   "description": "Sees tickets in the kitchen and manages tables and bills",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "menu",
+   "name": "QR menu",
+   "icon": "📖",
+   "description": "Photos, veg marks and add-ons by table.",
+   "core": true
+  },
+  {
+   "id": "ordering",
+   "name": "Table ordering",
+   "icon": "🛎️",
+   "description": "Guests send items to the kitchen in rounds.",
+   "core": true
+  },
+  {
+   "id": "waiter",
+   "name": "Call waiter",
+   "icon": "🙋",
+   "description": "One tap to request water, bill or help."
+  },
+  {
+   "id": "pay",
+   "name": "Pay at table (UPI)",
+   "icon": "💳",
+   "description": "Split the bill by item or equally.",
+   "screen": "bill"
+  },
+  {
+   "id": "kds",
+   "name": "Kitchen display",
+   "icon": "👨‍🍳",
+   "description": "Tickets by station with timers.",
+   "screen": "kitchen"
+  },
+  {
+   "id": "tables",
+   "name": "Table map",
+   "icon": "🪑",
+   "description": "Free, running and bill-asked tables.",
+   "screen": "tables"
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Menu",
+   "icon": "📖",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Table 7",
+     "subtitle": "Chai & Co., Koregaon Park",
+     "avatar": "🙋"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search dishes"
+    },
+    {
+     "type": "qr",
+     "label": "Table 7 QR",
+     "code": "TABLE-07-SPICEGARDEN",
+     "sub": "Scan to open this table's menu"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Starters",
+      "Mains",
+      "Chai",
+      "Desserts"
+     ]
+    },
+    {
+     "type": "hero",
+     "title": "Try our Sunday brunch",
+     "subtitle": "Poha, sabudana, chai · ₹199",
+     "cta": "Add to order",
+     "emoji": "🍳"
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Masala Maggi",
+       "subtitle": "Veg",
+       "emoji": "🍜",
+       "meta": "₹140"
+      },
+      {
+       "title": "Paneer Tikka",
+       "subtitle": "6 pcs",
+       "emoji": "🧀",
+       "meta": "₹260"
+      },
+      {
+       "title": "Irani Chai",
+       "subtitle": "Cup",
+       "emoji": "☕",
+       "meta": "₹60"
+      },
+      {
+       "title": "Veg Sandwich",
+       "subtitle": "Grilled",
+       "emoji": "🥪",
+       "meta": "₹120"
+      }
+     ],
+     "title": "Chef's picks"
+    },
+    {
+     "type": "list",
+     "title": "Most ordered",
+     "items": [
+      {
+       "title": "Bun Maska",
+       "subtitle": "With chai",
+       "emoji": "🍞",
+       "meta": "₹90"
+      },
+      {
+       "title": "Samosa Chaat",
+       "subtitle": "2 pcs",
+       "emoji": "🥟",
+       "meta": "₹110"
+      },
+      {
+       "title": "Cold Coffee",
+       "subtitle": "Thick",
+       "emoji": "🥤",
+       "meta": "₹140"
+      },
+      {
+       "title": "Gulab Jamun",
+       "subtitle": "2 pcs",
+       "emoji": "🍮",
+       "meta": "₹80"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Call waiter",
+      "Ask for water"
+     ],
+     "feature": "waiter"
+    },
+    {
+     "type": "button",
+     "label": "Review Order"
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "name": "Order",
+   "icon": "🛎️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Your order",
+     "subtitle": "Table 7 · Round 2"
+    },
+    {
+     "type": "tracker",
+     "steps": [
+      "Order sent",
+      "Cooking",
+      "Plated",
+      "Served"
+     ],
+     "current": 1,
+     "eta": "12 min",
+     "mover": "🍳",
+     "title": "Table 7 · 3 items"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Paneer Tikka",
+       "subtitle": "x1",
+       "emoji": "🧀",
+       "meta": "₹260"
+      },
+      {
+       "title": "Irani Chai",
+       "subtitle": "x2",
+       "emoji": "☕",
+       "meta": "₹120"
+      },
+      {
+       "title": "Masala Maggi",
+       "subtitle": "x1",
+       "emoji": "🍜",
+       "meta": "₹140"
+      },
+      {
+       "title": "Gulab Jamun",
+       "subtitle": "x2",
+       "emoji": "🍮",
+       "meta": "₹160"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Paneer Tikka",
+       "subtitle": "x1",
+       "emoji": "🧀",
+       "meta": "₹260"
+      },
+      {
+       "title": "Irani Chai",
+       "subtitle": "x2",
+       "emoji": "☕",
+       "meta": "₹120"
+      },
+      {
+       "title": "Masala Maggi",
+       "subtitle": "x1",
+       "emoji": "🍜",
+       "meta": "₹140"
+      },
+      {
+       "title": "Gulab Jamun",
+       "subtitle": "x2",
+       "emoji": "🍮",
+       "meta": "₹160"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Less spicy",
+      "No onion",
+      "Extra cheese",
+      "Jain"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Round 1",
+     "items": [
+      {
+       "title": "Samosa Chaat",
+       "subtitle": "Served",
+       "emoji": "✅",
+       "meta": "₹110"
+      },
+      {
+       "title": "Cold Coffee",
+       "subtitle": "Served",
+       "emoji": "✅",
+       "meta": "₹140"
+      },
+      {
+       "title": "Round 2",
+       "subtitle": "Preparing",
+       "emoji": "🍳",
+       "meta": "₹280"
+      },
+      {
+       "title": "Water",
+       "subtitle": "Complimentary",
+       "emoji": "💧",
+       "meta": "Free"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Kitchen is preparing your first round",
+     "emoji": "🍳"
+    },
+    {
+     "type": "button",
+     "label": "Send to kitchen, then see Bill"
+    }
+   ]
+  },
+  {
+   "id": "bill",
+   "name": "Bill",
+   "icon": "🧾",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Table 7 bill",
+     "subtitle": "3 rounds"
+    },
+    {
+     "type": "poll",
+     "question": "How was your meal?",
+     "options": [
+      "Loved it",
+      "Good",
+      "Needs work"
+     ],
+     "votes": [
+      64,
+      22,
+      5
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Items",
+       "emoji": "🍽️",
+       "meta": "₹820"
+      },
+      {
+       "title": "GST 5%",
+       "emoji": "🧾",
+       "meta": "₹41"
+      },
+      {
+       "title": "Service",
+       "emoji": "💁",
+       "meta": "₹0"
+      },
+      {
+       "title": "Discount",
+       "subtitle": "Coupon CHAI10",
+       "emoji": "🏷️",
+       "meta": "-₹82"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Split equally",
+      "Split by item"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Rounds",
+     "items": [
+      {
+       "title": "Round 1",
+       "subtitle": "Chaat, coffee",
+       "emoji": "🍽️",
+       "meta": "₹250"
+      },
+      {
+       "title": "Round 2",
+       "subtitle": "Tikka, chai",
+       "emoji": "🍽️",
+       "meta": "₹380"
+      },
+      {
+       "title": "Round 3",
+       "subtitle": "Maggi, jamun",
+       "emoji": "🍽️",
+       "meta": "₹300"
+      },
+      {
+       "title": "Tips",
+       "subtitle": "Optional",
+       "emoji": "💁",
+       "meta": "₹0"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Rate your meal and earn ₹20 off next visit",
+     "emoji": "⭐"
+    },
+    {
+     "type": "button",
+     "label": "Pay ₹861 by UPI, back to Menu"
+    }
+   ]
+  },
+  {
+   "id": "kitchen",
+   "name": "Kitchen",
+   "icon": "👨‍🍳",
+   "role": "restaurant",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Kitchen display",
+     "subtitle": "7 open tickets",
+     "avatar": "👨‍🍳"
+    },
+    {
+     "type": "kanban",
+     "columns": [
+      {
+       "title": "New",
+       "cards": [
+        "T7 Paneer Tikka",
+        "T3 Dal Makhani"
+       ]
+      },
+      {
+       "title": "Cooking",
+       "cards": [
+        "T5 Butter Naan x4"
+       ]
+      },
+      {
+       "title": "Ready",
+       "cards": [
+        "T2 Masala Chai x2"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "New",
+      "Cooking",
+      "Ready",
+      "Served"
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "T7 · Paneer Tikka, Chai x2",
+       "subtitle": "4 min",
+       "emoji": "🔥",
+       "meta": "Start"
+      },
+      {
+       "title": "T3 · Maggi x2",
+       "subtitle": "9 min",
+       "emoji": "⚠️",
+       "meta": "Ready"
+      },
+      {
+       "title": "T12 · Veg Thali",
+       "subtitle": "1 min",
+       "emoji": "🆕",
+       "meta": "Start"
+      },
+      {
+       "title": "T9 · Samosa Chaat x2",
+       "subtitle": "2 min",
+       "emoji": "🆕",
+       "meta": "Start"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "T7 · Paneer Tikka, Chai x2",
+       "subtitle": "4 min",
+       "emoji": "🔥",
+       "meta": "Start"
+      },
+      {
+       "title": "T3 · Maggi x2",
+       "subtitle": "9 min",
+       "emoji": "⚠️",
+       "meta": "Ready"
+      },
+      {
+       "title": "T12 · Veg Thali",
+       "subtitle": "1 min",
+       "emoji": "🆕",
+       "meta": "Start"
+      },
+      {
+       "title": "T9 · Veg Thali",
+       "subtitle": "6 min",
+       "emoji": "🍱",
+       "meta": "Start"
+      },
+      {
+       "title": "T1 · Chai x4",
+       "subtitle": "2 min",
+       "emoji": "☕",
+       "meta": "Start"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Avg time",
+       "value": "11 min"
+      },
+      {
+       "label": "Pending",
+       "value": "7"
+      },
+      {
+       "label": "Late",
+       "value": "1"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Tickets per hour",
+     "kind": "bar",
+     "values": [
+      4,
+      9,
+      14,
+      20,
+      18,
+      12,
+      15,
+      22
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Dish",
+      "Open",
+      "Avg time",
+      "Station"
+     ],
+     "rows": [
+      [
+       "Paneer Tikka",
+       "4",
+       "9 min",
+       "Tandoor"
+      ],
+      [
+       "Masala Maggi",
+       "3",
+       "6 min",
+       "Tawa"
+      ],
+      [
+       "Irani Chai",
+       "7",
+       "3 min",
+       "Counter"
+      ],
+      [
+       "Veg Thali",
+       "2",
+       "12 min",
+       "Main"
+      ],
+      [
+       "Samosa Chaat",
+       "3",
+       "5 min",
+       "Cold"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tables",
+   "name": "Tables",
+   "icon": "🪑",
+   "role": "restaurant",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Floor",
+     "subtitle": "18 tables"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Tables busy",
+       "value": 14,
+       "live": true
+      },
+      {
+       "label": "Orders today",
+       "value": 212,
+       "live": true
+      },
+      {
+       "label": "Sales",
+       "value": 48600,
+       "prefix": "₹",
+       "live": true
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Running",
+       "value": "9"
+      },
+      {
+       "label": "Free",
+       "value": "7"
+      },
+      {
+       "label": "Bill asked",
+       "value": "2"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Table",
+      "Status",
+      "Amount"
+     ],
+     "rows": [
+      [
+       "T7",
+       "Running",
+       "₹820"
+      ],
+      [
+       "T3",
+       "Bill asked",
+       "₹640"
+      ],
+      [
+       "T12",
+       "Running",
+       "₹180"
+      ],
+      [
+       "T5",
+       "Running",
+       "₹1,120"
+      ],
+      [
+       "T9",
+       "Running",
+       "₹470"
+      ],
+      [
+       "T14",
+       "Free",
+       "—"
+      ]
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Sales per hour",
+     "kind": "bar",
+     "values": [
+      4,
+      9,
+      14,
+      20,
+      18,
+      12,
+      15,
+      22
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Waiter calls",
+     "items": [
+      {
+       "title": "Table 7",
+       "subtitle": "Water",
+       "emoji": "💧",
+       "meta": "2 min"
+      },
+      {
+       "title": "Table 12",
+       "subtitle": "Bill",
+       "emoji": "🧾",
+       "meta": "1 min"
+      },
+      {
+       "title": "Table 5",
+       "subtitle": "Napkins",
+       "emoji": "🧻",
+       "meta": "3 min"
+      },
+      {
+       "title": "Table 3",
+       "subtitle": "Bill",
+       "emoji": "🧾",
+       "meta": "4 min"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Print QR codes"
+    }
+   ]
+  }
+ ],
+ "highlight": "Scan the table QR, order, watch the kitchen"
+}

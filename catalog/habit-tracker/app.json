@@ -1,0 +1,503 @@
+{
+ "id": "habit-tracker",
+ "name": "Habit Tracker",
+ "tagline": "Daily habits, streaks and reminders that keep you going",
+ "description": "Daily habits, streaks and reminders. Pick the habits you want to build, tick them off each day and watch your streaks grow, with reminders at the times you choose. A simple single-user tool you can brand as your own challenge or wellness product.",
+ "category": "Health & fitness",
+ "platform": "mobile",
+ "icon": "✅",
+ "tags": [
+  "habit tracker",
+  "daily habits",
+  "streak",
+  "reminders",
+  "self improvement",
+  "routine",
+  "goals",
+  "challenge"
+ ],
+ "keywords": [
+  "habit building",
+  "morning routine",
+  "30 day challenge",
+  "water reminder",
+  "gratitude journal",
+  "daily checklist",
+  "no sugar",
+  "wake up early",
+  "reading habit",
+  "journal",
+  "streak counter",
+  "wellness challenge",
+  "self care",
+  "tick list"
+ ],
+ "inspiredBy": [
+  "Habitica",
+  "Streaks"
+ ],
+ "idealFor": [
+  "Self-improvement creators",
+  "Wellness coaches running challenges",
+  "Students building routines",
+  "Corporate wellbeing teams"
+ ],
+ "channels": [
+  "Web",
+  "Android"
+ ],
+ "pricing": {
+  "tier": "Starter",
+  "oneTime": 25000,
+  "monthly": 5000,
+  "yearOne": 85000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#10B981",
+  "accent": "#F59E0B",
+  "mode": "light",
+  "font": "rounded",
+  "radius": 16
+ },
+ "stack": [
+  "Flutter",
+  "Firebase",
+  "Firebase Cloud Messaging"
+ ],
+ "roles": [
+  {
+   "id": "user",
+   "name": "User",
+   "icon": "🙋",
+   "description": "Adds habits, ticks them daily and tracks streaks"
+  }
+ ],
+ "features": [
+  {
+   "id": "daily-habits",
+   "name": "Daily habits",
+   "icon": "✅",
+   "description": "Tick off each habit once a day.",
+   "core": true
+  },
+  {
+   "id": "streak",
+   "name": "Day streak",
+   "icon": "🔥",
+   "description": "Count consecutive days with a longest-streak record.",
+   "core": true
+  },
+  {
+   "id": "reminders",
+   "name": "Reminders",
+   "icon": "🔔",
+   "description": "A push at the time you pick for each habit."
+  },
+  {
+   "id": "stats",
+   "name": "Weekly stats",
+   "icon": "📊",
+   "description": "Completion rate per habit and per week.",
+   "screen": "stats"
+  },
+  {
+   "id": "challenges",
+   "name": "30-day challenges",
+   "icon": "🏆",
+   "description": "Join a themed challenge with a day-by-day check.",
+   "screen": "challenges"
+  },
+  {
+   "id": "journal",
+   "name": "Notes",
+   "icon": "📝",
+   "description": "Add a quick note to any day."
+  },
+  {
+   "id": "badges",
+   "name": "Badges",
+   "icon": "🥇",
+   "description": "Unlock badges at 7, 21 and 66-day streaks."
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Today",
+   "icon": "✅",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Today",
+     "subtitle": "Mon 2 Dec · 3 of 5 done",
+     "avatar": "🙋"
+    },
+    {
+     "type": "streak",
+     "days": 21,
+     "label": "Habit streak"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "All",
+      "Morning",
+      "Evening",
+      "Health",
+      "Mind"
+     ]
+    },
+    {
+     "type": "checklist",
+     "title": "Today's habits",
+     "items": [
+      "Drink 3 L water",
+      "Walk 30 minutes",
+      "Read 20 pages",
+      "Meditate 10 minutes",
+      "Sleep by 11 PM"
+     ],
+     "done": [
+      0,
+      1
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Today 60%",
+     "value": 60
+    },
+    {
+     "type": "cards",
+     "title": "Suggested habits",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "🧘",
+       "title": "Meditate 5 min",
+       "subtitle": "Morning calm",
+       "meta": "+ Add"
+      },
+      {
+       "emoji": "🥗",
+       "title": "Eat a fruit",
+       "subtitle": "Daily vitamins",
+       "meta": "+ Add"
+      },
+      {
+       "emoji": "📵",
+       "title": "No phone after 10",
+       "subtitle": "Better sleep",
+       "meta": "+ Add"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "3 more days to the 21-day badge",
+     "emoji": "🥇",
+     "feature": "badges"
+    },
+    {
+     "type": "list",
+     "title": "Journal",
+     "items": [
+      {
+       "emoji": "📝",
+       "title": "Gratitude",
+       "subtitle": "3 things today",
+       "meta": "Write"
+      },
+      {
+       "emoji": "📝",
+       "title": "Wins of the day",
+       "subtitle": "1 line",
+       "meta": "Write"
+      },
+      {
+       "emoji": "📝",
+       "title": "Tomorrow's focus",
+       "subtitle": "Plan ahead",
+       "meta": "Write"
+      },
+      {
+       "emoji": "📝",
+       "title": "Mood check",
+       "subtitle": "Rate 1-5",
+       "meta": "Log"
+      }
+     ],
+     "feature": "journal"
+    },
+    {
+     "type": "button",
+     "label": "View Stats"
+    }
+   ]
+  },
+  {
+   "id": "stats",
+   "name": "Stats",
+   "icon": "📊",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "This week",
+     "subtitle": "Completion by day"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Best streak",
+       "value": "18"
+      },
+      {
+       "label": "This week",
+       "value": "82%"
+      },
+      {
+       "label": "Total ticks",
+       "value": "214"
+      }
+     ]
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Habits done",
+       "value": 1284,
+       "live": true
+      },
+      {
+       "label": "Best streak",
+       "value": 34,
+       "suffix": " days"
+      },
+      {
+       "label": "This week %",
+       "value": 86
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Habits done",
+     "kind": "bar",
+     "values": [
+      4,
+      5,
+      3,
+      5,
+      4,
+      2,
+      3,
+      5,
+      4,
+      4
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Reminders",
+     "items": [
+      {
+       "title": "Water",
+       "subtitle": "Every 2 hrs",
+       "emoji": "🔔",
+       "meta": "On"
+      },
+      {
+       "emoji": "🔔",
+       "title": "Walk",
+       "subtitle": "7:00 pm",
+       "meta": "On"
+      },
+      {
+       "emoji": "🔔",
+       "title": "Read",
+       "subtitle": "9:30 pm",
+       "meta": "On"
+      },
+      {
+       "emoji": "🔔",
+       "title": "No sugar",
+       "subtitle": "After lunch",
+       "meta": "Off"
+      }
+     ],
+     "feature": "reminders"
+    },
+    {
+     "type": "list",
+     "title": "Best habits",
+     "items": [
+      {
+       "emoji": "💧",
+       "title": "Drink 3L water",
+       "subtitle": "Done 26 of 30 days",
+       "meta": "87%"
+      },
+      {
+       "emoji": "🚶",
+       "title": "Walk 20 min",
+       "subtitle": "Done 22 of 30 days",
+       "meta": "73%"
+      },
+      {
+       "emoji": "📖",
+       "title": "Read 10 pages",
+       "subtitle": "Done 19 of 30 days",
+       "meta": "63%"
+      },
+      {
+       "emoji": "😴",
+       "title": "Sleep by 11pm",
+       "subtitle": "Done 11 of 30 days",
+       "meta": "37%"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "You complete the most habits on Tuesdays",
+     "emoji": "📈"
+    },
+    {
+     "type": "button",
+     "label": "Open Challenges"
+    }
+   ]
+  },
+  {
+   "id": "challenges",
+   "name": "Challenges",
+   "icon": "🏆",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Challenges",
+     "subtitle": "Join one"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Active",
+      "Join",
+      "Completed"
+     ]
+    },
+    {
+     "type": "countdown",
+     "label": "30-day walk challenge ends in",
+     "minutes": 1440,
+     "sub": "Day 24 of 30, 1,200 joined"
+    },
+    {
+     "type": "cards",
+     "layout": "grid",
+     "items": [
+      {
+       "title": "30-day early riser",
+       "subtitle": "Wake by 6am",
+       "emoji": "🌅",
+       "meta": "Day 8"
+      },
+      {
+       "title": "No sugar November",
+       "subtitle": "Cut sweets",
+       "emoji": "🍬",
+       "meta": "Join"
+      },
+      {
+       "emoji": "💧",
+       "title": "Hydration week",
+       "subtitle": "3L daily",
+       "meta": "Join"
+      },
+      {
+       "emoji": "🚶",
+       "title": "10k steps",
+       "subtitle": "Walk daily",
+       "meta": "Join"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Early riser: 8 of 30",
+     "value": 27
+    },
+    {
+     "type": "list",
+     "title": "Leaderboard",
+     "items": [
+      {
+       "emoji": "🥇",
+       "title": "Aarav K.",
+       "subtitle": "Day 8 · 100%",
+       "meta": "Top"
+      },
+      {
+       "emoji": "🥈",
+       "title": "Meera S.",
+       "subtitle": "Day 8 · 100%",
+       "meta": "2nd"
+      },
+      {
+       "emoji": "🥉",
+       "title": "You",
+       "subtitle": "Day 8 · 88%",
+       "meta": "3rd"
+      },
+      {
+       "emoji": "4️⃣",
+       "title": "Rohan P.",
+       "subtitle": "Day 8 · 75%",
+       "meta": "4th"
+      }
+     ],
+     "feature": "badges"
+    },
+    {
+     "type": "list",
+     "title": "Badges",
+     "items": [
+      {
+       "emoji": "🥇",
+       "title": "21-day badge",
+       "subtitle": "3 days away",
+       "meta": "Soon"
+      },
+      {
+       "emoji": "🔥",
+       "title": "7-day streak",
+       "subtitle": "Earned",
+       "meta": "Earned"
+      },
+      {
+       "emoji": "🌅",
+       "title": "Early bird",
+       "subtitle": "Earned 2 Nov",
+       "meta": "Earned"
+      },
+      {
+       "emoji": "📖",
+       "title": "Bookworm",
+       "subtitle": "10 days reading",
+       "meta": "Earned"
+      }
+     ],
+     "feature": "badges"
+    },
+    {
+     "type": "button",
+     "label": "Back to Today"
+    }
+   ]
+  }
+ ],
+ "highlight": "Tick habits, grow streaks and join timed challenges"
+}

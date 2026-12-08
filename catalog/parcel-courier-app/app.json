@@ -1,0 +1,688 @@
+{
+ "id": "parcel-courier-app",
+ "name": "Parcel & Courier App",
+ "tagline": "Book a pickup and drop anywhere in town, priced by distance",
+ "description": "Book local pickups and drops with pricing by distance and live tracking. Customers send documents and parcels within the city with an instant price by kilometre and weight. Riders collect and deliver with proof, and the admin tracks pricing and payouts.",
+ "category": "Mobility & delivery",
+ "platform": "mobile",
+ "icon": "📦",
+ "tags": [
+  "parcel",
+  "courier",
+  "pickup drop",
+  "send package",
+  "distance pricing",
+  "local delivery",
+  "rider",
+  "proof of delivery"
+ ],
+ "keywords": [
+  "send parcel",
+  "courier booking",
+  "document delivery",
+  "same day delivery",
+  "bike courier",
+  "tempo booking",
+  "mini truck",
+  "pickup from home",
+  "drop kar do",
+  "local courier",
+  "hyperlocal delivery",
+  "courier rates",
+  "pod photo",
+  "cod collection"
+ ],
+ "inspiredBy": [
+  "Porter",
+  "Dunzo"
+ ],
+ "idealFor": [
+  "Local courier companies",
+  "Intra-city logistics startups",
+  "Tempo and mini-truck operators",
+  "Business owners with daily shipments"
+ ],
+ "channels": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "pricing": {
+  "tier": "Mobile Pro",
+  "oneTime": 150000,
+  "monthly": 10000,
+  "yearOne": 270000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#2563EB",
+  "accent": "#F59E0B",
+  "mode": "light",
+  "font": "inter",
+  "radius": 14
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Google Maps",
+  "Razorpay",
+  "Firebase Cloud Messaging"
+ ],
+ "roles": [
+  {
+   "id": "customer",
+   "name": "Customer",
+   "icon": "🙋",
+   "description": "Books a pickup and drop and tracks the parcel"
+  },
+  {
+   "id": "rider",
+   "name": "Rider",
+   "icon": "🛵",
+   "description": "Collects, delivers and captures proof"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Sets rates per km and settles rider payouts",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "booking",
+   "name": "Pickup & drop booking",
+   "icon": "📍",
+   "description": "Addresses, parcel size and time in a few taps.",
+   "core": true
+  },
+  {
+   "id": "pricing",
+   "name": "Distance pricing",
+   "icon": "🧾",
+   "description": "Instant price by km, weight and vehicle.",
+   "core": true
+  },
+  {
+   "id": "tracking",
+   "name": "Live tracking",
+   "icon": "🛰️",
+   "description": "Follow the rider on the map with a shareable link.",
+   "screen": "track"
+  },
+  {
+   "id": "pod",
+   "name": "Proof of delivery",
+   "icon": "📸",
+   "description": "Rider takes a photo and the receiver gives an OTP."
+  },
+  {
+   "id": "cod",
+   "name": "Cash on delivery",
+   "icon": "💵",
+   "description": "Rider collects and the admin settles the amount."
+  },
+  {
+   "id": "business",
+   "name": "Business bulk bookings",
+   "icon": "🏢",
+   "description": "Upload many drops at once for shops."
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Send",
+   "icon": "📦",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Send anything",
+     "subtitle": "Within Pune",
+     "avatar": "🙋"
+    },
+    {
+     "type": "tracker",
+     "steps": [
+      "Booked",
+      "Picked up",
+      "In transit",
+      "Out for delivery",
+      "Delivered"
+     ],
+     "current": 2,
+     "eta": "40 min",
+     "mover": "📦",
+     "title": "Parcel #PC7720 · Jaipur"
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Pickup address",
+      "Drop address",
+      "Parcel size"
+     ],
+     "submit": "See price"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Bike",
+      "Auto",
+      "Mini truck",
+      "Tempo"
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Popular sends",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Documents",
+       "subtitle": "Under 1 kg",
+       "emoji": "📄",
+       "meta": "From ₹60"
+      },
+      {
+       "title": "Food & cake",
+       "subtitle": "Within 10 km",
+       "emoji": "🎂",
+       "meta": "From ₹80"
+      },
+      {
+       "title": "Groceries",
+       "subtitle": "Up to 10 kg",
+       "emoji": "🛍️",
+       "meta": "From ₹95"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Docs to Hinjewadi",
+       "subtitle": "Delivered",
+       "emoji": "📄",
+       "meta": "₹85"
+      },
+      {
+       "title": "Cake to Baner",
+       "subtitle": "Delivered",
+       "emoji": "🎂",
+       "meta": "₹120"
+      },
+      {
+       "title": "Keys to Aundh",
+       "subtitle": "Delivered",
+       "emoji": "🔑",
+       "meta": "₹70"
+      },
+      {
+       "title": "Gift to Viman Nagar",
+       "subtitle": "Delivered",
+       "emoji": "🎁",
+       "meta": "₹140"
+      }
+     ],
+     "title": "Recent"
+    },
+    {
+     "type": "banner",
+     "text": "Shop with many drops? Upload a CSV",
+     "emoji": "🏢",
+     "feature": "business"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Sent",
+       "value": "24"
+      },
+      {
+       "label": "Saved",
+       "value": "₹310"
+      },
+      {
+       "label": "Avg time",
+       "value": "22 min"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "See Price"
+    }
+   ]
+  },
+  {
+   "id": "price",
+   "name": "Price",
+   "icon": "🧾",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Choose vehicle",
+     "subtitle": "Kothrud to Wakad · 14 km"
+    },
+    {
+     "type": "ai",
+     "prompt": "Which vehicle for a 12 kg box?",
+     "answer": "A bike is fine for a 12 kg box under 15 km and costs about ₹85. Choose a mini truck only if the box is bulky or fragile.",
+     "suggestions": [
+      {
+       "q": "Cheapest option?",
+       "a": "A bike pickup is cheapest, around ₹85 for 8 km."
+      },
+      {
+       "q": "Is it insured?",
+       "a": "Yes, parcels up to ₹5,000 are covered free."
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Bike",
+       "subtitle": "Up to 10 kg",
+       "emoji": "🏍️",
+       "meta": "₹118"
+      },
+      {
+       "title": "Auto",
+       "subtitle": "Up to 40 kg",
+       "emoji": "🛺",
+       "meta": "₹210"
+      },
+      {
+       "title": "Mini truck",
+       "subtitle": "Up to 500 kg",
+       "emoji": "🚚",
+       "meta": "₹640"
+      },
+      {
+       "title": "Tempo",
+       "subtitle": "Up to 1,000 kg",
+       "emoji": "🛻",
+       "meta": "₹980"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Fare breakup",
+     "items": [
+      {
+       "title": "Base fare",
+       "subtitle": "First 3 km",
+       "emoji": "🧾",
+       "meta": "₹30"
+      },
+      {
+       "title": "Distance",
+       "subtitle": "11 km × ₹8",
+       "emoji": "📏",
+       "meta": "₹88"
+      },
+      {
+       "title": "Pickup fee",
+       "subtitle": "Peak hour",
+       "emoji": "⏱️",
+       "meta": "₹0"
+      },
+      {
+       "title": "Surge",
+       "subtitle": "Low demand",
+       "emoji": "📉",
+       "meta": "₹0"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Pay by UPI",
+      "Cash",
+      "Wallet"
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Pickup in 8 minutes",
+     "emoji": "⏱️"
+    },
+    {
+     "type": "banner",
+     "text": "Add cash on delivery up to ₹5,000",
+     "emoji": "💵"
+    },
+    {
+     "type": "button",
+     "label": "Book bike · ₹118 and Track"
+    }
+   ]
+  },
+  {
+   "id": "track",
+   "name": "Track",
+   "icon": "🛰️",
+   "blocks": [
+    {
+     "type": "map",
+     "label": "Suresh is picking up in 4 min"
+    },
+    {
+     "type": "qr",
+     "label": "Delivery OTP pass",
+     "code": "PC7720-OTP-4821",
+     "sub": "Share this with the rider at the door"
+    },
+    {
+     "type": "profile",
+     "name": "Suresh Patil",
+     "subtitle": "Bike MH 12 · ★ 4.8",
+     "emoji": "🛵"
+    },
+    {
+     "type": "list",
+     "title": "Parcel",
+     "items": [
+      {
+       "title": "Cake box · 2 kg",
+       "subtitle": "Handle with care",
+       "emoji": "🎂",
+       "meta": "Fragile"
+      },
+      {
+       "title": "Drop: Baner",
+       "subtitle": "Contact: Neha, 98•••210",
+       "emoji": "📍",
+       "meta": "6.2 km"
+      },
+      {
+       "title": "Pickup contact",
+       "subtitle": "Rohit, 98•••431",
+       "emoji": "📞",
+       "meta": "Call"
+      },
+      {
+       "title": "Delivery OTP",
+       "subtitle": "Share at drop",
+       "emoji": "🔢",
+       "meta": "5502"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Delivery OTP: 5502",
+     "emoji": "🔢",
+     "feature": "pod"
+    },
+    {
+     "type": "progress",
+     "label": "Parcel status: picked up",
+     "value": 50
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Call",
+      "Share link"
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Back to Send"
+    }
+   ]
+  },
+  {
+   "id": "jobs",
+   "name": "Jobs",
+   "icon": "🛵",
+   "role": "rider",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "You are online",
+     "subtitle": "Shift: 9 am to 9 pm",
+     "avatar": "🟢"
+    },
+    {
+     "type": "checklist",
+     "title": "Pickup checklist",
+     "items": [
+      "Verify sender name",
+      "Check parcel seal",
+      "Take pickup photo",
+      "Collect COD amount"
+     ],
+     "done": [
+      0
+     ]
+    },
+    {
+     "type": "hero",
+     "title": "New job · 1.4 km",
+     "subtitle": "Kothrud to Wakad · COD ₹850",
+     "cta": "Accept",
+     "emoji": "📦"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Today",
+       "value": "₹920"
+      },
+      {
+       "label": "Jobs",
+       "value": "11"
+      },
+      {
+       "label": "Distance",
+       "value": "46 km"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Earnings this week",
+     "kind": "bar",
+     "values": [
+      520,
+      640,
+      710,
+      580,
+      820,
+      920,
+      760
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Nearby jobs",
+     "items": [
+      {
+       "title": "Kothrud to Baner",
+       "subtitle": "3.2 km · Prepaid",
+       "emoji": "📦",
+       "meta": "₹95"
+      },
+      {
+       "title": "Wakad to Hinjewadi",
+       "subtitle": "5.4 km · COD ₹420",
+       "emoji": "📦",
+       "meta": "₹140"
+      },
+      {
+       "title": "Aundh to Kalyani Nagar",
+       "subtitle": "8.1 km · Prepaid",
+       "emoji": "📦",
+       "meta": "₹190"
+      },
+      {
+       "title": "Viman Nagar to Kharadi",
+       "subtitle": "4.2 km · Prepaid",
+       "emoji": "📦",
+       "meta": "₹110"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Capture proof",
+     "feature": "pod"
+    }
+   ]
+  },
+  {
+   "id": "ops",
+   "name": "Rates",
+   "icon": "🛠️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Courier ops",
+     "subtitle": "Pune"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Parcels today",
+       "value": 2310,
+       "live": true
+      },
+      {
+       "label": "Riders on road",
+       "value": 138,
+       "live": true
+      },
+      {
+       "label": "COD pending",
+       "value": 64200,
+       "prefix": "₹"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Parcels",
+       "value": "640"
+      },
+      {
+       "label": "Riders",
+       "value": "52"
+      },
+      {
+       "label": "Late",
+       "value": "3%"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Parcels per day",
+     "kind": "bar",
+     "values": [
+      410,
+      480,
+      520,
+      560,
+      610,
+      640,
+      590,
+      630
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Rider",
+      "Jobs",
+      "On-time",
+      "Payout"
+     ],
+     "rows": [
+      [
+       "Suresh P.",
+       "11",
+       "96%",
+       "₹920"
+      ],
+      [
+       "Imran S.",
+       "9",
+       "94%",
+       "₹760"
+      ],
+      [
+       "Vijay K.",
+       "12",
+       "91%",
+       "₹1,040"
+      ],
+      [
+       "Rahul N.",
+       "8",
+       "98%",
+       "₹690"
+      ],
+      [
+       "Dinesh B.",
+       "10",
+       "90%",
+       "₹880"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Bike",
+       "subtitle": "₹30 + ₹8/km",
+       "emoji": "🏍️",
+       "meta": "Edit"
+      },
+      {
+       "title": "Mini truck",
+       "subtitle": "₹250 + ₹22/km",
+       "emoji": "🚚",
+       "meta": "Edit"
+      },
+      {
+       "title": "Auto",
+       "subtitle": "₹60 + ₹12/km",
+       "emoji": "🛺",
+       "meta": "Edit"
+      },
+      {
+       "title": "Tempo",
+       "subtitle": "₹180 + ₹18/km",
+       "emoji": "🛻",
+       "meta": "Edit"
+      }
+     ],
+     "title": "Rate card"
+    },
+    {
+     "type": "banner",
+     "text": "3 COD remittances pending: ₹8,450",
+     "emoji": "💵"
+    }
+   ]
+  }
+ ],
+ "highlight": "Book in a minute, track the parcel live with proof"
+}

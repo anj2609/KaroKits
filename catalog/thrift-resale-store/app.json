@@ -1,0 +1,755 @@
+{
+ "id": "thrift-resale-store",
+ "name": "Thrift & Resale Store",
+ "tagline": "A pre-loved fashion store with honest condition grades",
+ "description": "Single-seller store for pre-loved items with condition grading. One seller's store for second-hand clothes, bags and gadgets, where every piece is one-of-one and graded from Like New to Fair. Shoppers browse by size and grade; the owner lists items in minutes and tracks sold pieces.",
+ "category": "Commerce",
+ "platform": "web",
+ "icon": "👚",
+ "tags": [
+  "thrift",
+  "pre-loved",
+  "second hand",
+  "resale",
+  "condition grade",
+  "one of one",
+  "single seller",
+  "instagram thrift"
+ ],
+ "keywords": [
+  "thrift store",
+  "preloved clothes",
+  "second hand clothes",
+  "vintage",
+  "reseller closet",
+  "used gadgets",
+  "sold out pieces",
+  "measurements",
+  "size chart",
+  "bundle discount",
+  "instagram seller",
+  "closet sale",
+  "pre owned",
+  "branded used"
+ ],
+ "inspiredBy": [
+  "Depop",
+  "Instagram thrift shops"
+ ],
+ "idealFor": [
+  "Instagram thrift sellers",
+  "Students and creators clearing wardrobes",
+  "Vintage and retro shops",
+  "Pre-owned bag and sneaker sellers"
+ ],
+ "channels": [
+  "Web"
+ ],
+ "pricing": {
+  "tier": "Growth",
+  "oneTime": 50000,
+  "monthly": 7500,
+  "yearOne": 140000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#65A30D",
+  "accent": "#FDE68A",
+  "mode": "light",
+  "font": "serif",
+  "radius": 6
+ },
+ "stack": [
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay"
+ ],
+ "roles": [
+  {
+   "id": "shopper",
+   "name": "Shopper",
+   "icon": "🙋",
+   "description": "Browses unique pieces, checks grades and buys"
+  },
+  {
+   "id": "owner",
+   "name": "Owner",
+   "icon": "🧵",
+   "description": "Lists pieces, grades them and ships"
+  }
+ ],
+ "features": [
+  {
+   "id": "catalogue",
+   "name": "One-of-one catalogue",
+   "icon": "👚",
+   "description": "Each item is a single piece, marked sold once bought.",
+   "core": true
+  },
+  {
+   "id": "checkout",
+   "name": "UPI checkout",
+   "icon": "💳",
+   "description": "Quick checkout for one or many pieces.",
+   "core": true
+  },
+  {
+   "id": "grading",
+   "name": "Condition grading",
+   "icon": "🏷️",
+   "description": "Like New, Good or Fair, with flaw photos."
+  },
+  {
+   "id": "measure",
+   "name": "Measurements",
+   "icon": "📏",
+   "description": "Chest, waist and length in cm for fit."
+  },
+  {
+   "id": "bundle",
+   "name": "Bundle discounts",
+   "icon": "🎁",
+   "description": "Buy 3 pieces, get 15% off."
+  },
+  {
+   "id": "lister",
+   "name": "Quick listing",
+   "icon": "📸",
+   "description": "Owner uploads photos, grade and price in one form.",
+   "screen": "lister"
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Shop",
+   "icon": "👚",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Closet by Mira",
+     "subtitle": "Pre-loved, Pune"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search shirts, denim, bags"
+    },
+    {
+     "type": "swipe",
+     "title": "Today's finds",
+     "items": [
+      {
+       "title": "Vintage denim jacket",
+       "subtitle": "Grade A · M",
+       "emoji": "🧥",
+       "meta": "₹899"
+      },
+      {
+       "title": "Linen shirt",
+       "subtitle": "Grade B · L",
+       "emoji": "👔",
+       "meta": "₹399"
+      },
+      {
+       "title": "Leather sling bag",
+       "subtitle": "Grade A",
+       "emoji": "👜",
+       "meta": "₹1,199"
+      },
+      {
+       "title": "Silk scarf",
+       "subtitle": "Like new",
+       "emoji": "🧣",
+       "meta": "₹349"
+      }
+     ],
+     "left": "Pass",
+     "right": "Add to bag"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Tops",
+      "Dresses",
+      "Denim",
+      "Bags",
+      "Sneakers"
+     ]
+    },
+    {
+     "type": "hero",
+     "title": "Fresh drop every Friday",
+     "subtitle": "30 new pieces, one of each",
+     "cta": "See new",
+     "emoji": "🛍️"
+    },
+    {
+     "type": "cards",
+     "layout": "grid",
+     "items": [
+      {
+       "title": "Zara Linen Shirt",
+       "subtitle": "M · Like New",
+       "emoji": "👔",
+       "meta": "₹650"
+      },
+      {
+       "title": "Levi's 501",
+       "subtitle": "30 waist · Good",
+       "emoji": "👖",
+       "meta": "₹900"
+      },
+      {
+       "title": "Coach Sling Bag",
+       "subtitle": "Fair",
+       "emoji": "👜",
+       "meta": "₹2,400"
+      },
+      {
+       "title": "Floral Midi Dress",
+       "subtitle": "S · Good",
+       "emoji": "👗",
+       "meta": "₹750"
+      }
+     ],
+     "title": "Just dropped"
+    },
+    {
+     "type": "list",
+     "title": "Under ₹500",
+     "items": [
+      {
+       "title": "Silk Scarf",
+       "subtitle": "Like New",
+       "emoji": "🧣",
+       "meta": "₹350"
+      },
+      {
+       "title": "Canvas Tote",
+       "subtitle": "Good",
+       "emoji": "👜",
+       "meta": "₹250"
+      },
+      {
+       "title": "Denim Jacket",
+       "subtitle": "M · Good",
+       "emoji": "🧥",
+       "meta": "₹480"
+      },
+      {
+       "title": "White Sneakers",
+       "subtitle": "UK 7 · Fair",
+       "emoji": "👟",
+       "meta": "₹450"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Buy 3, get 15% off",
+     "emoji": "🎁",
+     "feature": "bundle"
+    },
+    {
+     "type": "button",
+     "label": "Open Bag"
+    }
+   ]
+  },
+  {
+   "id": "item",
+   "name": "Item",
+   "icon": "🏷️",
+   "blocks": [
+    {
+     "type": "hero",
+     "title": "Zara Linen Shirt",
+     "subtitle": "Size M · Like New",
+     "cta": "Add to bag",
+     "emoji": "👔"
+    },
+    {
+     "type": "compare",
+     "label": "Spot the flaw",
+     "before": "Small stain on cuff",
+     "after": "After spot clean",
+     "beforeEmoji": "🔍",
+     "afterEmoji": "✨"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Grade: Like New. Worn twice",
+     "emoji": "🏷️",
+     "feature": "grading"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Chest",
+       "emoji": "📏",
+       "meta": "52 cm"
+      },
+      {
+       "title": "Length",
+       "emoji": "📏",
+       "meta": "70 cm"
+      },
+      {
+       "title": "Shoulder",
+       "subtitle": "44 cm",
+       "emoji": "📏",
+       "meta": "Fits S-M"
+      },
+      {
+       "title": "Sleeve",
+       "subtitle": "24 cm",
+       "emoji": "📏",
+       "meta": "Short"
+      }
+     ],
+     "title": "Measurements",
+     "feature": "measure"
+    },
+    {
+     "type": "list",
+     "title": "Condition notes",
+     "items": [
+      {
+       "title": "Fabric",
+       "subtitle": "Linen blend",
+       "emoji": "🧵",
+       "meta": "Soft"
+      },
+      {
+       "title": "Flaws",
+       "subtitle": "None seen",
+       "emoji": "🔍",
+       "meta": "Clean"
+      },
+      {
+       "title": "Bought",
+       "subtitle": "Zara, 2023",
+       "emoji": "🏷️",
+       "meta": "Worn 2x"
+      },
+      {
+       "title": "Brand",
+       "subtitle": "Zara",
+       "emoji": "🏷️",
+       "meta": "Verified"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "More from Mira",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Cotton Kurta",
+       "subtitle": "M · Like New",
+       "emoji": "👚",
+       "meta": "₹550"
+      },
+      {
+       "title": "Chinos",
+       "subtitle": "32 · Good",
+       "emoji": "👖",
+       "meta": "₹620"
+      },
+      {
+       "title": "Polo Tee",
+       "subtitle": "L · Good",
+       "emoji": "👕",
+       "meta": "₹300"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Add to bag and open Bag"
+    }
+   ]
+  },
+  {
+   "id": "bag",
+   "name": "Bag",
+   "icon": "🛍️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Your bag",
+     "subtitle": "3 unique pieces"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Zara Linen Shirt",
+       "subtitle": "M",
+       "emoji": "👔",
+       "meta": "₹650"
+      },
+      {
+       "title": "Levi's 501",
+       "subtitle": "30",
+       "emoji": "👖",
+       "meta": "₹900"
+      },
+      {
+       "title": "Silk Scarf",
+       "subtitle": "One size",
+       "emoji": "🧣",
+       "meta": "₹350"
+      },
+      {
+       "title": "Canvas Tote",
+       "subtitle": "One size",
+       "emoji": "👜",
+       "meta": "₹250"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Bundle saved: ₹285",
+     "value": 100,
+     "feature": "bundle"
+    },
+    {
+     "type": "list",
+     "title": "Bill",
+     "items": [
+      {
+       "title": "Items",
+       "subtitle": "4 pieces",
+       "emoji": "🧾",
+       "meta": "₹2,150"
+      },
+      {
+       "title": "Bundle 15%",
+       "subtitle": "Applied",
+       "emoji": "🎁",
+       "meta": "-₹322"
+      },
+      {
+       "title": "Delivery",
+       "subtitle": "Pune · 2 days",
+       "emoji": "🚚",
+       "meta": "₹60"
+      },
+      {
+       "title": "Packaging",
+       "subtitle": "Recycled box",
+       "emoji": "📦",
+       "meta": "₹0"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Name",
+      "Address",
+      "Pincode"
+     ],
+     "submit": "Save address"
+    },
+    {
+     "type": "banner",
+     "text": "Each piece is unique. No exchanges, 3 day returns",
+     "emoji": "↩️"
+    },
+    {
+     "type": "button",
+     "label": "Pay ₹1,888 by UPI and see Shop"
+    }
+   ]
+  },
+  {
+   "id": "lister",
+   "name": "List",
+   "icon": "📸",
+   "role": "owner",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Add a piece"
+    },
+    {
+     "type": "ai",
+     "prompt": "Write a listing for my jacket",
+     "answer": "Vintage blue denim jacket, size M, Grade A. Soft wash, no tears, original buttons. Pit to pit 21 in. Pre-loved and ready to wear, priced at ₹899.",
+     "suggestions": [
+      {
+       "q": "Suggest a price",
+       "a": "Similar denim jackets sell for ₹800-1,000, so ₹899 is a good start."
+      },
+      {
+       "q": "Shorter title",
+       "a": "Vintage denim jacket, M, Grade A"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Photos",
+      "Title",
+      "Size",
+      "Grade",
+      "Price ₹"
+     ],
+     "submit": "List item"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Like New",
+      "Good",
+      "Fair"
+     ],
+     "feature": "grading"
+    },
+    {
+     "type": "list",
+     "title": "Recent listings",
+     "items": [
+      {
+       "title": "Linen Shirt",
+       "subtitle": "Like New",
+       "emoji": "👔",
+       "meta": "₹650"
+      },
+      {
+       "title": "Denim Jacket",
+       "subtitle": "Good",
+       "emoji": "🧥",
+       "meta": "₹480"
+      },
+      {
+       "title": "Slip Dress",
+       "subtitle": "Fair",
+       "emoji": "👗",
+       "meta": "₹400"
+      },
+      {
+       "title": "Floral Dress",
+       "subtitle": "Good",
+       "emoji": "👗",
+       "meta": "₹750"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Listed",
+       "value": "86"
+      },
+      {
+       "label": "Drafts",
+       "value": "4"
+      },
+      {
+       "label": "Views",
+       "value": "2.1k"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Piece",
+      "Size",
+      "Grade",
+      "Price"
+     ],
+     "rows": [
+      [
+       "Linen Shirt",
+       "M",
+       "Like New",
+       "₹650"
+      ],
+      [
+       "Denim Jacket",
+       "M",
+       "Good",
+       "₹480"
+      ],
+      [
+       "Slip Dress",
+       "S",
+       "Fair",
+       "₹400"
+      ],
+      [
+       "Floral Midi Dress",
+       "S",
+       "Good",
+       "₹750"
+      ],
+      [
+       "Canvas Tote",
+       "-",
+       "Good",
+       "₹250"
+      ]
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Publish to Shop"
+    }
+   ]
+  },
+  {
+   "id": "sales",
+   "name": "Sales",
+   "icon": "📊",
+   "role": "owner",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "This month"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Items sold",
+       "value": 38,
+       "live": true
+      },
+      {
+       "label": "Sales this week",
+       "value": 24800,
+       "prefix": "₹",
+       "live": true
+      },
+      {
+       "label": "Listed",
+       "value": 212
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Listed",
+       "value": "86"
+      },
+      {
+       "label": "Sold",
+       "value": "41"
+      },
+      {
+       "label": "Revenue",
+       "value": "₹32k"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Sales per week",
+     "kind": "bar",
+     "values": [
+      6,
+      9,
+      7,
+      11,
+      13,
+      10,
+      12,
+      15
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Piece",
+      "Grade",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Linen Shirt",
+       "Like New",
+       "Sold"
+      ],
+      [
+       "Levi's 501",
+       "Good",
+       "Live"
+      ],
+      [
+       "Denim Jacket",
+       "Good",
+       "Sold"
+      ],
+      [
+       "Silk Scarf",
+       "Like New",
+       "Live"
+      ],
+      [
+       "Slip Dress",
+       "Fair",
+       "Live"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Orders to ship",
+     "items": [
+      {
+       "title": "#T551 · Linen Shirt",
+       "subtitle": "Pune · UPI",
+       "emoji": "📦",
+       "meta": "Ship"
+      },
+      {
+       "title": "#T552 · Tote",
+       "subtitle": "Mumbai · COD",
+       "emoji": "📦",
+       "meta": "Ship"
+      },
+      {
+       "title": "#T553 · Denim Jacket",
+       "subtitle": "Delhi · UPI",
+       "emoji": "📦",
+       "meta": "Ship"
+      },
+      {
+       "title": "#T554 · Scarf",
+       "subtitle": "Pune · UPI",
+       "emoji": "📦",
+       "meta": "Ship"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Print shipping label"
+    }
+   ]
+  }
+ ],
+ "highlight": "Swipe through pre-loved finds, one of a kind"
+}

@@ -1,0 +1,818 @@
+{
+ "id": "restaurant-brand-app",
+ "name": "Restaurant Brand App",
+ "tagline": "Your own restaurant app with loyalty points, no commission",
+ "description": "Own ordering app with loyalty points, offers and order tracking. For a single restaurant or small chain with its own menu, combos and delivery or takeaway. The owner gets a web admin to change the menu and offers and to see which items earn the most.",
+ "category": "Food & hospitality",
+ "platform": "mobile",
+ "icon": "🍔",
+ "tags": [
+  "restaurant app",
+  "own app",
+  "loyalty points",
+  "combos",
+  "takeaway",
+  "delivery",
+  "menu",
+  "offers"
+ ],
+ "keywords": [
+  "restaurant brand app",
+  "pizza shop app",
+  "burger joint",
+  "cafe app",
+  "own ordering app",
+  "no commission",
+  "dine in app",
+  "takeaway order",
+  "combo meal",
+  "reward points",
+  "restaurant chain",
+  "franchise outlets",
+  "birthday offer",
+  "hotel menu app"
+ ],
+ "inspiredBy": [
+  "Domino's",
+  "McDonald's"
+ ],
+ "idealFor": [
+  "Pizza and burger chains",
+  "Cafes and bakeries",
+  "Family restaurants with delivery",
+  "Franchise outlets"
+ ],
+ "channels": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "pricing": {
+  "tier": "Mobile Lite",
+  "oneTime": 100000,
+  "monthly": 7500,
+  "yearOne": 190000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#DC2626",
+  "accent": "#FACC15",
+  "mode": "light",
+  "font": "jakarta",
+  "radius": 12
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay",
+  "Firebase Cloud Messaging"
+ ],
+ "roles": [
+  {
+   "id": "customer",
+   "name": "Customer",
+   "icon": "🙋",
+   "description": "Orders, earns points and tracks the order"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Edits menu, offers and sees sales",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "menu",
+   "name": "Brand menu & combos",
+   "icon": "🍔",
+   "description": "Photos, add-ons and combo deals.",
+   "core": true
+  },
+  {
+   "id": "checkout",
+   "name": "Order & UPI payment",
+   "icon": "💳",
+   "description": "Delivery, pickup or dine-in with UPI.",
+   "core": true
+  },
+  {
+   "id": "loyalty",
+   "name": "Loyalty points",
+   "icon": "⭐",
+   "description": "Earn points on every order and redeem them.",
+   "screen": "rewards"
+  },
+  {
+   "id": "offers",
+   "name": "Offers & coupons",
+   "icon": "🏷️",
+   "description": "Happy hours and first-order codes."
+  },
+  {
+   "id": "tracking",
+   "name": "Order tracking",
+   "icon": "🛵",
+   "description": "From kitchen to doorstep with status steps."
+  },
+  {
+   "id": "outlets",
+   "name": "Outlet picker",
+   "icon": "📍",
+   "description": "Choose the nearest outlet for pickup."
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Menu",
+   "icon": "🍔",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Hi Kabir",
+     "subtitle": "Outlet: Banjara Hills",
+     "avatar": "🙋"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search pizzas, burgers, combos"
+    },
+    {
+     "type": "countdown",
+     "label": "Lunch combo ends",
+     "minutes": 90,
+     "sub": "Burger + fries + coke at ₹199"
+    },
+    {
+     "type": "banner",
+     "text": "Buy 1 Get 1 on medium pizzas",
+     "emoji": "🍕",
+     "feature": "offers"
+    },
+    {
+     "type": "carousel",
+     "items": [
+      {
+       "title": "Buy 1 Get 1 pizza",
+       "subtitle": "Tuesdays only",
+       "emoji": "🍕",
+       "tag": "BOGO"
+      },
+      {
+       "title": "Family feast ₹599",
+       "subtitle": "Serves 4",
+       "emoji": "🍗",
+       "tag": "COMBO"
+      },
+      {
+       "title": "Free fries on app orders",
+       "subtitle": "This weekend",
+       "emoji": "🍟",
+       "tag": "APP ONLY"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Pizzas",
+      "Burgers",
+      "Sides",
+      "Drinks",
+      "Combos"
+     ]
+    },
+    {
+     "type": "cards",
+     "layout": "grid",
+     "items": [
+      {
+       "title": "Peppy Paneer",
+       "subtitle": "Medium",
+       "emoji": "🍕",
+       "meta": "₹299"
+      },
+      {
+       "title": "Veg Burger Combo",
+       "subtitle": "With fries",
+       "emoji": "🍔",
+       "meta": "₹199"
+      },
+      {
+       "title": "Garlic Bread",
+       "subtitle": "4 pcs",
+       "emoji": "🥖",
+       "meta": "₹99"
+      },
+      {
+       "title": "Chicken Wrap",
+       "subtitle": "Spicy",
+       "emoji": "🌯",
+       "meta": "₹169"
+      }
+     ],
+     "title": "Bestsellers"
+    },
+    {
+     "type": "list",
+     "title": "Order again",
+     "items": [
+      {
+       "title": "Peppy Paneer",
+       "subtitle": "Medium · Extra cheese",
+       "emoji": "🍕",
+       "meta": "₹349"
+      },
+      {
+       "title": "Veg Burger Combo",
+       "subtitle": "With fries",
+       "emoji": "🍔",
+       "meta": "₹199"
+      },
+      {
+       "title": "Choco Lava Cake",
+       "subtitle": "1 pc",
+       "emoji": "🍰",
+       "meta": "₹89"
+      },
+      {
+       "title": "Pepsi 500ml",
+       "subtitle": "Chilled",
+       "emoji": "🥤",
+       "meta": "₹60"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Go to Checkout"
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "name": "Checkout",
+   "icon": "🛒",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Your order",
+     "subtitle": "2 items"
+    },
+    {
+     "type": "tracker",
+     "steps": [
+      "Placed",
+      "In the oven",
+      "Quality check",
+      "Out for delivery",
+      "Delivered"
+     ],
+     "current": 1,
+     "eta": "24 min",
+     "mover": "🍕",
+     "title": "Order #3317"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Peppy Paneer",
+       "subtitle": "Medium · Extra cheese",
+       "emoji": "🍕",
+       "meta": "₹349"
+      },
+      {
+       "title": "Coke 500ml",
+       "subtitle": "x1",
+       "emoji": "🥤",
+       "meta": "₹60"
+      },
+      {
+       "title": "Choco Lava Cake",
+       "subtitle": "1 pc",
+       "emoji": "🍰",
+       "meta": "₹89"
+      },
+      {
+       "title": "Garlic Bread",
+       "subtitle": "4 pcs",
+       "emoji": "🥖",
+       "meta": "₹99"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Peppy Paneer",
+       "subtitle": "Medium · Extra cheese",
+       "emoji": "🍕",
+       "meta": "₹349"
+      },
+      {
+       "title": "Coke 500ml",
+       "subtitle": "x1",
+       "emoji": "🥤",
+       "meta": "₹60"
+      },
+      {
+       "title": "Garlic Bread",
+       "subtitle": "4 pcs",
+       "emoji": "🥖",
+       "meta": "₹99"
+      },
+      {
+       "title": "Choco Lava Cake",
+       "subtitle": "1 pc",
+       "emoji": "🍰",
+       "meta": "₹89"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Delivery",
+      "Pickup",
+      "Dine-in"
+     ],
+     "feature": "outlets"
+    },
+    {
+     "type": "list",
+     "title": "Bill",
+     "items": [
+      {
+       "title": "Item total",
+       "subtitle": "4 items",
+       "emoji": "🧾",
+       "meta": "₹597"
+      },
+      {
+       "title": "Delivery",
+       "subtitle": "2.4 km",
+       "emoji": "🛵",
+       "meta": "₹40"
+      },
+      {
+       "title": "Points used",
+       "subtitle": "-100 pts",
+       "emoji": "⭐",
+       "meta": "-₹50"
+      },
+      {
+       "title": "BOGO offer",
+       "subtitle": "Offer BOGO",
+       "emoji": "🏷️",
+       "meta": "-₹149"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Order #3318: baking in the oven",
+     "value": 55,
+     "feature": "tracking"
+    },
+    {
+     "type": "map",
+     "label": "Delivery partner is 12 min away",
+     "feature": "tracking"
+    },
+    {
+     "type": "button",
+     "label": "Pay by UPI and see Rewards"
+    }
+   ]
+  },
+  {
+   "id": "rewards",
+   "name": "Rewards",
+   "icon": "⭐",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Rewards",
+     "subtitle": "Gold member",
+     "avatar": "⭐"
+    },
+    {
+     "type": "qr",
+     "label": "Your loyalty card",
+     "code": "KARO-LOYAL-8841",
+     "sub": "Show at the counter to earn points"
+    },
+    {
+     "type": "hero",
+     "title": "Gold member",
+     "subtitle": "Double points on weekends",
+     "cta": "View perks",
+     "emoji": "🏅"
+    },
+    {
+     "type": "progress",
+     "label": "120 points to a free pizza",
+     "value": 70
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Free garlic bread",
+       "subtitle": "150 pts",
+       "emoji": "🥖",
+       "meta": "Use"
+      },
+      {
+       "title": "₹100 off",
+       "subtitle": "300 pts",
+       "emoji": "🏷️",
+       "meta": "Use"
+      },
+      {
+       "title": "Free brownie",
+       "subtitle": "200 pts",
+       "emoji": "🍫",
+       "meta": "Use"
+      },
+      {
+       "title": "Free large pizza",
+       "subtitle": "600 pts",
+       "emoji": "🍕",
+       "meta": "Use"
+      }
+     ],
+     "title": "Redeem"
+    },
+    {
+     "type": "list",
+     "title": "Points history",
+     "items": [
+      {
+       "title": "Order #3318",
+       "subtitle": "Banjara Hills",
+       "emoji": "➕",
+       "meta": "+60"
+      },
+      {
+       "title": "Order #3290",
+       "subtitle": "Jubilee Hills",
+       "emoji": "➕",
+       "meta": "+45"
+      },
+      {
+       "title": "Redeemed garlic bread",
+       "subtitle": "Outlet",
+       "emoji": "➖",
+       "meta": "-150"
+      },
+      {
+       "title": "Birthday bonus",
+       "subtitle": "Gift",
+       "emoji": "🎂",
+       "meta": "+100"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Refer a friend and both get 100 points",
+     "emoji": "🤝"
+    },
+    {
+     "type": "button",
+     "label": "Scan to earn at outlet"
+    }
+   ]
+  },
+  {
+   "id": "dash",
+   "name": "Sales",
+   "icon": "📊",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Brand dashboard",
+     "subtitle": "All outlets"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Orders today",
+       "value": 486,
+       "live": true
+      },
+      {
+       "label": "Sales",
+       "value": 91200,
+       "prefix": "₹",
+       "live": true
+      },
+      {
+       "label": "Points issued",
+       "value": 12450,
+       "live": true
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Orders",
+       "value": "340"
+      },
+      {
+       "label": "Sales",
+       "value": "₹1.1L"
+      },
+      {
+       "label": "Repeat",
+       "value": "42%"
+      },
+      {
+       "label": "Avg bill",
+       "value": "₹324"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Sales this week",
+     "kind": "bar",
+     "values": [
+      18,
+      22,
+      19,
+      30,
+      41,
+      52,
+      45,
+      38,
+      47
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Item",
+      "Sold",
+      "Share",
+      "Revenue"
+     ],
+     "rows": [
+      [
+       "Peppy Paneer",
+       "96",
+       "28%",
+       "₹28.7k"
+      ],
+      [
+       "Veg Burger",
+       "71",
+       "21%",
+       "₹14.1k"
+      ],
+      [
+       "Garlic Bread",
+       "64",
+       "19%",
+       "₹6.3k"
+      ],
+      [
+       "Choco Lava",
+       "52",
+       "15%",
+       "₹4.6k"
+      ],
+      [
+       "Coke 500ml",
+       "48",
+       "14%",
+       "₹2.9k"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Outlets",
+     "items": [
+      {
+       "title": "Banjara Hills",
+       "subtitle": "Open · 112 orders",
+       "emoji": "🏬",
+       "meta": "₹38k"
+      },
+      {
+       "title": "Jubilee Hills",
+       "subtitle": "Open · 96 orders",
+       "emoji": "🏬",
+       "meta": "₹31k"
+      },
+      {
+       "title": "Gachibowli",
+       "subtitle": "Busy · 88 orders",
+       "emoji": "🏬",
+       "meta": "₹27k"
+      },
+      {
+       "title": "Hitech City",
+       "subtitle": "Open · 74 orders",
+       "emoji": "🏬",
+       "meta": "₹22k"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Jubilee Hills ran out of dough at 8 pm",
+     "emoji": "⚠️"
+    }
+   ]
+  },
+  {
+   "id": "menuedit",
+   "name": "Menu & offers",
+   "icon": "📋",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Menu manager",
+     "subtitle": "58 items"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Live",
+       "value": "52"
+      },
+      {
+       "label": "Hidden",
+       "value": "6"
+      },
+      {
+       "label": "Offers",
+       "value": "3"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Peppy Paneer",
+       "subtitle": "Live",
+       "emoji": "🍕",
+       "meta": "₹299"
+      },
+      {
+       "title": "Veg Burger Combo",
+       "subtitle": "Live",
+       "emoji": "🍔",
+       "meta": "₹199"
+      },
+      {
+       "title": "Brownie Sundae",
+       "subtitle": "Hidden",
+       "emoji": "🍨",
+       "meta": "₹149"
+      },
+      {
+       "title": "Garlic Bread",
+       "subtitle": "Live",
+       "emoji": "🥖",
+       "meta": "₹99"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Peppy Paneer",
+       "subtitle": "Live",
+       "emoji": "🍕",
+       "meta": "₹299"
+      },
+      {
+       "title": "Veg Burger Combo",
+       "subtitle": "Live",
+       "emoji": "🍔",
+       "meta": "₹199"
+      },
+      {
+       "title": "Brownie Sundae",
+       "subtitle": "Hidden",
+       "emoji": "🍨",
+       "meta": "₹149"
+      },
+      {
+       "title": "Garlic Bread",
+       "subtitle": "Live",
+       "emoji": "🥖",
+       "meta": "₹99"
+      },
+      {
+       "title": "Choco Lava Cake",
+       "subtitle": "Live",
+       "emoji": "🍰",
+       "meta": "₹89"
+      },
+      {
+       "title": "Chicken Wrap",
+       "subtitle": "Out of stock",
+       "emoji": "🌯",
+       "meta": "₹169"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "BOGO medium pizzas",
+       "subtitle": "Till Sunday",
+       "emoji": "🏷️",
+       "meta": "Edit"
+      },
+      {
+       "title": "Free dessert ₹499+",
+       "subtitle": "Till 30 Nov",
+       "emoji": "🍨",
+       "meta": "Edit"
+      },
+      {
+       "title": "Combo of the day",
+       "subtitle": "Daily",
+       "emoji": "🍔",
+       "meta": "Edit"
+      },
+      {
+       "title": "Free brownie on ₹699",
+       "subtitle": "Weekend",
+       "emoji": "🍫",
+       "meta": "Edit"
+      }
+     ],
+     "title": "Offers",
+     "feature": "offers"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Item",
+      "Category",
+      "Price",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Peppy Paneer",
+       "Pizza",
+       "₹299",
+       "Live"
+      ],
+      [
+       "Veg Burger Combo",
+       "Burger",
+       "₹199",
+       "Live"
+      ],
+      [
+       "Garlic Bread",
+       "Sides",
+       "₹99",
+       "Live"
+      ],
+      [
+       "Choco Lava Cake",
+       "Dessert",
+       "₹89",
+       "Live"
+      ],
+      [
+       "Brownie Sundae",
+       "Dessert",
+       "₹149",
+       "Hidden"
+      ]
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Add dish"
+    }
+   ]
+  }
+ ],
+ "highlight": "Offers carousel, loyalty card and kitchen tracker"
+}

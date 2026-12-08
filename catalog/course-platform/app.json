@@ -1,0 +1,887 @@
+{
+ "id": "course-platform",
+ "name": "Course Platform",
+ "tagline": "Sell recorded courses with drip lessons, quizzes and certificates",
+ "highlight": "Preview carousel, lesson player and certificate QR",
+ "description": "Launch a course business: recorded video lessons released on a schedule, quizzes after each module and a certificate on completion. Students buy and learn on a phone, instructors build courses and answer questions, and the admin handles pricing, coupons and payouts.",
+ "category": "Education",
+ "platform": "mobile",
+ "icon": "🎬",
+ "tags": [
+  "online course",
+  "recorded course",
+  "drip content",
+  "certificate",
+  "quiz",
+  "sell courses",
+  "instructor",
+  "students"
+ ],
+ "keywords": [
+  "sell my course",
+  "skill course",
+  "course business app",
+  "sell course online",
+  "video course business",
+  "coupon code",
+  "emi for course",
+  "completion certificate",
+  "lesson unlock",
+  "creator course",
+  "coding course",
+  "cooking course",
+  "cohort free course",
+  "course website and app"
+ ],
+ "inspiredBy": [
+  "Teachable",
+  "Graphy"
+ ],
+ "idealFor": [
+  "Creators selling skill courses",
+  "Chartered accountants and trainers",
+  "Colleges and training firms",
+  "Hobby experts like chefs and artists"
+ ],
+ "channels": [
+  "Web",
+  "Android"
+ ],
+ "pricing": {
+  "tier": "Pro",
+  "oneTime": 100000,
+  "monthly": 10000,
+  "yearOne": 220000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#7C3AED",
+  "accent": "#F59E0B",
+  "mode": "light",
+  "font": "jakarta",
+  "radius": 14
+ },
+ "stack": [
+  "Flutter",
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay",
+  "Video hosting"
+ ],
+ "roles": [
+  {
+   "id": "student",
+   "name": "Student",
+   "icon": "🧑‍🎓",
+   "description": "Buys a course, learns and earns a certificate"
+  },
+  {
+   "id": "instructor",
+   "name": "Instructor",
+   "icon": "👨‍🏫",
+   "description": "Builds modules, schedules drip and answers questions",
+   "platform": "web"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Manages pricing, coupons, payouts and users",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "recorded",
+   "name": "Recorded lessons",
+   "icon": "🎬",
+   "description": "Video lessons with resume-where-you-left.",
+   "core": true
+  },
+  {
+   "id": "checkout",
+   "name": "UPI checkout",
+   "icon": "💳",
+   "description": "Pay by UPI, card or EMI.",
+   "core": true
+  },
+  {
+   "id": "drip",
+   "name": "Drip schedule",
+   "icon": "💧",
+   "description": "Unlock lessons weekly or on completion.",
+   "screen": "schedule"
+  },
+  {
+   "id": "quizzes",
+   "name": "Module quizzes",
+   "icon": "📝",
+   "description": "Pass marks before the next module opens."
+  },
+  {
+   "id": "certificate",
+   "name": "Certificates",
+   "icon": "🏅",
+   "description": "Auto certificate with name and ID."
+  },
+  {
+   "id": "coupons",
+   "name": "Coupons & bundles",
+   "icon": "🏷️",
+   "description": "Launch offers and course bundles."
+  },
+  {
+   "id": "qa",
+   "name": "Student Q&A",
+   "icon": "💬",
+   "description": "Questions under every lesson."
+  },
+  {
+   "id": "payouts",
+   "name": "Revenue & payouts",
+   "icon": "💰",
+   "description": "Sales, refunds and instructor payouts.",
+   "screen": "revenue"
+  }
+ ],
+ "screens": [
+  {
+   "id": "catalog",
+   "name": "Courses",
+   "icon": "🎬",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Learn with Meera",
+     "subtitle": "Cooking · Finance · Design",
+     "avatar": "🎬"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search courses"
+    },
+    {
+     "items": [
+      {
+       "title": "Home Baking Basics",
+       "subtitle": "24 lessons",
+       "emoji": "🍞",
+       "tag": "₹1,499"
+      },
+      {
+       "title": "Cake Decorating",
+       "subtitle": "18 lessons",
+       "emoji": "🎂",
+       "tag": "₹1,999"
+      },
+      {
+       "title": "Eggless Desserts",
+       "subtitle": "12 lessons",
+       "emoji": "🧁",
+       "tag": "New"
+      }
+     ],
+     "type": "carousel"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "All",
+      "Cooking",
+      "Finance",
+      "Design",
+      "Free"
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Featured",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Home Baking Basics",
+       "subtitle": "24 lessons",
+       "emoji": "🍰",
+       "meta": "₹1,499"
+      },
+      {
+       "title": "Excel for Business",
+       "subtitle": "30 lessons",
+       "emoji": "📊",
+       "meta": "₹1,999"
+      },
+      {
+       "title": "Design Basics",
+       "subtitle": "16 lessons",
+       "emoji": "🎨",
+       "meta": "₹1,299"
+      }
+     ],
+     "feature": "recorded"
+    },
+    {
+     "type": "banner",
+     "text": "DIWALI25 gives 25% off",
+     "emoji": "🏷️",
+     "feature": "coupons"
+    },
+    {
+     "type": "list",
+     "title": "New",
+     "items": [
+      {
+       "title": "Photography Basics",
+       "subtitle": "18 lessons",
+       "emoji": "📷",
+       "meta": "₹999"
+      },
+      {
+       "title": "Personal Finance 101",
+       "subtitle": "22 lessons",
+       "emoji": "💰",
+       "meta": "₹1,199"
+      },
+      {
+       "title": "Regional Curries",
+       "subtitle": "20 lessons",
+       "emoji": "🍛",
+       "meta": "₹1,399"
+      },
+      {
+       "title": "Phone Video Editing",
+       "subtitle": "14 lessons",
+       "emoji": "📱",
+       "meta": "₹799"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "My learning",
+     "items": [
+      {
+       "title": "Home Baking Basics",
+       "subtitle": "38% complete",
+       "emoji": "▶️",
+       "meta": "Resume"
+      },
+      {
+       "title": "Excel for Business",
+       "subtitle": "Completed",
+       "emoji": "✅",
+       "meta": "Done"
+      },
+      {
+       "title": "Photography Basics",
+       "subtitle": "Not started",
+       "emoji": "📷",
+       "meta": "Start"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Open Lesson"
+    }
+   ]
+  },
+  {
+   "id": "learn",
+   "name": "Lesson",
+   "icon": "▶️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Home Baking Basics",
+     "subtitle": "Module 2 · Lesson 3",
+     "avatar": "▶️"
+    },
+    {
+     "title": "Lesson 4: Kneading dough",
+     "subtitle": "Home Baking Basics",
+     "emoji": "🍞",
+     "duration": "12:40",
+     "queue": [
+      {
+       "title": "Lesson 5: Proofing",
+       "subtitle": "9 min",
+       "emoji": "▶️"
+      },
+      {
+       "title": "Lesson 6: Shaping",
+       "subtitle": "11 min",
+       "emoji": "▶️"
+      }
+     ],
+     "feature": "recorded",
+     "type": "player"
+    },
+    {
+     "type": "progress",
+     "label": "Course 38% complete",
+     "value": 38
+    },
+    {
+     "type": "list",
+     "title": "Up next",
+     "items": [
+      {
+       "title": "Kneading dough",
+       "subtitle": "12 min",
+       "emoji": "▶️",
+       "meta": "Now"
+      },
+      {
+       "title": "Proofing basics",
+       "subtitle": "9 min",
+       "emoji": "▶️",
+       "meta": "Next"
+      },
+      {
+       "title": "Quiz: Dough basics",
+       "subtitle": "5 questions",
+       "emoji": "📝",
+       "meta": "Locked"
+      },
+      {
+       "title": "Shaping loaves",
+       "subtitle": "14 min",
+       "emoji": "▶️",
+       "meta": "Locked"
+      }
+     ],
+     "feature": "quizzes"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Resources",
+      "Q&A",
+      "Notes",
+      "Speed 1.25x"
+     ]
+    },
+    {
+     "type": "chat",
+     "messages": [
+      {
+       "from": "them",
+       "text": "Can I use wheat flour?"
+      },
+      {
+       "from": "me",
+       "text": "Yes, 50:50 works"
+      },
+      {
+       "from": "them",
+       "text": "Thanks chef!"
+      }
+     ],
+     "feature": "qa"
+    },
+    {
+     "label": "Module 3 unlocks in",
+     "minutes": 1200,
+     "sub": "Drip content, Monday 9 am",
+     "feature": "drip",
+     "type": "countdown"
+    },
+    {
+     "type": "list",
+     "title": "Downloads",
+     "items": [
+      {
+       "title": "Recipe card",
+       "subtitle": "PDF · 1 MB",
+       "emoji": "📄",
+       "meta": "Get"
+      },
+      {
+       "title": "Shopping list",
+       "subtitle": "PDF · 0.3 MB",
+       "emoji": "🛒",
+       "meta": "Get"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "View Certificate"
+    }
+   ]
+  },
+  {
+   "id": "cert",
+   "name": "Certificate",
+   "icon": "🏅",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Certificates",
+     "subtitle": "1 earned · 1 in progress",
+     "avatar": "🏅"
+    },
+    {
+     "label": "Verify certificate",
+     "code": "CERT-HBB-20931",
+     "sub": "Anyone can scan to verify",
+     "feature": "certificate",
+     "type": "qr"
+    },
+    {
+     "type": "list",
+     "title": "My certificates",
+     "items": [
+      {
+       "title": "Excel for Business",
+       "subtitle": "Completed 28 Oct",
+       "emoji": "🏅",
+       "meta": "Download"
+      },
+      {
+       "title": "Home Baking Basics",
+       "subtitle": "38% done",
+       "emoji": "🔒",
+       "meta": "Locked"
+      },
+      {
+       "title": "Photography Basics",
+       "subtitle": "Not started",
+       "emoji": "🔒",
+       "meta": "Locked"
+      }
+     ],
+     "feature": "certificate"
+    },
+    {
+     "type": "progress",
+     "label": "Baking certificate: 38% of lessons",
+     "value": 38
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Earned",
+       "value": "1"
+      },
+      {
+       "label": "Hours",
+       "value": "24"
+      },
+      {
+       "label": "Quizzes",
+       "value": "9"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Next to finish",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Home Baking Basics",
+       "subtitle": "15 lessons left",
+       "emoji": "🍰"
+      },
+      {
+       "title": "Photography Basics",
+       "subtitle": "18 lessons",
+       "emoji": "📷"
+      },
+      {
+       "title": "Personal Finance 101",
+       "subtitle": "22 lessons",
+       "emoji": "💰"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Pass the final quiz with 70% to unlock",
+     "emoji": "🎯",
+     "feature": "quizzes"
+    },
+    {
+     "type": "button",
+     "label": "Share on LinkedIn"
+    },
+    {
+     "type": "button",
+     "label": "Back to Courses"
+    }
+   ]
+  },
+  {
+   "id": "build",
+   "name": "Build",
+   "icon": "👨‍🏫",
+   "role": "instructor",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Home Baking Basics",
+     "subtitle": "8 modules · 46 lessons",
+     "avatar": "👨‍🏫"
+    },
+    {
+     "items": [
+      {
+       "label": "Students",
+       "value": 842,
+       "live": true
+      },
+      {
+       "label": "Sales today",
+       "value": 6,
+       "live": true
+      },
+      {
+       "label": "Revenue",
+       "value": 128400,
+       "prefix": "₹"
+      }
+     ],
+     "type": "counter"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Students",
+       "value": "214"
+      },
+      {
+       "label": "Lessons",
+       "value": "46"
+      },
+      {
+       "label": "Rating",
+       "value": "4.8"
+      },
+      {
+       "label": "Drafts",
+       "value": "7"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Modules",
+     "items": [
+      {
+       "title": "Module 1: Tools",
+       "subtitle": "5 lessons",
+       "emoji": "📦",
+       "meta": "Live"
+      },
+      {
+       "title": "Module 2: Doughs",
+       "subtitle": "6 lessons",
+       "emoji": "📦",
+       "meta": "Live"
+      },
+      {
+       "title": "Module 3: Breads",
+       "subtitle": "7 lessons",
+       "emoji": "📦",
+       "meta": "Draft"
+      },
+      {
+       "title": "Module 4: Cakes",
+       "subtitle": "6 lessons",
+       "emoji": "📦",
+       "meta": "Draft"
+      },
+      {
+       "title": "Module 5: Pastry",
+       "subtitle": "5 lessons",
+       "emoji": "📦",
+       "meta": "Idea"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Lesson",
+      "Length",
+      "Views",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Baking tools",
+       "8 min",
+       "1,240",
+       "Live"
+      ],
+      [
+       "Reading recipes",
+       "11 min",
+       "1,180",
+       "Live"
+      ],
+      [
+       "Kneading dough",
+       "12 min",
+       "860",
+       "Live"
+      ],
+      [
+       "Proofing basics",
+       "9 min",
+       "0",
+       "Draft"
+      ],
+      [
+       "Shaping loaves",
+       "14 min",
+       "0",
+       "Draft"
+      ]
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Lesson completion",
+     "kind": "bar",
+     "values": [
+      96,
+      92,
+      88,
+      81,
+      74,
+      70,
+      66
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Add lesson"
+    }
+   ]
+  },
+  {
+   "id": "schedule",
+   "name": "Drip",
+   "icon": "💧",
+   "role": "instructor",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Release schedule",
+     "subtitle": "Drip for Cohort Nov",
+     "avatar": "💧"
+    },
+    {
+     "type": "calendar",
+     "title": "Unlock dates",
+     "slots": [
+      "Mon · Module 3",
+      "Mon · Module 4",
+      "Next Mon · Module 5",
+      "Next Mon · Final quiz"
+     ],
+     "feature": "drip"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Modules",
+       "value": "8"
+      },
+      {
+       "label": "Released",
+       "value": "2"
+      },
+      {
+       "label": "Queued",
+       "value": "6"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Module",
+      "Unlocks",
+      "Students",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Module 1",
+       "Instant",
+       "214",
+       "Open"
+      ],
+      [
+       "Module 2",
+       "Instant",
+       "214",
+       "Open"
+      ],
+      [
+       "Module 3",
+       "Mon 10 Nov",
+       "0",
+       "Queued"
+      ],
+      [
+       "Module 4",
+       "Mon 17 Nov",
+       "0",
+       "Queued"
+      ],
+      [
+       "Module 5",
+       "Mon 24 Nov",
+       "0",
+       "Queued"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Reminders",
+     "items": [
+      {
+       "title": "Email on unlock",
+       "subtitle": "Template ready",
+       "emoji": "📧",
+       "meta": "On"
+      },
+      {
+       "title": "WhatsApp nudge",
+       "subtitle": "After 3 days",
+       "emoji": "💬",
+       "meta": "On"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Save schedule"
+    }
+   ]
+  },
+  {
+   "id": "revenue",
+   "name": "Revenue",
+   "icon": "💰",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "This month",
+     "subtitle": "All courses",
+     "avatar": "💰"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Sales",
+       "value": "₹3.2L"
+      },
+      {
+       "label": "Students",
+       "value": "214"
+      },
+      {
+       "label": "Refunds",
+       "value": "3"
+      },
+      {
+       "label": "Payout",
+       "value": "₹2.9L"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Sales per week",
+     "kind": "bar",
+     "values": [
+      22,
+      31,
+      28,
+      45,
+      52,
+      60,
+      48,
+      66
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Course",
+      "Sold",
+      "Revenue",
+      "Refunds"
+     ],
+     "rows": [
+      [
+       "Baking Basics",
+       "98",
+       "₹1.46L",
+       "1"
+      ],
+      [
+       "Excel",
+       "76",
+       "₹1.5L",
+       "1"
+      ],
+      [
+       "Photography",
+       "40",
+       "₹39k",
+       "0"
+      ],
+      [
+       "Finance 101",
+       "32",
+       "₹38k",
+       "1"
+      ],
+      [
+       "Curries",
+       "18",
+       "₹25k",
+       "0"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Payouts",
+     "items": [
+      {
+       "title": "Fri 7 Nov",
+       "subtitle": "HDFC ••4021",
+       "emoji": "🏦",
+       "meta": "₹78,400"
+      },
+      {
+       "title": "Fri 31 Oct",
+       "subtitle": "HDFC ••4021",
+       "emoji": "🏦",
+       "meta": "₹92,100"
+      }
+     ],
+     "feature": "payouts"
+    },
+    {
+     "type": "button",
+     "label": "Download statement"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,750 @@
+{
+ "id": "ev-charging-app",
+ "name": "EV Charging App",
+ "tagline": "Find a charger, book a slot and pay per charging session",
+ "description": "Charger map, slot booking and charging-session payments. For EV charging networks: drivers see compatible chargers on the map, book a time and pay for the energy used. Operators track charger health at each site and the admin controls tariffs.",
+ "category": "Mobility & delivery",
+ "platform": "mobile",
+ "icon": "🔌",
+ "tags": [
+  "ev charging",
+  "charger map",
+  "slot booking",
+  "kwh",
+  "electric vehicle",
+  "charging station",
+  "session payment",
+  "operator"
+ ],
+ "keywords": [
+  "ev charger",
+  "electric car charging",
+  "e-bike charging",
+  "charging point",
+  "ccs2 type 2",
+  "fast charger",
+  "kwh price",
+  "charging network",
+  "dc charger",
+  "charger uptime",
+  "fleet charging",
+  "hotel charging",
+  "station owner",
+  "plug and charge"
+ ],
+ "inspiredBy": [
+  "Statiq",
+  "ChargeZone"
+ ],
+ "idealFor": [
+  "EV charging network operators",
+  "Mall, hotel and highway dhaba owners with chargers",
+  "Electric fleet owners",
+  "Housing societies adding EV chargers"
+ ],
+ "channels": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "pricing": {
+  "tier": "Mobile Pro",
+  "oneTime": 150000,
+  "monthly": 10000,
+  "yearOne": 270000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#10B981",
+  "accent": "#22D3EE",
+  "mode": "dark",
+  "font": "grotesk",
+  "radius": 14
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Google Maps",
+  "Razorpay",
+  "OCPP",
+  "Firebase Cloud Messaging"
+ ],
+ "roles": [
+  {
+   "id": "driver",
+   "name": "Driver",
+   "icon": "🚘",
+   "description": "Finds a charger, books and pays per session"
+  },
+  {
+   "id": "operator",
+   "name": "Operator",
+   "icon": "🔧",
+   "description": "Monitors chargers at a site and handles faults"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Sets tariffs and sees network revenue",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "map",
+   "name": "Charger map",
+   "icon": "🗺️",
+   "description": "Filter by connector type, speed and availability.",
+   "core": true
+  },
+  {
+   "id": "session",
+   "name": "Charging session & payment",
+   "icon": "⚡",
+   "description": "Start from the app, pay per kWh by UPI.",
+   "core": true
+  },
+  {
+   "id": "booking",
+   "name": "Slot booking",
+   "icon": "🗓️",
+   "description": "Reserve a charger for a time window.",
+   "screen": "book"
+  },
+  {
+   "id": "live",
+   "name": "Live session meter",
+   "icon": "🔋",
+   "description": "Charge percentage, kWh and cost in real time."
+  },
+  {
+   "id": "health",
+   "name": "Charger health & faults",
+   "icon": "🛠️",
+   "description": "Operators see offline or faulty chargers.",
+   "screen": "site"
+  },
+  {
+   "id": "tariff",
+   "name": "Tariff & idle fee",
+   "icon": "💰",
+   "description": "Set per-kWh price and an idle fee after charging."
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Chargers",
+   "icon": "🗺️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Find a charger",
+     "subtitle": "Hyderabad ORR",
+     "avatar": "🚘"
+    },
+    {
+     "type": "tracker",
+     "steps": [
+      "Plugged in",
+      "Charging",
+      "80% reached",
+      "Done"
+     ],
+     "current": 1,
+     "eta": "28 min",
+     "mover": "🔌",
+     "title": "Charger 2 · CCS2 50 kW"
+    },
+    {
+     "type": "countdown",
+     "label": "Off-peak tariff starts in",
+     "minutes": 90,
+     "sub": "Save ₹4 per unit after 11 PM"
+    },
+    {
+     "type": "map",
+     "label": "9 chargers within 5 km"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "CCS2",
+      "Type 2",
+      "CHAdeMO",
+      "Fast only"
+     ]
+    },
+    {
+     "type": "hero",
+     "title": "Night tariff at ₹12/kWh",
+     "subtitle": "Charge between 10 pm and 6 am",
+     "cta": "Book a night slot",
+     "emoji": "🌙"
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Hitech Plaza",
+       "subtitle": "60 kW DC · 2 free",
+       "emoji": "⚡",
+       "meta": "₹18/kWh"
+      },
+      {
+       "title": "Marriott Gachibowli",
+       "subtitle": "22 kW AC · 1 free",
+       "emoji": "🔌",
+       "meta": "₹14/kWh"
+      },
+      {
+       "title": "Statiq Kondapur",
+       "subtitle": "30 kW DC · 3 free",
+       "emoji": "⚡",
+       "meta": "₹16/kWh"
+      }
+     ],
+     "title": "Nearby"
+    },
+    {
+     "type": "list",
+     "title": "Recent sessions",
+     "items": [
+      {
+       "title": "Hitech Plaza",
+       "subtitle": "24 kWh · 42 min",
+       "emoji": "🔋",
+       "meta": "₹432"
+      },
+      {
+       "title": "Marriott Gachibowli",
+       "subtitle": "11 kWh · 1 hr",
+       "emoji": "🔋",
+       "meta": "₹154"
+      },
+      {
+       "title": "Inorbit Mall",
+       "subtitle": "18 kWh · 35 min",
+       "emoji": "🔋",
+       "meta": "₹300"
+      },
+      {
+       "title": "Mindspace",
+       "subtitle": "11 kWh · 30 min",
+       "emoji": "🔋",
+       "meta": "₹198"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Open Book"
+    }
+   ]
+  },
+  {
+   "id": "book",
+   "name": "Book",
+   "icon": "🗓️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Book a slot",
+     "subtitle": "Hitech Plaza · DC 60 kW"
+    },
+    {
+     "type": "seats",
+     "title": "Pick a charger bay",
+     "rows": 5,
+     "cols": 6,
+     "taken": [
+      0,
+      3,
+      4,
+      8,
+      11,
+      13,
+      19,
+      22
+     ],
+     "price": 45,
+     "unit": "slot"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Today",
+      "Tomorrow",
+      "CCS2",
+      "Type 2"
+     ]
+    },
+    {
+     "type": "calendar",
+     "title": "Today",
+     "slots": [
+      "4:00 pm",
+      "4:30 pm",
+      "5:00 pm",
+      "5:30 pm"
+     ]
+    },
+    {
+     "type": "calendar",
+     "title": "Tomorrow",
+     "slots": [
+      "7:00 am",
+      "7:30 am",
+      "8:00 am",
+      "8:30 am"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Charger",
+     "items": [
+      {
+       "title": "Bay 2 · DC 60 kW",
+       "subtitle": "CCS2 · Free now",
+       "emoji": "⚡",
+       "meta": "₹18/kWh"
+      },
+      {
+       "title": "Bay 4 · AC 22 kW",
+       "subtitle": "Type 2 · Free in 10 min",
+       "emoji": "🔌",
+       "meta": "₹14/kWh"
+      },
+      {
+       "title": "Bay 5 · DC 30 kW",
+       "subtitle": "CCS2 · Free in 20 min",
+       "emoji": "⚡",
+       "meta": "₹16/kWh"
+      },
+      {
+       "title": "Bay 1 · DC 60 kW",
+       "subtitle": "CCS2 · Busy",
+       "emoji": "⚡",
+       "meta": "₹18/kWh"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Est. energy",
+       "value": "20 kWh"
+      },
+      {
+       "label": "Est. cost",
+       "value": "₹360"
+      },
+      {
+       "label": "Hold fee",
+       "value": "₹20"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Slot held for 15 minutes",
+     "emoji": "⏱️"
+    },
+    {
+     "type": "button",
+     "label": "Book 30 min and see Session"
+    }
+   ]
+  },
+  {
+   "id": "session",
+   "name": "Session",
+   "icon": "⚡",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Charging now",
+     "subtitle": "Hitech Plaza · Bay 2"
+    },
+    {
+     "type": "timer",
+     "label": "Charge to 80%",
+     "seconds": 1500,
+     "kind": "focus"
+    },
+    {
+     "type": "map",
+     "label": "Bay 2 · Hitech Plaza · Gate B"
+    },
+    {
+     "type": "progress",
+     "label": "Battery 64%",
+     "value": 64,
+     "feature": "live"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Energy",
+       "value": "18.4 kWh"
+      },
+      {
+       "label": "Cost",
+       "value": "₹331"
+      },
+      {
+       "label": "Time",
+       "value": "22 min"
+      }
+     ],
+     "feature": "live"
+    },
+    {
+     "type": "chart",
+     "title": "Power draw (kW)",
+     "kind": "line",
+     "values": [
+      22,
+      48,
+      58,
+      60,
+      60,
+      58,
+      55,
+      50,
+      44,
+      36
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Charge details",
+     "items": [
+      {
+       "title": "Started",
+       "subtitle": "4:02 pm",
+       "emoji": "🕓",
+       "meta": "22 min"
+      },
+      {
+       "title": "Rate",
+       "subtitle": "DC 60 kW",
+       "emoji": "⚡",
+       "meta": "₹18/kWh"
+      },
+      {
+       "title": "Idle fee",
+       "subtitle": "After 10 min",
+       "emoji": "⏱️",
+       "meta": "₹2/min"
+      },
+      {
+       "title": "Session ID",
+       "subtitle": "EV-88231",
+       "emoji": "🆔",
+       "meta": "Live"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Stop and pay, back to Chargers"
+    }
+   ]
+  },
+  {
+   "id": "site",
+   "name": "Site",
+   "icon": "🔧",
+   "role": "operator",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Hitech Plaza",
+     "subtitle": "6 chargers",
+     "avatar": "🔧"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Sessions today",
+       "value": 64,
+       "live": true
+      },
+      {
+       "label": "Energy sold",
+       "value": 1480,
+       "suffix": " kWh",
+       "live": true
+      },
+      {
+       "label": "Chargers online",
+       "value": 11
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Bay 3 fault E12: technician assigned",
+     "emoji": "🔧"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Bay 1 · 60 kW",
+       "subtitle": "Charging",
+       "emoji": "🟢",
+       "meta": "74 min"
+      },
+      {
+       "title": "Bay 2 · 60 kW",
+       "subtitle": "Free",
+       "emoji": "⚪",
+       "meta": "Idle"
+      },
+      {
+       "title": "Bay 3 · 22 kW",
+       "subtitle": "Fault E12",
+       "emoji": "🔴",
+       "meta": "Check"
+      },
+      {
+       "title": "Bay 4 · 22 kW",
+       "subtitle": "Charging",
+       "emoji": "🟢",
+       "meta": "32 min"
+      },
+      {
+       "title": "Bay 5 · 22 kW",
+       "subtitle": "Free",
+       "emoji": "⚪",
+       "meta": "Idle"
+      },
+      {
+       "title": "Bay 6 · 60 kW",
+       "subtitle": "Charging",
+       "emoji": "🟢",
+       "meta": "12 min"
+      }
+     ],
+     "title": "Charger status",
+     "feature": "health"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Bay 1 · 60 kW",
+       "subtitle": "Charging",
+       "emoji": "🟢",
+       "meta": "74 min"
+      },
+      {
+       "title": "Bay 2 · 60 kW",
+       "subtitle": "Free",
+       "emoji": "⚪",
+       "meta": "Idle"
+      },
+      {
+       "title": "Bay 3 · 22 kW",
+       "subtitle": "Fault E12",
+       "emoji": "🔴",
+       "meta": "Check"
+      },
+      {
+       "title": "Bay 4 · 22 kW",
+       "subtitle": "Charging",
+       "emoji": "🟢",
+       "meta": "32 min"
+      },
+      {
+       "title": "Bay 5 · 22 kW",
+       "subtitle": "Free",
+       "emoji": "⚪",
+       "meta": "Idle"
+      },
+      {
+       "title": "Bay 6 · 60 kW",
+       "subtitle": "Charging",
+       "emoji": "🟢",
+       "meta": "12 min"
+      }
+     ],
+     "title": "Charger status",
+     "feature": "health"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Uptime",
+       "value": "97%"
+      },
+      {
+       "label": "Sessions",
+       "value": "31"
+      },
+      {
+       "label": "Faults",
+       "value": "1"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Sessions per hour",
+     "kind": "bar",
+     "values": [
+      2,
+      4,
+      6,
+      5,
+      7,
+      9,
+      6,
+      4
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Restart Bay 3"
+    }
+   ]
+  },
+  {
+   "id": "ops",
+   "name": "Network",
+   "icon": "🛠️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Network",
+     "subtitle": "All sites"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Sessions",
+       "value": "1,140"
+      },
+      {
+       "label": "Energy",
+       "value": "8.2 MWh"
+      },
+      {
+       "label": "Revenue",
+       "value": "₹1.5L"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "kWh per day",
+     "kind": "bar",
+     "values": [
+      220,
+      260,
+      300,
+      280,
+      340,
+      390,
+      310
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Site",
+      "Chargers",
+      "Uptime",
+      "kWh today"
+     ],
+     "rows": [
+      [
+       "Hitech Plaza",
+       "6",
+       "97%",
+       "412"
+      ],
+      [
+       "Gachibowli Hub",
+       "4",
+       "99%",
+       "288"
+      ],
+      [
+       "Kondapur Mall",
+       "8",
+       "94%",
+       "520"
+      ],
+      [
+       "Airport Road",
+       "10",
+       "98%",
+       "690"
+      ],
+      [
+       "Jubilee Hills",
+       "4",
+       "92%",
+       "210"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "DC 60 kW",
+       "subtitle": "per kWh",
+       "emoji": "⚡",
+       "meta": "₹18"
+      },
+      {
+       "title": "Idle fee",
+       "subtitle": "after 10 min",
+       "emoji": "⏱️",
+       "meta": "₹2/min"
+      },
+      {
+       "title": "Peak hour",
+       "subtitle": "6 to 9 pm",
+       "emoji": "📈",
+       "meta": "+₹2"
+      },
+      {
+       "title": "Night",
+       "subtitle": "10 pm to 6 am",
+       "emoji": "🌙",
+       "meta": "₹12"
+      },
+      {
+       "title": "Member plan",
+       "subtitle": "Monthly",
+       "emoji": "🎫",
+       "meta": "-10%"
+      }
+     ],
+     "title": "Tariff",
+     "feature": "tariff"
+    },
+    {
+     "type": "banner",
+     "text": "2 chargers offline across the network",
+     "emoji": "🔴"
+    }
+   ]
+  }
+ ],
+ "highlight": "Charging session timer with live charger bays"
+}

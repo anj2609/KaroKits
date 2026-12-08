@@ -1,0 +1,784 @@
+{
+ "id": "photo-contest-platform",
+ "name": "Photo Contest Platform",
+ "tagline": "Run a photo contest with entries, public voting and winners",
+ "highlight": "Public voting with a live countdown to winners",
+ "description": "Submissions, public voting and winner announcements. Organisers open a themed contest, review entries and announce winners, while visitors browse the gallery, vote once per day and upload their own entries.",
+ "category": "Media & events",
+ "platform": "web",
+ "icon": "🏆",
+ "tags": [
+  "photo contest",
+  "photography competition",
+  "public voting",
+  "entries",
+  "winners",
+  "gallery",
+  "submissions",
+  "theme"
+ ],
+ "keywords": [
+  "photo competition website",
+  "vote for photo",
+  "photography club",
+  "camera club contest",
+  "online contest",
+  "entry fee contest",
+  "best photo award",
+  "judges scores",
+  "college photography fest",
+  "diwali photo contest",
+  "instagram contest alternative",
+  "theme of the month",
+  "winner announcement",
+  "upload your photo",
+  "talent contest"
+ ],
+ "inspiredBy": [
+  "Photocrowd"
+ ],
+ "idealFor": [
+  "Camera and photography clubs",
+  "Tourism boards and brands running contests",
+  "Colleges and festivals",
+  "Magazines with reader contests"
+ ],
+ "channels": [
+  "Web"
+ ],
+ "pricing": {
+  "tier": "Starter",
+  "oneTime": 25000,
+  "monthly": 5000,
+  "yearOne": 85000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#B45309",
+  "accent": "#0EA5E9",
+  "mode": "light",
+  "font": "serif",
+  "radius": 4
+ },
+ "stack": [
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Image CDN",
+  "Razorpay"
+ ],
+ "roles": [
+  {
+   "id": "visitor",
+   "name": "Visitor",
+   "icon": "📷",
+   "description": "Browses entries, votes and uploads photos"
+  },
+  {
+   "id": "organiser",
+   "name": "Organiser",
+   "icon": "🎯",
+   "description": "Sets up the contest, reviews entries and announces winners"
+  }
+ ],
+ "features": [
+  {
+   "id": "submissions",
+   "name": "Photo submissions",
+   "icon": "⬆️",
+   "description": "Upload photos with title, location and caption.",
+   "core": true
+  },
+  {
+   "id": "voting",
+   "name": "Public voting",
+   "icon": "👍",
+   "description": "One vote per visitor per day, with fraud checks.",
+   "core": true
+  },
+  {
+   "id": "winners",
+   "name": "Winners page",
+   "icon": "🏅",
+   "description": "Top entries and jury picks announced publicly.",
+   "screen": "winners"
+  },
+  {
+   "id": "categories",
+   "name": "Contest categories",
+   "icon": "🗂️",
+   "description": "Separate categories such as Street and Wildlife."
+  },
+  {
+   "id": "jury",
+   "name": "Jury scoring",
+   "icon": "⚖️",
+   "description": "Judges score entries privately alongside public votes."
+  },
+  {
+   "id": "fees",
+   "name": "Entry fees",
+   "icon": "💸",
+   "description": "Optional entry fee by UPI per photo."
+  },
+  {
+   "id": "sponsors",
+   "name": "Sponsor banner",
+   "icon": "🤝",
+   "description": "Show sponsor logos and prizes on the contest page."
+  },
+  {
+   "id": "review",
+   "name": "Entry review",
+   "icon": "✅",
+   "description": "Approve or reject entries before they go live.",
+   "screen": "review"
+  }
+ ],
+ "screens": [
+  {
+   "id": "gallery",
+   "name": "Gallery",
+   "icon": "🖼️",
+   "blocks": [
+    {
+     "type": "hero",
+     "title": "Monsoon Moods 2024",
+     "subtitle": "Voting ends in 5 days · 312 entries",
+     "cta": "Upload your photo",
+     "emoji": "🌧️"
+    },
+    {
+     "type": "poll",
+     "question": "Vote: Best frame of the week",
+     "options": [
+      "Holi Colours",
+      "Ganga Aarti",
+      "Monsoon Street"
+     ],
+     "votes": [
+      286,
+      341,
+      198
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Entries",
+       "value": "312"
+      },
+      {
+       "label": "Votes",
+       "value": "9.4k"
+      },
+      {
+       "label": "Days left",
+       "value": "5"
+      }
+     ]
+    },
+    {
+     "type": "countdown",
+     "label": "Voting closes in",
+     "minutes": 1320,
+     "sub": "Winners announced Sunday 8 PM"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "All",
+      "Street",
+      "Landscape",
+      "Portrait"
+     ],
+     "feature": "categories"
+    },
+    {
+     "type": "cards",
+     "title": "Most voted",
+     "layout": "grid",
+     "items": [
+      {
+       "title": "Chai in the rain",
+       "subtitle": "Rahul M · Pune",
+       "emoji": "☕",
+       "meta": "482"
+      },
+      {
+       "title": "Ghat at dawn",
+       "subtitle": "Priya S · Varanasi",
+       "emoji": "🌅",
+       "meta": "431"
+      },
+      {
+       "title": "Umbrella maze",
+       "subtitle": "Arjun K · Kochi",
+       "emoji": "☂️",
+       "meta": "397"
+      },
+      {
+       "emoji": "🌅",
+       "title": "Golden hour fisherman",
+       "subtitle": "Sana Q · Kochi",
+       "meta": "366"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Latest entries",
+     "items": [
+      {
+       "emoji": "📷",
+       "title": "Monsoon market",
+       "subtitle": "Anil D · Nagpur",
+       "meta": "New"
+      },
+      {
+       "emoji": "📷",
+       "title": "Rainy rickshaw",
+       "subtitle": "Seema R · Kolkata",
+       "meta": "New"
+      },
+      {
+       "emoji": "📷",
+       "title": "Mist over tea",
+       "subtitle": "Joel T · Munnar",
+       "meta": "New"
+      },
+      {
+       "emoji": "📷",
+       "title": "Paper boats",
+       "subtitle": "Isha K · Surat",
+       "meta": "New"
+      },
+      {
+       "emoji": "📷",
+       "title": "Wet cobblestones",
+       "subtitle": "Vik S · Goa",
+       "meta": "New"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Prizes: ₹25,000 + camera lens. Sponsored by Lensify",
+     "emoji": "🤝",
+     "feature": "sponsors"
+    },
+    {
+     "type": "button",
+     "label": "Go to Enter"
+    }
+   ]
+  },
+  {
+   "id": "entry",
+   "name": "Enter",
+   "icon": "⬆️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Submit your photo",
+     "subtitle": "Up to 3 entries"
+    },
+    {
+     "type": "checklist",
+     "title": "Before you submit",
+     "items": [
+      "Photo is your own work",
+      "Size under 10 MB",
+      "Add title and location",
+      "Accept contest rules"
+     ],
+     "done": [
+      0
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Entries allowed",
+       "value": "3"
+      },
+      {
+       "label": "Fee",
+       "value": "₹100"
+      },
+      {
+       "label": "Max size",
+       "value": "10 MB"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Entry window: 18 days left",
+     "value": 60
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Photo (max 10 MB)",
+      "Title",
+      "Location",
+      "Category"
+     ],
+     "submit": "Pay ₹100 and submit",
+     "feature": "fees"
+    },
+    {
+     "type": "banner",
+     "text": "Photos must be your own, no heavy edits",
+     "emoji": "ℹ️"
+    },
+    {
+     "type": "list",
+     "title": "Rules",
+     "items": [
+      {
+       "emoji": "📸",
+       "title": "Original photos only",
+       "subtitle": "Taken after 1 June",
+       "meta": "Rule"
+      },
+      {
+       "emoji": "✂️",
+       "title": "Light edits allowed",
+       "subtitle": "No AI or composites",
+       "meta": "Rule"
+      },
+      {
+       "emoji": "📐",
+       "title": "Min 2000 px wide",
+       "subtitle": "JPG or PNG",
+       "meta": "Rule"
+      },
+      {
+       "emoji": "🔞",
+       "title": "Family-friendly content",
+       "subtitle": "No violence or nudity",
+       "meta": "Rule"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Last year's winners",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "🥇",
+       "title": "Golden hour fisherman",
+       "subtitle": "Sana Q · Kochi",
+       "meta": "₹15k"
+      },
+      {
+       "emoji": "🥈",
+       "title": "Lone bicycle",
+       "subtitle": "Rohit D · Jaipur",
+       "meta": "₹7k"
+      },
+      {
+       "emoji": "🥉",
+       "title": "Rain on glass",
+       "subtitle": "Meera N · Pune",
+       "meta": "₹3k"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "See Winners"
+    }
+   ]
+  },
+  {
+   "id": "winners",
+   "name": "Winners",
+   "icon": "🏅",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Winners · Summer 2024",
+     "subtitle": "Announced 15 Oct"
+    },
+    {
+     "type": "hero",
+     "title": "Grand winner: Golden hour fisherman",
+     "subtitle": "by Sana Q · Kochi · 482 votes",
+     "cta": "View photo",
+     "emoji": "🏆"
+    },
+    {
+     "type": "live",
+     "title": "Winners announcement live",
+     "viewers": 1240,
+     "emoji": "🏆",
+     "host": "Host Ananya"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "1st · Golden hour fisherman",
+       "subtitle": "Sana Q · Kochi",
+       "emoji": "🥇",
+       "meta": "₹15,000"
+      },
+      {
+       "title": "2nd · Lone bicycle",
+       "subtitle": "Rohit D · Jaipur",
+       "emoji": "🥈",
+       "meta": "₹7,000"
+      },
+      {
+       "title": "3rd · Rain on glass",
+       "subtitle": "Meera N · Pune",
+       "emoji": "🥉",
+       "meta": "₹3,000"
+      },
+      {
+       "emoji": "🏅",
+       "title": "Honourable mention · Wet street",
+       "subtitle": "Amit K · Delhi",
+       "meta": "₹1,000"
+      },
+      {
+       "emoji": "🏅",
+       "title": "Honourable mention · Misty hills",
+       "subtitle": "Joel T · Munnar",
+       "meta": "₹1,000"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Entries",
+       "value": "312"
+      },
+      {
+       "label": "Votes",
+       "value": "9.4k"
+      },
+      {
+       "label": "Countries",
+       "value": "4"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Jury pick: Temple lamps by Dev P",
+     "emoji": "⚖️",
+     "feature": "jury"
+    },
+    {
+     "type": "cards",
+     "title": "Jury picks",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "⚖️",
+       "title": "Temple lamps",
+       "subtitle": "Dev P · Hampi",
+       "meta": "Jury"
+      },
+      {
+       "emoji": "⚖️",
+       "title": "Chai stall dawn",
+       "subtitle": "Reena S · Lucknow",
+       "meta": "Jury"
+      },
+      {
+       "emoji": "⚖️",
+       "title": "Kite sky",
+       "subtitle": "Tarun B · Ahmedabad",
+       "meta": "Jury"
+      }
+     ],
+     "feature": "jury"
+    },
+    {
+     "type": "button",
+     "label": "Back to Gallery"
+    }
+   ]
+  },
+  {
+   "id": "review",
+   "name": "Entries",
+   "icon": "✅",
+   "role": "organiser",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Entry review",
+     "subtitle": "18 waiting"
+    },
+    {
+     "type": "kanban",
+     "columns": [
+      {
+       "title": "New",
+       "cards": [
+        "Entry #214",
+        "Entry #215"
+       ]
+      },
+      {
+       "title": "Checking",
+       "cards": [
+        "Entry #209"
+       ]
+      },
+      {
+       "title": "Approved",
+       "cards": [
+        "Entry #201",
+        "Entry #198"
+       ]
+      },
+      {
+       "title": "Rejected",
+       "cards": [
+        "Entry #190"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "All",
+      "Waiting",
+      "Approved",
+      "Rejected"
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Photo",
+      "By",
+      "Action"
+     ],
+     "rows": [
+      [
+       "Chai in the rain",
+       "Rahul M",
+       "Approve"
+      ],
+      [
+       "Ghat at dawn",
+       "Priya S",
+       "Approve"
+      ],
+      [
+       "Blurry bridge",
+       "Amit T",
+       "Reject"
+      ],
+      [
+       "Paper boats",
+       "Isha K",
+       "Approve"
+      ],
+      [
+       "Misty hills",
+       "Joel T",
+       "Approve"
+      ],
+      [
+       "Edited sky",
+       "Vivek P",
+       "Reject"
+      ]
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Entries",
+       "value": "312"
+      },
+      {
+       "label": "Votes",
+       "value": "9.4k"
+      },
+      {
+       "label": "Revenue",
+       "value": "₹31k"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Entries per day",
+     "kind": "bar",
+     "values": [
+      8,
+      14,
+      22,
+      35,
+      41,
+      52,
+      60,
+      48
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Flagged photos",
+     "items": [
+      {
+       "emoji": "🚩",
+       "title": "Edited sky",
+       "subtitle": "Possible heavy edit",
+       "meta": "Check"
+      },
+      {
+       "emoji": "🚩",
+       "title": "Watermarked entry",
+       "subtitle": "Remove logo",
+       "meta": "Check"
+      },
+      {
+       "emoji": "🚩",
+       "title": "Duplicate upload",
+       "subtitle": "Same as Entry 88",
+       "meta": "Check"
+      },
+      {
+       "emoji": "🚩",
+       "title": "Low resolution",
+       "subtitle": "1200 px wide",
+       "meta": "Check"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "setup",
+   "name": "Contest setup",
+   "icon": "⚙️",
+   "role": "organiser",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Contest setup",
+     "subtitle": "Monsoon Moods 2024"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Entries",
+       "value": "312"
+      },
+      {
+       "label": "Jury",
+       "value": "4"
+      },
+      {
+       "label": "Prize pool",
+       "value": "₹25k"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Theme",
+      "Voting dates",
+      "Entry fee",
+      "Prizes"
+     ],
+     "submit": "Save contest"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Phase",
+      "Dates",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Entries open",
+       "1 Jun - 31 Aug",
+       "Closed"
+      ],
+      [
+       "Jury review",
+       "1 - 10 Sep",
+       "Done"
+      ],
+      [
+       "Public voting",
+       "11 - 30 Sep",
+       "Live"
+      ],
+      [
+       "Winners announced",
+       "15 Oct",
+       "Upcoming"
+      ],
+      [
+       "Prize payout",
+       "30 Oct",
+       "Upcoming"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Jury",
+     "items": [
+      {
+       "title": "Anita Desai",
+       "subtitle": "Photographer",
+       "emoji": "⚖️",
+       "meta": "Added"
+      },
+      {
+       "title": "Kabir Rao",
+       "subtitle": "Editor, Lens Mag",
+       "emoji": "⚖️",
+       "meta": "Added"
+      },
+      {
+       "emoji": "⚖️",
+       "title": "Meera Pillai",
+       "subtitle": "Travel photographer",
+       "meta": "Invited"
+      },
+      {
+       "emoji": "⚖️",
+       "title": "Sunil Joshi",
+       "subtitle": "Gallery curator",
+       "meta": "Invited"
+      }
+     ],
+     "feature": "jury"
+    },
+    {
+     "type": "banner",
+     "text": "Voting closes in 5 days, remind entrants",
+     "emoji": "⏰"
+    },
+    {
+     "type": "button",
+     "label": "Announce winners"
+    }
+   ]
+  }
+ ]
+}

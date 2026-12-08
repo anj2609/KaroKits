@@ -1,0 +1,744 @@
+{
+ "id": "language-learning-app",
+ "name": "Language Learning App",
+ "tagline": "Learn a new language in 5-minute lessons, with streaks",
+ "highlight": "Quick-fire quizzes, daily streak and flip cards",
+ "description": "A friendly language app with bite-size lessons, daily streaks, XP and speaking practice across several languages. Learners build a daily habit; the admin manages courses, lessons and subscriptions from a web panel.",
+ "category": "Education",
+ "platform": "mobile",
+ "icon": "🗣️",
+ "tags": [
+  "language learning",
+  "lessons",
+  "streak",
+  "speaking",
+  "vocabulary",
+  "xp",
+  "multiple languages",
+  "daily practice"
+ ],
+ "keywords": [
+  "learn french",
+  "learn german",
+  "learn japanese",
+  "learn spanish",
+  "learn english",
+  "ielts speaking",
+  "word games",
+  "pronunciation",
+  "hindi to tamil",
+  "spoken languages",
+  "xp leaderboard",
+  "language classes app",
+  "daily goal",
+  "foreign language"
+ ],
+ "inspiredBy": [
+  "Duolingo"
+ ],
+ "idealFor": [
+  "Language institutes",
+  "Study-abroad consultants",
+  "Ed-tech founders",
+  "IELTS and foreign-language coaches"
+ ],
+ "channels": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "pricing": {
+  "tier": "Mobile Lite",
+  "oneTime": 100000,
+  "monthly": 7500,
+  "yearOne": 190000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#16A34A",
+  "accent": "#FACC15",
+  "mode": "light",
+  "font": "rounded",
+  "radius": 24
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Firebase Cloud Messaging",
+  "Speech recognition"
+ ],
+ "roles": [
+  {
+   "id": "learner",
+   "name": "Learner",
+   "icon": "🧑‍🎓",
+   "description": "Does daily lessons, keeps a streak and practises speaking"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Builds courses and lessons and tracks subscribers",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "lessons",
+   "name": "Bite-size lessons",
+   "icon": "🧩",
+   "description": "Five-minute lessons with tap-to-answer.",
+   "core": true
+  },
+  {
+   "id": "languages",
+   "name": "Many languages",
+   "icon": "🌍",
+   "description": "Pick French, German, Japanese, Spanish and more.",
+   "core": true
+  },
+  {
+   "id": "streaks",
+   "name": "Streaks & XP",
+   "icon": "🔥",
+   "description": "Daily streaks and XP rewards."
+  },
+  {
+   "id": "speaking",
+   "name": "Speaking practice",
+   "icon": "🎤",
+   "description": "Say the line and get pronunciation feedback.",
+   "screen": "speak"
+  },
+  {
+   "id": "league",
+   "name": "Weekly leagues",
+   "icon": "🏆",
+   "description": "Compete with learners at the same level."
+  },
+  {
+   "id": "hearts",
+   "name": "Hearts & practice",
+   "icon": "❤️",
+   "description": "Mistakes cost hearts; practise to refill."
+  },
+  {
+   "id": "premium",
+   "name": "Premium plan",
+   "icon": "💎",
+   "description": "Ad-free with unlimited hearts, paid by UPI."
+  },
+  {
+   "id": "content",
+   "name": "Course manager",
+   "icon": "🛠️",
+   "description": "Admins build units and lessons.",
+   "screen": "courses"
+  }
+ ],
+ "screens": [
+  {
+   "id": "path",
+   "name": "Learn",
+   "icon": "🗣️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "French · Unit 3",
+     "subtitle": "Food & ordering",
+     "avatar": "🇫🇷"
+    },
+    {
+     "days": 12,
+     "label": "Day streak",
+     "feature": "streaks",
+     "type": "streak"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Streak",
+       "value": "12 days"
+      },
+      {
+       "label": "XP",
+       "value": "840"
+      },
+      {
+       "label": "Hearts",
+       "value": "4"
+      }
+     ],
+     "feature": "streaks"
+    },
+    {
+     "type": "progress",
+     "label": "Daily goal: 15 of 20 XP",
+     "value": 75
+    },
+    {
+     "type": "list",
+     "title": "Today's path",
+     "items": [
+      {
+       "title": "Ordering at a cafe",
+       "subtitle": "Lesson 3 of 5",
+       "emoji": "☕",
+       "meta": "Start"
+      },
+      {
+       "title": "Numbers 1 to 20",
+       "subtitle": "Lesson 2 of 5",
+       "emoji": "🔢",
+       "meta": "Done"
+      },
+      {
+       "title": "At the bakery",
+       "subtitle": "Lesson 4 of 5",
+       "emoji": "🥖",
+       "meta": "Locked"
+      },
+      {
+       "title": "Dinner reservations",
+       "subtitle": "Lesson 5 of 5",
+       "emoji": "🍽️",
+       "meta": "Locked"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Practice",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Speaking",
+       "subtitle": "5 min",
+       "emoji": "🎤",
+       "meta": "+10 XP"
+      },
+      {
+       "title": "Listening",
+       "subtitle": "6 min",
+       "emoji": "🎧",
+       "meta": "+10 XP"
+      },
+      {
+       "title": "Stories",
+       "subtitle": "4 min",
+       "emoji": "📖",
+       "meta": "+15 XP"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Silver league",
+     "items": [
+      {
+       "title": "1. Ananya",
+       "subtitle": "1,240 XP",
+       "emoji": "🥇",
+       "meta": "Up"
+      },
+      {
+       "title": "2. You",
+       "subtitle": "840 XP",
+       "emoji": "🥈",
+       "meta": "Up"
+      },
+      {
+       "title": "3. Rahul",
+       "subtitle": "790 XP",
+       "emoji": "🥉",
+       "meta": "Down"
+      },
+      {
+       "title": "4. Meghna",
+       "subtitle": "702 XP",
+       "emoji": "🏅",
+       "meta": "Same"
+      }
+     ],
+     "feature": "league"
+    },
+    {
+     "type": "button",
+     "label": "Start Lesson"
+    }
+   ]
+  },
+  {
+   "id": "lesson",
+   "name": "Lesson",
+   "icon": "🧩",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Match the word",
+     "subtitle": "Question 4 of 10",
+     "avatar": "🧩"
+    },
+    {
+     "type": "progress",
+     "label": "Progress",
+     "value": 40
+    },
+    {
+     "question": "Which word means \"bread\"?",
+     "options": [
+      "pain",
+      "eau",
+      "lait",
+      "fromage"
+     ],
+     "answer": 0,
+     "explain": "Pain is bread; eau is water, lait is milk.",
+     "feature": "lessons",
+     "type": "quiz"
+    },
+    {
+     "cards": [
+      {
+       "front": "Bonjour",
+       "back": "Hello"
+      },
+      {
+       "front": "Merci",
+       "back": "Thank you"
+      },
+      {
+       "front": "L'eau",
+       "back": "Water"
+      },
+      {
+       "front": "S'il vous plaît",
+       "back": "Please"
+      }
+     ],
+     "type": "flashcards"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "pain",
+      "eau",
+      "fromage",
+      "lait"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Hints",
+     "items": [
+      {
+       "title": "pain",
+       "subtitle": "Masculine noun",
+       "emoji": "💡",
+       "meta": "le pain"
+      },
+      {
+       "title": "Pronunciation",
+       "subtitle": "Tap to hear",
+       "emoji": "🔊",
+       "meta": "Play"
+      },
+      {
+       "title": "Example",
+       "subtitle": "Je veux du pain",
+       "emoji": "📝",
+       "meta": "Open"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Correct",
+       "value": "3"
+      },
+      {
+       "label": "Hearts",
+       "value": "4"
+      },
+      {
+       "label": "Combo",
+       "value": "x2"
+      }
+     ],
+     "feature": "hearts"
+    },
+    {
+     "type": "banner",
+     "text": "Go premium: no hearts limit",
+     "emoji": "💎",
+     "feature": "premium"
+    },
+    {
+     "type": "button",
+     "label": "Check"
+    }
+   ]
+  },
+  {
+   "id": "speak",
+   "name": "Speak",
+   "icon": "🎤",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Say it aloud",
+     "subtitle": "Repeat after the voice",
+     "avatar": "🎤"
+    },
+    {
+     "type": "hero",
+     "title": "\"Un café, s'il vous plaît\"",
+     "subtitle": "Tap and speak",
+     "cta": "Record",
+     "emoji": "🎤",
+     "feature": "speaking"
+    },
+    {
+     "label": "Tap and say it aloud",
+     "transcript": "Un café, s'il vous plaît.",
+     "feature": "speaking",
+     "type": "record"
+    },
+    {
+     "type": "progress",
+     "label": "Pronunciation 82%",
+     "value": 82
+    },
+    {
+     "type": "list",
+     "title": "Last attempts",
+     "items": [
+      {
+       "title": "Bonjour, madame",
+       "subtitle": "Match 91%",
+       "emoji": "✅",
+       "meta": "Good"
+      },
+      {
+       "title": "Merci beaucoup",
+       "subtitle": "Match 88%",
+       "emoji": "✅",
+       "meta": "Good"
+      },
+      {
+       "title": "Je voudrais du pain",
+       "subtitle": "Match 64%",
+       "emoji": "🔁",
+       "meta": "Retry"
+      },
+      {
+       "title": "Au revoir",
+       "subtitle": "Match 95%",
+       "emoji": "✅",
+       "meta": "Great"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Accuracy this week",
+     "kind": "bar",
+     "values": [
+      62,
+      68,
+      71,
+      74,
+      79,
+      82,
+      84
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Slow",
+      "Normal",
+      "Hear again",
+      "Skip"
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Next phrase"
+    },
+    {
+     "type": "button",
+     "label": "Back to Learn"
+    }
+   ]
+  },
+  {
+   "id": "courses",
+   "name": "Courses",
+   "icon": "🛠️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Courses",
+     "subtitle": "5 languages · 312 lessons",
+     "avatar": "🛠️"
+    },
+    {
+     "items": [
+      {
+       "label": "Active learners",
+       "value": 5420,
+       "live": true
+      },
+      {
+       "label": "Lessons today",
+       "value": 18230,
+       "live": true
+      },
+      {
+       "label": "Premium",
+       "value": 612
+      }
+     ],
+     "type": "counter"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Courses",
+       "value": "5"
+      },
+      {
+       "label": "Lessons",
+       "value": "312"
+      },
+      {
+       "label": "Drafts",
+       "value": "14"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Languages",
+     "items": [
+      {
+       "title": "French",
+       "subtitle": "8 units · 96 lessons",
+       "emoji": "🇫🇷",
+       "meta": "Live"
+      },
+      {
+       "title": "Japanese",
+       "subtitle": "5 units · 60 lessons",
+       "emoji": "🇯🇵",
+       "meta": "Live"
+      },
+      {
+       "title": "German",
+       "subtitle": "3 units",
+       "emoji": "🇩🇪",
+       "meta": "Draft"
+      },
+      {
+       "title": "Spanish",
+       "subtitle": "4 units · 48 lessons",
+       "emoji": "🇪🇸",
+       "meta": "Live"
+      },
+      {
+       "title": "Tamil",
+       "subtitle": "2 units",
+       "emoji": "🇮🇳",
+       "meta": "Draft"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Lesson",
+      "Unit",
+      "Type",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Ordering at a cafe",
+       "Unit 3",
+       "Speaking",
+       "Live"
+      ],
+      [
+       "Numbers 1 to 20",
+       "Unit 3",
+       "Quiz",
+       "Live"
+      ],
+      [
+       "At the bakery",
+       "Unit 3",
+       "Listening",
+       "Draft"
+      ],
+      [
+       "Hiragana basics",
+       "Unit 1",
+       "Reading",
+       "Live"
+      ],
+      [
+       "Der, die, das",
+       "Unit 2",
+       "Grammar",
+       "Draft"
+      ]
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Lessons published",
+     "kind": "bar",
+     "values": [
+      12,
+      18,
+      9,
+      22,
+      15,
+      28,
+      20
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Add lesson"
+    }
+   ]
+  },
+  {
+   "id": "stats",
+   "name": "Subscribers",
+   "icon": "📊",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Business",
+     "subtitle": "Last 6 months",
+     "avatar": "📊"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Active",
+       "value": "8,420"
+      },
+      {
+       "label": "Premium",
+       "value": "1,120"
+      },
+      {
+       "label": "Revenue",
+       "value": "₹2.1L"
+      },
+      {
+       "label": "Churn",
+       "value": "3.2%"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Active learners",
+     "kind": "line",
+     "values": [
+      5200,
+      5900,
+      6400,
+      7100,
+      7800,
+      8420,
+      8900,
+      9300
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Language",
+      "Learners",
+      "Completion",
+      "Premium"
+     ],
+     "rows": [
+      [
+       "French",
+       "3,100",
+       "41%",
+       "420"
+      ],
+      [
+       "Japanese",
+       "2,200",
+       "36%",
+       "310"
+      ],
+      [
+       "German",
+       "1,400",
+       "44%",
+       "180"
+      ],
+      [
+       "Spanish",
+       "1,100",
+       "39%",
+       "150"
+      ],
+      [
+       "Tamil",
+       "620",
+       "47%",
+       "60"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Top streaks",
+     "items": [
+      {
+       "title": "Ananya R",
+       "subtitle": "214 days",
+       "emoji": "🔥",
+       "meta": "🥇"
+      },
+      {
+       "title": "Karthik S",
+       "subtitle": "188 days",
+       "emoji": "🔥",
+       "meta": "🥈"
+      },
+      {
+       "title": "Meghna P",
+       "subtitle": "160 days",
+       "emoji": "🔥",
+       "meta": "🥉"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Export subscribers"
+    }
+   ]
+  }
+ ]
+}

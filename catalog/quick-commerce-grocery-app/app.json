@@ -1,0 +1,820 @@
+{
+ "id": "quick-commerce-grocery-app",
+ "name": "Quick Commerce Grocery App",
+ "tagline": "10-minute grocery runs from your own dark store",
+ "description": "Fast grocery delivery from a dark store with slots, picking and rider tracking. Built for a dark-store operator: customers see only what is in stock nearby, pickers get a pick-list, and riders get short hops. The admin panel handles stock, slot capacity and surge.",
+ "category": "Mobility & delivery",
+ "platform": "mobile",
+ "icon": "⚡",
+ "tags": [
+  "quick commerce",
+  "10 minute delivery",
+  "dark store",
+  "grocery",
+  "picker",
+  "slots",
+  "instant delivery",
+  "stock"
+ ],
+ "keywords": [
+  "quick grocery",
+  "dark store app",
+  "instant grocery",
+  "10 min delivery",
+  "picker packer",
+  "rider app",
+  "sabzi delivery",
+  "dairy and vegetables",
+  "stock sync",
+  "delivery slots",
+  "micro warehouse",
+  "dark kitchen grocery",
+  "fast delivery",
+  "kirana chain"
+ ],
+ "inspiredBy": [
+  "Blinkit",
+  "Zepto"
+ ],
+ "idealFor": [
+  "Dark store operators",
+  "Grocery chains going quick-commerce",
+  "City startups",
+  "Supermarkets with a back-room store"
+ ],
+ "channels": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "pricing": {
+  "tier": "Mobile Pro",
+  "oneTime": 150000,
+  "monthly": 10000,
+  "yearOne": 270000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#7C3AED",
+  "accent": "#FDE047",
+  "mode": "light",
+  "font": "rounded",
+  "radius": 20
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Google Maps",
+  "Razorpay",
+  "Firebase Cloud Messaging"
+ ],
+ "roles": [
+  {
+   "id": "customer",
+   "name": "Customer",
+   "icon": "🙋",
+   "description": "Adds items, picks a slot or 10-minute delivery"
+  },
+  {
+   "id": "picker-rider",
+   "name": "Picker/Rider",
+   "icon": "🧺",
+   "description": "Picks items in the store, then delivers"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Manages dark-store stock, slots and surge",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "catalogue",
+   "name": "Live stock catalogue",
+   "icon": "🥬",
+   "description": "Only items in the dark store are shown.",
+   "core": true
+  },
+  {
+   "id": "checkout",
+   "name": "UPI checkout",
+   "icon": "💳",
+   "description": "Cart with handling fee and tip.",
+   "core": true
+  },
+  {
+   "id": "slots",
+   "name": "Delivery slots",
+   "icon": "🗓️",
+   "description": "Instant, 30-minute or scheduled slots.",
+   "screen": "slots"
+  },
+  {
+   "id": "tracking",
+   "name": "Rider tracking",
+   "icon": "🛰️",
+   "description": "Map and countdown once the order is packed."
+  },
+  {
+   "id": "picking",
+   "name": "Pick-list & scan",
+   "icon": "📦",
+   "description": "Pickers scan each item to avoid mistakes.",
+   "screen": "picklist"
+  },
+  {
+   "id": "surge",
+   "name": "Rain & rush surge fee",
+   "icon": "🌧️",
+   "description": "Add a small fee when demand beats capacity."
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Shop",
+   "icon": "⚡",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Delivery in 9 min",
+     "subtitle": "Sector 62, Noida",
+     "avatar": "🙋"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search milk, atta, fruits"
+    },
+    {
+     "type": "tracker",
+     "steps": [
+      "Order placed",
+      "Picking items",
+      "Packed",
+      "Rider on the way",
+      "Arrived"
+     ],
+     "current": 1,
+     "eta": "9 min",
+     "mover": "🛵",
+     "title": "Order #Q2041"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Dairy",
+      "Fruits",
+      "Snacks",
+      "Atta & dal",
+      "Cleaning"
+     ]
+    },
+    {
+     "type": "carousel",
+     "items": [
+      {
+       "title": "Fresh fruit, in 10 min",
+       "subtitle": "Seasonal picks from ₹49",
+       "emoji": "🍎",
+       "tag": "FRESH"
+      },
+      {
+       "title": "Dairy & breakfast",
+       "subtitle": "Milk, curd, paneer",
+       "emoji": "🥛",
+       "tag": "MORNING"
+      },
+      {
+       "title": "Snack night deals",
+       "subtitle": "Chips and drinks combo",
+       "emoji": "🍿",
+       "tag": "FLAT 20%"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "layout": "grid",
+     "items": [
+      {
+       "title": "Amul Milk 500ml",
+       "subtitle": "Toned",
+       "emoji": "🥛",
+       "meta": "₹29"
+      },
+      {
+       "title": "Bananas 6 pc",
+       "subtitle": "Robusta",
+       "emoji": "🍌",
+       "meta": "₹42"
+      },
+      {
+       "title": "Brown Bread",
+       "subtitle": "Whole wheat",
+       "emoji": "🍞",
+       "meta": "₹45"
+      },
+      {
+       "title": "Eggs 12 pc",
+       "subtitle": "Farm fresh",
+       "emoji": "🥚",
+       "meta": "₹84"
+      }
+     ],
+     "title": "Frozen in 10 minutes"
+    },
+    {
+     "type": "list",
+     "title": "Buy again",
+     "items": [
+      {
+       "title": "Amul Butter 100g",
+       "subtitle": "Salted",
+       "emoji": "🧈",
+       "meta": "₹58"
+      },
+      {
+       "title": "Maggi 4-pack",
+       "subtitle": "Masala",
+       "emoji": "🍜",
+       "meta": "₹56"
+      },
+      {
+       "title": "Onion 1kg",
+       "subtitle": "Nashik",
+       "emoji": "🧅",
+       "meta": "₹39"
+      },
+      {
+       "title": "Curd 400g",
+       "subtitle": "Mother Dairy",
+       "emoji": "🥣",
+       "meta": "₹35"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Rush hour: ₹15 surge fee",
+     "emoji": "🌧️",
+     "feature": "surge"
+    },
+    {
+     "type": "button",
+     "label": "View cart"
+    }
+   ]
+  },
+  {
+   "id": "cart",
+   "name": "Cart",
+   "icon": "🛒",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Cart",
+     "subtitle": "6 items · packed in 4 min"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Amul Milk 500ml",
+       "subtitle": "x2",
+       "emoji": "🥛",
+       "meta": "₹58"
+      },
+      {
+       "title": "Aashirvaad Atta 5kg",
+       "subtitle": "x1",
+       "emoji": "🌾",
+       "meta": "₹265"
+      },
+      {
+       "title": "Tomato 1kg",
+       "subtitle": "x1",
+       "emoji": "🍅",
+       "meta": "₹36"
+      },
+      {
+       "title": "Maggi 4-pack",
+       "subtitle": "x1",
+       "emoji": "🍜",
+       "meta": "₹56"
+      },
+      {
+       "title": "Banana 6 pc",
+       "subtitle": "x1",
+       "emoji": "🍌",
+       "meta": "₹42"
+      },
+      {
+       "title": "Handling fee",
+       "subtitle": "Dark store",
+       "emoji": "📦",
+       "meta": "₹4"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Add ₹41 for free delivery",
+     "value": 80
+    },
+    {
+     "type": "list",
+     "title": "Bill details",
+     "items": [
+      {
+       "title": "Item total",
+       "subtitle": "6 items",
+       "emoji": "🧾",
+       "meta": "₹461"
+      },
+      {
+       "title": "Delivery",
+       "subtitle": "Free above ₹499",
+       "emoji": "🛵",
+       "meta": "₹25"
+      },
+      {
+       "title": "Coupon FRESH75",
+       "subtitle": "Applied",
+       "emoji": "🏷️",
+       "meta": "-₹75"
+      },
+      {
+       "title": "Handling",
+       "subtitle": "Dark store",
+       "emoji": "📦",
+       "meta": "₹4"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Delivery in 9 min from Noida Store 04",
+     "emoji": "⚡"
+    },
+    {
+     "type": "button",
+     "label": "Pay ₹359 and pick Slots"
+    }
+   ]
+  },
+  {
+   "id": "slots",
+   "name": "Slots",
+   "icon": "🗓️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "When do you want it?"
+    },
+    {
+     "type": "hero",
+     "title": "Fastest: 9 minutes",
+     "subtitle": "Rider is 2 min from the store",
+     "cta": "Deliver now",
+     "emoji": "⚡"
+    },
+    {
+     "type": "calendar",
+     "title": "Today",
+     "slots": [
+      "Now · 10 min",
+      "6:00 pm",
+      "7:00 pm",
+      "8:00 pm"
+     ]
+    },
+    {
+     "type": "calendar",
+     "title": "Tomorrow",
+     "slots": [
+      "8:00 am",
+      "9:00 am",
+      "10:00 am"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Delivery type",
+     "items": [
+      {
+       "title": "Instant",
+       "subtitle": "Under 10 min · ₹25",
+       "emoji": "⚡",
+       "meta": "₹25"
+      },
+      {
+       "title": "Scheduled",
+       "subtitle": "Pick a window · free",
+       "emoji": "🗓️",
+       "meta": "Free"
+      },
+      {
+       "title": "Pickup",
+       "subtitle": "From store counter",
+       "emoji": "🏬",
+       "meta": "Free"
+      },
+      {
+       "title": "Contactless",
+       "subtitle": "Leave at door",
+       "emoji": "🚪",
+       "meta": "Free"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Leave at door is available",
+     "emoji": "🚪"
+    },
+    {
+     "type": "button",
+     "label": "Confirm slot and back to Shop"
+    }
+   ]
+  },
+  {
+   "id": "picklist",
+   "name": "Pick list",
+   "icon": "📦",
+   "role": "picker-rider",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Order #5512",
+     "subtitle": "Aisle A3 to B1 · 6 items",
+     "avatar": "🧺"
+    },
+    {
+     "type": "checklist",
+     "title": "Pick list · Aisle 3",
+     "items": [
+      "Amul Taza milk 1L",
+      "Atta 5kg",
+      "Tata Salt 1kg",
+      "Bananas 6 pcs",
+      "Maggi 4-pack"
+     ],
+     "done": [
+      0,
+      1
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Rush: 3 orders waiting",
+     "emoji": "🔥"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Amul Milk 500ml",
+       "subtitle": "Shelf A3 · x2",
+       "emoji": "🥛",
+       "meta": "Scan"
+      },
+      {
+       "title": "Tomato 1kg",
+       "subtitle": "Crate B1 · x1",
+       "emoji": "🍅",
+       "meta": "Scan"
+      },
+      {
+       "title": "Atta 5kg",
+       "subtitle": "Rack C2 · x1",
+       "emoji": "🌾",
+       "meta": "Scan"
+      },
+      {
+       "title": "Eggs 12 pc",
+       "subtitle": "Shelf D1 · x1",
+       "emoji": "🥚",
+       "meta": "Scan"
+      },
+      {
+       "title": "Brown Bread",
+       "subtitle": "Rack A1 · x1",
+       "emoji": "🍞",
+       "meta": "Scan"
+      },
+      {
+       "title": "Banana 6 pc",
+       "subtitle": "Crate B4 · x1",
+       "emoji": "🍌",
+       "meta": "Scan"
+      }
+     ],
+     "title": "Pick now"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Amul Milk 500ml",
+       "subtitle": "Shelf A3 · x2",
+       "emoji": "🥛",
+       "meta": "Scan"
+      },
+      {
+       "title": "Tomato 1kg",
+       "subtitle": "Crate B1 · x1",
+       "emoji": "🍅",
+       "meta": "Scan"
+      },
+      {
+       "title": "Atta 5kg",
+       "subtitle": "Rack C2 · x1",
+       "emoji": "🌾",
+       "meta": "Scan"
+      },
+      {
+       "title": "Banana 6 pc",
+       "subtitle": "Crate B4 · x1",
+       "emoji": "🍌",
+       "meta": "Scan"
+      },
+      {
+       "title": "Eggs 12 pc",
+       "subtitle": "Shelf D1 · x1",
+       "emoji": "🥚",
+       "meta": "Scan"
+      },
+      {
+       "title": "Curd 400g",
+       "subtitle": "Chiller E2 · x2",
+       "emoji": "🥣",
+       "meta": "Scan"
+      }
+     ],
+     "title": "Pick now"
+    },
+    {
+     "type": "progress",
+     "label": "4 of 6 picked",
+     "value": 66
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Picked today",
+       "value": "54"
+      },
+      {
+       "label": "Avg pick",
+       "value": "2.8 min"
+      },
+      {
+       "label": "Accuracy",
+       "value": "99%"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Mark packed"
+    }
+   ]
+  },
+  {
+   "id": "deliver",
+   "name": "Deliver",
+   "icon": "🛵",
+   "role": "picker-rider",
+   "blocks": [
+    {
+     "type": "map",
+     "label": "Drop 1.1 km · Sector 62"
+    },
+    {
+     "type": "profile",
+     "name": "Order #5512",
+     "subtitle": "Pack ready · cash on delivery",
+     "emoji": "📦"
+    },
+    {
+     "type": "list",
+     "title": "Drop details",
+     "items": [
+      {
+       "title": "Flat 402, Tower B",
+       "subtitle": "Sector 62, Noida",
+       "emoji": "🏢",
+       "meta": "1.1 km"
+      },
+      {
+       "title": "Customer: Neha Gupta",
+       "subtitle": "Call on arrival",
+       "emoji": "📞",
+       "meta": "Call"
+      },
+      {
+       "title": "Order #5512",
+       "subtitle": "6 items · COD ₹359",
+       "emoji": "📦",
+       "meta": "Cash"
+      },
+      {
+       "title": "Gate code",
+       "subtitle": "Tower B · 4521",
+       "emoji": "🔑",
+       "meta": "Gate"
+      },
+      {
+       "title": "Landmark",
+       "subtitle": "Opp. Spice Mall",
+       "emoji": "📍",
+       "meta": "Near"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Call",
+      "Navigate",
+      "Delivered"
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Delivery in progress",
+     "value": 60
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Today",
+       "value": "28"
+      },
+      {
+       "label": "Earned",
+       "value": "₹820"
+      },
+      {
+       "label": "Avg drop",
+       "value": "7 min"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Mark delivered"
+    }
+   ]
+  },
+  {
+   "id": "store",
+   "name": "Dark store",
+   "icon": "🛠️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Noida Store 04",
+     "subtitle": "Live"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Orders this hour",
+       "value": 146,
+       "live": true
+      },
+      {
+       "label": "Avg pick time",
+       "value": 94,
+       "suffix": " sec"
+      },
+      {
+       "label": "Sales today",
+       "value": 212400,
+       "prefix": "₹",
+       "live": true
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Orders/hr",
+       "value": "96"
+      },
+      {
+       "label": "Pick time",
+       "value": "2.8 min"
+      },
+      {
+       "label": "Out of stock",
+       "value": "11"
+      },
+      {
+       "label": "Riders",
+       "value": "14"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Orders per hour",
+     "kind": "bar",
+     "values": [
+      30,
+      45,
+      70,
+      96,
+      88,
+      60,
+      52,
+      64,
+      80
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Item",
+      "Stock",
+      "Reorder",
+      "Supplier"
+     ],
+     "rows": [
+      [
+       "Amul Milk",
+       "14",
+       "Yes",
+       "Amul"
+      ],
+      [
+       "Tomato",
+       "22",
+       "No",
+       "Mandi"
+      ],
+      [
+       "Bread",
+       "6",
+       "Yes",
+       "Britannia"
+      ],
+      [
+       "Eggs",
+       "18",
+       "No",
+       "Suguna"
+      ],
+      [
+       "Curd",
+       "9",
+       "Yes",
+       "Mother Dairy"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Pickers on shift",
+     "items": [
+      {
+       "title": "Sanjay Kumar",
+       "subtitle": "3 orders · 2.4 min",
+       "emoji": "🧑‍🍳",
+       "meta": "Active"
+      },
+      {
+       "title": "Pooja Devi",
+       "subtitle": "2 orders · 3.1 min",
+       "emoji": "🧑‍🍳",
+       "meta": "Active"
+      },
+      {
+       "title": "Imran Ali",
+       "subtitle": "Break",
+       "emoji": "☕",
+       "meta": "Off"
+      },
+      {
+       "title": "Anita Sharma",
+       "subtitle": "4 orders · 2.5 min",
+       "emoji": "🧑‍🍳",
+       "meta": "Active"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "highlight": "10-minute delivery with live picking and rider"
+}

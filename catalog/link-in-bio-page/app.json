@@ -1,0 +1,688 @@
+{
+ "id": "link-in-bio-page",
+ "name": "Link-in-Bio Page",
+ "tagline": "One link for everything you share, with a UPI tip jar",
+ "highlight": "Link page with UPI tip QR and live click counter",
+ "description": "A single mobile-first page that holds all your links, socials, latest drops and a UPI tip button, with click stats to show what works. The creator edits links and themes from a simple dashboard; followers just tap and go.",
+ "category": "Websites & creators",
+ "platform": "web",
+ "icon": "🔗",
+ "tags": [
+  "link in bio",
+  "bio link",
+  "creator",
+  "instagram",
+  "links page",
+  "tip jar",
+  "social links",
+  "influencer"
+ ],
+ "keywords": [
+  "bio link tool",
+  "insta bio link",
+  "youtube links page",
+  "reels creator",
+  "one link",
+  "upi tip button",
+  "buy me a chai",
+  "click tracking",
+  "creator page",
+  "all my links",
+  "freelancer links",
+  "sticker link",
+  "qr for page",
+  "youtuber"
+ ],
+ "inspiredBy": [
+  "Linktree",
+  "Beacons"
+ ],
+ "idealFor": [
+  "Instagram and YouTube creators",
+  "Freelancers and coaches",
+  "Musicians and artists",
+  "Small online sellers"
+ ],
+ "channels": [
+  "Web"
+ ],
+ "pricing": {
+  "tier": "Starter",
+  "oneTime": 25000,
+  "monthly": 5000,
+  "yearOne": 85000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#8B5CF6",
+  "accent": "#F472B6",
+  "mode": "dark",
+  "font": "rounded",
+  "radius": 20
+ },
+ "stack": [
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay UPI"
+ ],
+ "roles": [
+  {
+   "id": "visitor",
+   "name": "Visitor",
+   "icon": "📱",
+   "description": "Taps links, watches drops and tips the creator",
+   "platform": "mobile"
+  },
+  {
+   "id": "owner",
+   "name": "Creator",
+   "icon": "🎨",
+   "description": "Edits links, themes and checks click stats",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "links",
+   "name": "Unlimited links",
+   "icon": "🔗",
+   "description": "Buttons for any link, with icons and ordering.",
+   "core": true
+  },
+  {
+   "id": "themes",
+   "name": "Themes & fonts",
+   "icon": "🎨",
+   "description": "Pick colours, backgrounds and button shapes.",
+   "core": true
+  },
+  {
+   "id": "tips",
+   "name": "UPI tip jar",
+   "icon": "💸",
+   "description": "Followers tip ₹20 to ₹500 straight to your UPI.",
+   "screen": "tip"
+  },
+  {
+   "id": "drops",
+   "name": "Latest drops",
+   "icon": "🆕",
+   "description": "Pin your newest video, reel or product on the page.",
+   "screen": "drops"
+  },
+  {
+   "id": "analytics",
+   "name": "Click analytics",
+   "icon": "📊",
+   "description": "See clicks per link, city and source.",
+   "screen": "stats"
+  },
+  {
+   "id": "email",
+   "name": "Email capture",
+   "icon": "✉️",
+   "description": "Collect subscribers with a one-field form."
+  },
+  {
+   "id": "schedule",
+   "name": "Scheduled links",
+   "icon": "⏰",
+   "description": "Show a link only during a launch window."
+  },
+  {
+   "id": "qr",
+   "name": "QR code",
+   "icon": "🔳",
+   "description": "Print a QR for your stall, card or screen."
+  }
+ ],
+ "screens": [
+  {
+   "id": "page",
+   "name": "My page",
+   "icon": "🔗",
+   "blocks": [
+    {
+     "type": "profile",
+     "name": "Meera Nair",
+     "subtitle": "Travel vlogger · Kochi",
+     "emoji": "🧳"
+    },
+    {
+     "items": [
+      {
+       "title": "Goa",
+       "emoji": "🏖️"
+      },
+      {
+       "title": "Hampi",
+       "emoji": "🛕"
+      },
+      {
+       "title": "Kerala",
+       "emoji": "🌴"
+      },
+      {
+       "title": "Packing",
+       "emoji": "🎒"
+      }
+     ],
+     "type": "stories"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Instagram",
+      "YouTube",
+      "WhatsApp",
+      "Music"
+     ]
+    },
+    {
+     "label": "Goa guide drops in",
+     "minutes": 180,
+     "sub": "Friday, 6 pm",
+     "feature": "drops",
+     "type": "countdown"
+    },
+    {
+     "type": "list",
+     "title": "Links",
+     "items": [
+      {
+       "title": "Kerala backwaters vlog",
+       "subtitle": "Watch on YouTube",
+       "emoji": "▶️",
+       "meta": "12k"
+      },
+      {
+       "title": "Packing list PDF",
+       "subtitle": "Free download",
+       "emoji": "📄",
+       "meta": "Free"
+      },
+      {
+       "title": "Book a travel plan",
+       "subtitle": "1:1 call · 30 min",
+       "emoji": "📞",
+       "meta": "₹499"
+      },
+      {
+       "title": "Budget stays list",
+       "subtitle": "Kerala & Goa",
+       "emoji": "🏨",
+       "meta": "₹99"
+      },
+      {
+       "title": "Gear I carry",
+       "subtitle": "Amazon picks",
+       "emoji": "🎒",
+       "meta": "Open"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Limited: Goa guide, ends Sunday",
+     "emoji": "⏰",
+     "feature": "schedule"
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Your email"
+     ],
+     "submit": "Get weekly tips",
+     "feature": "email"
+    },
+    {
+     "type": "button",
+     "label": "Send a tip"
+    }
+   ]
+  },
+  {
+   "id": "drops",
+   "name": "Drops",
+   "icon": "🆕",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Latest from Meera",
+     "subtitle": "New this week",
+     "avatar": "🆕"
+    },
+    {
+     "type": "cards",
+     "title": "Pinned",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Munnar in 3 days",
+       "subtitle": "Reel",
+       "emoji": "🎞️",
+       "meta": "12k"
+      },
+      {
+       "title": "Budget stays list",
+       "subtitle": "PDF",
+       "emoji": "🏨",
+       "meta": "₹99"
+      },
+      {
+       "title": "Wayanad map",
+       "subtitle": "Offline PDF map",
+       "emoji": "🗺️",
+       "meta": "₹49"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Recent posts",
+     "items": [
+      {
+       "title": "Sunset at Varkala",
+       "subtitle": "YouTube",
+       "emoji": "🌅",
+       "meta": "4 days"
+      },
+      {
+       "title": "Gear I carry",
+       "subtitle": "Blog",
+       "emoji": "🎒",
+       "meta": "1 wk"
+      },
+      {
+       "title": "Kerala sadya guide",
+       "subtitle": "Reel",
+       "emoji": "🍛",
+       "meta": "2 wks"
+      },
+      {
+       "title": "Konkan train tips",
+       "subtitle": "Shorts",
+       "emoji": "🚆",
+       "meta": "3 wks"
+      },
+      {
+       "title": "Alleppey houseboat",
+       "subtitle": "Vlog",
+       "emoji": "🛶",
+       "meta": "1 mo"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "All",
+      "Videos",
+      "Guides",
+      "Reels"
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "New Goa guide drops Friday",
+     "emoji": "⏰",
+     "feature": "schedule"
+    },
+    {
+     "type": "button",
+     "label": "Open Tip jar"
+    }
+   ]
+  },
+  {
+   "id": "tip",
+   "name": "Tip jar",
+   "icon": "💸",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Buy Meera a chai",
+     "subtitle": "Tips go straight to her UPI",
+     "avatar": "☕"
+    },
+    {
+     "label": "Scan to tip Meera",
+     "code": "upi://pay?pa=meera@upi",
+     "sub": "Any UPI app, from ₹20",
+     "feature": "tips",
+     "type": "qr"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "₹20",
+      "₹50",
+      "₹100",
+      "₹250",
+      "Custom"
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Your name",
+      "Message (optional)"
+     ],
+     "submit": "Pay with UPI"
+    },
+    {
+     "type": "banner",
+     "text": "Meera says thank you",
+     "emoji": "🙏"
+    },
+    {
+     "type": "list",
+     "title": "Recent supporters",
+     "items": [
+      {
+       "title": "Rohit",
+       "subtitle": "Loved the Munnar guide",
+       "emoji": "☕",
+       "meta": "₹50"
+      },
+      {
+       "title": "Anita",
+       "subtitle": "Keep going!",
+       "emoji": "☕",
+       "meta": "₹100"
+      },
+      {
+       "title": "Sandeep",
+       "subtitle": "Goa tips were gold",
+       "emoji": "☕",
+       "meta": "₹20"
+      },
+      {
+       "title": "Fatima",
+       "subtitle": "Trip plan was perfect",
+       "emoji": "☕",
+       "meta": "₹250"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Monthly goal: new camera ₹6,200 of ₹10,000",
+     "value": 62
+    },
+    {
+     "type": "button",
+     "label": "Back to My page"
+    }
+   ]
+  },
+  {
+   "id": "editor",
+   "name": "Editor",
+   "icon": "🛠️",
+   "role": "owner",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Edit your page",
+     "subtitle": "6 links live",
+     "avatar": "🛠️"
+    },
+    {
+     "items": [
+      {
+       "label": "Clicks today",
+       "value": 1842,
+       "live": true
+      },
+      {
+       "label": "Tips this week",
+       "value": 3450,
+       "prefix": "₹"
+      },
+      {
+       "label": "Followers",
+       "value": 12480,
+       "live": true
+      }
+     ],
+     "type": "counter"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Links",
+       "value": "6"
+      },
+      {
+       "label": "Live",
+       "value": "5"
+      },
+      {
+       "label": "Timed",
+       "value": "1"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Links",
+     "items": [
+      {
+       "title": "Kerala backwaters vlog",
+       "subtitle": "Drag to reorder",
+       "emoji": "≡",
+       "meta": "On"
+      },
+      {
+       "title": "Packing list PDF",
+       "subtitle": "Free download",
+       "emoji": "≡",
+       "meta": "On"
+      },
+      {
+       "title": "Book a travel plan",
+       "subtitle": "Hidden after 30 Nov",
+       "emoji": "≡",
+       "meta": "Timed"
+      },
+      {
+       "title": "Budget stays list",
+       "subtitle": "Paid · ₹99",
+       "emoji": "≡",
+       "meta": "On"
+      },
+      {
+       "title": "Gear I carry",
+       "subtitle": "Affiliate",
+       "emoji": "≡",
+       "meta": "On"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Aurora",
+      "Sunrise",
+      "Midnight",
+      "Mono"
+     ],
+     "feature": "themes"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Link",
+      "Clicks",
+      "CTR",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Packing list PDF",
+       "812",
+       "42%",
+       "On"
+      ],
+      [
+       "Vlog",
+       "604",
+       "31%",
+       "On"
+      ],
+      [
+       "Travel plan",
+       "190",
+       "10%",
+       "Timed"
+      ],
+      [
+       "Stays list",
+       "144",
+       "7%",
+       "On"
+      ],
+      [
+       "Gear",
+       "98",
+       "5%",
+       "On"
+      ]
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Scan to open your page",
+     "emoji": "🔳",
+     "feature": "qr"
+    },
+    {
+     "type": "button",
+     "label": "Add new link"
+    }
+   ]
+  },
+  {
+   "id": "stats",
+   "name": "Analytics",
+   "icon": "📊",
+   "role": "owner",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Last 7 days",
+     "subtitle": "Page views vs clicks",
+     "avatar": "📊"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Views",
+       "value": "4,820"
+      },
+      {
+       "label": "Clicks",
+       "value": "1,936"
+      },
+      {
+       "label": "Tips",
+       "value": "₹1,350"
+      },
+      {
+       "label": "Emails",
+       "value": "86"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Daily views",
+     "kind": "line",
+     "values": [
+      320,
+      410,
+      380,
+      620,
+      740,
+      980,
+      1370,
+      1180
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Link",
+      "Clicks",
+      "Top city",
+      "Source"
+     ],
+     "rows": [
+      [
+       "Packing list PDF",
+       "812",
+       "Kochi",
+       "Instagram"
+      ],
+      [
+       "Vlog",
+       "604",
+       "Bengaluru",
+       "YouTube"
+      ],
+      [
+       "Travel plan",
+       "190",
+       "Mumbai",
+       "WhatsApp"
+      ],
+      [
+       "Stays list",
+       "144",
+       "Chennai",
+       "Instagram"
+      ],
+      [
+       "Gear",
+       "98",
+       "Pune",
+       "Direct"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Top sources",
+     "items": [
+      {
+       "title": "Instagram bio",
+       "subtitle": "2,940 views",
+       "emoji": "📸",
+       "meta": "61%"
+      },
+      {
+       "title": "YouTube",
+       "subtitle": "1,100 views",
+       "emoji": "▶️",
+       "meta": "23%"
+      },
+      {
+       "title": "WhatsApp",
+       "subtitle": "520 views",
+       "emoji": "💬",
+       "meta": "11%"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Export clicks"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,819 @@
+{
+ "id": "discussion-forum",
+ "name": "Discussion Forum",
+ "tagline": "Threaded Q&A with upvotes and moderation tools",
+ "description": "Threaded Q&A with upvotes and moderation tools. A web forum for a product, hobby or learning community: members ask questions, answer in threads, upvote the best replies and mark accepted answers. Moderators pin, merge, lock and remove content, and see which topics are unanswered.",
+ "category": "Community & social",
+ "platform": "web",
+ "icon": "🗨️",
+ "tags": [
+  "forum",
+  "q&a",
+  "threads",
+  "upvotes",
+  "discussion board",
+  "moderation",
+  "community",
+  "knowledge base"
+ ],
+ "keywords": [
+  "reddit like",
+  "discourse like",
+  "stack overflow like",
+  "ask questions",
+  "accepted answer",
+  "helpdesk community",
+  "customer community",
+  "student doubts forum",
+  "support forum",
+  "categories and tags",
+  "pinned threads",
+  "trust levels",
+  "spam filter",
+  "reputation points",
+  "searchable archive"
+ ],
+ "inspiredBy": [
+  "Reddit",
+  "Discourse"
+ ],
+ "idealFor": [
+  "Software and SaaS companies",
+  "Student and exam-prep communities",
+  "Hobby and product user groups",
+  "Support teams reducing repeated tickets"
+ ],
+ "channels": [
+  "Web"
+ ],
+ "pricing": {
+  "tier": "Growth",
+  "oneTime": 50000,
+  "monthly": 7500,
+  "yearOne": 140000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#EA580C",
+  "accent": "#0F172A",
+  "mode": "light",
+  "font": "inter",
+  "radius": 8
+ },
+ "stack": [
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Elasticsearch"
+ ],
+ "roles": [
+  {
+   "id": "member",
+   "name": "Member",
+   "icon": "🙋",
+   "description": "Asks, answers and votes"
+  },
+  {
+   "id": "moderator",
+   "name": "Moderator",
+   "icon": "🛡️",
+   "description": "Pins, merges, locks and removes content"
+  }
+ ],
+ "features": [
+  {
+   "id": "threads",
+   "name": "Threaded discussions",
+   "icon": "🧵",
+   "description": "Questions with nested replies and categories.",
+   "core": true
+  },
+  {
+   "id": "votes",
+   "name": "Upvotes & accepted answers",
+   "icon": "⬆️",
+   "description": "The best answer rises and gets a green tick.",
+   "core": true
+  },
+  {
+   "id": "reputation",
+   "name": "Reputation & badges",
+   "icon": "🏅",
+   "description": "Points and badges for helpful members."
+  },
+  {
+   "id": "tags",
+   "name": "Tags & categories",
+   "icon": "🏷️",
+   "description": "Browse and subscribe by topic.",
+   "screen": "topics"
+  },
+  {
+   "id": "search",
+   "name": "Duplicate detection",
+   "icon": "🔎",
+   "description": "Suggests existing answers as you type a question."
+  },
+  {
+   "id": "queue",
+   "name": "Moderation queue",
+   "icon": "🛡️",
+   "description": "Flagged posts, spam and unanswered topics.",
+   "screen": "queue"
+  },
+  {
+   "id": "digest",
+   "name": "Email digest",
+   "icon": "📧",
+   "description": "Weekly top questions to members' inboxes."
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Questions",
+   "icon": "🗨️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "DevDoubts Forum",
+     "subtitle": "8,412 questions · 612 unanswered"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Questions",
+       "value": "8,412"
+      },
+      {
+       "label": "Answered",
+       "value": "7,800"
+      },
+      {
+       "label": "Online",
+       "value": "214"
+      }
+     ]
+    },
+    {
+     "type": "poll",
+     "question": "Best laptop under ₹60,000?",
+     "options": [
+      "MacBook Air M1",
+      "ThinkPad E14",
+      "Asus Zenbook"
+     ],
+     "votes": [
+      132,
+      96,
+      58
+     ]
+    },
+    {
+     "type": "search",
+     "placeholder": "Search or ask a question"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Latest",
+      "Top",
+      "Unanswered",
+      "Solved"
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Question",
+      "Votes",
+      "Answers",
+      "Active"
+     ],
+     "rows": [
+      [
+       "How to deploy Next.js on shared host?",
+       "24",
+       "6 ✔",
+       "1h"
+      ],
+      [
+       "Razorpay webhook not firing",
+       "17",
+       "3",
+       "3h"
+      ],
+      [
+       "Best way to learn SQL joins?",
+       "9",
+       "5 ✔",
+       "5h"
+      ],
+      [
+       "Python venv vs conda for beginners?",
+       "11",
+       "4 ✔",
+       "6h"
+      ],
+      [
+       "Why is my React state stale?",
+       "20",
+       "7 ✔",
+       "7h"
+      ],
+      [
+       "Cron job not running on VPS",
+       "8",
+       "2",
+       "9h"
+      ]
+     ]
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "#payments",
+       "subtitle": "1.2k threads",
+       "emoji": "💳"
+      },
+      {
+       "title": "#nextjs",
+       "subtitle": "2.8k threads",
+       "emoji": "⚛️"
+      },
+      {
+       "title": "#database",
+       "subtitle": "1.9k threads",
+       "emoji": "🗄️"
+      }
+     ],
+     "title": "Hot topics"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Meera R",
+       "subtitle": "1,840 points",
+       "emoji": "🏅",
+       "meta": "▲ 42"
+      },
+      {
+       "title": "Aditya S",
+       "subtitle": "1,210 points",
+       "emoji": "🥈",
+       "meta": "▲ 31"
+      },
+      {
+       "title": "Priyanka D",
+       "subtitle": "980 points",
+       "emoji": "🥉",
+       "meta": "▲ 27"
+      },
+      {
+       "title": "Rahul V",
+       "subtitle": "760 points",
+       "emoji": "⭐",
+       "meta": "▲ 19"
+      }
+     ],
+     "title": "Top contributors"
+    },
+    {
+     "type": "button",
+     "label": "Browse Topics"
+    }
+   ]
+  },
+  {
+   "id": "thread",
+   "name": "Thread",
+   "icon": "🧵",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Razorpay webhook not firing",
+     "subtitle": "Asked by Karthik · 3h ago · #payments"
+    },
+    {
+     "type": "ai",
+     "prompt": "Summarise the best answers",
+     "answer": "Most replies suggest keeping 16 GB RAM and an SSD, which fixes most slowness. The top-voted answer also recommends a fresh Windows install first.",
+     "suggestions": [
+      {
+       "q": "Cheapest fix?",
+       "a": "Upgrading to a 512 GB SSD costs around ₹3,500."
+      },
+      {
+       "q": "Top voted?",
+       "a": "Answer by @raghav_k, 214 upvotes, on reinstalling drivers."
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Votes",
+       "value": "17"
+      },
+      {
+       "label": "Answers",
+       "value": "3"
+      },
+      {
+       "label": "Views",
+       "value": "1.2k"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Check signature secret",
+       "subtitle": "Meera R · 🏅 Expert",
+       "emoji": "✅",
+       "meta": "▲ 12"
+      },
+      {
+       "title": "Is the endpoint HTTPS?",
+       "subtitle": "Aditya S",
+       "emoji": "💬",
+       "meta": "▲ 4"
+      },
+      {
+       "title": "Log the raw payload first",
+       "subtitle": "Neha P",
+       "emoji": "📝",
+       "meta": "▲ 6"
+      },
+      {
+       "title": "Webhook needs a public URL",
+       "subtitle": "Rohan K",
+       "emoji": "💬",
+       "meta": "▲ 2"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Write your answer"
+     ],
+     "submit": "Post answer"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Related question",
+      "Votes",
+      "Answers",
+      "Active"
+     ],
+     "rows": [
+      [
+       "Razorpay signature mismatch",
+       "12",
+       "4 ✔",
+       "2d"
+      ],
+      [
+       "Test mode webhooks",
+       "8",
+       "2",
+       "3d"
+      ],
+      [
+       "UPI refund flow",
+       "15",
+       "5 ✔",
+       "5d"
+      ],
+      [
+       "Retry failed webhooks",
+       "6",
+       "1",
+       "1w"
+      ],
+      [
+       "Idempotency keys",
+       "9",
+       "3 ✔",
+       "2w"
+      ]
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Back to Questions"
+    }
+   ]
+  },
+  {
+   "id": "topics",
+   "name": "Topics",
+   "icon": "🏷️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Topics",
+     "subtitle": "Follow to get updates"
+    },
+    {
+     "type": "streak",
+     "days": 6,
+     "label": "Days you've contributed"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Following",
+      "Popular",
+      "New"
+     ]
+    },
+    {
+     "type": "cards",
+     "layout": "grid",
+     "items": [
+      {
+       "title": "#payments",
+       "subtitle": "1.2k threads",
+       "emoji": "💳"
+      },
+      {
+       "title": "#nextjs",
+       "subtitle": "2.8k threads",
+       "emoji": "⚛️"
+      },
+      {
+       "title": "#database",
+       "subtitle": "1.9k threads",
+       "emoji": "🗄️"
+      },
+      {
+       "title": "#career",
+       "subtitle": "940 threads",
+       "emoji": "💼"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Your points",
+       "value": "412"
+      },
+      {
+       "label": "Badges",
+       "value": "5"
+      },
+      {
+       "label": "Following",
+       "value": "8"
+      }
+     ],
+     "feature": "reputation"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Topic",
+      "Threads",
+      "Followers",
+      "Trend"
+     ],
+     "rows": [
+      [
+       "#payments",
+       "1.2k",
+       "3.4k",
+       "▲ 12%"
+      ],
+      [
+       "#nextjs",
+       "2.8k",
+       "6.1k",
+       "▲ 8%"
+      ],
+      [
+       "#database",
+       "1.9k",
+       "4.2k",
+       "▲ 5%"
+      ],
+      [
+       "#career",
+       "940",
+       "2.8k",
+       "▲ 19%"
+      ],
+      [
+       "#devops",
+       "1.1k",
+       "2.5k",
+       "▲ 7%"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Helpful",
+       "subtitle": "10 accepted answers",
+       "emoji": "🏅",
+       "meta": "Gold"
+      },
+      {
+       "title": "Curious",
+       "subtitle": "50 questions viewed",
+       "emoji": "🔎",
+       "meta": "Silver"
+      },
+      {
+       "title": "Teacher",
+       "subtitle": "5 upvoted guides",
+       "emoji": "📚",
+       "meta": "Bronze"
+      },
+      {
+       "title": "Streak",
+       "subtitle": "7 days in a row",
+       "emoji": "🔥",
+       "meta": "7d"
+      }
+     ],
+     "title": "Your badges"
+    },
+    {
+     "type": "button",
+     "label": "Open Questions"
+    }
+   ]
+  },
+  {
+   "id": "queue",
+   "name": "Mod queue",
+   "icon": "🛡️",
+   "role": "moderator",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Moderation",
+     "subtitle": "Today"
+    },
+    {
+     "type": "kanban",
+     "columns": [
+      {
+       "title": "Reported",
+       "cards": [
+        "Spam link in thread",
+        "Rude reply"
+       ]
+      },
+      {
+       "title": "Reviewing",
+       "cards": [
+        "Off-topic post"
+       ]
+      },
+      {
+       "title": "Done",
+       "cards": [
+        "Duplicate thread",
+        "Promo post"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Flagged",
+       "value": "12"
+      },
+      {
+       "label": "Spam caught",
+       "value": "84"
+      },
+      {
+       "label": "Unanswered",
+       "value": "612"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Post",
+      "Reason",
+      "Flags",
+      "Action"
+     ],
+     "rows": [
+      [
+       "Buy followers cheap",
+       "Spam",
+       "7",
+       "Remove"
+      ],
+      [
+       "Duplicate: SQL joins",
+       "Duplicate",
+       "3",
+       "Merge"
+      ],
+      [
+       "Rude reply",
+       "Abuse",
+       "4",
+       "Warn"
+      ],
+      [
+       "Free crypto signals",
+       "Spam",
+       "9",
+       "Remove"
+      ],
+      [
+       "Need job in Pune",
+       "Off-topic",
+       "2",
+       "Move"
+      ],
+      [
+       "Plagiarised answer",
+       "Copy",
+       "3",
+       "Warn"
+      ]
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Pin",
+      "Lock",
+      "Move",
+      "Merge"
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Flags per day",
+     "kind": "bar",
+     "values": [
+      8,
+      11,
+      9,
+      14,
+      12,
+      10,
+      15,
+      12
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Auto-filter blocked 84 spam posts today",
+     "emoji": "🛡️"
+    }
+   ]
+  },
+  {
+   "id": "users",
+   "name": "Members",
+   "icon": "👥",
+   "role": "moderator",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Member management",
+     "subtitle": "3,204 members"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Member",
+      "Points",
+      "Flags",
+      "Action"
+     ],
+     "rows": [
+      [
+       "buyfast22",
+       "0",
+       "9",
+       "Ban"
+      ],
+      [
+       "Meera R",
+       "1,840",
+       "0",
+       "Promote"
+      ],
+      [
+       "new_user7",
+       "12",
+       "2",
+       "Watch"
+      ],
+      [
+       "Sandeep K",
+       "640",
+       "0",
+       "Promote"
+      ],
+      [
+       "spam_bot_09",
+       "0",
+       "11",
+       "Ban"
+      ],
+      [
+       "Nisha R",
+       "1,120",
+       "0",
+       "Promote"
+      ]
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "New today",
+       "value": "41"
+      },
+      {
+       "label": "Banned",
+       "value": "8"
+      },
+      {
+       "label": "Moderators",
+       "value": "6"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "New members per week",
+     "kind": "bar",
+     "values": [
+      210,
+      260,
+      240,
+      310,
+      290,
+      350,
+      330,
+      380
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Aarav M",
+       "subtitle": "Joined today",
+       "emoji": "🙋",
+       "meta": "New"
+      },
+      {
+       "title": "Tanya B",
+       "subtitle": "Joined today",
+       "emoji": "🙋",
+       "meta": "New"
+      },
+      {
+       "title": "Vikram S",
+       "subtitle": "Joined yesterday",
+       "emoji": "🙋",
+       "meta": "New"
+      },
+      {
+       "title": "Ishaan P",
+       "subtitle": "Joined yesterday",
+       "emoji": "🙋",
+       "meta": "New"
+      }
+     ],
+     "title": "Recent joins"
+    },
+    {
+     "type": "button",
+     "label": "Export member list"
+    }
+   ]
+  }
+ ],
+ "highlight": "Quick polls, AI answer summaries, mod kanban"
+}

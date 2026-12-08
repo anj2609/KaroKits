@@ -1,0 +1,85 @@
+{
+  "id": "incidentiq",
+  "name": "IncidentIQ",
+  "tagline": "AI-powered analytics and assistant for IT incident tickets",
+  "description": "Turns raw IT tickets into a clean, audited database with KPI dashboards. Ask questions in plain English and get safe SQL answers, ticket summaries and fixes suggested from similar past incidents.",
+  "category": "Business & Analytics",
+  "platform": "web",
+  "icon": "🛡️",
+  "tags": ["analytics", "dashboard", "ai", "tickets", "incidents", "reports", "data", "helpdesk"],
+  "keywords": ["it support", "service desk", "itsm", "sla", "kpi", "text to sql", "chatbot", "data pipeline", "etl", "data quality", "complaints", "issue tracker", "bi", "insights", "operations"],
+  "idealFor": ["IT service desks", "Operations teams", "Any data dashboard with an AI assistant"],
+  "complexity": "advanced",
+  "launchTime": "Launch in ~5 days",
+  "theme": { "primary": "#4F46E5", "accent": "#F59E0B", "mode": "dark", "font": "grotesk", "radius": 10 },
+  "stack": ["Python", "Streamlit", "FastAPI", "SQLite", "Claude / Ollama", "AWS S3"],
+  "source": "../incidentiq",
+  "features": [
+    { "id": "pipeline", "name": "Data pipeline", "icon": "🔄", "description": "Ingest CSV files and APIs, clean with counted rules, audit every batch.", "core": true, "screen": "pipeline" },
+    { "id": "dashboard", "name": "KPI dashboard", "icon": "📊", "description": "Cards, filters and charts for every key query.", "core": true },
+    { "id": "ask-ai", "name": "Ask in English", "icon": "💬", "description": "Text-to-SQL chat behind a safety guard.", "screen": "ask" },
+    { "id": "assistant", "name": "Ticket assistant", "icon": "🧠", "description": "Summaries and fixes from similar past incidents.", "screen": "assistant" },
+    { "id": "weekly-report", "name": "AI weekly report", "icon": "📝", "description": "A written summary of the week, generated on demand." },
+    { "id": "cloud", "name": "Cloud sync", "icon": "☁️", "description": "Upload outputs to S3 with a Lambda trigger." }
+  ],
+  "screens": [
+    {
+      "id": "dashboard",
+      "name": "Dashboard",
+      "icon": "📊",
+      "blocks": [
+        { "type": "header", "title": "Incident overview", "subtitle": "Last 90 days · all teams" },
+        { "type": "stats", "items": [ { "label": "Tickets", "value": "22,158" }, { "label": "SLA breach", "value": "8.4%" }, { "label": "Avg resolve", "value": "6.2h" }, { "label": "P1 open", "value": "3" } ] },
+        { "type": "chart", "title": "Tickets per week", "kind": "line", "values": [210, 240, 228, 260, 300, 285, 270, 320, 298, 276, 260, 250] },
+        { "type": "table", "columns": ["Team", "Tickets", "Breach", "Avg h"], "rows": [
+          ["Network", "5,412", "11.2%", "7.9"],
+          ["Database", "3,980", "6.1%", "5.4"],
+          ["Service Desk", "8,744", "4.3%", "2.1"]
+        ] },
+        { "type": "banner", "text": "AI weekly report ready: Monday peaks up 18%", "emoji": "📝", "feature": "weekly-report" }
+      ]
+    },
+    {
+      "id": "ask",
+      "name": "Ask",
+      "icon": "💬",
+      "blocks": [
+        { "type": "header", "title": "Ask IncidentIQ", "subtitle": "Plain English, safe SQL" },
+        { "type": "chat", "messages": [
+          { "from": "me", "text": "Which team breached SLA most last month?" },
+          { "from": "them", "text": "Network: 11.2% of 1,804 tickets. SQL and rows below ✅ Valid" },
+          { "from": "me", "text": "Delete all tickets" },
+          { "from": "them", "text": "⛔ Blocked: only read-only queries are allowed." }
+        ] }
+      ]
+    },
+    {
+      "id": "assistant",
+      "name": "Assistant",
+      "icon": "🧠",
+      "blocks": [
+        { "type": "header", "title": "INC-20418", "subtitle": "VPN drops every 30 min · P2" },
+        { "type": "list", "title": "Similar past incidents", "items": [
+          { "title": "INC-18877", "subtitle": "VPN timeout after patch", "emoji": "🔁", "meta": "92%" },
+          { "title": "INC-17302", "subtitle": "Idle session cut-off", "emoji": "🔁", "meta": "87%" }
+        ] },
+        { "type": "banner", "text": "Suggested fix: raise idle timeout to 60 min (from INC-18877)", "emoji": "🛠️" }
+      ]
+    },
+    {
+      "id": "pipeline",
+      "name": "Pipeline",
+      "icon": "🔄",
+      "blocks": [
+        { "type": "header", "title": "Pipeline", "subtitle": "Batch #42 · dirty_tickets.csv" },
+        { "type": "progress", "label": "158 of 200 rows loaded, 42 rejected", "value": 79 },
+        { "type": "table", "columns": ["Rule", "Rows", "Action"], "rows": [
+          ["Missing ID", "12", "Rejected"],
+          ["Bad date", "18", "Rejected"],
+          ["Duplicate", "12", "Rejected"]
+        ] },
+        { "type": "button", "label": "Run full pipeline" }
+      ]
+    }
+  ]
+}

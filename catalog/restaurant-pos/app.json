@@ -1,0 +1,951 @@
+{
+ "id": "restaurant-pos",
+ "name": "Restaurant POS",
+ "tagline": "Billing, KOT, tables and daily sales for your restaurant counter",
+ "description": "Billing, KOT, table management and daily sales. A counter-side billing system: the cashier takes dine-in, takeaway and delivery orders, KOT slips go to the kitchen and bills are printed with GST. The owner sees day-end sales, item-wise reports and cash counts; it is staff-facing, not a customer ordering app.",
+ "category": "Food & hospitality",
+ "platform": "web",
+ "icon": "🧾",
+ "tags": [
+  "pos",
+  "billing",
+  "kot",
+  "table management",
+  "gst bill",
+  "daily sales",
+  "cashier",
+  "restaurant software"
+ ],
+ "keywords": [
+  "restaurant billing software",
+  "kot printing",
+  "pos machine",
+  "hotel billing",
+  "counter billing",
+  "cash drawer",
+  "day end report",
+  "item wise sales",
+  "captain order",
+  "bill split",
+  "discount on bill",
+  "gst invoice",
+  "thermal printer",
+  "restaurant pos india"
+ ],
+ "inspiredBy": [
+  "Petpooja",
+  "Posist"
+ ],
+ "idealFor": [
+  "Restaurants and cafes with a counter",
+  "QSRs and bakeries",
+  "Dhabas and family restaurants",
+  "Multi-outlet owners"
+ ],
+ "channels": [
+  "Web",
+  "Android"
+ ],
+ "pricing": {
+  "tier": "Pro",
+  "oneTime": 100000,
+  "monthly": 10000,
+  "yearOne": 220000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#16A34A",
+  "accent": "#FBBF24",
+  "mode": "dark",
+  "font": "mono",
+  "radius": 6
+ },
+ "stack": [
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay",
+  "ESC/POS printers"
+ ],
+ "roles": [
+  {
+   "id": "cashier",
+   "name": "Cashier",
+   "icon": "🧾",
+   "description": "Takes orders, prints KOT and bills"
+  },
+  {
+   "id": "kitchen",
+   "name": "Kitchen",
+   "icon": "👨‍🍳",
+   "description": "Sees KOT tickets and marks them ready"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Reviews sales, items, staff and stock"
+  }
+ ],
+ "features": [
+  {
+   "id": "billing",
+   "name": "Counter billing",
+   "icon": "🧾",
+   "description": "Fast item search, discounts and GST.",
+   "core": true
+  },
+  {
+   "id": "kot",
+   "name": "KOT to kitchen",
+   "icon": "🖨️",
+   "description": "Order tickets print or show on screen.",
+   "core": true
+  },
+  {
+   "id": "tables",
+   "name": "Table management",
+   "icon": "🪑",
+   "description": "Open, merge and move tables.",
+   "screen": "tables"
+  },
+  {
+   "id": "split",
+   "name": "Split & settle bills",
+   "icon": "➗",
+   "description": "Cash, card and UPI on one bill."
+  },
+  {
+   "id": "reports",
+   "name": "Daily sales reports",
+   "icon": "📊",
+   "description": "Day end, item-wise and payment-wise.",
+   "screen": "reports"
+  },
+  {
+   "id": "stock",
+   "name": "Ingredient stock",
+   "icon": "📦",
+   "description": "Low-stock alerts from recipes."
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Billing",
+   "icon": "🧾",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Counter 1",
+     "subtitle": "Hotel Annapurna, Nagpur"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search item or code"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Sales today",
+       "value": 48600,
+       "prefix": "₹",
+       "live": true
+      },
+      {
+       "label": "Bills",
+       "value": 112,
+       "live": true
+      },
+      {
+       "label": "Avg bill",
+       "value": 434,
+       "prefix": "₹"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Starters",
+      "Mains",
+      "Roti",
+      "Rice",
+      "Drinks"
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Quick items",
+     "layout": "grid",
+     "items": [
+      {
+       "title": "Paneer Butter Masala",
+       "subtitle": "Full",
+       "emoji": "🍛",
+       "meta": "₹260"
+      },
+      {
+       "title": "Dal Tadka",
+       "subtitle": "Full",
+       "emoji": "🥘",
+       "meta": "₹180"
+      },
+      {
+       "title": "Veg Biryani",
+       "subtitle": "Full",
+       "emoji": "🍚",
+       "meta": "₹220"
+      },
+      {
+       "title": "Masala Chai",
+       "subtitle": "Cup",
+       "emoji": "☕",
+       "meta": "₹30"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Paneer Butter Masala",
+       "subtitle": "x1",
+       "emoji": "🍛",
+       "meta": "₹260"
+      },
+      {
+       "title": "Butter Roti",
+       "subtitle": "x4",
+       "emoji": "🫓",
+       "meta": "₹100"
+      },
+      {
+       "title": "Jeera Rice",
+       "subtitle": "x1",
+       "emoji": "🍚",
+       "meta": "₹130"
+      },
+      {
+       "title": "Masala Papad",
+       "subtitle": "x2",
+       "emoji": "🥠",
+       "meta": "₹60"
+      },
+      {
+       "title": "Fresh Lime Soda",
+       "subtitle": "x2",
+       "emoji": "🥤",
+       "meta": "₹100"
+      }
+     ],
+     "title": "Current bill · Table 4"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Items",
+       "value": "9"
+      },
+      {
+       "label": "Table",
+       "value": "T4"
+      },
+      {
+       "label": "Total",
+       "value": "₹650"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Dine-in",
+      "Takeaway",
+      "Delivery"
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Print KOT and open Tables"
+    }
+   ]
+  },
+  {
+   "id": "tables",
+   "name": "Tables",
+   "icon": "🪑",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Dining hall",
+     "subtitle": "14 tables"
+    },
+    {
+     "type": "seats",
+     "title": "Floor 1 · tables",
+     "rows": 4,
+     "cols": 6,
+     "taken": [
+      0,
+      3,
+      5,
+      8,
+      9,
+      15,
+      17
+     ],
+     "price": 0,
+     "unit": "table"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "All",
+      "Running",
+      "Free",
+      "Bill asked"
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Running",
+       "value": "6"
+      },
+      {
+       "label": "Free",
+       "value": "7"
+      },
+      {
+       "label": "Bill",
+       "value": "1"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Table",
+      "Status",
+      "Bill"
+     ],
+     "rows": [
+      [
+       "T1",
+       "Running",
+       "₹640"
+      ],
+      [
+       "T4",
+       "Running",
+       "₹490"
+      ],
+      [
+       "T9",
+       "Free",
+       "—"
+      ],
+      [
+       "T5",
+       "Running",
+       "₹1,120"
+      ],
+      [
+       "T7",
+       "Bill asked",
+       "₹860"
+      ],
+      [
+       "T12",
+       "Free",
+       "—"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Waiting list",
+     "items": [
+      {
+       "title": "Sharma party of 4",
+       "subtitle": "12 min",
+       "emoji": "👥",
+       "meta": "T9 soon"
+      },
+      {
+       "title": "Khan party of 2",
+       "subtitle": "5 min",
+       "emoji": "👥",
+       "meta": "T3 soon"
+      },
+      {
+       "title": "Patel party of 6",
+       "subtitle": "20 min",
+       "emoji": "👥",
+       "meta": "T11 soon"
+      },
+      {
+       "title": "Joshi party of 3",
+       "subtitle": "8 min",
+       "emoji": "👥",
+       "meta": "T6 soon"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Table 7 asked for the bill 2 min ago",
+     "emoji": "🧾"
+    },
+    {
+     "type": "button",
+     "label": "Merge tables, then Settle"
+    }
+   ]
+  },
+  {
+   "id": "settle",
+   "name": "Settle",
+   "icon": "💳",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Settle Table 4"
+    },
+    {
+     "type": "qr",
+     "label": "UPI payment QR",
+     "code": "UPI-SPICEGARDEN-T7",
+     "sub": "Customer scans to pay the bill"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Items",
+       "value": "6"
+      },
+      {
+       "label": "Time",
+       "value": "48 min"
+      },
+      {
+       "label": "Waiter",
+       "value": "Ramesh"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Subtotal",
+       "emoji": "🧾",
+       "meta": "₹490"
+      },
+      {
+       "title": "Discount 10%",
+       "emoji": "🏷️",
+       "meta": "-₹49"
+      },
+      {
+       "title": "GST 5%",
+       "emoji": "🧾",
+       "meta": "₹22"
+      },
+      {
+       "title": "Service charge",
+       "subtitle": "Waived",
+       "emoji": "💁",
+       "meta": "₹0"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Cash",
+      "Card",
+      "UPI",
+      "Split"
+     ],
+     "feature": "split"
+    },
+    {
+     "type": "list",
+     "title": "Payments so far",
+     "items": [
+      {
+       "title": "Advance",
+       "subtitle": "UPI",
+       "emoji": "📲",
+       "meta": "₹100"
+      },
+      {
+       "title": "Pending",
+       "subtitle": "Cash or card",
+       "emoji": "💵",
+       "meta": "₹363"
+      },
+      {
+       "title": "Loyalty",
+       "subtitle": "Mrs. Kapoor",
+       "emoji": "⭐",
+       "meta": "-₹20"
+      },
+      {
+       "title": "Round off",
+       "subtitle": "Auto",
+       "emoji": "🔢",
+       "meta": "₹0"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Loyalty customer: Mrs. Kapoor",
+     "emoji": "⭐"
+    },
+    {
+     "type": "button",
+     "label": "Collect ₹463 and back to Billing"
+    }
+   ]
+  },
+  {
+   "id": "kds",
+   "name": "KOT",
+   "icon": "👨‍🍳",
+   "role": "kitchen",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Kitchen tickets",
+     "subtitle": "5 open",
+     "avatar": "👨‍🍳"
+    },
+    {
+     "type": "kanban",
+     "columns": [
+      {
+       "title": "New KOT",
+       "cards": [
+        "T4 Paneer Butter x2",
+        "T9 Jeera Rice"
+       ]
+      },
+      {
+       "title": "Cooking",
+       "cards": [
+        "T2 Veg Biryani x3"
+       ]
+      },
+      {
+       "title": "Pass",
+       "cards": [
+        "T6 Lassi x4"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "New",
+      "Cooking",
+      "Ready"
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "T4 · PBM, Roti x4",
+       "subtitle": "3 min",
+       "emoji": "🔥",
+       "meta": "Ready"
+      },
+      {
+       "title": "T1 · Thali x2",
+       "subtitle": "6 min",
+       "emoji": "🔥",
+       "meta": "Ready"
+      },
+      {
+       "title": "Parcel · Biryani",
+       "subtitle": "1 min",
+       "emoji": "🆕",
+       "meta": "Start"
+      },
+      {
+       "title": "T9 · Dal Tadka x2",
+       "subtitle": "2 min",
+       "emoji": "🆕",
+       "meta": "Start"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "T4 · PBM, Roti x4",
+       "subtitle": "3 min",
+       "emoji": "🔥",
+       "meta": "Ready"
+      },
+      {
+       "title": "T1 · Thali x2",
+       "subtitle": "6 min",
+       "emoji": "🔥",
+       "meta": "Ready"
+      },
+      {
+       "title": "Parcel · Biryani",
+       "subtitle": "1 min",
+       "emoji": "🆕",
+       "meta": "Start"
+      },
+      {
+       "title": "T7 · Dal Tadka, Jeera Rice",
+       "subtitle": "7 min",
+       "emoji": "🔥",
+       "meta": "Start"
+      },
+      {
+       "title": "T9 · Biryani x2",
+       "subtitle": "2 min",
+       "emoji": "🆕",
+       "meta": "Start"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Open",
+       "value": "7"
+      },
+      {
+       "label": "Avg time",
+       "value": "12 min"
+      },
+      {
+       "label": "Late",
+       "value": "1"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Tickets per hour",
+     "kind": "bar",
+     "values": [
+      3,
+      8,
+      12,
+      18,
+      14,
+      9,
+      16,
+      20
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "T3 waiting over 10 minutes",
+     "emoji": "⚠️"
+    }
+   ]
+  },
+  {
+   "id": "reports",
+   "name": "Reports",
+   "icon": "📊",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Day end",
+     "subtitle": "Today"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Sales",
+       "value": "₹48k"
+      },
+      {
+       "label": "Bills",
+       "value": "112"
+      },
+      {
+       "label": "Avg bill",
+       "value": "₹428"
+      },
+      {
+       "label": "Cash",
+       "value": "₹14k"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Sales by hour",
+     "kind": "bar",
+     "values": [
+      2,
+      5,
+      9,
+      14,
+      6,
+      4,
+      12,
+      18,
+      10
+     ],
+     "feature": "reports"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Item",
+      "Qty",
+      "Amount"
+     ],
+     "rows": [
+      [
+       "Paneer Butter Masala",
+       "46",
+       "₹11.9k"
+      ],
+      [
+       "Biryani",
+       "38",
+       "₹9.1k"
+      ],
+      [
+       "Dal Tadka",
+       "34",
+       "₹6.1k"
+      ],
+      [
+       "Veg Biryani",
+       "29",
+       "₹6.4k"
+      ],
+      [
+       "Masala Chai",
+       "120",
+       "₹3.6k"
+      ]
+     ],
+     "feature": "reports"
+    },
+    {
+     "type": "list",
+     "title": "Payment modes",
+     "items": [
+      {
+       "title": "Cash",
+       "subtitle": "41 bills",
+       "emoji": "💵",
+       "meta": "₹14k"
+      },
+      {
+       "title": "UPI",
+       "subtitle": "52 bills",
+       "emoji": "📲",
+       "meta": "₹23k"
+      },
+      {
+       "title": "Card",
+       "subtitle": "19 bills",
+       "emoji": "💳",
+       "meta": "₹11k"
+      },
+      {
+       "title": "QR table orders",
+       "subtitle": "12 bills",
+       "emoji": "🔳",
+       "meta": "₹5k"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Z-report ready to download",
+     "emoji": "📄"
+    }
+   ]
+  },
+  {
+   "id": "inventory",
+   "name": "Stock",
+   "icon": "📦",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Ingredients"
+    },
+    {
+     "type": "checklist",
+     "title": "Closing stock check",
+     "items": [
+      "Paneer 5kg",
+      "Rice 20kg",
+      "Cooking oil 10L",
+      "Gas cylinder"
+     ],
+     "done": [
+      0,
+      1
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Items",
+       "value": "86"
+      },
+      {
+       "label": "Low stock",
+       "value": "7"
+      },
+      {
+       "label": "Spoilage",
+       "value": "₹1.2k"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Paneer",
+       "subtitle": "Low · 4 kg",
+       "emoji": "🧀",
+       "meta": "Order"
+      },
+      {
+       "title": "Rice",
+       "subtitle": "Ok · 40 kg",
+       "emoji": "🍚",
+       "meta": "OK"
+      },
+      {
+       "title": "Cooking oil",
+       "subtitle": "Low · 6 L",
+       "emoji": "🛢️",
+       "meta": "Order"
+      },
+      {
+       "title": "Atta",
+       "subtitle": "Low · 8 kg",
+       "emoji": "🌾",
+       "meta": "Order"
+      },
+      {
+       "title": "Onion",
+       "subtitle": "Ok · 30 kg",
+       "emoji": "🧅",
+       "meta": "OK"
+      }
+     ],
+     "feature": "stock"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Paneer",
+       "subtitle": "Low · 4 kg",
+       "emoji": "🧀",
+       "meta": "Order"
+      },
+      {
+       "title": "Rice",
+       "subtitle": "Ok · 40 kg",
+       "emoji": "🍚",
+       "meta": "OK"
+      },
+      {
+       "title": "Cooking oil",
+       "subtitle": "Low · 6 L",
+       "emoji": "🛢️",
+       "meta": "Order"
+      },
+      {
+       "title": "Onion",
+       "subtitle": "Ok · 30 kg",
+       "emoji": "🧅",
+       "meta": "OK"
+      },
+      {
+       "title": "Atta",
+       "subtitle": "Low · 8 kg",
+       "emoji": "🌾",
+       "meta": "Order"
+      }
+     ],
+     "feature": "stock"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Item",
+      "Stock",
+      "Reorder",
+      "Supplier"
+     ],
+     "rows": [
+      [
+       "Paneer",
+       "4 kg",
+       "10 kg",
+       "Gupta Dairy"
+      ],
+      [
+       "Rice",
+       "40 kg",
+       "25 kg",
+       "Mandi"
+      ],
+      [
+       "Oil",
+       "6 L",
+       "15 L",
+       "Fortune"
+      ],
+      [
+       "Atta",
+       "8 kg",
+       "20 kg",
+       "Mandi"
+      ],
+      [
+       "Onion",
+       "30 kg",
+       "15 kg",
+       "Mandi"
+      ]
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Create purchase order",
+     "feature": "stock"
+    }
+   ]
+  }
+ ],
+ "highlight": "Table map, KOT board and live sales counters"
+}

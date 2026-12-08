@@ -1,0 +1,816 @@
+{
+ "id": "full-online-store",
+ "name": "Full Online Store",
+ "tagline": "Complete online store with stock control, coupons and GST invoices",
+ "description": "Store with inventory, coupons, shipping integrations and GST invoices. A full e-commerce site with inventory, discount codes, shipping partner integrations and auto-generated GST invoices. Shoppers buy on the site, warehouse staff pack and ship, and the owner manages stock and tax from the admin.",
+ "category": "Commerce",
+ "platform": "web",
+ "icon": "🛒",
+ "tags": [
+  "online store",
+  "ecommerce",
+  "inventory",
+  "coupons",
+  "shipping",
+  "gst invoice",
+  "website",
+  "orders"
+ ],
+ "keywords": [
+  "ecommerce website",
+  "own website store",
+  "shiprocket",
+  "delhivery integration",
+  "gst billing",
+  "product variants",
+  "stock management",
+  "discount codes",
+  "razorpay checkout",
+  "abandoned cart",
+  "returns",
+  "india shipping",
+  "d2c website",
+  "marketplace sync"
+ ],
+ "inspiredBy": [
+  "Shopify",
+  "WooCommerce"
+ ],
+ "idealFor": [
+  "Brands moving beyond social selling",
+  "Retailers with a warehouse",
+  "Ayurveda and FMCG sellers",
+  "Electronics and home-goods dealers"
+ ],
+ "channels": [
+  "Web"
+ ],
+ "pricing": {
+  "tier": "Pro",
+  "oneTime": 100000,
+  "monthly": 10000,
+  "yearOne": 220000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#4F46E5",
+  "accent": "#F59E0B",
+  "mode": "light",
+  "font": "inter",
+  "radius": 10
+ },
+ "stack": [
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay",
+  "Shiprocket API"
+ ],
+ "roles": [
+  {
+   "id": "customer",
+   "name": "Customer",
+   "icon": "🙋",
+   "description": "Shops, applies coupons and tracks shipments"
+  },
+  {
+   "id": "staff",
+   "name": "Staff",
+   "icon": "📦",
+   "description": "Packs orders and books shipments"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Manages stock, coupons, GST and reports"
+  }
+ ],
+ "features": [
+  {
+   "id": "catalogue",
+   "name": "Catalogue & variants",
+   "icon": "🛍️",
+   "description": "Products with sizes, colours and images.",
+   "core": true
+  },
+  {
+   "id": "checkout",
+   "name": "Checkout & payments",
+   "icon": "💳",
+   "description": "UPI, cards, netbanking and COD.",
+   "core": true
+  },
+  {
+   "id": "coupons",
+   "name": "Coupon engine",
+   "icon": "🏷️",
+   "description": "Percentage, flat and first-order codes."
+  },
+  {
+   "id": "shipping",
+   "name": "Shipping integration",
+   "icon": "🚚",
+   "description": "Rates, labels and tracking from courier partners.",
+   "screen": "shipments"
+  },
+  {
+   "id": "gst",
+   "name": "GST invoices",
+   "icon": "🧾",
+   "description": "Auto invoice with GSTIN and HSN codes."
+  },
+  {
+   "id": "inventory",
+   "name": "Inventory control",
+   "icon": "📦",
+   "description": "Stock counts, low-stock alerts and SKUs.",
+   "screen": "stock"
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Shop",
+   "icon": "🛍️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Ayura Naturals",
+     "subtitle": "Free shipping above ₹499"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search herbal care products"
+    },
+    {
+     "type": "countdown",
+     "label": "Flash sale ends in",
+     "minutes": 240,
+     "sub": "Extra 10% with coupon FLASH10"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Immunity",
+      "Skin",
+      "Hair",
+      "Combos"
+     ]
+    },
+    {
+     "type": "carousel",
+     "items": [
+      {
+       "title": "Diwali mega sale",
+       "subtitle": "Up to 60% off",
+       "emoji": "🪔",
+       "tag": "LIVE"
+      },
+      {
+       "title": "New electronics",
+       "subtitle": "EMI from ₹999",
+       "emoji": "🎧",
+       "tag": "NEW"
+      },
+      {
+       "title": "Home decor picks",
+       "subtitle": "Free shipping",
+       "emoji": "🏠",
+       "tag": "FREE SHIP"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "layout": "grid",
+     "items": [
+      {
+       "title": "Ashwagandha 60 caps",
+       "subtitle": "Immunity",
+       "emoji": "🌿",
+       "meta": "₹449"
+      },
+      {
+       "title": "Neem Face Wash",
+       "subtitle": "100 ml",
+       "emoji": "🧴",
+       "meta": "₹199"
+      },
+      {
+       "title": "Chyawanprash 1kg",
+       "subtitle": "Classic",
+       "emoji": "🍯",
+       "meta": "₹379"
+      },
+      {
+       "title": "Triphala Powder 200g",
+       "subtitle": "Digestion",
+       "emoji": "🌱",
+       "meta": "₹249"
+      }
+     ],
+     "title": "Top picks"
+    },
+    {
+     "type": "cards",
+     "title": "Bestsellers",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Amla Juice 1L",
+       "subtitle": "Vitamin C",
+       "emoji": "🧃",
+       "meta": "₹320"
+      },
+      {
+       "title": "Hair Oil 200ml",
+       "subtitle": "Bhringraj",
+       "emoji": "💆",
+       "meta": "₹349"
+      },
+      {
+       "title": "Tulsi Tea 25 bags",
+       "subtitle": "Calming",
+       "emoji": "🍵",
+       "meta": "₹189"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Use WINTER35 for 35% off herbal care",
+     "emoji": "🏷️"
+    },
+    {
+     "type": "button",
+     "label": "Go to Checkout"
+    }
+   ]
+  },
+  {
+   "id": "cart",
+   "name": "Checkout",
+   "icon": "🛒",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Checkout",
+     "subtitle": "3 items"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Ashwagandha",
+       "subtitle": "x2",
+       "emoji": "🌿",
+       "meta": "₹898"
+      },
+      {
+       "title": "Neem Face Wash",
+       "subtitle": "x1",
+       "emoji": "🧴",
+       "meta": "₹199"
+      },
+      {
+       "title": "Chyawanprash 1kg",
+       "subtitle": "x1",
+       "emoji": "🍯",
+       "meta": "₹379"
+      },
+      {
+       "title": "Triphala Powder 200g",
+       "subtitle": "x1",
+       "emoji": "🌱",
+       "meta": "₹249"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Pincode",
+      "Coupon code",
+      "GSTIN (optional)"
+     ],
+     "submit": "Apply",
+     "feature": "coupons"
+    },
+    {
+     "type": "list",
+     "title": "Bill",
+     "items": [
+      {
+       "title": "Subtotal",
+       "subtitle": "4 items",
+       "emoji": "🧾",
+       "meta": "₹1,476"
+      },
+      {
+       "title": "GST 12%",
+       "subtitle": "Included",
+       "emoji": "🧾",
+       "meta": "₹158"
+      },
+      {
+       "title": "Shipping",
+       "subtitle": "Free above ₹499",
+       "emoji": "🚚",
+       "meta": "₹0"
+      },
+      {
+       "title": "Coupon WINTER35",
+       "subtitle": "Applied",
+       "emoji": "🏷️",
+       "meta": "-₹120"
+      }
+     ],
+     "feature": "gst"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "UPI",
+      "Card",
+      "Net banking",
+      "Cash on delivery"
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Delivery in 3 to 5 days across India",
+     "emoji": "🚚"
+    },
+    {
+     "type": "button",
+     "label": "Pay ₹1,476 and open My orders"
+    }
+   ]
+  },
+  {
+   "id": "track",
+   "name": "My orders",
+   "icon": "🚚",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Order #AY-4410",
+     "subtitle": "Out for delivery"
+    },
+    {
+     "type": "tracker",
+     "steps": [
+      "Order placed",
+      "Packed",
+      "Shipped",
+      "Out for delivery",
+      "Delivered"
+     ],
+     "current": 2,
+     "eta": "Tomorrow",
+     "mover": "🚚",
+     "title": "Order #FS10482"
+    },
+    {
+     "type": "progress",
+     "label": "Delivered by Friday",
+     "value": 70
+    },
+    {
+     "type": "list",
+     "title": "Tracking",
+     "items": [
+      {
+       "title": "Order placed",
+       "subtitle": "Mon 10:12 am",
+       "emoji": "✅",
+       "meta": "Done"
+      },
+      {
+       "title": "Packed",
+       "subtitle": "Mon 4:30 pm",
+       "emoji": "📦",
+       "meta": "Done"
+      },
+      {
+       "title": "Shipped",
+       "subtitle": "Tue 9:00 am",
+       "emoji": "🚚",
+       "meta": "Done"
+      },
+      {
+       "title": "Out for delivery",
+       "subtitle": "Today",
+       "emoji": "🛵",
+       "meta": "Now"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Delhivery",
+       "subtitle": "AWB 1182938",
+       "emoji": "🚚",
+       "meta": "In transit"
+      },
+      {
+       "title": "Invoice",
+       "subtitle": "GST included",
+       "emoji": "🧾",
+       "meta": "PDF"
+      },
+      {
+       "title": "Packed by",
+       "subtitle": "Jaipur warehouse",
+       "emoji": "🏭",
+       "meta": "Done"
+      },
+      {
+       "title": "Payment",
+       "subtitle": "UPI · Paid",
+       "emoji": "📲",
+       "meta": "₹1,097"
+      }
+     ],
+     "title": "Shipment",
+     "feature": "gst"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Items",
+       "value": "3"
+      },
+      {
+       "label": "Paid",
+       "value": "₹1,097"
+      },
+      {
+       "label": "Payment",
+       "value": "UPI"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Need help? Chat with support 9 am to 8 pm",
+     "emoji": "💬"
+    },
+    {
+     "type": "button",
+     "label": "Back to Shop"
+    }
+   ]
+  },
+  {
+   "id": "stock",
+   "name": "Packing",
+   "icon": "📦",
+   "role": "staff",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Packing queue",
+     "subtitle": "12 orders"
+    },
+    {
+     "type": "checklist",
+     "title": "Cycle count · Rack B",
+     "items": [
+      "Count headphones",
+      "Count chargers",
+      "Check damaged",
+      "Update bin labels"
+     ],
+     "done": [
+      0
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "To pack",
+       "value": "12"
+      },
+      {
+       "label": "Low stock",
+       "value": "5"
+      },
+      {
+       "label": "Packed today",
+       "value": "31"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "#AY-4412",
+       "subtitle": "3 items",
+       "emoji": "📦",
+       "meta": "Pack"
+      },
+      {
+       "title": "#AY-4413",
+       "subtitle": "1 item",
+       "emoji": "📦",
+       "meta": "Pack"
+      },
+      {
+       "title": "#AY-4414",
+       "subtitle": "2 items",
+       "emoji": "📦",
+       "meta": "Pack"
+      },
+      {
+       "title": "#AY-4415",
+       "subtitle": "4 items",
+       "emoji": "📦",
+       "meta": "Pack"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "SKU",
+      "Stock",
+      "Bin"
+     ],
+     "rows": [
+      [
+       "ASH-60",
+       "240",
+       "A2"
+      ],
+      [
+       "NFW-100",
+       "18",
+       "B1"
+      ],
+      [
+       "TRI-200",
+       "64",
+       "A4"
+      ],
+      [
+       "AML-1L",
+       "9",
+       "C1"
+      ],
+      [
+       "HOL-200",
+       "33",
+       "B3"
+      ]
+     ],
+     "feature": "inventory"
+    },
+    {
+     "type": "banner",
+     "text": "Amla Juice stock below 10 units",
+     "emoji": "⚠️"
+    },
+    {
+     "type": "button",
+     "label": "Go to Shipments"
+    }
+   ]
+  },
+  {
+   "id": "shipments",
+   "name": "Shipments",
+   "icon": "🚚",
+   "role": "staff",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Book shipments"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Pickups today",
+       "value": "14"
+      },
+      {
+       "label": "Delayed",
+       "value": "2"
+      },
+      {
+       "label": "Delivered",
+       "value": "38"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Order ID",
+      "Courier",
+      "Weight (g)"
+     ],
+     "submit": "Create label"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "#AY-4410",
+       "subtitle": "Delhivery",
+       "emoji": "🚚",
+       "meta": "Today"
+      },
+      {
+       "title": "#AY-4411",
+       "subtitle": "Bluedart",
+       "emoji": "🚚",
+       "meta": "Today"
+      },
+      {
+       "title": "#AY-4412",
+       "subtitle": "Delhivery",
+       "emoji": "🚚",
+       "meta": "Today"
+      },
+      {
+       "title": "#AY-4413",
+       "subtitle": "Shiprocket",
+       "emoji": "🚚",
+       "meta": "Today"
+      }
+     ],
+     "title": "Pending pickup"
+    },
+    {
+     "type": "chart",
+     "title": "Shipments per day",
+     "kind": "bar",
+     "values": [
+      24,
+      31,
+      28,
+      36,
+      42,
+      38,
+      45
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Courier pickup arrives at 4:30 pm",
+     "emoji": "⏰"
+    }
+   ]
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Store reports",
+     "subtitle": "This month"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Orders today",
+       "value": 742,
+       "live": true
+      },
+      {
+       "label": "Revenue",
+       "value": 386500,
+       "prefix": "₹",
+       "live": true
+      },
+      {
+       "label": "Abandoned carts",
+       "value": 119
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Revenue",
+       "value": "₹8.4L"
+      },
+      {
+       "label": "Orders",
+       "value": "1,920"
+      },
+      {
+       "label": "AOV",
+       "value": "₹437"
+      },
+      {
+       "label": "GST",
+       "value": "₹1.2L"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Daily revenue",
+     "kind": "line",
+     "values": [
+      22,
+      26,
+      31,
+      28,
+      36,
+      40,
+      44,
+      39,
+      47,
+      52
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Coupon",
+      "Used",
+      "Saved"
+     ],
+     "rows": [
+      [
+       "WELCOME10",
+       "210",
+       "₹21k"
+      ],
+      [
+       "WINTER35",
+       "96",
+       "₹34k"
+      ],
+      [
+       "DIWALI15",
+       "148",
+       "₹18k"
+      ],
+      [
+       "FREESHIP",
+       "301",
+       "₹9k"
+      ],
+      [
+       "NEWUSER",
+       "86",
+       "₹7k"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Top products",
+     "items": [
+      {
+       "title": "Ashwagandha 60 caps",
+       "subtitle": "612 sold",
+       "emoji": "🌿",
+       "meta": "₹2.7L"
+      },
+      {
+       "title": "Chyawanprash 1kg",
+       "subtitle": "498 sold",
+       "emoji": "🍯",
+       "meta": "₹1.9L"
+      },
+      {
+       "title": "Neem Face Wash",
+       "subtitle": "430 sold",
+       "emoji": "🧴",
+       "meta": "₹85k"
+      },
+      {
+       "title": "Amla Juice 1L",
+       "subtitle": "320 sold",
+       "emoji": "🧃",
+       "meta": "₹1.0L"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "GST report for the month is ready",
+     "emoji": "🧾"
+    }
+   ]
+  }
+ ],
+ "highlight": "Hero offers, flash timer and live stock counters"
+}

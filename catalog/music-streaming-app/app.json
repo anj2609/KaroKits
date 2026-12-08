@@ -1,0 +1,792 @@
+{
+ "id": "music-streaming-app",
+ "name": "Music Streaming App",
+ "tagline": "Stream your own songs and albums with playlists and a mini player",
+ "highlight": "Mini player, featured carousel and live DJ sets",
+ "description": "Stream a label's or artist's own catalogue with playlists. The label's admin uploads albums, curates playlists and sets free versus premium access, while listeners search songs, build playlists and listen offline.",
+ "category": "Media & events",
+ "platform": "mobile",
+ "icon": "🎵",
+ "tags": [
+  "music streaming",
+  "songs",
+  "albums",
+  "playlists",
+  "label",
+  "artist app",
+  "premium",
+  "offline music"
+ ],
+ "keywords": [
+  "music label app",
+  "own music app",
+  "punjabi songs app",
+  "bhajan app",
+  "devotional songs",
+  "indie artist app",
+  "album release",
+  "singer app",
+  "playlist maker",
+  "lyrics",
+  "ad free music",
+  "download songs",
+  "regional music",
+  "recording studio",
+  "gaane"
+ ],
+ "inspiredBy": [
+  "Spotify",
+  "JioSaavn"
+ ],
+ "idealFor": [
+  "Regional music labels",
+  "Independent singers and bands",
+  "Bhajan and devotional music brands",
+  "Recording studios with a back catalogue"
+ ],
+ "channels": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "pricing": {
+  "tier": "Mobile Lite",
+  "oneTime": 100000,
+  "monthly": 7500,
+  "yearOne": 190000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#16A34A",
+  "accent": "#A3E635",
+  "mode": "dark",
+  "font": "jakarta",
+  "radius": 24
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Audio CDN",
+  "Razorpay",
+  "Firebase Cloud Messaging"
+ ],
+ "roles": [
+  {
+   "id": "listener",
+   "name": "Listener",
+   "icon": "🎧",
+   "description": "Searches songs, builds playlists and streams or downloads"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Uploads albums, curates playlists and manages premium",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "catalogue",
+   "name": "Songs & albums",
+   "icon": "💿",
+   "description": "Browse the label's full catalogue by artist and album.",
+   "core": true
+  },
+  {
+   "id": "player",
+   "name": "Mini & full player",
+   "icon": "▶️",
+   "description": "Queue, shuffle, repeat and background play.",
+   "core": true
+  },
+  {
+   "id": "playlists",
+   "name": "My playlists",
+   "icon": "🎼",
+   "description": "Create and share playlists with friends.",
+   "screen": "library"
+  },
+  {
+   "id": "lyrics",
+   "name": "Synced lyrics",
+   "icon": "📝",
+   "description": "Lyrics scroll in time with the song."
+  },
+  {
+   "id": "offline",
+   "name": "Offline downloads",
+   "icon": "⬇️",
+   "description": "Premium users save songs for offline."
+  },
+  {
+   "id": "premium",
+   "name": "Free & premium",
+   "icon": "👑",
+   "description": "Free with ads, premium without ads at ₹59 a month."
+  },
+  {
+   "id": "charts",
+   "name": "Weekly top charts",
+   "icon": "🏆",
+   "description": "Top 50 songs of the week."
+  },
+  {
+   "id": "releases",
+   "name": "Release manager",
+   "icon": "🗓️",
+   "description": "Admin schedules albums and plays reports.",
+   "screen": "releases"
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Home",
+   "icon": "🏠",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Good evening, Simran",
+     "subtitle": "Pick up where you left off",
+     "avatar": "🎧"
+    },
+    {
+     "type": "search",
+     "placeholder": "Songs, artists, albums"
+    },
+    {
+     "type": "carousel",
+     "items": [
+      {
+       "title": "Monsoon Mixtape",
+       "subtitle": "24 songs · Hindi indie",
+       "emoji": "🌧️",
+       "tag": "NEW"
+      },
+      {
+       "title": "Punjabi Heat",
+       "subtitle": "Top 20 this week",
+       "emoji": "🔥",
+       "tag": "TOP"
+      },
+      {
+       "title": "Lo-fi Chai Time",
+       "subtitle": "Chill study beats",
+       "emoji": "☕"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "For you",
+      "Punjabi",
+      "Romance",
+      "Devotional",
+      "Party"
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "New releases",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Dil Da Mamla",
+       "subtitle": "Single · Jassi B",
+       "emoji": "💿",
+       "meta": "3:42"
+      },
+      {
+       "title": "Raat Ki Baat",
+       "subtitle": "Album · 9 songs",
+       "emoji": "💿",
+       "meta": "9 songs"
+      },
+      {
+       "title": "Maa Di Dua",
+       "subtitle": "Single · Gurleen",
+       "emoji": "💿",
+       "meta": "4:05"
+      }
+     ]
+    },
+    {
+     "type": "hero",
+     "title": "Daily Mix 1",
+     "subtitle": "Made for you · 25 songs",
+     "cta": "Play mix",
+     "emoji": "🎶"
+    },
+    {
+     "type": "cards",
+     "title": "Top artists",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "🎤",
+       "title": "Jassi B",
+       "subtitle": "Punjabi pop",
+       "meta": "3.1L"
+      },
+      {
+       "emoji": "🎤",
+       "title": "Gurleen K",
+       "subtitle": "Folk",
+       "meta": "2.2L"
+      },
+      {
+       "emoji": "🎤",
+       "title": "Veer Singh",
+       "subtitle": "Bhangra",
+       "meta": "1.4L"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Top this week",
+     "items": [
+      {
+       "title": "1. Dil Da Mamla",
+       "subtitle": "Jassi B",
+       "emoji": "🔥",
+       "meta": "3:42"
+      },
+      {
+       "title": "2. Jugni Chali",
+       "subtitle": "Gurleen K",
+       "emoji": "🔥",
+       "meta": "3:18"
+      },
+      {
+       "emoji": "🔥",
+       "title": "3. Maa Di Dua",
+       "subtitle": "Gurleen",
+       "meta": "4:05"
+      },
+      {
+       "emoji": "🔥",
+       "title": "4. Chan Ve",
+       "subtitle": "Jassi B",
+       "meta": "3:27"
+      }
+     ],
+     "feature": "charts"
+    },
+    {
+     "type": "button",
+     "label": "Open Library"
+    }
+   ]
+  },
+  {
+   "id": "player",
+   "name": "Now playing",
+   "icon": "▶️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Now playing",
+     "subtitle": "From Raat Ki Baat",
+     "avatar": "🎧"
+    },
+    {
+     "type": "player",
+     "title": "Baarish Wali Shaam",
+     "subtitle": "Tanvi Rao · Monsoon Mixtape",
+     "emoji": "🌧️",
+     "duration": "3:48",
+     "queue": [
+      {
+       "title": "Raaton Ka Safar",
+       "subtitle": "Tanvi Rao",
+       "emoji": "🌙",
+       "meta": "4:02"
+      },
+      {
+       "title": "Chai Aur Tum",
+       "subtitle": "The Local Train",
+       "emoji": "☕",
+       "meta": "3:21"
+      }
+     ]
+    },
+    {
+     "type": "profile",
+     "name": "Dil Da Mamla",
+     "subtitle": "Jassi B · Raat Ki Baat",
+     "emoji": "💿"
+    },
+    {
+     "type": "progress",
+     "label": "1:26 of 3:42",
+     "value": 39
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Shuffle",
+      "Repeat",
+      "Add to playlist",
+      "Download"
+     ],
+     "feature": "offline"
+    },
+    {
+     "type": "banner",
+     "text": "Lyrics: Dil da mamla bada hi nazuk hai…",
+     "emoji": "📝",
+     "feature": "lyrics"
+    },
+    {
+     "type": "list",
+     "title": "Up next",
+     "items": [
+      {
+       "emoji": "💿",
+       "title": "Jugni Chali",
+       "subtitle": "Gurleen K",
+       "meta": "3:18"
+      },
+      {
+       "emoji": "💿",
+       "title": "Maa Di Dua",
+       "subtitle": "Gurleen",
+       "meta": "4:05"
+      },
+      {
+       "emoji": "💿",
+       "title": "Chan Ve",
+       "subtitle": "Jassi B",
+       "meta": "3:27"
+      },
+      {
+       "emoji": "💿",
+       "title": "Raat Di Gal",
+       "subtitle": "Veer Singh",
+       "meta": "3:50"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Similar songs",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "💿",
+       "title": "Tere Bina",
+       "subtitle": "Jassi B",
+       "meta": "3:30"
+      },
+      {
+       "emoji": "💿",
+       "title": "Ishq Da Rang",
+       "subtitle": "Gurleen K",
+       "meta": "4:01"
+      },
+      {
+       "emoji": "💿",
+       "title": "Saathi",
+       "subtitle": "Veer Singh",
+       "meta": "3:12"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Save to Library"
+    }
+   ]
+  },
+  {
+   "id": "library",
+   "name": "Library",
+   "icon": "🎼",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Your library",
+     "subtitle": "3 playlists · 41 songs"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Playlists",
+      "Albums",
+      "Artists",
+      "Downloads"
+     ],
+     "feature": "offline"
+    },
+    {
+     "type": "live",
+     "title": "Late Night Lo-fi Live",
+     "viewers": 2340,
+     "emoji": "🎧",
+     "host": "DJ Kabir"
+    },
+    {
+     "type": "list",
+     "title": "Playlists",
+     "items": [
+      {
+       "title": "Road Trip Mix",
+       "subtitle": "18 songs",
+       "emoji": "🚗",
+       "meta": "1h 12m"
+      },
+      {
+       "title": "Morning Bhajans",
+       "subtitle": "12 songs",
+       "emoji": "🪔",
+       "meta": "48m"
+      },
+      {
+       "title": "Shaadi Season",
+       "subtitle": "11 songs",
+       "emoji": "💃",
+       "meta": "44m"
+      },
+      {
+       "emoji": "🎉",
+       "title": "Gym Beats",
+       "subtitle": "22 songs",
+       "meta": "1h 20m"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Recently played",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "💿",
+       "title": "Raat Ki Baat",
+       "subtitle": "Jassi B",
+       "meta": "9 songs"
+      },
+      {
+       "emoji": "💿",
+       "title": "Dil Da Mamla",
+       "subtitle": "Single",
+       "meta": "3:42"
+      },
+      {
+       "emoji": "💿",
+       "title": "Maa Di Dua",
+       "subtitle": "Gurleen",
+       "meta": "4:05"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Downloaded",
+     "items": [
+      {
+       "emoji": "⬇️",
+       "title": "Dil Da Mamla",
+       "subtitle": "Jassi B · 8 MB",
+       "meta": "Ready"
+      },
+      {
+       "emoji": "⬇️",
+       "title": "Jugni Chali",
+       "subtitle": "Gurleen K · 7 MB",
+       "meta": "Ready"
+      },
+      {
+       "emoji": "⬇️",
+       "title": "Maa Di Dua",
+       "subtitle": "Gurleen · 9 MB",
+       "meta": "Ready"
+      },
+      {
+       "emoji": "⬇️",
+       "title": "Chan Ve",
+       "subtitle": "Jassi B · 8 MB",
+       "meta": "Ready"
+      }
+     ],
+     "feature": "offline"
+    },
+    {
+     "type": "progress",
+     "label": "Offline storage: 1.2 of 4 GB",
+     "value": 30,
+     "feature": "offline"
+    },
+    {
+     "type": "button",
+     "label": "New playlist"
+    }
+   ]
+  },
+  {
+   "id": "releases",
+   "name": "Releases",
+   "icon": "🗓️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Release manager",
+     "subtitle": "Next: 6 Dec"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Streams today",
+       "value": 182400,
+       "live": true
+      },
+      {
+       "label": "New followers",
+       "value": 1240,
+       "prefix": "+",
+       "live": true
+      },
+      {
+       "label": "Royalty",
+       "value": 86500,
+       "prefix": "₹"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Songs",
+       "value": "412"
+      },
+      {
+       "label": "Albums",
+       "value": "38"
+      },
+      {
+       "label": "Scheduled",
+       "value": "3"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Title",
+      "Type",
+      "Date"
+     ],
+     "rows": [
+      [
+       "Raat Ki Baat",
+       "Album",
+       "6 Dec"
+      ],
+      [
+       "Maa Di Dua",
+       "Single",
+       "9 Dec"
+      ],
+      [
+       "Holi Mix",
+       "EP",
+       "Mar"
+      ],
+      [
+       "Chan Ve",
+       "Single",
+       "12 Dec"
+      ],
+      [
+       "Veer Di Vaar",
+       "EP",
+       "15 Dec"
+      ],
+      [
+       "Lohri Mix",
+       "Album",
+       "Jan"
+      ]
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Streams per release (k)",
+     "kind": "bar",
+     "values": [
+      42,
+      58,
+      36,
+      71,
+      64,
+      88,
+      52,
+      95
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Upcoming schedule",
+     "items": [
+      {
+       "emoji": "📅",
+       "title": "Raat Ki Baat",
+       "subtitle": "6 Dec · 12 am",
+       "meta": "Ready"
+      },
+      {
+       "emoji": "📅",
+       "title": "Maa Di Dua",
+       "subtitle": "9 Dec · 12 am",
+       "meta": "Ready"
+      },
+      {
+       "emoji": "📅",
+       "title": "Chan Ve",
+       "subtitle": "12 Dec · 12 am",
+       "meta": "Mastering"
+      },
+      {
+       "emoji": "📅",
+       "title": "Veer Di Vaar",
+       "subtitle": "15 Dec · 12 am",
+       "meta": "Artwork"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Upload new track"
+    }
+   ]
+  },
+  {
+   "id": "reports",
+   "name": "Reports",
+   "icon": "📊",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Streams",
+     "subtitle": "Last 30 days"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Streams",
+       "value": "8.4L"
+      },
+      {
+       "label": "Premium",
+       "value": "2,310"
+      },
+      {
+       "label": "Revenue",
+       "value": "₹3.2L"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Song",
+      "Streams",
+      "Skips",
+      "Revenue"
+     ],
+     "rows": [
+      [
+       "Dil Da Mamla",
+       "1.9L",
+       "8%",
+       "₹66k"
+      ],
+      [
+       "Jugni Chali",
+       "1.4L",
+       "11%",
+       "₹49k"
+      ],
+      [
+       "Maa Di Dua",
+       "1.1L",
+       "9%",
+       "₹39k"
+      ],
+      [
+       "Chan Ve",
+       "94k",
+       "12%",
+       "₹33k"
+      ],
+      [
+       "Raat Di Gal",
+       "71k",
+       "14%",
+       "₹25k"
+      ]
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Streams per week (k)",
+     "kind": "bar",
+     "values": [
+      150,
+      180,
+      190,
+      210,
+      205,
+      230,
+      260,
+      285
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Top artists",
+     "items": [
+      {
+       "title": "Jassi B",
+       "subtitle": "3.1L streams",
+       "emoji": "🎤",
+       "meta": "₹1.1L"
+      },
+      {
+       "title": "Gurleen K",
+       "subtitle": "2.2L streams",
+       "emoji": "🎤",
+       "meta": "₹78k"
+      },
+      {
+       "emoji": "🎤",
+       "title": "Veer Singh",
+       "subtitle": "1.4L streams",
+       "meta": "₹49k"
+      },
+      {
+       "emoji": "🎤",
+       "title": "Rani Kaur",
+       "subtitle": "1.1L streams",
+       "meta": "₹38k"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Premium listeners stream 3x more songs",
+     "emoji": "💎"
+    }
+   ]
+  }
+ ]
+}

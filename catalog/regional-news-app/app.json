@@ -1,0 +1,804 @@
+{
+ "id": "regional-news-app",
+ "name": "Regional News App",
+ "tagline": "60-word news cards in your language with breaking-news alerts",
+ "highlight": "60-word news cards with story circles and quick polls",
+ "description": "Short news cards in Indian languages with push alerts. A newsroom's editors write and schedule cards from the web admin, while readers swipe through the day's top stories in their own language and get breaking alerts.",
+ "category": "Media & events",
+ "platform": "mobile",
+ "icon": "📰",
+ "tags": [
+  "news app",
+  "short news",
+  "news cards",
+  "regional language",
+  "breaking news",
+  "push alerts",
+  "swipe",
+  "editor"
+ ],
+ "keywords": [
+  "60 word news",
+  "khabar app",
+  "hindi news app",
+  "telugu news",
+  "marathi news",
+  "gujarati samachar",
+  "newspaper app",
+  "news channel app",
+  "district news",
+  "swipe news",
+  "breaking news alert",
+  "samachar",
+  "e-paper alternative",
+  "news in brief",
+  "language switch"
+ ],
+ "inspiredBy": [
+  "Inshorts",
+  "Way2News"
+ ],
+ "idealFor": [
+  "Regional newspapers going digital",
+  "Local news channels",
+  "Digital-first newsrooms",
+  "District and state news startups"
+ ],
+ "channels": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "pricing": {
+  "tier": "Mobile Lite",
+  "oneTime": 100000,
+  "monthly": 7500,
+  "yearOne": 190000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#DC2626",
+  "accent": "#0EA5E9",
+  "mode": "light",
+  "font": "serif",
+  "radius": 8
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Firebase Cloud Messaging"
+ ],
+ "roles": [
+  {
+   "id": "reader",
+   "name": "Reader",
+   "icon": "📖",
+   "description": "Swipes through short news cards and gets breaking alerts"
+  },
+  {
+   "id": "editor",
+   "name": "Editor",
+   "icon": "✍️",
+   "description": "Writes cards, schedules stories and sends alerts",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "cards",
+   "name": "News cards",
+   "icon": "🗞️",
+   "description": "Image, headline and a 60-word summary per story.",
+   "core": true
+  },
+  {
+   "id": "languages",
+   "name": "Language switch",
+   "icon": "🌐",
+   "description": "Hindi, Marathi, Telugu, English and more in one tap.",
+   "core": true
+  },
+  {
+   "id": "breaking",
+   "name": "Breaking alerts",
+   "icon": "🚨",
+   "description": "Push alerts for urgent stories by city or topic."
+  },
+  {
+   "id": "bookmarks",
+   "name": "Saved stories",
+   "icon": "🔖",
+   "description": "Save cards to read later.",
+   "screen": "saved"
+  },
+  {
+   "id": "topics",
+   "name": "Topics & city feed",
+   "icon": "🏙️",
+   "description": "Choose Politics, Cricket, Business or Your City."
+  },
+  {
+   "id": "source",
+   "name": "Read full story",
+   "icon": "🔗",
+   "description": "Link from a card to the full article."
+  },
+  {
+   "id": "desk",
+   "name": "Editor desk",
+   "icon": "✍️",
+   "description": "Compose, schedule and approve cards.",
+   "screen": "desk"
+  },
+  {
+   "id": "insights",
+   "name": "Reach insights",
+   "icon": "📊",
+   "description": "Cards read, shares and alert open rates.",
+   "screen": "insights"
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Top news",
+   "icon": "📰",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Aaj ki khabar",
+     "subtitle": "Pune · Thursday 1 Dec",
+     "avatar": "📰"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search news, cities, topics"
+    },
+    {
+     "type": "stories",
+     "items": [
+      {
+       "title": "Top 5",
+       "emoji": "🔥"
+      },
+      {
+       "title": "Cricket",
+       "emoji": "🏏"
+      },
+      {
+       "title": "Mandi",
+       "emoji": "🌾"
+      },
+      {
+       "title": "Weather",
+       "emoji": "⛅"
+      },
+      {
+       "title": "Politics",
+       "emoji": "🗳️"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Top",
+      "Pune",
+      "Cricket",
+      "Business",
+      "Politics"
+     ],
+     "feature": "topics"
+    },
+    {
+     "type": "hero",
+     "title": "Metro Line 3 opens to public",
+     "subtitle": "Fares from ₹10, trains every 8 min",
+     "cta": "Read full story",
+     "emoji": "🚇"
+    },
+    {
+     "type": "cards",
+     "title": "Trending now",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "🏏",
+       "title": "India beat NZ",
+       "subtitle": "Cricket · 5 wickets",
+       "meta": "1.2L"
+      },
+      {
+       "emoji": "📈",
+       "title": "Sensex up 340 pts",
+       "subtitle": "Business",
+       "meta": "84k"
+      },
+      {
+       "emoji": "🚇",
+       "title": "Metro Line 3 opens",
+       "subtitle": "Pune · Transit",
+       "meta": "2.1L"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Breaking: Heavy rain alert for Pune till 6 pm",
+     "emoji": "🚨",
+     "feature": "breaking"
+    },
+    {
+     "type": "list",
+     "title": "Latest in Pune",
+     "items": [
+      {
+       "emoji": "🌧️",
+       "title": "Rain alert till 6 pm",
+       "subtitle": "Weather · 10 min ago",
+       "meta": "IMD"
+      },
+      {
+       "emoji": "🚦",
+       "title": "Mumbai-Pune expressway block",
+       "subtitle": "Traffic · 40 min ago",
+       "meta": "Local"
+      },
+      {
+       "emoji": "🏫",
+       "title": "Schools shut in Nashik",
+       "subtitle": "Local · 3 hr ago",
+       "meta": "38 words"
+      },
+      {
+       "emoji": "⛽",
+       "title": "Fuel price cut by ₹2",
+       "subtitle": "Business · 4 hr ago",
+       "meta": "42 words"
+      },
+      {
+       "emoji": "🎭",
+       "title": "Pune Festival begins",
+       "subtitle": "Culture · 5 hr ago",
+       "meta": "45 words"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Open Feed"
+    }
+   ]
+  },
+  {
+   "id": "feed",
+   "name": "Feed",
+   "icon": "🗞️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "More stories",
+     "subtitle": "Hindi"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search in Hindi"
+    },
+    {
+     "type": "poll",
+     "question": "Should buses run till 11 PM?",
+     "options": [
+      "Yes",
+      "No",
+      "Only weekends"
+     ],
+     "votes": [
+      412,
+      86,
+      153
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Sensex ends 340 pts higher",
+       "subtitle": "Business · 2 min ago",
+       "emoji": "📈",
+       "meta": "40 words"
+      },
+      {
+       "title": "India beat NZ by 5 wickets",
+       "subtitle": "Cricket · 1 hr ago",
+       "emoji": "🏏",
+       "meta": "55 words"
+      },
+      {
+       "title": "Schools shut in Nashik on Friday",
+       "subtitle": "Local · 3 hr ago",
+       "emoji": "🏫",
+       "meta": "38 words"
+      },
+      {
+       "emoji": "🗳️",
+       "title": "Gram panchayat results out",
+       "subtitle": "Politics · 5 hr ago",
+       "meta": "50 words"
+      },
+      {
+       "emoji": "🎬",
+       "title": "New Marathi film tops charts",
+       "subtitle": "Movies · 6 hr ago",
+       "meta": "36 words"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "हिंदी",
+      "मराठी",
+      "English",
+      "తెలుగు"
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Photo stories",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "📸",
+       "title": "Ganpati Visarjan",
+       "subtitle": "12 photos",
+       "meta": "Pune"
+      },
+      {
+       "emoji": "📸",
+       "title": "Kolhapur floods",
+       "subtitle": "8 photos",
+       "meta": "Local"
+      },
+      {
+       "emoji": "📸",
+       "title": "Wari Pandharpur",
+       "subtitle": "15 photos",
+       "meta": "Culture"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Get breaking alerts in your language",
+     "emoji": "🔔",
+     "feature": "breaking"
+    },
+    {
+     "type": "progress",
+     "label": "Caught up: 18 of 25 stories",
+     "value": 72
+    },
+    {
+     "type": "button",
+     "label": "Go to Saved"
+    }
+   ]
+  },
+  {
+   "id": "saved",
+   "name": "Saved",
+   "icon": "🔖",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Saved stories",
+     "subtitle": "5 saved"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search saved stories"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "All",
+      "Pune",
+      "Cricket",
+      "Business"
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Metro Line 3 opens to public",
+       "subtitle": "Pune · today",
+       "emoji": "🚇",
+       "meta": "Remove"
+      },
+      {
+       "title": "New GST slab explained",
+       "subtitle": "Business · Mon",
+       "emoji": "🧾",
+       "meta": "Remove"
+      },
+      {
+       "emoji": "🏏",
+       "title": "India beat NZ by 5 wickets",
+       "subtitle": "Cricket · Tue",
+       "meta": "Remove"
+      },
+      {
+       "emoji": "⛽",
+       "title": "Fuel price cut by ₹2",
+       "subtitle": "Business · Wed",
+       "meta": "Remove"
+      },
+      {
+       "emoji": "🌧️",
+       "title": "Rain alert till 6 pm",
+       "subtitle": "Weather · Thu",
+       "meta": "Remove"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Saved",
+       "value": "5"
+      },
+      {
+       "label": "Read",
+       "value": "3"
+      },
+      {
+       "label": "Unread",
+       "value": "2"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Swipe left on a card to save it",
+     "emoji": "💡"
+    },
+    {
+     "type": "cards",
+     "title": "Suggested for you",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "🚇",
+       "title": "Metro fares explained",
+       "subtitle": "Pune · 2 min",
+       "meta": "Read"
+      },
+      {
+       "emoji": "💰",
+       "title": "New GST slab simplified",
+       "subtitle": "Business · 3 min",
+       "meta": "Read"
+      },
+      {
+       "emoji": "🏏",
+       "title": "Match highlights",
+       "subtitle": "Cricket · 1 min",
+       "meta": "Read"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Back to Top news"
+    }
+   ]
+  },
+  {
+   "id": "desk",
+   "name": "Editor desk",
+   "icon": "✍️",
+   "role": "editor",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Editor desk",
+     "subtitle": "Pune newsroom"
+    },
+    {
+     "type": "kanban",
+     "columns": [
+      {
+       "title": "Tip-offs",
+       "cards": [
+        "Water cut Ward 7",
+        "Bridge cracks"
+       ]
+      },
+      {
+       "title": "Writing",
+       "cards": [
+        "Mandi rates today"
+       ]
+      },
+      {
+       "title": "Review",
+       "cards": [
+        "Panchayat results"
+       ]
+      },
+      {
+       "title": "Published",
+       "cards": [
+        "Rain alert"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Live",
+       "value": "48"
+      },
+      {
+       "label": "Queued",
+       "value": "7"
+      },
+      {
+       "label": "Drafts",
+       "value": "5"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Headline",
+      "60-word summary",
+      "Image",
+      "City / topic"
+     ],
+     "submit": "Schedule card"
+    },
+    {
+     "type": "chart",
+     "title": "Cards published per day",
+     "kind": "bar",
+     "values": [
+      22,
+      28,
+      31,
+      26,
+      34,
+      38,
+      30,
+      36
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Card",
+      "Status",
+      "Time"
+     ],
+     "rows": [
+      [
+       "Metro Line 3 opens",
+       "Live",
+       "9:05"
+      ],
+      [
+       "Rain alert",
+       "Queued",
+       "11:30"
+      ],
+      [
+       "Fuel price cut",
+       "Draft",
+       "-"
+      ],
+      [
+       "Schools shut in Nashik",
+       "Live",
+       "8:20"
+      ],
+      [
+       "Sensex ends higher",
+       "Queued",
+       "4:00"
+      ],
+      [
+       "Pune Festival begins",
+       "Draft",
+       "-"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Needs review",
+     "items": [
+      {
+       "emoji": "📝",
+       "title": "Fuel price cut",
+       "subtitle": "Awaiting fact-check",
+       "meta": "Review"
+      },
+      {
+       "emoji": "📝",
+       "title": "Pune Festival begins",
+       "subtitle": "Needs image",
+       "meta": "Review"
+      },
+      {
+       "emoji": "📝",
+       "title": "Ghat road closure",
+       "subtitle": "Translate to Marathi",
+       "meta": "Review"
+      },
+      {
+       "emoji": "📝",
+       "title": "Cricket match report",
+       "subtitle": "Trim to 60 words",
+       "meta": "Edit"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Send breaking alert",
+     "feature": "breaking"
+    }
+   ]
+  },
+  {
+   "id": "insights",
+   "name": "Insights",
+   "icon": "📊",
+   "role": "editor",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Reach today",
+     "subtitle": "All languages"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Readers now",
+       "value": 3820,
+       "live": true
+      },
+      {
+       "label": "Cards read",
+       "value": 91200,
+       "live": true
+      },
+      {
+       "label": "Alerts sent",
+       "value": 18
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Readers",
+       "value": "84k"
+      },
+      {
+       "label": "Cards read",
+       "value": "6.2L"
+      },
+      {
+       "label": "Alert opens",
+       "value": "31%"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Readers by hour (k)",
+     "kind": "line",
+     "values": [
+      4,
+      3,
+      6,
+      18,
+      22,
+      14,
+      12,
+      15,
+      20,
+      26,
+      19,
+      9
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Story",
+      "Reads",
+      "Shares",
+      "Alert opens"
+     ],
+     "rows": [
+      [
+       "Metro Line 3 opens",
+       "62k",
+       "4.1k",
+       "38%"
+      ],
+      [
+       "India beat NZ",
+       "51k",
+       "3.8k",
+       "34%"
+      ],
+      [
+       "Rain alert Pune",
+       "44k",
+       "2.9k",
+       "41%"
+      ],
+      [
+       "Sensex ends higher",
+       "29k",
+       "1.1k",
+       "-"
+      ],
+      [
+       "Schools shut Nashik",
+       "24k",
+       "2.2k",
+       "29%"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "By language",
+     "items": [
+      {
+       "title": "Hindi",
+       "subtitle": "46k readers",
+       "emoji": "🇮🇳",
+       "meta": "55%"
+      },
+      {
+       "title": "Marathi",
+       "subtitle": "28k readers",
+       "emoji": "🇮🇳",
+       "meta": "33%"
+      },
+      {
+       "emoji": "🇮🇳",
+       "title": "English",
+       "subtitle": "6k readers",
+       "meta": "7%"
+      },
+      {
+       "emoji": "🇮🇳",
+       "title": "Telugu",
+       "subtitle": "4k readers",
+       "meta": "5%"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Marathi readers up 12% this week",
+     "emoji": "📈"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,3959 @@
+{
+ "source": "Karo Kits — Master Clone Catalogue.xlsx",
+ "tiers": [
+  {
+   "tier": "Starter",
+   "oneTime": 25000,
+   "monthly": 5000,
+   "trial": "2 days",
+   "kits": 25,
+   "includes": "Website or single-user tool on our subdomain, branding setup, email support"
+  },
+  {
+   "tier": "Growth",
+   "oneTime": 50000,
+   "monthly": 7500,
+   "trial": "2 days",
+   "kits": 40,
+   "includes": "Web app + Android (installable), UPI payments, WhatsApp alerts, custom domain"
+  },
+  {
+   "tier": "Pro",
+   "oneTime": 100000,
+   "monthly": 10000,
+   "trial": "2 days",
+   "kits": 27,
+   "includes": "Multi-role app (admin / staff / customer), integrations, Play Store listing, priority support"
+  },
+  {
+   "tier": "AI",
+   "oneTime": 75000,
+   "monthly": 10000,
+   "trial": "1 day",
+   "kits": 11,
+   "includes": "AI features with a monthly usage cap; usage beyond the cap billed separately"
+  },
+  {
+   "tier": "Mobile Lite",
+   "oneTime": 100000,
+   "monthly": 7500,
+   "trial": "2 days",
+   "kits": 26,
+   "includes": "Customer app (Android + iOS) + web admin; published under the client's own store accounts"
+  },
+  {
+   "tier": "Mobile Pro",
+   "oneTime": 150000,
+   "monthly": 10000,
+   "trial": "2 days",
+   "kits": 21,
+   "includes": "Multi-sided: customer app + partner/staff app + web admin, with live tracking, payments and push notifications"
+  }
+ ],
+ "kits": [
+  {
+   "id": "ride-booking-app",
+   "name": "Ride Booking App",
+   "sheetDescription": "Book rides with fare estimates, live driver tracking, OTP pickup and UPI payment",
+   "inspiredBy": [
+    "Uber",
+    "Ola"
+   ],
+   "pricing": {
+    "tier": "Mobile Pro",
+    "oneTime": 150000,
+    "monthly": 10000,
+    "yearOne": 270000,
+    "trial": "2 days"
+   },
+   "category": "Mobility & delivery",
+   "sheetCategory": "Mobility & delivery",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "Rider",
+    "Driver",
+    "Admin"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "food-delivery-app",
+   "name": "Food Delivery App",
+   "sheetDescription": "Multi-restaurant ordering for a town with cart, offers and live order tracking",
+   "inspiredBy": [
+    "Swiggy",
+    "Zomato"
+   ],
+   "pricing": {
+    "tier": "Mobile Pro",
+    "oneTime": 150000,
+    "monthly": 10000,
+    "yearOne": 270000,
+    "trial": "2 days"
+   },
+   "category": "Mobility & delivery",
+   "sheetCategory": "Mobility & delivery",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "Customer",
+    "Restaurant",
+    "Rider",
+    "Admin"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "quick-commerce-grocery-app",
+   "name": "Quick Commerce Grocery App",
+   "sheetDescription": "Fast grocery delivery from a dark store with slots, picking and rider tracking",
+   "inspiredBy": [
+    "Blinkit",
+    "Zepto"
+   ],
+   "pricing": {
+    "tier": "Mobile Pro",
+    "oneTime": 150000,
+    "monthly": 10000,
+    "yearOne": 270000,
+    "trial": "2 days"
+   },
+   "category": "Mobility & delivery",
+   "sheetCategory": "Mobility & delivery",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "Customer",
+    "Picker/Rider",
+    "Admin"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "home-services-marketplace",
+   "name": "Home Services Marketplace",
+   "sheetDescription": "Book vetted professionals by slot, with ratings, job status and payments",
+   "inspiredBy": [
+    "Urban Company"
+   ],
+   "pricing": {
+    "tier": "Mobile Pro",
+    "oneTime": 150000,
+    "monthly": 10000,
+    "yearOne": 270000,
+    "trial": "2 days"
+   },
+   "category": "Bookings & services",
+   "sheetCategory": "Services",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "Customer",
+    "Partner",
+    "Admin"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "short-video-app",
+   "name": "Short-Video App",
+   "sheetDescription": "Vertical short videos with likes, comments and follows for a creator community, with moderation tools",
+   "inspiredBy": [
+    "Instagram Reels",
+    "Moj",
+    "Josh"
+   ],
+   "pricing": {
+    "tier": "Mobile Pro",
+    "oneTime": 150000,
+    "monthly": 10000,
+    "yearOne": 270000,
+    "trial": "2 days"
+   },
+   "category": "Community & social",
+   "sheetCategory": "Social",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "User",
+    "Moderator",
+    "Admin"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "photo-sharing-app",
+   "name": "Photo Sharing App",
+   "sheetDescription": "Feed, stories, likes and DMs for a brand, club or community",
+   "inspiredBy": [
+    "Instagram"
+   ],
+   "pricing": {
+    "tier": "Mobile Lite",
+    "oneTime": 100000,
+    "monthly": 7500,
+    "yearOne": 190000,
+    "trial": "2 days"
+   },
+   "category": "Community & social",
+   "sheetCategory": "Social",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "User",
+    "Admin"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "single-brand-shopping-app",
+   "name": "Single-Brand Shopping App",
+   "sheetDescription": "Brand store app with catalogue, offers, wishlist and push notifications",
+   "inspiredBy": [
+    "Myntra",
+    "Nykaa"
+   ],
+   "pricing": {
+    "tier": "Mobile Lite",
+    "oneTime": 100000,
+    "monthly": 7500,
+    "yearOne": 190000,
+    "trial": "2 days"
+   },
+   "category": "Commerce",
+   "sheetCategory": "Commerce",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "Customer",
+    "Admin"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "social-reseller-app",
+   "name": "Social Reseller App",
+   "sheetDescription": "Resellers share products to WhatsApp, add their margin and track payouts",
+   "inspiredBy": [
+    "Meesho"
+   ],
+   "pricing": {
+    "tier": "Mobile Pro",
+    "oneTime": 150000,
+    "monthly": 10000,
+    "yearOne": 270000,
+    "trial": "2 days"
+   },
+   "category": "Commerce",
+   "sheetCategory": "Commerce",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "Reseller",
+    "Supplier",
+    "Admin"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "learning-app",
+   "name": "Learning App",
+   "sheetDescription": "Video courses, quizzes, live classes and offline downloads for an educator",
+   "inspiredBy": [
+    "Physics Wallah",
+    "Unacademy"
+   ],
+   "pricing": {
+    "tier": "Mobile Lite",
+    "oneTime": 100000,
+    "monthly": 7500,
+    "yearOne": 190000,
+    "trial": "2 days"
+   },
+   "category": "Education",
+   "sheetCategory": "Education",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "Learner",
+    "Admin"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "expert-consultation-app",
+   "name": "Expert Consultation App",
+   "sheetDescription": "Paid chat and call consultations with experts (astrology, legal, career), paid per session by UPI with no stored wallet",
+   "inspiredBy": [
+    "Astrotalk",
+    "Topmate"
+   ],
+   "pricing": {
+    "tier": "Mobile Pro",
+    "oneTime": 150000,
+    "monthly": 10000,
+    "yearOne": 270000,
+    "trial": "2 days"
+   },
+   "category": "Bookings & services",
+   "sheetCategory": "Services",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "Customer",
+    "Expert",
+    "Admin"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "fitness-workout-app",
+   "name": "Fitness & Workout App",
+   "sheetDescription": "Workout programmes, timers, progress tracking and paid plans",
+   "inspiredBy": [
+    "Cult.fit",
+    "Nike Training Club"
+   ],
+   "pricing": {
+    "tier": "Mobile Lite",
+    "oneTime": 100000,
+    "monthly": 7500,
+    "yearOne": 190000,
+    "trial": "2 days"
+   },
+   "category": "Health & fitness",
+   "sheetCategory": "Health & fitness",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "User",
+    "Admin"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "group-chat-calls-app",
+   "name": "Group Chat & Calls App",
+   "sheetDescription": "Private messaging, groups, voice notes and calls for an organisation",
+   "inspiredBy": [
+    "WhatsApp",
+    "Telegram"
+   ],
+   "pricing": {
+    "tier": "Mobile Pro",
+    "oneTime": 150000,
+    "monthly": 10000,
+    "yearOne": 270000,
+    "trial": "2 days"
+   },
+   "category": "Community & social",
+   "sheetCategory": "Communication",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "User",
+    "Admin"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "ott-video-streaming-app",
+   "name": "OTT Video Streaming App",
+   "sheetDescription": "Subscription video app for a regional studio or creator, with downloads",
+   "inspiredBy": [
+    "Netflix",
+    "JioHotstar",
+    "STAGE"
+   ],
+   "pricing": {
+    "tier": "Mobile Pro",
+    "oneTime": 150000,
+    "monthly": 10000,
+    "yearOne": 270000,
+    "trial": "2 days"
+   },
+   "category": "Media & events",
+   "sheetCategory": "Entertainment",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "Viewer",
+    "Admin"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "audio-series-app",
+   "name": "Audio Series App",
+   "sheetDescription": "Episodic audio stories and shows with coin or subscription unlocks",
+   "inspiredBy": [
+    "Pocket FM",
+    "Kuku FM"
+   ],
+   "pricing": {
+    "tier": "Mobile Lite",
+    "oneTime": 100000,
+    "monthly": 7500,
+    "yearOne": 190000,
+    "trial": "2 days"
+   },
+   "category": "Media & events",
+   "sheetCategory": "Entertainment",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "Listener",
+    "Admin"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "local-jobs-app",
+   "name": "Local Jobs App",
+   "sheetDescription": "Local job listings with call or WhatsApp apply, for blue- and grey-collar roles",
+   "inspiredBy": [
+    "Apna",
+    "WorkIndia"
+   ],
+   "pricing": {
+    "tier": "Mobile Lite",
+    "oneTime": 100000,
+    "monthly": 7500,
+    "yearOne": 190000,
+    "trial": "2 days"
+   },
+   "category": "Jobs & hiring",
+   "sheetCategory": "Jobs",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "Candidate",
+    "Employer",
+    "Admin"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "society-management-app",
+   "name": "Society Management App",
+   "sheetDescription": "Visitor approvals, maintenance dues, notices and complaints",
+   "inspiredBy": [
+    "MyGate",
+    "NoBrokerHood"
+   ],
+   "pricing": {
+    "tier": "Mobile Pro",
+    "oneTime": 150000,
+    "monthly": 10000,
+    "yearOne": 270000,
+    "trial": "2 days"
+   },
+   "category": "Community & social",
+   "sheetCategory": "Community",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "Resident",
+    "Guard",
+    "Admin"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "restaurant-brand-app",
+   "name": "Restaurant Brand App",
+   "sheetDescription": "Own ordering app with loyalty points, offers and order tracking",
+   "inspiredBy": [
+    "Domino's",
+    "McDonald's"
+   ],
+   "pricing": {
+    "tier": "Mobile Lite",
+    "oneTime": 100000,
+    "monthly": 7500,
+    "yearOne": 190000,
+    "trial": "2 days"
+   },
+   "category": "Food & hospitality",
+   "sheetCategory": "Food",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "Customer",
+    "Admin"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "tiffin-subscription-app",
+   "name": "Tiffin Subscription App",
+   "sheetDescription": "Daily meal subscriptions with menu, pause/skip and delivery tracking",
+   "inspiredBy": [
+    "Swiggy Daily",
+    "local tiffin services"
+   ],
+   "pricing": {
+    "tier": "Mobile Pro",
+    "oneTime": 150000,
+    "monthly": 10000,
+    "yearOne": 270000,
+    "trial": "2 days"
+   },
+   "category": "Food & hospitality",
+   "sheetCategory": "Food",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "Customer",
+    "Kitchen/Rider",
+    "Admin"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "parcel-courier-app",
+   "name": "Parcel & Courier App",
+   "sheetDescription": "Book local pickups and drops with pricing by distance and live tracking",
+   "inspiredBy": [
+    "Porter",
+    "Dunzo"
+   ],
+   "pricing": {
+    "tier": "Mobile Pro",
+    "oneTime": 150000,
+    "monthly": 10000,
+    "yearOne": 270000,
+    "trial": "2 days"
+   },
+   "category": "Mobility & delivery",
+   "sheetCategory": "Mobility & delivery",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "Customer",
+    "Rider",
+    "Admin"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "bike-taxi-auto-app",
+   "name": "Bike Taxi & Auto App",
+   "sheetDescription": "Two-wheeler and auto rides for one city with OTP pickup",
+   "inspiredBy": [
+    "Rapido",
+    "Namma Yatri"
+   ],
+   "pricing": {
+    "tier": "Mobile Pro",
+    "oneTime": 150000,
+    "monthly": 10000,
+    "yearOne": 270000,
+    "trial": "2 days"
+   },
+   "category": "Mobility & delivery",
+   "sheetCategory": "Mobility & delivery",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "Rider",
+    "Driver",
+    "Admin"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "property-rentals-app",
+   "name": "Property Rentals App",
+   "sheetDescription": "Rental listings, chat with owners and site-visit booking",
+   "inspiredBy": [
+    "NoBroker",
+    "Housing.com"
+   ],
+   "pricing": {
+    "tier": "Mobile Pro",
+    "oneTime": 150000,
+    "monthly": 10000,
+    "yearOne": 270000,
+    "trial": "2 days"
+   },
+   "category": "Property & travel",
+   "sheetCategory": "Property",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "Tenant",
+    "Owner",
+    "Admin"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "event-ticketing-app",
+   "name": "Event Ticketing App",
+   "sheetDescription": "Event listings, seat selection, tickets and QR entry",
+   "inspiredBy": [
+    "BookMyShow",
+    "District"
+   ],
+   "pricing": {
+    "tier": "Mobile Pro",
+    "oneTime": 150000,
+    "monthly": 10000,
+    "yearOne": 270000,
+    "trial": "2 days"
+   },
+   "category": "Media & events",
+   "sheetCategory": "Entertainment",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "Attendee",
+    "Organiser",
+    "Scanner"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "hotel-homestay-app",
+   "name": "Hotel & Homestay App",
+   "sheetDescription": "Multi-property booking with availability, reviews and payments",
+   "inspiredBy": [
+    "OYO",
+    "MakeMyTrip"
+   ],
+   "pricing": {
+    "tier": "Mobile Pro",
+    "oneTime": 150000,
+    "monthly": 10000,
+    "yearOne": 270000,
+    "trial": "2 days"
+   },
+   "category": "Property & travel",
+   "sheetCategory": "Travel",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "Guest",
+    "Host",
+    "Admin"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "salon-at-home-app",
+   "name": "Salon at Home App",
+   "sheetDescription": "Book beauticians at home by slot, with packages and ratings",
+   "inspiredBy": [
+    "Yes Madam",
+    "Urban Company"
+   ],
+   "pricing": {
+    "tier": "Mobile Pro",
+    "oneTime": 150000,
+    "monthly": 10000,
+    "yearOne": 270000,
+    "trial": "2 days"
+   },
+   "category": "Bookings & services",
+   "sheetCategory": "Services",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "Customer",
+    "Professional",
+    "Admin"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "fitness-trainer-marketplace",
+   "name": "Fitness Trainer Marketplace",
+   "sheetDescription": "Book personal trainers and yoga instructors at home or online",
+   "inspiredBy": [
+    "Cult.fit",
+    "Fittr"
+   ],
+   "pricing": {
+    "tier": "Mobile Pro",
+    "oneTime": 150000,
+    "monthly": 10000,
+    "yearOne": 270000,
+    "trial": "2 days"
+   },
+   "category": "Health & fitness",
+   "sheetCategory": "Health & fitness",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "Client",
+    "Trainer",
+    "Admin"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "grocery-store-app",
+   "name": "Grocery Store App",
+   "sheetDescription": "Catalogue and delivery slots for one kirana or supermarket",
+   "inspiredBy": [
+    "JioMart",
+    "BigBasket"
+   ],
+   "pricing": {
+    "tier": "Mobile Lite",
+    "oneTime": 100000,
+    "monthly": 7500,
+    "yearOne": 190000,
+    "trial": "2 days"
+   },
+   "category": "Commerce",
+   "sheetCategory": "Commerce",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "Customer",
+    "Admin"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "loyalty-rewards-app",
+   "name": "Loyalty & Rewards App",
+   "sheetDescription": "Points, cashback and digital stamp cards for a business",
+   "inspiredBy": [
+    "magicpin",
+    "Starbucks Rewards"
+   ],
+   "pricing": {
+    "tier": "Mobile Lite",
+    "oneTime": 100000,
+    "monthly": 7500,
+    "yearOne": 190000,
+    "trial": "2 days"
+   },
+   "category": "Commerce",
+   "sheetCategory": "Commerce",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "Customer",
+    "Merchant"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "local-deals-app",
+   "name": "Local Deals App",
+   "sheetDescription": "Nearby merchant offers with redeemable coupons",
+   "inspiredBy": [
+    "magicpin",
+    "Groupon"
+   ],
+   "pricing": {
+    "tier": "Mobile Lite",
+    "oneTime": 100000,
+    "monthly": 7500,
+    "yearOne": 190000,
+    "trial": "2 days"
+   },
+   "category": "Commerce",
+   "sheetCategory": "Commerce",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "Customer",
+    "Merchant",
+    "Admin"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "community-app",
+   "name": "Community App",
+   "sheetDescription": "Groups, posts, events and polls for a society, alumni body or club",
+   "inspiredBy": [
+    "Facebook Groups",
+    "Discord"
+   ],
+   "pricing": {
+    "tier": "Mobile Lite",
+    "oneTime": 100000,
+    "monthly": 7500,
+    "yearOne": 190000,
+    "trial": "2 days"
+   },
+   "category": "Community & social",
+   "sheetCategory": "Social",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "Member",
+    "Admin"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "microblog-app",
+   "name": "Microblog App",
+   "sheetDescription": "Short posts, replies and follows for a niche community",
+   "inspiredBy": [
+    "X",
+    "Threads"
+   ],
+   "pricing": {
+    "tier": "Mobile Lite",
+    "oneTime": 100000,
+    "monthly": 7500,
+    "yearOne": 190000,
+    "trial": "2 days"
+   },
+   "category": "Community & social",
+   "sheetCategory": "Social",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "User",
+    "Admin"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "niche-professional-network",
+   "name": "Niche Professional Network",
+   "sheetDescription": "Profiles, jobs and posts for one industry or trade",
+   "inspiredBy": [
+    "LinkedIn",
+    "Apna"
+   ],
+   "pricing": {
+    "tier": "Mobile Lite",
+    "oneTime": 100000,
+    "monthly": 7500,
+    "yearOne": 190000,
+    "trial": "2 days"
+   },
+   "category": "Community & social",
+   "sheetCategory": "Social",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "Member",
+    "Admin"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "language-learning-app",
+   "name": "Language Learning App",
+   "sheetDescription": "Bite-size lessons, streaks and speaking practice",
+   "inspiredBy": [
+    "Duolingo"
+   ],
+   "pricing": {
+    "tier": "Mobile Lite",
+    "oneTime": 100000,
+    "monthly": 7500,
+    "yearOne": 190000,
+    "trial": "2 days"
+   },
+   "category": "Education",
+   "sheetCategory": "Education",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "Learner",
+    "Admin"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "meditation-wellness-app",
+   "name": "Meditation & Wellness App",
+   "sheetDescription": "Guided audio sessions, streaks and subscriptions",
+   "inspiredBy": [
+    "Calm",
+    "Headspace"
+   ],
+   "pricing": {
+    "tier": "Mobile Lite",
+    "oneTime": 100000,
+    "monthly": 7500,
+    "yearOne": 190000,
+    "trial": "2 days"
+   },
+   "category": "Health & fitness",
+   "sheetCategory": "Health & fitness",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "User",
+    "Admin"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "nutrition-coaching-app",
+   "name": "Nutrition Coaching App",
+   "sheetDescription": "Coach-led meal plans, check-ins and chat for a coach's clients",
+   "inspiredBy": [
+    "HealthifyMe"
+   ],
+   "pricing": {
+    "tier": "Mobile Lite",
+    "oneTime": 100000,
+    "monthly": 7500,
+    "yearOne": 190000,
+    "trial": "2 days"
+   },
+   "category": "Health & fitness",
+   "sheetCategory": "Health & fitness",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "Client",
+    "Coach"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "music-streaming-app",
+   "name": "Music Streaming App",
+   "sheetDescription": "Stream a label's or artist's own catalogue with playlists",
+   "inspiredBy": [
+    "Spotify",
+    "JioSaavn"
+   ],
+   "pricing": {
+    "tier": "Mobile Lite",
+    "oneTime": 100000,
+    "monthly": 7500,
+    "yearOne": 190000,
+    "trial": "2 days"
+   },
+   "category": "Media & events",
+   "sheetCategory": "Entertainment",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "Listener",
+    "Admin"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "regional-news-app",
+   "name": "Regional News App",
+   "sheetDescription": "Short news cards in Indian languages with push alerts",
+   "inspiredBy": [
+    "Inshorts",
+    "Way2News"
+   ],
+   "pricing": {
+    "tier": "Mobile Lite",
+    "oneTime": 100000,
+    "monthly": 7500,
+    "yearOne": 190000,
+    "trial": "2 days"
+   },
+   "category": "Media & events",
+   "sheetCategory": "Media",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "Reader",
+    "Editor"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "temple-devotional-app",
+   "name": "Temple & Devotional App",
+   "sheetDescription": "Live darshan, puja bookings, donations and festival updates for a temple",
+   "inspiredBy": [
+    "Sri Mandir",
+    "VAMA"
+   ],
+   "pricing": {
+    "tier": "Mobile Lite",
+    "oneTime": 100000,
+    "monthly": 7500,
+    "yearOne": 190000,
+    "trial": "2 days"
+   },
+   "category": "Community & social",
+   "sheetCategory": "Community",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "Devotee",
+    "Admin"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "tour-operator-app",
+   "name": "Tour Operator App",
+   "sheetDescription": "Tour packages, bookings, itineraries and trip-day updates",
+   "inspiredBy": [
+    "Thrillophilia",
+    "MakeMyTrip Holidays"
+   ],
+   "pricing": {
+    "tier": "Mobile Lite",
+    "oneTime": 100000,
+    "monthly": 7500,
+    "yearOne": 190000,
+    "trial": "2 days"
+   },
+   "category": "Property & travel",
+   "sheetCategory": "Travel",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "Traveller",
+    "Admin"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "parking-booking-app",
+   "name": "Parking Booking App",
+   "sheetDescription": "Reserve parking slots with QR entry and hourly billing",
+   "inspiredBy": [
+    "Park+",
+    "ParkMobile"
+   ],
+   "pricing": {
+    "tier": "Mobile Lite",
+    "oneTime": 100000,
+    "monthly": 7500,
+    "yearOne": 190000,
+    "trial": "2 days"
+   },
+   "category": "Mobility & delivery",
+   "sheetCategory": "Mobility & delivery",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "Driver",
+    "Attendant"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "ev-charging-app",
+   "name": "EV Charging App",
+   "sheetDescription": "Charger map, slot booking and charging-session payments",
+   "inspiredBy": [
+    "Statiq",
+    "ChargeZone"
+   ],
+   "pricing": {
+    "tier": "Mobile Pro",
+    "oneTime": 150000,
+    "monthly": 10000,
+    "yearOne": 270000,
+    "trial": "2 days"
+   },
+   "category": "Mobility & delivery",
+   "sheetCategory": "Mobility & delivery",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "Driver",
+    "Operator",
+    "Admin"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "self-drive-car-rental-app",
+   "name": "Self-Drive Car Rental App",
+   "sheetDescription": "Car rentals with licence upload, booking calendar and deposits",
+   "inspiredBy": [
+    "Zoomcar",
+    "Revv"
+   ],
+   "pricing": {
+    "tier": "Mobile Pro",
+    "oneTime": 150000,
+    "monthly": 10000,
+    "yearOne": 270000,
+    "trial": "2 days"
+   },
+   "category": "Mobility & delivery",
+   "sheetCategory": "Mobility & delivery",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "Customer",
+    "Fleet",
+    "Admin"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "pet-care-app",
+   "name": "Pet Care App",
+   "sheetDescription": "Grooming and vet appointment booking, pet profiles and a pet-supplies shop",
+   "inspiredBy": [
+    "Supertails",
+    "Heads Up For Tails"
+   ],
+   "pricing": {
+    "tier": "Mobile Lite",
+    "oneTime": 100000,
+    "monthly": 7500,
+    "yearOne": 190000,
+    "trial": "2 days"
+   },
+   "category": "Bookings & services",
+   "sheetCategory": "Services",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "Owner",
+    "Admin"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "gig-marketplace-app",
+   "name": "Gig Marketplace App",
+   "sheetDescription": "Post tasks, receive bids and track milestone payments",
+   "inspiredBy": [
+    "Fiverr",
+    "Upwork"
+   ],
+   "pricing": {
+    "tier": "Mobile Pro",
+    "oneTime": 150000,
+    "monthly": 10000,
+    "yearOne": 270000,
+    "trial": "2 days"
+   },
+   "category": "Jobs & hiring",
+   "sheetCategory": "Jobs",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "Client",
+    "Freelancer",
+    "Admin"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "field-staff-app",
+   "name": "Field Staff App",
+   "sheetDescription": "GPS and selfie attendance, tasks and expense claims for field teams",
+   "inspiredBy": [
+    "Unolo",
+    "Lystloc"
+   ],
+   "pricing": {
+    "tier": "Mobile Lite",
+    "oneTime": 100000,
+    "monthly": 7500,
+    "yearOne": 190000,
+    "trial": "2 days"
+   },
+   "category": "Business operations",
+   "sheetCategory": "Business",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "Staff",
+    "Manager"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "mobile-billing-gst-app",
+   "name": "Mobile Billing & GST App",
+   "sheetDescription": "Billing, inventory and GST invoices on an Android phone",
+   "inspiredBy": [
+    "Vyapar",
+    "Khatabook"
+   ],
+   "pricing": {
+    "tier": "Mobile Lite",
+    "oneTime": 100000,
+    "monthly": 7500,
+    "yearOne": 190000,
+    "trial": "2 days"
+   },
+   "category": "Business operations",
+   "sheetCategory": "Business",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "Owner",
+    "Staff"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "wholesale-ordering-app",
+   "name": "Wholesale Ordering App",
+   "sheetDescription": "Retailers reorder from a distributor with price lists and credit limits",
+   "inspiredBy": [
+    "Udaan",
+    "Jumbotail"
+   ],
+   "pricing": {
+    "tier": "Mobile Lite",
+    "oneTime": 100000,
+    "monthly": 7500,
+    "yearOne": 190000,
+    "trial": "2 days"
+   },
+   "category": "Business operations",
+   "sheetCategory": "Business",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "Retailer",
+    "Distributor"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "gym-studio-app",
+   "name": "Gym & Studio App",
+   "sheetDescription": "Class booking, memberships and QR check-in for a gym or studio",
+   "inspiredBy": [
+    "Cult.fit",
+    "Mindbody"
+   ],
+   "pricing": {
+    "tier": "Mobile Lite",
+    "oneTime": 100000,
+    "monthly": 7500,
+    "yearOne": 190000,
+    "trial": "2 days"
+   },
+   "category": "Health & fitness",
+   "sheetCategory": "Health & fitness",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "Member",
+    "Staff"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "ai-assistant-app",
+   "name": "AI Assistant App",
+   "sheetDescription": "Branded AI assistant for a business or creator, in Indian languages",
+   "inspiredBy": [
+    "ChatGPT",
+    "Perplexity"
+   ],
+   "pricing": {
+    "tier": "AI",
+    "oneTime": 75000,
+    "monthly": 10000,
+    "yearOne": 195000,
+    "trial": "1 day"
+   },
+   "category": "AI",
+   "sheetCategory": "AI",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "User",
+    "Admin"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "ai-photo-editor-app",
+   "name": "AI Photo Editor App",
+   "sheetDescription": "Background removal, photo enhancement and festive templates",
+   "inspiredBy": [
+    "Remini",
+    "Picsart"
+   ],
+   "pricing": {
+    "tier": "AI",
+    "oneTime": 75000,
+    "monthly": 10000,
+    "yearOne": 195000,
+    "trial": "1 day"
+   },
+   "category": "AI",
+   "sheetCategory": "AI",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "User",
+    "Admin"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "ai-voice-notes-app",
+   "name": "AI Voice Notes App",
+   "sheetDescription": "Record, transcribe and summarise notes in Hindi and English",
+   "inspiredBy": [
+    "Otter.ai",
+    "Google Recorder"
+   ],
+   "pricing": {
+    "tier": "AI",
+    "oneTime": 75000,
+    "monthly": 10000,
+    "yearOne": 195000,
+    "trial": "1 day"
+   },
+   "category": "AI",
+   "sheetCategory": "AI",
+   "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+   ],
+   "roles": [
+    "User",
+    "Admin"
+   ],
+   "platform": "mobile",
+   "sheet": "Mobile Apps"
+  },
+  {
+   "id": "link-in-bio-page",
+   "name": "Link-in-Bio Page",
+   "sheetDescription": "One page with all your links, socials, UPI tip button and click stats",
+   "inspiredBy": [
+    "Linktree",
+    "Beacons"
+   ],
+   "pricing": {
+    "tier": "Starter",
+    "oneTime": 25000,
+    "monthly": 5000,
+    "yearOne": 85000,
+    "trial": "2 days"
+   },
+   "category": "Websites & creators",
+   "sheetCategory": "Websites & creators",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "portfolio-site",
+   "name": "Portfolio Site",
+   "sheetDescription": "Personal portfolio with projects, resume download and contact form",
+   "inspiredBy": [
+    "Wix",
+    "Squarespace"
+   ],
+   "pricing": {
+    "tier": "Starter",
+    "oneTime": 25000,
+    "monthly": 5000,
+    "yearOne": 85000,
+    "trial": "2 days"
+   },
+   "category": "Websites & creators",
+   "sheetCategory": "Websites & creators",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "blog-newsletter",
+   "name": "Blog & Newsletter",
+   "sheetDescription": "Write posts, collect email subscribers and send newsletters",
+   "inspiredBy": [
+    "Substack",
+    "Ghost"
+   ],
+   "pricing": {
+    "tier": "Starter",
+    "oneTime": 25000,
+    "monthly": 5000,
+    "yearOne": 85000,
+    "trial": "2 days"
+   },
+   "category": "Websites & creators",
+   "sheetCategory": "Websites & creators",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "creator-storefront",
+   "name": "Creator Storefront",
+   "sheetDescription": "Sell digital downloads (PDFs, presets, templates) with UPI checkout",
+   "inspiredBy": [
+    "Gumroad",
+    "Topmate"
+   ],
+   "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+   },
+   "category": "Websites & creators",
+   "sheetCategory": "Websites & creators",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "paid-consult-booking",
+   "name": "Paid Consult Booking",
+   "sheetDescription": "Paid 1:1 calls with calendar slots, UPI payment and auto meeting links",
+   "inspiredBy": [
+    "Topmate",
+    "Calendly"
+   ],
+   "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+   },
+   "category": "Websites & creators",
+   "sheetCategory": "Websites & creators",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "podcast-site",
+   "name": "Podcast Site",
+   "sheetDescription": "Host episodes with show notes, RSS feed and embedded player",
+   "inspiredBy": [
+    "Spotify for Creators",
+    "Buzzsprout"
+   ],
+   "pricing": {
+    "tier": "Starter",
+    "oneTime": 25000,
+    "monthly": 5000,
+    "yearOne": 85000,
+    "trial": "2 days"
+   },
+   "category": "Websites & creators",
+   "sheetCategory": "Websites & creators",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "photo-client-gallery",
+   "name": "Photo Client Gallery",
+   "sheetDescription": "Password-protected client galleries with photo selection and downloads",
+   "inspiredBy": [
+    "Pixieset",
+    "SmugMug"
+   ],
+   "pricing": {
+    "tier": "Starter",
+    "oneTime": 25000,
+    "monthly": 5000,
+    "yearOne": 85000,
+    "trial": "2 days"
+   },
+   "category": "Websites & creators",
+   "sheetCategory": "Websites & creators",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "resume-builder",
+   "name": "Resume Builder",
+   "sheetDescription": "Build resumes from templates and export to PDF",
+   "inspiredBy": [
+    "Canva",
+    "Zety"
+   ],
+   "pricing": {
+    "tier": "Starter",
+    "oneTime": 25000,
+    "monthly": 5000,
+    "yearOne": 85000,
+    "trial": "2 days"
+   },
+   "category": "Websites & creators",
+   "sheetCategory": "Websites & creators",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "wedding-website",
+   "name": "Wedding Website",
+   "sheetDescription": "Event schedule, venue maps, RSVP and guest photo uploads",
+   "inspiredBy": [
+    "Zola",
+    "The Knot"
+   ],
+   "pricing": {
+    "tier": "Starter",
+    "oneTime": 25000,
+    "monthly": 5000,
+    "yearOne": 85000,
+    "trial": "2 days"
+   },
+   "category": "Websites & creators",
+   "sheetCategory": "Websites & creators",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "small-business-website",
+   "name": "Small Business Website",
+   "sheetDescription": "Business site with services or menu, map, WhatsApp button and reviews",
+   "inspiredBy": [
+    "Wix",
+    "Google Business Profile"
+   ],
+   "pricing": {
+    "tier": "Starter",
+    "oneTime": 25000,
+    "monthly": 5000,
+    "yearOne": 85000,
+    "trial": "2 days"
+   },
+   "category": "Websites & creators",
+   "sheetCategory": "Websites & creators",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "landing-page-builder",
+   "name": "Landing Page Builder",
+   "sheetDescription": "Drag-and-drop landing pages with lead capture forms",
+   "inspiredBy": [
+    "Carrd",
+    "Unbounce"
+   ],
+   "pricing": {
+    "tier": "Starter",
+    "oneTime": 25000,
+    "monthly": 5000,
+    "yearOne": 85000,
+    "trial": "2 days"
+   },
+   "category": "Websites & creators",
+   "sheetCategory": "Websites & creators",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "digital-business-card",
+   "name": "Digital Business Card",
+   "sheetDescription": "Shareable card with QR code, save-contact button and social links",
+   "inspiredBy": [
+    "Blinq",
+    "Popl"
+   ],
+   "pricing": {
+    "tier": "Starter",
+    "oneTime": 25000,
+    "monthly": 5000,
+    "yearOne": 85000,
+    "trial": "2 days"
+   },
+   "category": "Websites & creators",
+   "sheetCategory": "Websites & creators",
+   "channels": [
+    "Web",
+    "Android"
+   ],
+   "roles": null,
+   "platform": "choose",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "docs-help-centre-site",
+   "name": "Docs & Help Centre Site",
+   "sheetDescription": "Public documentation or help centre with search",
+   "inspiredBy": [
+    "GitBook",
+    "Notion Sites"
+   ],
+   "pricing": {
+    "tier": "Starter",
+    "oneTime": 25000,
+    "monthly": 5000,
+    "yearOne": 85000,
+    "trial": "2 days"
+   },
+   "category": "Websites & creators",
+   "sheetCategory": "Websites & creators",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "whatsapp-store",
+   "name": "WhatsApp Store",
+   "sheetDescription": "Product catalogue, cart and UPI checkout, with orders sent to WhatsApp",
+   "inspiredBy": [
+    "Dukaan",
+    "Shopify"
+   ],
+   "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+   },
+   "category": "Commerce",
+   "sheetCategory": "Commerce",
+   "channels": [
+    "Web",
+    "Android"
+   ],
+   "roles": null,
+   "platform": "choose",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "full-online-store",
+   "name": "Full Online Store",
+   "sheetDescription": "Store with inventory, coupons, shipping integrations and GST invoices",
+   "inspiredBy": [
+    "Shopify",
+    "WooCommerce"
+   ],
+   "pricing": {
+    "tier": "Pro",
+    "oneTime": 100000,
+    "monthly": 10000,
+    "yearOne": 220000,
+    "trial": "2 days"
+   },
+   "category": "Commerce",
+   "sheetCategory": "Commerce",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "subscription-delivery-store",
+   "name": "Subscription Delivery Store",
+   "sheetDescription": "Recurring orders (milk, flowers, snacks) with delivery schedules and pause/skip",
+   "inspiredBy": [
+    "Country Delight",
+    "Milkbasket"
+   ],
+   "pricing": {
+    "tier": "Pro",
+    "oneTime": 100000,
+    "monthly": 10000,
+    "yearOne": 220000,
+    "trial": "2 days"
+   },
+   "category": "Commerce",
+   "sheetCategory": "Commerce",
+   "channels": [
+    "Web",
+    "Android"
+   ],
+   "roles": null,
+   "platform": "choose",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "drop-pre-order-store",
+   "name": "Drop & Pre-order Store",
+   "sheetDescription": "Limited product drops with countdown, waitlist and pre-orders",
+   "inspiredBy": [
+    "Shopify",
+    "Supreme"
+   ],
+   "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+   },
+   "category": "Commerce",
+   "sheetCategory": "Commerce",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "thrift-resale-store",
+   "name": "Thrift & Resale Store",
+   "sheetDescription": "Single-seller store for pre-loved items with condition grading",
+   "inspiredBy": [
+    "Depop",
+    "Instagram thrift shops"
+   ],
+   "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+   },
+   "category": "Commerce",
+   "sheetCategory": "Commerce",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "neighbourhood-delivery-app",
+   "name": "Neighbourhood Delivery App",
+   "sheetDescription": "Kirana delivery app with time slots and rider tracking for one store",
+   "inspiredBy": [
+    "Blinkit",
+    "Swiggy Instamart"
+   ],
+   "pricing": {
+    "tier": "Pro",
+    "oneTime": 100000,
+    "monthly": 10000,
+    "yearOne": 220000,
+    "trial": "2 days"
+   },
+   "category": "Commerce",
+   "sheetCategory": "Commerce",
+   "channels": [
+    "Web",
+    "Android"
+   ],
+   "roles": null,
+   "platform": "choose",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "rental-store",
+   "name": "Rental Store",
+   "sheetDescription": "Rent out cameras, furniture or costumes with an availability calendar and deposits",
+   "inspiredBy": [
+    "RentoMojo",
+    "Furlenco"
+   ],
+   "pricing": {
+    "tier": "Pro",
+    "oneTime": 100000,
+    "monthly": 10000,
+    "yearOne": 220000,
+    "trial": "2 days"
+   },
+   "category": "Commerce",
+   "sheetCategory": "Commerce",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "wholesale-order-portal",
+   "name": "Wholesale Order Portal",
+   "sheetDescription": "Retailers place bulk orders with tiered pricing and a credit ledger",
+   "inspiredBy": [
+    "Udaan",
+    "Jumbotail"
+   ],
+   "pricing": {
+    "tier": "Pro",
+    "oneTime": 100000,
+    "monthly": 10000,
+    "yearOne": 220000,
+    "trial": "2 days"
+   },
+   "category": "Commerce",
+   "sheetCategory": "Commerce",
+   "channels": [
+    "Web",
+    "Android"
+   ],
+   "roles": null,
+   "platform": "choose",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "gift-card-shop",
+   "name": "Gift Card Shop",
+   "sheetDescription": "Sell gift cards for your business with redemption codes",
+   "inspiredBy": [
+    "Shopify Gift Cards",
+    "Giftbit"
+   ],
+   "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+   },
+   "category": "Commerce",
+   "sheetCategory": "Commerce",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "referral-affiliate-program",
+   "name": "Referral & Affiliate Program",
+   "sheetDescription": "Referral links, conversion tracking and a payout ledger",
+   "inspiredBy": [
+    "ReferralCandy",
+    "Rewardful"
+   ],
+   "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+   },
+   "category": "Commerce",
+   "sheetCategory": "Commerce",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "salon-spa-booking",
+   "name": "Salon & Spa Booking",
+   "sheetDescription": "Services menu, staff slots and WhatsApp reminders",
+   "inspiredBy": [
+    "Fresha",
+    "Booksy"
+   ],
+   "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+   },
+   "category": "Bookings & services",
+   "sheetCategory": "Bookings & services",
+   "channels": [
+    "Web",
+    "Android"
+   ],
+   "roles": null,
+   "platform": "choose",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "clinic-appointment-booking",
+   "name": "Clinic Appointment Booking",
+   "sheetDescription": "Doctor slot booking and token queue (no medical records stored)",
+   "inspiredBy": [
+    "Practo",
+    "Zocdoc"
+   ],
+   "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+   },
+   "category": "Bookings & services",
+   "sheetCategory": "Bookings & services",
+   "channels": [
+    "Web",
+    "Android"
+   ],
+   "roles": null,
+   "platform": "choose",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "home-services-booking",
+   "name": "Home Services Booking",
+   "sheetDescription": "Book plumbers, electricians or cleaners from your own team, with job tracking",
+   "inspiredBy": [
+    "Urban Company"
+   ],
+   "pricing": {
+    "tier": "Pro",
+    "oneTime": 100000,
+    "monthly": 10000,
+    "yearOne": 220000,
+    "trial": "2 days"
+   },
+   "category": "Bookings & services",
+   "sheetCategory": "Bookings & services",
+   "channels": [
+    "Web",
+    "Android"
+   ],
+   "roles": null,
+   "platform": "choose",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "coach-tutor-booking",
+   "name": "Coach & Tutor Booking",
+   "sheetDescription": "Coach profile, session packages and slot booking",
+   "inspiredBy": [
+    "Superprof",
+    "Calendly"
+   ],
+   "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+   },
+   "category": "Bookings & services",
+   "sheetCategory": "Bookings & services",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "turf-court-booking",
+   "name": "Turf & Court Booking",
+   "sheetDescription": "Hourly slot booking for turfs, courts and gaming cafés",
+   "inspiredBy": [
+    "Playo",
+    "Hudle"
+   ],
+   "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+   },
+   "category": "Bookings & services",
+   "sheetCategory": "Bookings & services",
+   "channels": [
+    "Web",
+    "Android"
+   ],
+   "roles": null,
+   "platform": "choose",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "coworking-desk-booking",
+   "name": "Coworking Desk Booking",
+   "sheetDescription": "Desk and meeting-room booking with day passes and memberships",
+   "inspiredBy": [
+    "Skedda",
+    "Nexudus"
+   ],
+   "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+   },
+   "category": "Bookings & services",
+   "sheetCategory": "Bookings & services",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "garage-service-booking",
+   "name": "Garage Service Booking",
+   "sheetDescription": "Service booking, job cards and status updates for a garage",
+   "inspiredBy": [
+    "GoMechanic"
+   ],
+   "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+   },
+   "category": "Bookings & services",
+   "sheetCategory": "Bookings & services",
+   "channels": [
+    "Web",
+    "Android"
+   ],
+   "roles": null,
+   "platform": "choose",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "pet-grooming-boarding",
+   "name": "Pet Grooming & Boarding",
+   "sheetDescription": "Bookings, pet profiles and daily photo updates for owners",
+   "inspiredBy": [
+    "Rover",
+    "Wag"
+   ],
+   "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+   },
+   "category": "Bookings & services",
+   "sheetCategory": "Bookings & services",
+   "channels": [
+    "Web",
+    "Android"
+   ],
+   "roles": null,
+   "platform": "choose",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "queue-token-manager",
+   "name": "Queue & Token Manager",
+   "sheetDescription": "Walk-in digital queue with WhatsApp token alerts",
+   "inspiredBy": [
+    "Qminder",
+    "Waitwhile"
+   ],
+   "pricing": {
+    "tier": "Starter",
+    "oneTime": 25000,
+    "monthly": 5000,
+    "yearOne": 85000,
+    "trial": "2 days"
+   },
+   "category": "Bookings & services",
+   "sheetCategory": "Bookings & services",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "laundry-pickup-app",
+   "name": "Laundry Pickup App",
+   "sheetDescription": "Pickup scheduling, per-item pricing and order status",
+   "inspiredBy": [
+    "Tumbledry",
+    "Laundrymate"
+   ],
+   "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+   },
+   "category": "Bookings & services",
+   "sheetCategory": "Bookings & services",
+   "channels": [
+    "Web",
+    "Android"
+   ],
+   "roles": null,
+   "platform": "choose",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "tuition-class-manager",
+   "name": "Tuition Class Manager",
+   "sheetDescription": "Batches, attendance, fee reminders and homework",
+   "inspiredBy": [
+    "Classplus",
+    "Teachmint"
+   ],
+   "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+   },
+   "category": "Education",
+   "sheetCategory": "Education",
+   "channels": [
+    "Web",
+    "Android"
+   ],
+   "roles": null,
+   "platform": "choose",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "course-platform",
+   "name": "Course Platform",
+   "sheetDescription": "Sell recorded courses with drip content, quizzes and certificates",
+   "inspiredBy": [
+    "Teachable",
+    "Graphy"
+   ],
+   "pricing": {
+    "tier": "Pro",
+    "oneTime": 100000,
+    "monthly": 10000,
+    "yearOne": 220000,
+    "trial": "2 days"
+   },
+   "category": "Education",
+   "sheetCategory": "Education",
+   "channels": [
+    "Web",
+    "Android"
+   ],
+   "roles": null,
+   "platform": "choose",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "live-class-platform",
+   "name": "Live Class Platform",
+   "sheetDescription": "Scheduled live classes with recordings and attendance",
+   "inspiredBy": [
+    "Zoom",
+    "Classplus"
+   ],
+   "pricing": {
+    "tier": "Pro",
+    "oneTime": 100000,
+    "monthly": 10000,
+    "yearOne": 220000,
+    "trial": "2 days"
+   },
+   "category": "Education",
+   "sheetCategory": "Education",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "test-series-platform",
+   "name": "Test Series Platform",
+   "sheetDescription": "Timed mock tests with rankings and performance analysis",
+   "inspiredBy": [
+    "Testbook",
+    "Unacademy"
+   ],
+   "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+   },
+   "category": "Education",
+   "sheetCategory": "Education",
+   "channels": [
+    "Web",
+    "Android"
+   ],
+   "roles": null,
+   "platform": "choose",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "coaching-institute-erp",
+   "name": "Coaching Institute ERP",
+   "sheetDescription": "Admissions, fees, staff and results for coaching centres",
+   "inspiredBy": [
+    "Teachmint",
+    "Fedena"
+   ],
+   "pricing": {
+    "tier": "Pro",
+    "oneTime": 100000,
+    "monthly": 10000,
+    "yearOne": 220000,
+    "trial": "2 days"
+   },
+   "category": "Education",
+   "sheetCategory": "Education",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "flashcard-app",
+   "name": "Flashcard App",
+   "sheetDescription": "Spaced-repetition decks that can be shared",
+   "inspiredBy": [
+    "Anki",
+    "Quizlet"
+   ],
+   "pricing": {
+    "tier": "Starter",
+    "oneTime": 25000,
+    "monthly": 5000,
+    "yearOne": 85000,
+    "trial": "2 days"
+   },
+   "category": "Education",
+   "sheetCategory": "Education",
+   "channels": [
+    "Web",
+    "Android"
+   ],
+   "roles": null,
+   "platform": "choose",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "cohort-bootcamp-platform",
+   "name": "Cohort Bootcamp Platform",
+   "sheetDescription": "Cohorts, assignments, peer review and leaderboards",
+   "inspiredBy": [
+    "Maven",
+    "Scaler"
+   ],
+   "pricing": {
+    "tier": "Pro",
+    "oneTime": 100000,
+    "monthly": 10000,
+    "yearOne": 220000,
+    "trial": "2 days"
+   },
+   "category": "Education",
+   "sheetCategory": "Education",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "language-drills-app",
+   "name": "Language Drills App",
+   "sheetDescription": "Daily lessons, streaks and audio practice for one language",
+   "inspiredBy": [
+    "Duolingo"
+   ],
+   "pricing": {
+    "tier": "Pro",
+    "oneTime": 100000,
+    "monthly": 10000,
+    "yearOne": 220000,
+    "trial": "2 days"
+   },
+   "category": "Education",
+   "sheetCategory": "Education",
+   "channels": [
+    "Web",
+    "Android"
+   ],
+   "roles": null,
+   "platform": "choose",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "library-manager",
+   "name": "Library Manager",
+   "sheetDescription": "Book catalogue, issue and return, fines and member cards",
+   "inspiredBy": [
+    "Koha",
+    "Libib"
+   ],
+   "pricing": {
+    "tier": "Starter",
+    "oneTime": 25000,
+    "monthly": 5000,
+    "yearOne": 85000,
+    "trial": "2 days"
+   },
+   "category": "Education",
+   "sheetCategory": "Education",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "club-team-chat",
+   "name": "Club & Team Chat",
+   "sheetDescription": "Channels, DMs and file sharing for a closed group",
+   "inspiredBy": [
+    "Slack",
+    "Discord"
+   ],
+   "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+   },
+   "category": "Community & social",
+   "sheetCategory": "Community",
+   "channels": [
+    "Web",
+    "Android"
+   ],
+   "roles": null,
+   "platform": "choose",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "private-photo-feed",
+   "name": "Private Photo Feed",
+   "sheetDescription": "Photo feed with likes and comments for a family, class or trip group",
+   "inspiredBy": [
+    "Instagram",
+    "Google Photos"
+   ],
+   "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+   },
+   "category": "Community & social",
+   "sheetCategory": "Community",
+   "channels": [
+    "Web",
+    "Android"
+   ],
+   "roles": null,
+   "platform": "choose",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "paid-membership-community",
+   "name": "Paid Membership Community",
+   "sheetDescription": "Members-only posts and events behind a UPI paywall",
+   "inspiredBy": [
+    "Circle",
+    "Skool"
+   ],
+   "pricing": {
+    "tier": "Pro",
+    "oneTime": 100000,
+    "monthly": 10000,
+    "yearOne": 220000,
+    "trial": "2 days"
+   },
+   "category": "Community & social",
+   "sheetCategory": "Community",
+   "channels": [
+    "Web",
+    "Android"
+   ],
+   "roles": null,
+   "platform": "choose",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "alumni-network",
+   "name": "Alumni Network",
+   "sheetDescription": "Member directory, jobs board, events and mentorship",
+   "inspiredBy": [
+    "Almabase",
+    "LinkedIn"
+   ],
+   "pricing": {
+    "tier": "Pro",
+    "oneTime": 100000,
+    "monthly": 10000,
+    "yearOne": 220000,
+    "trial": "2 days"
+   },
+   "category": "Community & social",
+   "sheetCategory": "Community",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "discussion-forum",
+   "name": "Discussion Forum",
+   "sheetDescription": "Threaded Q&A with upvotes and moderation tools",
+   "inspiredBy": [
+    "Reddit",
+    "Discourse"
+   ],
+   "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+   },
+   "category": "Community & social",
+   "sheetCategory": "Community",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "housing-society-app",
+   "name": "Housing Society App",
+   "sheetDescription": "Notices, maintenance dues, complaints and visitor log",
+   "inspiredBy": [
+    "MyGate",
+    "NoBrokerHood"
+   ],
+   "pricing": {
+    "tier": "Pro",
+    "oneTime": 100000,
+    "monthly": 10000,
+    "yearOne": 220000,
+    "trial": "2 days"
+   },
+   "category": "Community & social",
+   "sheetCategory": "Community",
+   "channels": [
+    "Web",
+    "Android"
+   ],
+   "roles": null,
+   "platform": "choose",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "fan-club",
+   "name": "Fan Club",
+   "sheetDescription": "Exclusive posts, polls and member badges for a creator",
+   "inspiredBy": [
+    "Patreon",
+    "Instagram Subscriptions"
+   ],
+   "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+   },
+   "category": "Community & social",
+   "sheetCategory": "Community",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "ngo-volunteer-manager",
+   "name": "NGO & Volunteer Manager",
+   "sheetDescription": "Volunteer sign-ups, shifts and donation receipts",
+   "inspiredBy": [
+    "Givebutter",
+    "Galaxy Digital"
+   ],
+   "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+   },
+   "category": "Community & social",
+   "sheetCategory": "Community",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "hobby-group-meetups",
+   "name": "Hobby Group Meetups",
+   "sheetDescription": "Event listings, RSVPs and reminders for a hobby group",
+   "inspiredBy": [
+    "Meetup"
+   ],
+   "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+   },
+   "category": "Community & social",
+   "sheetCategory": "Community",
+   "channels": [
+    "Web",
+    "Android"
+   ],
+   "roles": null,
+   "platform": "choose",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "task-board",
+   "name": "Task Board",
+   "sheetDescription": "Kanban boards with assignees, due dates and checklists",
+   "inspiredBy": [
+    "Trello",
+    "Asana"
+   ],
+   "pricing": {
+    "tier": "Starter",
+    "oneTime": 25000,
+    "monthly": 5000,
+    "yearOne": 85000,
+    "trial": "2 days"
+   },
+   "category": "Productivity",
+   "sheetCategory": "Productivity",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "team-wiki",
+   "name": "Team Wiki",
+   "sheetDescription": "Shared docs and wiki pages with search and permissions",
+   "inspiredBy": [
+    "Notion",
+    "Confluence"
+   ],
+   "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+   },
+   "category": "Productivity",
+   "sheetCategory": "Productivity",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "forms-surveys",
+   "name": "Forms & Surveys",
+   "sheetDescription": "Build forms, collect responses and payments, export to CSV",
+   "inspiredBy": [
+    "Google Forms",
+    "Typeform"
+   ],
+   "pricing": {
+    "tier": "Starter",
+    "oneTime": 25000,
+    "monthly": 5000,
+    "yearOne": 85000,
+    "trial": "2 days"
+   },
+   "category": "Productivity",
+   "sheetCategory": "Productivity",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "group-scheduling-poll",
+   "name": "Group Scheduling Poll",
+   "sheetDescription": "Find a time that works for everyone in a group",
+   "inspiredBy": [
+    "Doodle",
+    "When2meet"
+   ],
+   "pricing": {
+    "tier": "Starter",
+    "oneTime": 25000,
+    "monthly": 5000,
+    "yearOne": 85000,
+    "trial": "2 days"
+   },
+   "category": "Productivity",
+   "sheetCategory": "Productivity",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "simple-crm",
+   "name": "Simple CRM",
+   "sheetDescription": "Leads, pipeline stages, follow-up reminders and WhatsApp click-to-chat",
+   "inspiredBy": [
+    "HubSpot",
+    "Zoho CRM"
+   ],
+   "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+   },
+   "category": "Productivity",
+   "sheetCategory": "Productivity",
+   "channels": [
+    "Web",
+    "Android"
+   ],
+   "roles": null,
+   "platform": "choose",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "helpdesk",
+   "name": "Helpdesk",
+   "sheetDescription": "Tickets from email and WhatsApp, SLAs and canned replies",
+   "inspiredBy": [
+    "Zendesk",
+    "Freshdesk"
+   ],
+   "pricing": {
+    "tier": "Pro",
+    "oneTime": 100000,
+    "monthly": 10000,
+    "yearOne": 220000,
+    "trial": "2 days"
+   },
+   "category": "Productivity",
+   "sheetCategory": "Productivity",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "live-chat-widget",
+   "name": "Live Chat Widget",
+   "sheetDescription": "Website chat widget with a shared team inbox",
+   "inspiredBy": [
+    "Intercom",
+    "Tawk.to"
+   ],
+   "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+   },
+   "category": "Productivity",
+   "sheetCategory": "Productivity",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "email-campaigns",
+   "name": "Email Campaigns",
+   "sheetDescription": "Contact lists, templates, campaigns and open tracking",
+   "inspiredBy": [
+    "Mailchimp"
+   ],
+   "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+   },
+   "category": "Productivity",
+   "sheetCategory": "Productivity",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "link-shortener-qr",
+   "name": "Link Shortener & QR",
+   "sheetDescription": "Branded short links, QR codes and click analytics",
+   "inspiredBy": [
+    "Bitly"
+   ],
+   "pricing": {
+    "tier": "Starter",
+    "oneTime": 25000,
+    "monthly": 5000,
+    "yearOne": 85000,
+    "trial": "2 days"
+   },
+   "category": "Productivity",
+   "sheetCategory": "Productivity",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "status-page",
+   "name": "Status Page",
+   "sheetDescription": "Uptime monitoring with a public status page",
+   "inspiredBy": [
+    "Atlassian Statuspage",
+    "UptimeRobot"
+   ],
+   "pricing": {
+    "tier": "Starter",
+    "oneTime": 25000,
+    "monthly": 5000,
+    "yearOne": 85000,
+    "trial": "2 days"
+   },
+   "category": "Productivity",
+   "sheetCategory": "Productivity",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "secure-file-share",
+   "name": "Secure File Share",
+   "sheetDescription": "Upload files and share links that expire",
+   "inspiredBy": [
+    "WeTransfer",
+    "Dropbox Transfer"
+   ],
+   "pricing": {
+    "tier": "Starter",
+    "oneTime": 25000,
+    "monthly": 5000,
+    "yearOne": 85000,
+    "trial": "2 days"
+   },
+   "category": "Productivity",
+   "sheetCategory": "Productivity",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "client-portal",
+   "name": "Client Portal",
+   "sheetDescription": "Share files, invoices and project updates with clients",
+   "inspiredBy": [
+    "HoneyBook",
+    "Copilot"
+   ],
+   "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+   },
+   "category": "Productivity",
+   "sheetCategory": "Productivity",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "time-tracker",
+   "name": "Time Tracker",
+   "sheetDescription": "Track hours by project and export timesheets",
+   "inspiredBy": [
+    "Toggl",
+    "Clockify"
+   ],
+   "pricing": {
+    "tier": "Starter",
+    "oneTime": 25000,
+    "monthly": 5000,
+    "yearOne": 85000,
+    "trial": "2 days"
+   },
+   "category": "Productivity",
+   "sheetCategory": "Productivity",
+   "channels": [
+    "Web",
+    "Android"
+   ],
+   "roles": null,
+   "platform": "choose",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "goals-okr-tracker",
+   "name": "Goals & OKR Tracker",
+   "sheetDescription": "Team goals, weekly check-ins and progress dashboards",
+   "inspiredBy": [
+    "Lattice",
+    "Weekdone"
+   ],
+   "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+   },
+   "category": "Productivity",
+   "sheetCategory": "Productivity",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "proposals-quotes",
+   "name": "Proposals & Quotes",
+   "sheetDescription": "Create proposals and quotes that clients accept online",
+   "inspiredBy": [
+    "PandaDoc",
+    "Proposify"
+   ],
+   "pricing": {
+    "tier": "Pro",
+    "oneTime": 100000,
+    "monthly": 10000,
+    "yearOne": 220000,
+    "trial": "2 days"
+   },
+   "category": "Productivity",
+   "sheetCategory": "Productivity",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "collaborative-whiteboard",
+   "name": "Collaborative Whiteboard",
+   "sheetDescription": "Shared board with sticky notes, shapes and comments",
+   "inspiredBy": [
+    "Miro",
+    "FigJam"
+   ],
+   "pricing": {
+    "tier": "Pro",
+    "oneTime": 100000,
+    "monthly": 10000,
+    "yearOne": 220000,
+    "trial": "2 days"
+   },
+   "category": "Productivity",
+   "sheetCategory": "Productivity",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "video-meeting-rooms",
+   "name": "Video Meeting Rooms",
+   "sheetDescription": "Branded video rooms for small teams",
+   "inspiredBy": [
+    "Zoom",
+    "Google Meet"
+   ],
+   "pricing": {
+    "tier": "Pro",
+    "oneTime": 100000,
+    "monthly": 10000,
+    "yearOne": 220000,
+    "trial": "2 days"
+   },
+   "category": "Productivity",
+   "sheetCategory": "Productivity",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "gst-billing",
+   "name": "GST Billing",
+   "sheetDescription": "GST invoices, estimates and payment reminders",
+   "inspiredBy": [
+    "Vyapar",
+    "Zoho Invoice"
+   ],
+   "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+   },
+   "category": "Business operations",
+   "sheetCategory": "Business operations",
+   "channels": [
+    "Web",
+    "Android"
+   ],
+   "roles": null,
+   "platform": "choose",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "inventory-manager",
+   "name": "Inventory Manager",
+   "sheetDescription": "Stock in and out, barcode scanning and low-stock alerts",
+   "inspiredBy": [
+    "Zoho Inventory",
+    "Vyapar"
+   ],
+   "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+   },
+   "category": "Business operations",
+   "sheetCategory": "Business operations",
+   "channels": [
+    "Web",
+    "Android"
+   ],
+   "roles": null,
+   "platform": "choose",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "customer-credit-ledger",
+   "name": "Customer Credit Ledger",
+   "sheetDescription": "Udhaar ledger with WhatsApp payment reminders",
+   "inspiredBy": [
+    "Khatabook",
+    "OkCredit"
+   ],
+   "pricing": {
+    "tier": "Starter",
+    "oneTime": 25000,
+    "monthly": 5000,
+    "yearOne": 85000,
+    "trial": "2 days"
+   },
+   "category": "Business operations",
+   "sheetCategory": "Business operations",
+   "channels": [
+    "Web",
+    "Android"
+   ],
+   "roles": null,
+   "platform": "choose",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "staff-attendance-payroll",
+   "name": "Staff Attendance & Payroll",
+   "sheetDescription": "Attendance, advances and salary slips for small teams",
+   "inspiredBy": [
+    "PagarBook",
+    "SalaryBox"
+   ],
+   "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+   },
+   "category": "Business operations",
+   "sheetCategory": "Business operations",
+   "channels": [
+    "Web",
+    "Android"
+   ],
+   "roles": null,
+   "platform": "choose",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "field-sales-tracker",
+   "name": "Field Sales Tracker",
+   "sheetDescription": "Rep check-ins, beat plans and order capture",
+   "inspiredBy": [
+    "FieldAssist",
+    "Bizom"
+   ],
+   "pricing": {
+    "tier": "Pro",
+    "oneTime": 100000,
+    "monthly": 10000,
+    "yearOne": 220000,
+    "trial": "2 days"
+   },
+   "category": "Business operations",
+   "sheetCategory": "Business operations",
+   "channels": [
+    "Web",
+    "Android"
+   ],
+   "roles": null,
+   "platform": "choose",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "restaurant-qr-ordering",
+   "name": "Restaurant QR Ordering",
+   "sheetDescription": "QR table ordering, kitchen display and bills",
+   "inspiredBy": [
+    "Petpooja",
+    "Dineout"
+   ],
+   "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+   },
+   "category": "Food & hospitality",
+   "sheetCategory": "Food & hospitality",
+   "channels": [
+    "Web",
+    "Android"
+   ],
+   "roles": null,
+   "platform": "choose",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "restaurant-pos",
+   "name": "Restaurant POS",
+   "sheetDescription": "Billing, KOT, table management and daily sales",
+   "inspiredBy": [
+    "Petpooja",
+    "Posist"
+   ],
+   "pricing": {
+    "tier": "Pro",
+    "oneTime": 100000,
+    "monthly": 10000,
+    "yearOne": 220000,
+    "trial": "2 days"
+   },
+   "category": "Food & hospitality",
+   "sheetCategory": "Food & hospitality",
+   "channels": [
+    "Web",
+    "Android"
+   ],
+   "roles": null,
+   "platform": "choose",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "cloud-kitchen-direct-ordering",
+   "name": "Cloud Kitchen Direct Ordering",
+   "sheetDescription": "Your own ordering app, so you avoid aggregator commissions",
+   "inspiredBy": [
+    "Swiggy",
+    "Zomato"
+   ],
+   "pricing": {
+    "tier": "Pro",
+    "oneTime": 100000,
+    "monthly": 10000,
+    "yearOne": 220000,
+    "trial": "2 days"
+   },
+   "category": "Food & hospitality",
+   "sheetCategory": "Food & hospitality",
+   "channels": [
+    "Web",
+    "Android"
+   ],
+   "roles": null,
+   "platform": "choose",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "homestay-booking-engine",
+   "name": "Homestay Booking Engine",
+   "sheetDescription": "Direct bookings, room calendar and payments for a property",
+   "inspiredBy": [
+    "Airbnb",
+    "Booking.com"
+   ],
+   "pricing": {
+    "tier": "Pro",
+    "oneTime": 100000,
+    "monthly": 10000,
+    "yearOne": 220000,
+    "trial": "2 days"
+   },
+   "category": "Property & travel",
+   "sheetCategory": "Food & hospitality",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "gym-membership-manager",
+   "name": "Gym Membership Manager",
+   "sheetDescription": "Members, plans, renewals and QR check-in",
+   "inspiredBy": [
+    "Mindbody",
+    "Gymdesk"
+   ],
+   "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+   },
+   "category": "Health & fitness",
+   "sheetCategory": "Health & fitness",
+   "channels": [
+    "Web",
+    "Android"
+   ],
+   "roles": null,
+   "platform": "choose",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "property-listings-site",
+   "name": "Property Listings Site",
+   "sheetDescription": "Broker listings with lead capture and site-visit booking",
+   "inspiredBy": [
+    "99acres",
+    "MagicBricks"
+   ],
+   "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+   },
+   "category": "Property & travel",
+   "sheetCategory": "Business operations",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "job-board",
+   "name": "Job Board",
+   "sheetDescription": "Post jobs, collect applications and shortlist candidates",
+   "inspiredBy": [
+    "Naukri",
+    "Wellfound"
+   ],
+   "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+   },
+   "category": "Jobs & hiring",
+   "sheetCategory": "Business operations",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "applicant-tracking",
+   "name": "Applicant Tracking",
+   "sheetDescription": "Hiring pipeline, interview scheduling and scorecards",
+   "inspiredBy": [
+    "Greenhouse",
+    "Zoho Recruit"
+   ],
+   "pricing": {
+    "tier": "Pro",
+    "oneTime": 100000,
+    "monthly": 10000,
+    "yearOne": 220000,
+    "trial": "2 days"
+   },
+   "category": "Jobs & hiring",
+   "sheetCategory": "Business operations",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "event-ticketing",
+   "name": "Event Ticketing",
+   "sheetDescription": "Event pages, tickets, QR check-in and attendee lists",
+   "inspiredBy": [
+    "BookMyShow",
+    "Townscript"
+   ],
+   "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+   },
+   "category": "Media & events",
+   "sheetCategory": "Events & media",
+   "channels": [
+    "Web",
+    "Android"
+   ],
+   "roles": null,
+   "platform": "choose",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "delivery-rider-tracking",
+   "name": "Delivery Rider Tracking",
+   "sheetDescription": "Track your own riders with live location and proof of delivery",
+   "inspiredBy": [
+    "Shipday",
+    "Locus"
+   ],
+   "pricing": {
+    "tier": "Pro",
+    "oneTime": 100000,
+    "monthly": 10000,
+    "yearOne": 220000,
+    "trial": "2 days"
+   },
+   "category": "Business operations",
+   "sheetCategory": "Business operations",
+   "channels": [
+    "Web",
+    "Android"
+   ],
+   "roles": null,
+   "platform": "choose",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "warranty-service-requests",
+   "name": "Warranty & Service Requests",
+   "sheetDescription": "Customers register products and raise service requests",
+   "inspiredBy": [
+    "Servify",
+    "Zoho Desk"
+   ],
+   "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+   },
+   "category": "Business operations",
+   "sheetCategory": "Business operations",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "video-library",
+   "name": "Video Library",
+   "sheetDescription": "Host and stream your videos with playlists and a paywall",
+   "inspiredBy": [
+    "YouTube",
+    "Vimeo"
+   ],
+   "pricing": {
+    "tier": "Pro",
+    "oneTime": 100000,
+    "monthly": 10000,
+    "yearOne": 220000,
+    "trial": "2 days"
+   },
+   "category": "Media & events",
+   "sheetCategory": "Events & media",
+   "channels": [
+    "Web",
+    "Android"
+   ],
+   "roles": null,
+   "platform": "choose",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "audio-streaming-app",
+   "name": "Audio Streaming App",
+   "sheetDescription": "Branded app streaming your own music or podcasts",
+   "inspiredBy": [
+    "Spotify",
+    "Pocket FM"
+   ],
+   "pricing": {
+    "tier": "Pro",
+    "oneTime": 100000,
+    "monthly": 10000,
+    "yearOne": 220000,
+    "trial": "2 days"
+   },
+   "category": "Media & events",
+   "sheetCategory": "Events & media",
+   "channels": [
+    "Web",
+    "Android"
+   ],
+   "roles": null,
+   "platform": "choose",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "local-news-portal",
+   "name": "Local News Portal",
+   "sheetDescription": "Hyperlocal news with categories and ad slots",
+   "inspiredBy": [
+    "Way2News",
+    "Inshorts"
+   ],
+   "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+   },
+   "category": "Media & events",
+   "sheetCategory": "Events & media",
+   "channels": [
+    "Web",
+    "Android"
+   ],
+   "roles": null,
+   "platform": "choose",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "photo-contest-platform",
+   "name": "Photo Contest Platform",
+   "sheetDescription": "Submissions, public voting and winner announcements",
+   "inspiredBy": [
+    "Photocrowd"
+   ],
+   "pricing": {
+    "tier": "Starter",
+    "oneTime": 25000,
+    "monthly": 5000,
+    "yearOne": 85000,
+    "trial": "2 days"
+   },
+   "category": "Media & events",
+   "sheetCategory": "Events & media",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "recipe-site",
+   "name": "Recipe Site",
+   "sheetDescription": "Recipes with search, collections and videos",
+   "inspiredBy": [
+    "Allrecipes",
+    "Cookpad"
+   ],
+   "pricing": {
+    "tier": "Starter",
+    "oneTime": 25000,
+    "monthly": 5000,
+    "yearOne": 85000,
+    "trial": "2 days"
+   },
+   "category": "Media & events",
+   "sheetCategory": "Events & media",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "fitness-coaching-app",
+   "name": "Fitness Coaching App",
+   "sheetDescription": "Workout plans, check-ins and progress photos for clients",
+   "inspiredBy": [
+    "Trainerize",
+    "Fittr"
+   ],
+   "pricing": {
+    "tier": "Pro",
+    "oneTime": 100000,
+    "monthly": 10000,
+    "yearOne": 220000,
+    "trial": "2 days"
+   },
+   "category": "Health & fitness",
+   "sheetCategory": "Health & fitness",
+   "channels": [
+    "Web",
+    "Android"
+   ],
+   "roles": null,
+   "platform": "choose",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "habit-tracker",
+   "name": "Habit Tracker",
+   "sheetDescription": "Daily habits, streaks and reminders",
+   "inspiredBy": [
+    "Habitica",
+    "Streaks"
+   ],
+   "pricing": {
+    "tier": "Starter",
+    "oneTime": 25000,
+    "monthly": 5000,
+    "yearOne": 85000,
+    "trial": "2 days"
+   },
+   "category": "Health & fitness",
+   "sheetCategory": "Health & fitness",
+   "channels": [
+    "Web",
+    "Android"
+   ],
+   "roles": null,
+   "platform": "choose",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "studio-class-booking",
+   "name": "Studio Class Booking",
+   "sheetDescription": "Class schedules, passes and online classes for yoga or dance studios",
+   "inspiredBy": [
+    "Mindbody",
+    "Cult.fit"
+   ],
+   "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+   },
+   "category": "Health & fitness",
+   "sheetCategory": "Health & fitness",
+   "channels": [
+    "Web",
+    "Android"
+   ],
+   "roles": null,
+   "platform": "choose",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "chat-with-your-docs",
+   "name": "Chat With Your Docs",
+   "sheetDescription": "Upload PDFs and documents and get answers with citations",
+   "inspiredBy": [
+    "ChatPDF",
+    "NotebookLM"
+   ],
+   "pricing": {
+    "tier": "AI",
+    "oneTime": 75000,
+    "monthly": 10000,
+    "yearOne": 195000,
+    "trial": "1 day"
+   },
+   "category": "AI",
+   "sheetCategory": "AI",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "whatsapp-business-bot",
+   "name": "WhatsApp Business Bot",
+   "sheetDescription": "Answers FAQs and takes orders or bookings on WhatsApp",
+   "inspiredBy": [
+    "Interakt",
+    "Wati"
+   ],
+   "pricing": {
+    "tier": "AI",
+    "oneTime": 75000,
+    "monthly": 10000,
+    "yearOne": 195000,
+    "trial": "1 day"
+   },
+   "category": "AI",
+   "sheetCategory": "AI",
+   "channels": [
+    "WhatsApp"
+   ],
+   "roles": null,
+   "platform": "mobile",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "ai-exam-tutor",
+   "name": "AI Exam Tutor (18+)",
+   "sheetDescription": "Tutor bot trained on your notes for adult exam aspirants, in Hindi and English",
+   "inspiredBy": [
+    "Khanmigo",
+    "Doubtnut"
+   ],
+   "pricing": {
+    "tier": "AI",
+    "oneTime": 75000,
+    "monthly": 10000,
+    "yearOne": 195000,
+    "trial": "1 day"
+   },
+   "category": "AI",
+   "sheetCategory": "AI",
+   "channels": [
+    "Web",
+    "Android"
+   ],
+   "roles": null,
+   "platform": "choose",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "ai-content-studio",
+   "name": "AI Content Studio",
+   "sheetDescription": "Captions, reel scripts and posts in your brand voice",
+   "inspiredBy": [
+    "Jasper",
+    "Copy.ai"
+   ],
+   "pricing": {
+    "tier": "AI",
+    "oneTime": 75000,
+    "monthly": 10000,
+    "yearOne": 195000,
+    "trial": "1 day"
+   },
+   "category": "AI",
+   "sheetCategory": "AI",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "ai-support-agent",
+   "name": "AI Support Agent",
+   "sheetDescription": "Website chatbot trained on your FAQs, with handoff to a human",
+   "inspiredBy": [
+    "Intercom Fin",
+    "Tidio"
+   ],
+   "pricing": {
+    "tier": "AI",
+    "oneTime": 75000,
+    "monthly": 10000,
+    "yearOne": 195000,
+    "trial": "1 day"
+   },
+   "category": "AI",
+   "sheetCategory": "AI",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "ai-resume-screener",
+   "name": "AI Resume Screener",
+   "sheetDescription": "Ranks applicants against a job description",
+   "inspiredBy": [
+    "Manatal",
+    "HireVue"
+   ],
+   "pricing": {
+    "tier": "AI",
+    "oneTime": 75000,
+    "monthly": 10000,
+    "yearOne": 195000,
+    "trial": "1 day"
+   },
+   "category": "AI",
+   "sheetCategory": "AI",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "ai-voice-receptionist",
+   "name": "AI Voice Receptionist",
+   "sheetDescription": "Answers calls and books appointments in Indian languages",
+   "inspiredBy": [
+    "Vapi",
+    "Bland AI"
+   ],
+   "pricing": {
+    "tier": "AI",
+    "oneTime": 75000,
+    "monthly": 10000,
+    "yearOne": 195000,
+    "trial": "1 day"
+   },
+   "category": "AI",
+   "sheetCategory": "AI",
+   "channels": [
+    "Phone"
+   ],
+   "roles": null,
+   "platform": "mobile",
+   "sheet": "Catalogue"
+  },
+  {
+   "id": "ai-meeting-notes",
+   "name": "AI Meeting Notes",
+   "sheetDescription": "Records, transcribes and summarises meetings",
+   "inspiredBy": [
+    "Otter.ai",
+    "Fireflies"
+   ],
+   "pricing": {
+    "tier": "AI",
+    "oneTime": 75000,
+    "monthly": 10000,
+    "yearOne": 195000,
+    "trial": "1 day"
+   },
+   "category": "AI",
+   "sheetCategory": "AI",
+   "channels": [
+    "Web"
+   ],
+   "roles": null,
+   "platform": "web",
+   "sheet": "Catalogue"
+  }
+ ]
+}

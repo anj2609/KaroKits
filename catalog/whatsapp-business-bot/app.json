@@ -1,0 +1,750 @@
+{
+ "id": "whatsapp-business-bot",
+ "name": "WhatsApp Business Bot",
+ "tagline": "A WhatsApp assistant that answers FAQs and takes orders and bookings",
+ "highlight": "Chat-style menu, order tracking and a live owner board",
+ "description": "Answers FAQs and takes orders or bookings on WhatsApp. Customers chat naturally in Hindi or English to ask prices, place orders or book a slot, while the owner builds the bot's flows, sends broadcasts and hands tricky chats to a human, within a monthly AI conversation cap.",
+ "category": "AI",
+ "platform": "mobile",
+ "icon": "💬",
+ "tags": [
+  "whatsapp bot",
+  "chatbot",
+  "faq bot",
+  "orders on whatsapp",
+  "bookings",
+  "broadcast",
+  "ai replies",
+  "handoff"
+ ],
+ "keywords": [
+  "whatsapp business automation",
+  "auto reply whatsapp",
+  "whatsapp catalogue order",
+  "whatsapp appointment booking",
+  "bakery orders whatsapp",
+  "clinic whatsapp bot",
+  "salon booking whatsapp",
+  "broadcast offers",
+  "customer support whatsapp",
+  "hindi chatbot",
+  "24x7 reply",
+  "dukaan whatsapp",
+  "lead capture chat",
+  "conversation cap",
+  "human takeover"
+ ],
+ "inspiredBy": [
+  "Interakt",
+  "Wati"
+ ],
+ "idealFor": [
+  "Bakeries, cloud kitchens and kirana stores",
+  "Clinics and salons",
+  "Coaching institutes",
+  "Any small business buried in WhatsApp messages"
+ ],
+ "channels": [
+  "WhatsApp"
+ ],
+ "pricing": {
+  "tier": "AI",
+  "oneTime": 75000,
+  "monthly": 10000,
+  "yearOne": 195000,
+  "trial": "1 day"
+ },
+ "theme": {
+  "primary": "#15803D",
+  "accent": "#FDE047",
+  "mode": "light",
+  "font": "rounded",
+  "radius": 16
+ },
+ "stack": [
+  "WhatsApp Cloud API",
+  "Node.js",
+  "PostgreSQL",
+  "Claude API",
+  "Next.js",
+  "Razorpay"
+ ],
+ "roles": [
+  {
+   "id": "customer",
+   "name": "Customer",
+   "icon": "🙋",
+   "description": "Chats with the business on WhatsApp for answers, orders and bookings"
+  },
+  {
+   "id": "owner",
+   "name": "Owner",
+   "icon": "🧑‍💼",
+   "description": "Builds bot flows, sends broadcasts and takes over chats",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "faq",
+   "name": "FAQ answers",
+   "icon": "❓",
+   "description": "Answers timings, prices and delivery from your own info.",
+   "core": true
+  },
+  {
+   "id": "orders",
+   "name": "Order taking",
+   "icon": "🛒",
+   "description": "Collects items, address and payment in chat.",
+   "core": true
+  },
+  {
+   "id": "booking",
+   "name": "Slot booking",
+   "icon": "🗓️",
+   "description": "Customers pick a day and time in the chat.",
+   "screen": "booking"
+  },
+  {
+   "id": "handoff",
+   "name": "Human handoff",
+   "icon": "🙋",
+   "description": "Passes the chat to the owner when the bot is unsure."
+  },
+  {
+   "id": "languages",
+   "name": "Hindi, English & Hinglish",
+   "icon": "🌐",
+   "description": "Replies in the language the customer uses."
+  },
+  {
+   "id": "flows",
+   "name": "Flow builder",
+   "icon": "🧩",
+   "description": "Set menus, questions and replies without code.",
+   "screen": "flows"
+  },
+  {
+   "id": "broadcast",
+   "name": "Broadcasts",
+   "icon": "📣",
+   "description": "Send offers to opted-in customers.",
+   "screen": "broadcast"
+  },
+  {
+   "id": "usage",
+   "name": "Conversation cap",
+   "icon": "📊",
+   "description": "Monthly AI conversation cap and alerts."
+  }
+ ],
+ "screens": [
+  {
+   "id": "chat",
+   "name": "Chat",
+   "icon": "💬",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Baker's Basket",
+     "subtitle": "Typically replies instantly",
+     "avatar": "🍰"
+    },
+    {
+     "type": "carousel",
+     "items": [
+      {
+       "title": "Today's special",
+       "subtitle": "Veg thali ₹149",
+       "emoji": "🍛",
+       "tag": "HOT"
+      },
+      {
+       "title": "Diwali hamper",
+       "subtitle": "Order by Sunday",
+       "emoji": "🪔",
+       "tag": "NEW"
+      },
+      {
+       "title": "Free delivery",
+       "subtitle": "Orders above ₹399",
+       "emoji": "🛵"
+      }
+     ]
+    },
+    {
+     "type": "chat",
+     "messages": [
+      {
+       "from": "me",
+       "text": "Hi, eggless chocolate cake 1 kg hai?"
+      },
+      {
+       "from": "them",
+       "text": "Haan ji! Eggless Chocolate Truffle 1 kg is ₹850. Want to order or see other flavours?"
+      },
+      {
+       "from": "me",
+       "text": "Aaj shaam tak delivery ho jayegi?"
+      },
+      {
+       "from": "them",
+       "text": "Yes, order before 3 pm for delivery by 7 pm in Andheri West. Free above ₹700."
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Popular cakes",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "🎂",
+       "title": "Eggless Truffle 1 kg",
+       "subtitle": "Chocolate",
+       "meta": "₹850"
+      },
+      {
+       "emoji": "🍰",
+       "title": "Pineapple Delight",
+       "subtitle": "Fresh cream",
+       "meta": "₹620"
+      },
+      {
+       "emoji": "🧁",
+       "title": "Red Velvet 500 g",
+       "subtitle": "Cream cheese",
+       "meta": "₹560"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Today's menu",
+     "items": [
+      {
+       "emoji": "🎂",
+       "title": "Eggless Truffle",
+       "subtitle": "1 kg · 8 slices",
+       "meta": "₹850"
+      },
+      {
+       "emoji": "🍰",
+       "title": "Butterscotch",
+       "subtitle": "1 kg · 8 slices",
+       "meta": "₹720"
+      },
+      {
+       "emoji": "🥧",
+       "title": "Plum Cake",
+       "subtitle": "500 g",
+       "meta": "₹380"
+      },
+      {
+       "emoji": "🍪",
+       "title": "Cookie box",
+       "subtitle": "12 pieces",
+       "meta": "₹320"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Order before 3 pm for same-day delivery",
+     "emoji": "🛵"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Order now",
+      "Menu",
+      "Delivery areas",
+      "Talk to a person"
+     ],
+     "feature": "handoff"
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Type a message"
+     ],
+     "submit": "Send"
+    },
+    {
+     "type": "button",
+     "label": "Go to Order"
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "name": "Order",
+   "icon": "🛒",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Your order",
+     "subtitle": "Via chat · #4821"
+    },
+    {
+     "type": "chat",
+     "messages": [
+      {
+       "from": "them",
+       "text": "Eggless Chocolate Truffle 1 kg x 1 = ₹850. Message on cake?"
+      },
+      {
+       "from": "me",
+       "text": "Happy Birthday Riya"
+      },
+      {
+       "from": "them",
+       "text": "Done. Pay ₹850 by UPI to confirm: bakersbasket@upi"
+      }
+     ]
+    },
+    {
+     "type": "tracker",
+     "title": "Your order #4821",
+     "steps": [
+      "Order placed",
+      "Confirmed",
+      "Packed",
+      "Out for delivery",
+      "Delivered"
+     ],
+     "current": 2,
+     "eta": "ETA 25 min",
+     "mover": "🛵"
+    },
+    {
+     "type": "progress",
+     "label": "Order status: Awaiting payment",
+     "value": 25
+    },
+    {
+     "type": "map",
+     "label": "Delivery area: Andheri West · 7 pm slot"
+    },
+    {
+     "type": "list",
+     "title": "Summary",
+     "items": [
+      {
+       "title": "Eggless Truffle 1 kg",
+       "subtitle": "Message: Happy Birthday Riya",
+       "emoji": "🎂",
+       "meta": "₹850"
+      },
+      {
+       "title": "Delivery",
+       "subtitle": "Andheri West · 7 pm",
+       "emoji": "🛵",
+       "meta": "Free"
+      },
+      {
+       "emoji": "🕯️",
+       "title": "Candles + knife",
+       "subtitle": "Birthday set",
+       "meta": "₹50"
+      },
+      {
+       "emoji": "🏷️",
+       "title": "Coupon BAKE10",
+       "subtitle": "10% off first order",
+       "meta": "-₹85"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Edit order",
+      "Add card message",
+      "Cancel order"
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Pay by UPI"
+    }
+   ]
+  },
+  {
+   "id": "booking",
+   "name": "Book",
+   "icon": "🗓️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Cake tasting slot",
+     "subtitle": "Reply in chat or pick here"
+    },
+    {
+     "type": "countdown",
+     "label": "Your slot starts in",
+     "minutes": 95,
+     "sub": "Salon visit · 4:30 PM, Indiranagar"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Slots left",
+       "value": "3"
+      },
+      {
+       "label": "Duration",
+       "value": "30 min"
+      },
+      {
+       "label": "Fee",
+       "value": "Free"
+      }
+     ]
+    },
+    {
+     "type": "calendar",
+     "title": "Saturday",
+     "slots": [
+      "11:00",
+      "12:30",
+      "2:00",
+      "4:30"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Available days",
+     "items": [
+      {
+       "emoji": "🗓️",
+       "title": "Saturday",
+       "subtitle": "4 slots left",
+       "meta": "Pick"
+      },
+      {
+       "emoji": "🗓️",
+       "title": "Sunday",
+       "subtitle": "2 slots left",
+       "meta": "Pick"
+      },
+      {
+       "emoji": "🗓️",
+       "title": "Monday",
+       "subtitle": "5 slots left",
+       "meta": "Pick"
+      },
+      {
+       "emoji": "🗓️",
+       "title": "Tuesday",
+       "subtitle": "5 slots left",
+       "meta": "Pick"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Booked: Sat 12:30 pm · Riya Shah",
+     "emoji": "✅"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Reschedule",
+      "Cancel"
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Tasting menu",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "🎂",
+       "title": "Eggless Truffle",
+       "subtitle": "Mini slice",
+       "meta": "Tasting"
+      },
+      {
+       "emoji": "🍰",
+       "title": "Red Velvet",
+       "subtitle": "Mini slice",
+       "meta": "Tasting"
+      },
+      {
+       "emoji": "🧁",
+       "title": "Mango Mousse",
+       "subtitle": "Seasonal",
+       "meta": "Tasting"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Back to Chat"
+    }
+   ]
+  },
+  {
+   "id": "flows",
+   "name": "Flows",
+   "icon": "🧩",
+   "role": "owner",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Bot flows",
+     "subtitle": "5 active"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Chats today",
+       "value": 642,
+       "live": true
+      },
+      {
+       "label": "Orders taken",
+       "value": 87,
+       "live": true
+      },
+      {
+       "label": "Bot resolved",
+       "value": 78,
+       "suffix": "%"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Active flows",
+       "value": "5"
+      },
+      {
+       "label": "Chats today",
+       "value": "312"
+      },
+      {
+       "label": "Solved by bot",
+       "value": "84%"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Welcome menu",
+       "subtitle": "Orders, FAQs, booking",
+       "emoji": "👋",
+       "meta": "On"
+      },
+      {
+       "title": "Order cake",
+       "subtitle": "Flavour, weight, address",
+       "emoji": "🎂",
+       "meta": "On"
+      },
+      {
+       "title": "Book tasting",
+       "subtitle": "Date and time",
+       "emoji": "🗓️",
+       "meta": "On"
+      },
+      {
+       "title": "Complaints",
+       "subtitle": "Hand over to owner",
+       "emoji": "🙋",
+       "meta": "On"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Question",
+      "Bot reply"
+     ],
+     "submit": "Add FAQ"
+    },
+    {
+     "type": "banner",
+     "text": "12 chats waiting for you",
+     "emoji": "🙋",
+     "feature": "handoff"
+    },
+    {
+     "type": "progress",
+     "label": "AI chats: 6,800 of 10,000 cap",
+     "value": 68,
+     "feature": "usage"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Flow",
+      "Runs",
+      "Completed",
+      "Drop-off"
+     ],
+     "rows": [
+      [
+       "Welcome menu",
+       "1,240",
+       "1,180",
+       "5%"
+      ],
+      [
+       "Order cake",
+       "412",
+       "356",
+       "14%"
+      ],
+      [
+       "Book tasting",
+       "148",
+       "131",
+       "11%"
+      ],
+      [
+       "Complaints",
+       "36",
+       "36",
+       "0%"
+      ],
+      [
+       "Delivery areas",
+       "290",
+       "286",
+       "1%"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "broadcast",
+   "name": "Broadcast",
+   "icon": "📣",
+   "role": "owner",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Broadcast",
+     "subtitle": "2,340 opted-in customers"
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Template",
+      "Audience",
+      "Send time"
+     ],
+     "submit": "Schedule broadcast"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Campaign",
+      "Sent",
+      "Replied"
+     ],
+     "rows": [
+      [
+       "Diwali box offer",
+       "2,100",
+       "412"
+      ],
+      [
+       "New eggless range",
+       "1,980",
+       "287"
+      ],
+      [
+       "Raksha Bandhan box",
+       "2,200",
+       "510"
+      ],
+      [
+       "Weekend 10% off",
+       "2,050",
+       "340"
+      ],
+      [
+       "Christmas cakes",
+       "2,300",
+       "470"
+      ]
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Replies per campaign",
+     "kind": "bar",
+     "values": [
+      210,
+      287,
+      330,
+      412,
+      360,
+      470,
+      510,
+      340
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Approved templates",
+     "items": [
+      {
+       "emoji": "📣",
+       "title": "Festive offer",
+       "subtitle": "Marketing",
+       "meta": "Approved"
+      },
+      {
+       "emoji": "📦",
+       "title": "Order update",
+       "subtitle": "Utility",
+       "meta": "Approved"
+      },
+      {
+       "emoji": "🎂",
+       "title": "Birthday wish",
+       "subtitle": "Marketing",
+       "meta": "Approved"
+      },
+      {
+       "emoji": "⭐",
+       "title": "Review request",
+       "subtitle": "Utility",
+       "meta": "Pending"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Delivered",
+       "value": "98%"
+      },
+      {
+       "label": "Opt-outs",
+       "value": "0.6%"
+      },
+      {
+       "label": "Replies",
+       "value": "15%"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,801 @@
+{
+ "id": "applicant-tracking",
+ "name": "Applicant Tracking",
+ "tagline": "Hiring pipeline, interview scheduling and scorecards",
+ "description": "Hiring pipeline, interview scheduling and scorecards. An applicant tracking system for HR teams and recruitment agencies: move candidates through a hiring pipeline, schedule interviews with panels and give structured scorecards before an offer. Recruiters run the pipeline, interviewers score candidates, and admins control jobs, stages and reports.",
+ "category": "Jobs & hiring",
+ "platform": "web",
+ "icon": "🗂️",
+ "tags": [
+  "applicant tracking",
+  "ats",
+  "hiring pipeline",
+  "interview scheduling",
+  "scorecards",
+  "recruiter",
+  "offers",
+  "hr"
+ ],
+ "keywords": [
+  "recruitment software",
+  "candidate pipeline",
+  "kanban hiring",
+  "interview panel",
+  "interview feedback",
+  "offer letter",
+  "resume parsing",
+  "greenhouse like",
+  "zoho recruit like",
+  "staffing agency crm",
+  "source of hire",
+  "time to hire",
+  "careers page",
+  "talent database",
+  "hr team tool"
+ ],
+ "inspiredBy": [
+  "Greenhouse",
+  "Zoho Recruit"
+ ],
+ "idealFor": [
+  "HR teams hiring in volume",
+  "Recruitment and staffing agencies",
+  "Startups running structured interviews",
+  "Companies replacing spreadsheets for hiring"
+ ],
+ "channels": [
+  "Web"
+ ],
+ "pricing": {
+  "tier": "Pro",
+  "oneTime": 100000,
+  "monthly": 10000,
+  "yearOne": 220000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#0F766E",
+  "accent": "#6366F1",
+  "mode": "light",
+  "font": "jakarta",
+  "radius": 10
+ },
+ "stack": [
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Google Calendar API"
+ ],
+ "roles": [
+  {
+   "id": "recruiter",
+   "name": "Recruiter",
+   "icon": "🧑‍💼",
+   "description": "Moves candidates through the pipeline and books interviews"
+  },
+  {
+   "id": "interviewer",
+   "name": "Interviewer",
+   "icon": "🎙️",
+   "description": "Reviews candidates and submits scorecards"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Manages jobs, stages, users and reports"
+  }
+ ],
+ "features": [
+  {
+   "id": "pipeline",
+   "name": "Hiring pipeline board",
+   "icon": "🧩",
+   "description": "Candidates across Applied, Screen, Interview, Offer, Hired.",
+   "core": true
+  },
+  {
+   "id": "candidates",
+   "name": "Candidate profiles",
+   "icon": "🪪",
+   "description": "Resume, notes, source and history in one place.",
+   "core": true
+  },
+  {
+   "id": "scheduling",
+   "name": "Interview scheduling",
+   "icon": "📅",
+   "description": "Book panel slots and send invites automatically.",
+   "screen": "schedule"
+  },
+  {
+   "id": "scorecards",
+   "name": "Structured scorecards",
+   "icon": "📝",
+   "description": "Rate skills on a fixed rubric and recommend hire or no hire.",
+   "screen": "scorecard"
+  },
+  {
+   "id": "offers",
+   "name": "Offer approvals",
+   "icon": "✉️",
+   "description": "Draft offers, approve and track acceptance."
+  },
+  {
+   "id": "sources",
+   "name": "Source tracking",
+   "icon": "🔗",
+   "description": "See which job boards and referrals bring hires."
+  },
+  {
+   "id": "reports",
+   "name": "Hiring reports",
+   "icon": "📊",
+   "description": "Time to hire, funnel and offer-acceptance rates.",
+   "screen": "reports"
+  }
+ ],
+ "screens": [
+  {
+   "id": "pipeline",
+   "name": "Pipeline",
+   "icon": "🧩",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Senior Accountant",
+     "subtitle": "Open since 12 Nov · 38 candidates"
+    },
+    {
+     "type": "kanban",
+     "columns": [
+      {
+       "title": "Applied",
+       "cards": [
+        "Neha S.",
+        "Karthik R.",
+        "Divya M."
+       ]
+      },
+      {
+       "title": "Screening",
+       "cards": [
+        "Aman K.",
+        "Pooja V."
+       ]
+      },
+      {
+       "title": "Interview",
+       "cards": [
+        "Ritu P."
+       ]
+      },
+      {
+       "title": "Offer",
+       "cards": [
+        "Sahil B."
+       ]
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Applied",
+       "value": "38"
+      },
+      {
+       "label": "Screen",
+       "value": "14"
+      },
+      {
+       "label": "Interview",
+       "value": "6"
+      },
+      {
+       "label": "Offer",
+       "value": "1"
+      }
+     ]
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Open roles",
+       "value": 14
+      },
+      {
+       "label": "Candidates",
+       "value": 386,
+       "live": true
+      },
+      {
+       "label": "Interviews today",
+       "value": 9,
+       "live": true
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Candidate",
+      "Stage",
+      "Source",
+      "Days"
+     ],
+     "rows": [
+      [
+       "Neha Gupta",
+       "Interview",
+       "Referral",
+       "9"
+      ],
+      [
+       "Sanjay Kulkarni",
+       "Screen",
+       "Naukri",
+       "4"
+      ],
+      [
+       "Ritu Bansal",
+       "Offer",
+       "LinkedIn",
+       "17"
+      ],
+      [
+       "Imran Sheikh",
+       "Interview",
+       "Naukri",
+       "8"
+      ],
+      [
+       "Pooja Rao",
+       "Screen",
+       "LinkedIn",
+       "3"
+      ],
+      [
+       "Anil Verma",
+       "Applied",
+       "Referral",
+       "1"
+      ]
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Move stage",
+      "Reject",
+      "Add note"
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Applications per day",
+     "kind": "bar",
+     "values": [
+      3,
+      5,
+      4,
+      8,
+      6,
+      9,
+      5,
+      7
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Review 6 new resumes",
+       "subtitle": "Senior Accountant",
+       "emoji": "📄",
+       "meta": "Today"
+      },
+      {
+       "title": "Call Neha Gupta",
+       "subtitle": "Round 1 feedback",
+       "emoji": "📞",
+       "meta": "11:00"
+      },
+      {
+       "title": "Send offer letter",
+       "subtitle": "Ritu Bansal",
+       "emoji": "✉️",
+       "meta": "Today"
+      },
+      {
+       "title": "Book panel",
+       "subtitle": "CFO and HR",
+       "emoji": "📅",
+       "meta": "Today"
+      }
+     ],
+     "title": "Tasks today"
+    },
+    {
+     "type": "button",
+     "label": "Open Candidate"
+    }
+   ]
+  },
+  {
+   "id": "candidate",
+   "name": "Candidate",
+   "icon": "🪪",
+   "blocks": [
+    {
+     "type": "profile",
+     "name": "Neha Gupta",
+     "subtitle": "CA · 6 yrs · Pune · Notice 30 days",
+     "emoji": "👩‍💼"
+    },
+    {
+     "type": "ai",
+     "prompt": "Summarise this candidate",
+     "answer": "Neha has 5 years in backend development and led a payments migration at her last firm. Strong in Node.js and PostgreSQL; notice period is 30 days.",
+     "suggestions": [
+      {
+       "q": "Red flags?",
+       "a": "Two job changes in 18 months; ask about reasons."
+      },
+      {
+       "q": "Fit for team?",
+       "a": "Good fit for the payments team based on her migration work."
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Experience",
+       "value": "6 yrs"
+      },
+      {
+       "label": "Expected",
+       "value": "₹9L"
+      },
+      {
+       "label": "Score",
+       "value": "4.2"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Timeline",
+     "items": [
+      {
+       "title": "Applied via referral",
+       "subtitle": "Referred by Anil T",
+       "emoji": "📥",
+       "meta": "12 Nov"
+      },
+      {
+       "title": "HR screen · Good",
+       "subtitle": "Priyanka (HR)",
+       "emoji": "📞",
+       "meta": "15 Nov"
+      },
+      {
+       "title": "Round 1 booked",
+       "subtitle": "Fri 6 Dec · 11:00",
+       "emoji": "📅",
+       "meta": "Set"
+      },
+      {
+       "title": "Reference check",
+       "subtitle": "Pending from 2 contacts",
+       "emoji": "📞",
+       "meta": "Next"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Round",
+      "Interviewer",
+      "Date",
+      "Score"
+     ],
+     "rows": [
+      [
+       "HR screen",
+       "Priyanka",
+       "15 Nov",
+       "4/5"
+      ],
+      [
+       "Technical",
+       "Mr. Kapoor",
+       "6 Dec",
+       "—"
+      ],
+      [
+       "Finance head",
+       "Ms. Rao",
+       "9 Dec",
+       "—"
+      ],
+      [
+       "CFO",
+       "Mr. Iyer",
+       "12 Dec",
+       "—"
+      ],
+      [
+       "HR final",
+       "Priyanka",
+       "13 Dec",
+       "—"
+      ]
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Match with role: 86%",
+     "value": 86
+    },
+    {
+     "type": "banner",
+     "text": "Candidate prefers a Pune location",
+     "emoji": "📍"
+    },
+    {
+     "type": "button",
+     "label": "Schedule interview"
+    }
+   ]
+  },
+  {
+   "id": "schedule",
+   "name": "Schedule",
+   "icon": "📅",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Interviews this week",
+     "subtitle": "9 scheduled"
+    },
+    {
+     "type": "countdown",
+     "label": "Next interview starts in",
+     "minutes": 45,
+     "sub": "Neha S. · Backend engineer"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "This week",
+       "value": "9"
+      },
+      {
+       "label": "Today",
+       "value": "3"
+      },
+      {
+       "label": "No-shows",
+       "value": "0"
+      }
+     ]
+    },
+    {
+     "type": "calendar",
+     "title": "Fri 6 Dec · Panel: Finance",
+     "slots": [
+      "10:00",
+      "11:00",
+      "2:30",
+      "4:00"
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Neha Gupta · Round 1",
+       "subtitle": "Mr. Kapoor, Ms. Rao",
+       "emoji": "🎙️",
+       "meta": "11:00"
+      },
+      {
+       "title": "Imran Sheikh · Round 2",
+       "subtitle": "CFO",
+       "emoji": "🎙️",
+       "meta": "2:30"
+      },
+      {
+       "title": "Sonia Das · Round 1",
+       "subtitle": "Ms. Rao",
+       "emoji": "🎙️",
+       "meta": "2:30"
+      },
+      {
+       "title": "Karthik R · HR screen",
+       "subtitle": "Priyanka",
+       "emoji": "🎙️",
+       "meta": "4:00"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Candidate",
+      "Role",
+      "Panel",
+      "Time"
+     ],
+     "rows": [
+      [
+       "Neha Gupta",
+       "Sr Accountant",
+       "Finance",
+       "11:00"
+      ],
+      [
+       "Imran Sheikh",
+       "Sr Accountant",
+       "CFO",
+       "2:30"
+      ],
+      [
+       "Sonia Das",
+       "Analyst",
+       "Finance",
+       "3:00"
+      ],
+      [
+       "Karthik R",
+       "Executive",
+       "HR",
+       "4:00"
+      ],
+      [
+       "Anil Verma",
+       "Sr Accountant",
+       "HR",
+       "5:00"
+      ]
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Open Scorecard"
+    }
+   ]
+  },
+  {
+   "id": "scorecard",
+   "name": "Scorecard",
+   "icon": "📝",
+   "role": "interviewer",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Neha Gupta · Round 1",
+     "subtitle": "Senior Accountant"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Overall",
+       "value": "3.8/5"
+      },
+      {
+       "label": "Rounds",
+       "value": "2"
+      },
+      {
+       "label": "Panel",
+       "value": "3"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Technical: GST and compliance 4/5",
+     "value": 80
+    },
+    {
+     "type": "progress",
+     "label": "Communication 3/5",
+     "value": 60
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Strengths",
+      "Concerns",
+      "Recommendation (Hire / No hire)"
+     ],
+     "submit": "Submit scorecard"
+    },
+    {
+     "type": "progress",
+     "label": "Problem solving 4/5",
+     "value": 80
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Panel",
+      "Round",
+      "Score",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "Mr. Kapoor",
+       "Technical",
+       "4/5",
+       "Hire"
+      ],
+      [
+       "Ms. Rao",
+       "Technical",
+       "3/5",
+       "Maybe"
+      ],
+      [
+       "Priyanka",
+       "HR",
+       "4/5",
+       "Hire"
+      ],
+      [
+       "CFO",
+       "Final",
+       "—",
+       "Pending"
+      ],
+      [
+       "Imran S",
+       "Peer",
+       "4/5",
+       "Hire"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reports",
+   "name": "Reports",
+   "icon": "📊",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Hiring analytics",
+     "subtitle": "Last 90 days"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Time to hire",
+       "value": "24 days"
+      },
+      {
+       "label": "Offer accept",
+       "value": "82%"
+      },
+      {
+       "label": "Hires",
+       "value": "21"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Hires per month",
+     "kind": "bar",
+     "values": [
+      4,
+      6,
+      5,
+      8,
+      7,
+      9,
+      8,
+      11
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Source",
+      "Applicants",
+      "Hires",
+      "Cost"
+     ],
+     "rows": [
+      [
+       "Referral",
+       "41",
+       "9",
+       "₹0"
+      ],
+      [
+       "Naukri",
+       "212",
+       "7",
+       "₹38k"
+      ],
+      [
+       "LinkedIn",
+       "96",
+       "5",
+       "₹24k"
+      ],
+      [
+       "Indeed",
+       "64",
+       "3",
+       "₹12k"
+      ],
+      [
+       "Campus",
+       "88",
+       "2",
+       "₹8k"
+      ],
+      [
+       "Consultants",
+       "30",
+       "4",
+       "₹60k"
+      ]
+     ],
+     "feature": "sources"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Referrals convert best",
+       "subtitle": "43% hire rate",
+       "emoji": "🏆",
+       "meta": "43%"
+      },
+      {
+       "title": "Slowest stage",
+       "subtitle": "Final interview",
+       "emoji": "🐢",
+       "meta": "9 days"
+      },
+      {
+       "title": "Top role",
+       "subtitle": "Senior Accountant",
+       "emoji": "💼",
+       "meta": "38"
+      },
+      {
+       "title": "Drop-off",
+       "subtitle": "After HR screen",
+       "emoji": "📉",
+       "meta": "22%"
+      }
+     ],
+     "title": "Insights"
+    },
+    {
+     "type": "banner",
+     "text": "6 roles have been open for over 45 days",
+     "emoji": "⏰"
+    }
+   ]
+  }
+ ],
+ "highlight": "Drag-style hiring pipeline with live funnel numbers"
+}

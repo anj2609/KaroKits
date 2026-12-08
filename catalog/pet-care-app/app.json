@@ -1,0 +1,833 @@
+{
+ "id": "pet-care-app",
+ "name": "Pet Care App",
+ "tagline": "Grooming and vet bookings, pet profiles and a supplies shop",
+ "description": "Grooming and vet appointment booking, pet profiles and a pet-supplies shop. Pet parents keep a profile for each pet with vaccine dates, book grooming or a vet slot, and order food and supplies in the same app. The clinic or pet store team gets an admin panel for appointments, reminders and shop orders.",
+ "category": "Bookings & services",
+ "platform": "mobile",
+ "icon": "🐶",
+ "tags": [
+  "pet care",
+  "pet owner",
+  "vet appointment",
+  "grooming",
+  "pet shop",
+  "vaccination",
+  "pet profile",
+  "dog cat"
+ ],
+ "keywords": [
+  "vet booking",
+  "dog grooming",
+  "cat food online",
+  "pet store app",
+  "vaccine reminder",
+  "deworming",
+  "pet supplies",
+  "pet clinic app",
+  "pet parents",
+  "dog training",
+  "pet spa",
+  "petshop",
+  "pet health card",
+  "pet adoption"
+ ],
+ "inspiredBy": [
+  "Supertails",
+  "Heads Up For Tails"
+ ],
+ "idealFor": [
+  "Pet clinics",
+  "Pet stores with grooming",
+  "Veterinary chains",
+  "Dog grooming studios"
+ ],
+ "channels": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "pricing": {
+  "tier": "Mobile Lite",
+  "oneTime": 100000,
+  "monthly": 7500,
+  "yearOne": 190000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#EA580C",
+  "accent": "#14B8A6",
+  "mode": "light",
+  "font": "rounded",
+  "radius": 20
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay",
+  "Firebase Cloud Messaging"
+ ],
+ "roles": [
+  {
+   "id": "owner",
+   "name": "Owner",
+   "icon": "🐾",
+   "description": "Manages pet profiles, books care and shops for supplies"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Runs appointments, reminders and shop orders",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "appointments",
+   "name": "Grooming & vet booking",
+   "icon": "📅",
+   "description": "Pick a service and slot for grooming or a vet check-up.",
+   "core": true
+  },
+  {
+   "id": "pet-profiles",
+   "name": "Pet profiles",
+   "icon": "🐕",
+   "description": "Breed, age, weight, allergies and vaccine history per pet.",
+   "core": true,
+   "screen": "pets"
+  },
+  {
+   "id": "vaccine-reminders",
+   "name": "Vaccine reminders",
+   "icon": "💉",
+   "description": "Push and WhatsApp nudges before a vaccine or deworming is due."
+  },
+  {
+   "id": "shop",
+   "name": "Pet supplies shop",
+   "icon": "🛍️",
+   "description": "Order food, treats and toys with home delivery.",
+   "screen": "store"
+  },
+  {
+   "id": "grooming-packages",
+   "name": "Grooming packages",
+   "icon": "✂️",
+   "description": "Bath, haircut and spa bundles priced by breed size."
+  },
+  {
+   "id": "health-notes",
+   "name": "Visit notes",
+   "icon": "📝",
+   "description": "Vet notes and prescriptions saved to the pet’s card."
+  },
+  {
+   "id": "upi",
+   "name": "UPI payments",
+   "icon": "💸",
+   "description": "Pay for visits and orders by UPI."
+  },
+  {
+   "id": "admin-calendar",
+   "name": "Clinic calendar",
+   "icon": "🗓️",
+   "description": "Admin views the day’s appointments by groomer and vet.",
+   "screen": "clinic"
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Home",
+   "icon": "🐶",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Hi Rhea",
+     "subtitle": "Bruno · Labrador · 3 yrs",
+     "avatar": "🐕"
+    },
+    {
+     "type": "carousel",
+     "items": [
+      {
+       "title": "Grooming from ₹799",
+       "subtitle": "Bath, trim and nails",
+       "emoji": "🛁",
+       "tag": "Popular"
+      },
+      {
+       "title": "Vet visit at home",
+       "subtitle": "Dr. Mehta, 30 min",
+       "emoji": "🩺",
+       "tag": "New"
+      },
+      {
+       "title": "Treats combo",
+       "subtitle": "Chicken jerky + biscuits",
+       "emoji": "🦴",
+       "tag": "15% off"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Grooming",
+      "Vet",
+      "Boarding",
+      "Training",
+      "Shop"
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Book care",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "✂️",
+       "title": "Grooming",
+       "subtitle": "From ₹699",
+       "meta": "₹699"
+      },
+      {
+       "emoji": "🩺",
+       "title": "Vet visit",
+       "subtitle": "Clinic or home",
+       "meta": "₹400"
+      },
+      {
+       "emoji": "🛁",
+       "title": "Spa",
+       "subtitle": "Bath, trim, nails",
+       "meta": "₹1,299"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Shop picks",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Adult dog food 3kg",
+       "subtitle": "Chicken & rice",
+       "emoji": "🥣",
+       "meta": "₹749"
+      },
+      {
+       "title": "Chew toy set",
+       "subtitle": "Durable",
+       "emoji": "🦴",
+       "meta": "₹299"
+      },
+      {
+       "emoji": "🧴",
+       "title": "Tick & flea spray",
+       "subtitle": "100 ml",
+       "meta": "₹349"
+      },
+      {
+       "emoji": "🛏️",
+       "title": "Cosy bed, M",
+       "subtitle": "Washable",
+       "meta": "₹899"
+      }
+     ],
+     "feature": "shop"
+    },
+    {
+     "type": "list",
+     "title": "Upcoming",
+     "items": [
+      {
+       "emoji": "✂️",
+       "title": "Bruno · Grooming",
+       "subtitle": "Sat 10am",
+       "meta": "Booked"
+      },
+      {
+       "emoji": "💉",
+       "title": "Bruno · Rabies booster",
+       "subtitle": "7 Dec",
+       "meta": "Due"
+      },
+      {
+       "emoji": "🩺",
+       "title": "Mia · Check-up",
+       "subtitle": "12 Dec",
+       "meta": "Booked"
+      },
+      {
+       "emoji": "🛒",
+       "title": "Order #2041",
+       "subtitle": "Out for delivery",
+       "meta": "Today"
+      }
+     ]
+    },
+    {
+     "type": "hero",
+     "title": "Flat 15% on dog food",
+     "subtitle": "Use code BRUNO15 on UPI",
+     "cta": "Open Shop",
+     "emoji": "🦴",
+     "feature": "shop"
+    },
+    {
+     "type": "button",
+     "label": "Book a slot"
+    }
+   ]
+  },
+  {
+   "id": "book",
+   "name": "Book",
+   "icon": "📅",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Grooming for Bruno",
+     "subtitle": "Large breed · ₹999"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Dog",
+      "Cat",
+      "Small breed",
+      "Large breed"
+     ]
+    },
+    {
+     "type": "tracker",
+     "title": "Bruno's grooming",
+     "steps": [
+      "Booked",
+      "Picked up",
+      "Bath and trim",
+      "Ready to go",
+      "Back home"
+     ],
+     "current": 2,
+     "eta": "Done in 25 min",
+     "mover": "🐕"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Bath & brush",
+      "Full haircut",
+      "Spa"
+     ],
+     "feature": "grooming-packages"
+    },
+    {
+     "type": "calendar",
+     "title": "Pick a slot",
+     "slots": [
+      "Sat 10am",
+      "Sat 12pm",
+      "Sat 3pm",
+      "Sun 11am"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Add-ons",
+     "items": [
+      {
+       "emoji": "🦷",
+       "title": "Teeth brushing",
+       "subtitle": "10 min",
+       "meta": "₹149"
+      },
+      {
+       "emoji": "✂️",
+       "title": "Nail clipping",
+       "subtitle": "10 min",
+       "meta": "₹99"
+      },
+      {
+       "emoji": "🧴",
+       "title": "Anti-tick treatment",
+       "subtitle": "Medicated",
+       "meta": "₹299"
+      },
+      {
+       "emoji": "🌸",
+       "title": "Perfume finish",
+       "subtitle": "Pet-safe",
+       "meta": "₹79"
+      }
+     ],
+     "feature": "grooming-packages"
+    },
+    {
+     "type": "list",
+     "title": "Your groomer",
+     "items": [
+      {
+       "emoji": "🧑‍🍼",
+       "title": "Asha Pawar",
+       "subtitle": "320 pets · Certified",
+       "meta": "4.9★"
+      },
+      {
+       "emoji": "🧑‍🍼",
+       "title": "Rohan Kale",
+       "subtitle": "210 pets · Certified",
+       "meta": "4.8★"
+      },
+      {
+       "emoji": "🧑‍🍼",
+       "title": "Meghna D.",
+       "subtitle": "180 pets · Cat expert",
+       "meta": "4.8★"
+      },
+      {
+       "emoji": "🧑‍🍼",
+       "title": "Suresh B.",
+       "subtitle": "150 pets · Certified",
+       "meta": "4.7★"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Confirm · Pay by UPI",
+     "feature": "upi"
+    }
+   ]
+  },
+  {
+   "id": "pets",
+   "name": "Pets",
+   "icon": "🐕",
+   "blocks": [
+    {
+     "type": "profile",
+     "name": "Bruno",
+     "subtitle": "Labrador · 3 yrs · 28 kg",
+     "emoji": "🐕"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Weight",
+       "value": "28 kg"
+      },
+      {
+       "label": "Visits",
+       "value": "6"
+      },
+      {
+       "label": "Vaccines",
+       "value": "4 of 5"
+      }
+     ]
+    },
+    {
+     "type": "checklist",
+     "title": "Bruno's vaccines",
+     "items": [
+      "Rabies booster",
+      "DHPP annual",
+      "Deworming",
+      "Tick and flea"
+     ],
+     "done": [
+      1,
+      3
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Vaccines",
+     "items": [
+      {
+       "title": "Rabies",
+       "subtitle": "Due 7 Dec",
+       "emoji": "💉",
+       "meta": "Soon"
+      },
+      {
+       "title": "DHPP",
+       "subtitle": "Done 12 Aug",
+       "emoji": "✅",
+       "meta": "Done"
+      },
+      {
+       "emoji": "💉",
+       "title": "Leptospirosis",
+       "subtitle": "Done 3 Jun",
+       "meta": "Done"
+      },
+      {
+       "emoji": "💉",
+       "title": "Bordetella",
+       "subtitle": "Due Jan",
+       "meta": "Later"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Last visit",
+     "items": [
+      {
+       "title": "Skin allergy check",
+       "subtitle": "Dr. Sharma · 14 Oct",
+       "emoji": "📝",
+       "meta": "Notes"
+      },
+      {
+       "emoji": "🩺",
+       "title": "Dental check",
+       "subtitle": "Dr. Sharma · 2 Mar",
+       "meta": "Notes"
+      },
+      {
+       "emoji": "💊",
+       "title": "Deworming",
+       "subtitle": "Done 10 Jan",
+       "meta": "Done"
+      },
+      {
+       "emoji": "📝",
+       "title": "Weight check",
+       "subtitle": "28 kg · Healthy",
+       "meta": "Notes"
+      }
+     ],
+     "feature": "health-notes"
+    },
+    {
+     "type": "list",
+     "title": "Care plan",
+     "items": [
+      {
+       "emoji": "🥣",
+       "title": "Meals",
+       "subtitle": "8am and 7pm · Kibble",
+       "meta": "2x"
+      },
+      {
+       "emoji": "🚶",
+       "title": "Walks",
+       "subtitle": "Morning and evening",
+       "meta": "2x"
+      },
+      {
+       "emoji": "💊",
+       "title": "Joint supplement",
+       "subtitle": "With dinner",
+       "meta": "Daily"
+      },
+      {
+       "emoji": "🛁",
+       "title": "Bath",
+       "subtitle": "Every 3 weeks",
+       "meta": "7 Dec"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "My pets",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "🐕",
+       "title": "Bruno",
+       "subtitle": "Labrador · 3 yrs",
+       "meta": "28 kg"
+      },
+      {
+       "emoji": "🐱",
+       "title": "Mia",
+       "subtitle": "Persian · 2 yrs",
+       "meta": "4 kg"
+      },
+      {
+       "emoji": "🐇",
+       "title": "Coco",
+       "subtitle": "Rabbit · 1 yr",
+       "meta": "1.6 kg"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Add another pet"
+    }
+   ]
+  },
+  {
+   "id": "clinic",
+   "name": "Clinic",
+   "icon": "🗓️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Today · 11 bookings",
+     "subtitle": "Paws & Care, Pune"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Booked",
+       "value": "11"
+      },
+      {
+       "label": "Walk-ins",
+       "value": "3"
+      },
+      {
+       "label": "Revenue",
+       "value": "₹14k"
+      }
+     ]
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Visits today",
+       "value": 38,
+       "live": true
+      },
+      {
+       "label": "Grooming slots left",
+       "value": 6
+      },
+      {
+       "label": "Shop sales",
+       "value": 24500,
+       "prefix": "₹",
+       "live": true
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Bookings per day",
+     "kind": "bar",
+     "values": [
+      8,
+      10,
+      9,
+      12,
+      14,
+      16,
+      11
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Time",
+      "Pet",
+      "Service",
+      "Staff"
+     ],
+     "rows": [
+      [
+       "10:00",
+       "Bruno",
+       "Grooming",
+       "Asha"
+      ],
+      [
+       "11:30",
+       "Mia",
+       "Vet",
+       "Dr. Sharma"
+      ],
+      [
+       "2:00",
+       "Coco",
+       "Spa",
+       "Asha"
+      ],
+      [
+       "3:30",
+       "Rocky",
+       "Vet",
+       "Dr. Sharma"
+      ],
+      [
+       "4:30",
+       "Zoe",
+       "Grooming",
+       "Rohan"
+      ],
+      [
+       "5:15",
+       "Simba",
+       "Vaccine",
+       "Dr. Sharma"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Reminders to send",
+     "items": [
+      {
+       "emoji": "💉",
+       "title": "Bruno rabies",
+       "subtitle": "Due 7 Dec",
+       "meta": "Send"
+      },
+      {
+       "emoji": "💉",
+       "title": "Mia FVRCP",
+       "subtitle": "Due 9 Dec",
+       "meta": "Send"
+      },
+      {
+       "emoji": "💉",
+       "title": "Rocky DHPP",
+       "subtitle": "Due 12 Dec",
+       "meta": "Send"
+      },
+      {
+       "emoji": "🛁",
+       "title": "Coco spa follow-up",
+       "subtitle": "3 weeks ago",
+       "meta": "Send"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "store",
+   "name": "Shop",
+   "icon": "🛍️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Shop orders",
+     "subtitle": "8 to pack"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Low stock",
+       "value": "4"
+      },
+      {
+       "label": "Today",
+       "value": "₹6.2k"
+      },
+      {
+       "label": "To pack",
+       "value": "8"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Sales per day (₹k)",
+     "kind": "bar",
+     "values": [
+      4.2,
+      5.1,
+      4.8,
+      6.4,
+      5.9,
+      7.2,
+      6.2
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Order",
+      "Customer",
+      "Items",
+      "Status"
+     ],
+     "rows": [
+      [
+       "#2041",
+       "Rhea M.",
+       "2",
+       "To pack"
+      ],
+      [
+       "#2040",
+       "Karan P.",
+       "1",
+       "Packed"
+      ],
+      [
+       "#2039",
+       "Sneha D.",
+       "3",
+       "Shipped"
+      ],
+      [
+       "#2038",
+       "Ajay N.",
+       "1",
+       "Delivered"
+      ],
+      [
+       "#2037",
+       "Pooja K.",
+       "4",
+       "Delivered"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Orders",
+     "items": [
+      {
+       "title": "#2041 Rhea M.",
+       "subtitle": "Dog food, toy",
+       "emoji": "📦",
+       "meta": "₹1,048"
+      },
+      {
+       "title": "#2040 Karan P.",
+       "subtitle": "Cat litter 5kg",
+       "emoji": "📦",
+       "meta": "₹599"
+      },
+      {
+       "emoji": "📦",
+       "title": "#2039 Sneha D.",
+       "subtitle": "Treats, shampoo, leash",
+       "meta": "₹1,240"
+      },
+      {
+       "emoji": "📦",
+       "title": "#2038 Ajay N.",
+       "subtitle": "Fish food",
+       "meta": "₹180"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Add product"
+    }
+   ]
+  }
+ ],
+ "highlight": "Grooming tracker, vaccine checklist, pet offers"
+}

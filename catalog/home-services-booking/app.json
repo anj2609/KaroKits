@@ -1,0 +1,745 @@
+{
+ "id": "home-services-booking",
+ "name": "Home Services Booking",
+ "tagline": "Book plumbers, electricians and cleaners from your own team",
+ "description": "Book plumbers, electricians or cleaners from your own team, with job tracking. You run the team: customers book your own plumbers, electricians and cleaners, and your dispatcher assigns each job to a technician and tracks it to completion. Customers get slot booking and status updates, technicians get a jobs app, and the owner sees jobs, revenue and AMC plans.",
+ "category": "Bookings & services",
+ "platform": "mobile",
+ "icon": "🔧",
+ "tags": [
+  "home services",
+  "plumber",
+  "electrician",
+  "cleaning",
+  "own team",
+  "job tracking",
+  "technician",
+  "dispatch"
+ ],
+ "keywords": [
+  "plumber near me",
+  "electrician booking",
+  "ac repair",
+  "house cleaning",
+  "service company",
+  "amc plans",
+  "annual maintenance",
+  "job card",
+  "dispatch technician",
+  "handyman team",
+  "repair service",
+  "service visit",
+  "inspection charge",
+  "mistri booking"
+ ],
+ "inspiredBy": [
+  "Urban Company"
+ ],
+ "idealFor": [
+  "Local plumbing and electrical firms",
+  "Cleaning companies",
+  "AC and appliance service centres",
+  "Facility maintenance teams"
+ ],
+ "channels": [
+  "Web",
+  "Android"
+ ],
+ "pricing": {
+  "tier": "Pro",
+  "oneTime": 100000,
+  "monthly": 10000,
+  "yearOne": 220000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#1D4ED8",
+  "accent": "#F59E0B",
+  "mode": "light",
+  "font": "inter",
+  "radius": 10
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "WhatsApp Cloud API",
+  "Razorpay",
+  "Google Maps"
+ ],
+ "roles": [
+  {
+   "id": "customer",
+   "name": "Customer",
+   "icon": "🙋",
+   "description": "Books a service and follows the job"
+  },
+  {
+   "id": "technician",
+   "name": "Technician",
+   "icon": "🧑‍🔧",
+   "description": "Gets assigned jobs and updates status"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Dispatches jobs, prices services and reviews revenue",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "service-booking",
+   "name": "Service booking",
+   "icon": "📅",
+   "description": "Pick a service, issue and slot from your own price list.",
+   "core": true
+  },
+  {
+   "id": "dispatch",
+   "name": "Technician dispatch",
+   "icon": "🚚",
+   "description": "Admin assigns each job to the nearest free technician.",
+   "core": true
+  },
+  {
+   "id": "job-tracking",
+   "name": "Job tracking",
+   "icon": "📍",
+   "description": "Status from booked to assigned, on the way and completed.",
+   "screen": "track"
+  },
+  {
+   "id": "visit-charge",
+   "name": "Visit charge & quotes",
+   "icon": "🧾",
+   "description": "Fixed visit fee plus a quote the customer approves."
+  },
+  {
+   "id": "amc",
+   "name": "AMC plans",
+   "icon": "🛡️",
+   "description": "Yearly maintenance plans for AC, RO and electricals."
+  },
+  {
+   "id": "job-photos",
+   "name": "Before/after photos",
+   "icon": "📸",
+   "description": "Technicians attach photos to each completed job."
+  },
+  {
+   "id": "whatsapp-updates",
+   "name": "WhatsApp updates",
+   "icon": "💬",
+   "description": "Status messages at every step of the job."
+  },
+  {
+   "id": "revenue",
+   "name": "Revenue reports",
+   "icon": "📊",
+   "description": "Jobs, revenue and technician performance by week."
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Services",
+   "icon": "🔧",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Hi Manish",
+     "subtitle": "Sharma Home Services · Jaipur",
+     "avatar": "🙋"
+    },
+    {
+     "type": "search",
+     "placeholder": "Describe the problem"
+    },
+    {
+     "type": "ai",
+     "prompt": "My AC is not cooling",
+     "answer": "It is likely low gas or a dirty filter. A gas check and jet wash usually fixes it. Book an AC service (₹549) and the technician will confirm on site.",
+     "suggestions": [
+      {
+       "q": "Water leaking?",
+       "a": "Often a blocked drain pipe. Our technician clears it during the visit."
+      },
+      {
+       "q": "Visit charge?",
+       "a": "₹199 visit charge, adjusted in the final bill if you proceed."
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Plumber",
+      "Electrician",
+      "Cleaning",
+      "AC",
+      "Carpenter",
+      "Pest control"
+     ]
+    },
+    {
+     "type": "hero",
+     "title": "Visit charge ₹199 only",
+     "subtitle": "Waived if you book the repair",
+     "cta": "Book a plumber",
+     "emoji": "🚰"
+    },
+    {
+     "type": "cards",
+     "title": "Book a service",
+     "layout": "grid",
+     "items": [
+      {
+       "emoji": "🚰",
+       "title": "Plumber",
+       "subtitle": "Visit ₹199",
+       "meta": "₹199"
+      },
+      {
+       "emoji": "💡",
+       "title": "Electrician",
+       "subtitle": "Visit ₹199",
+       "meta": "₹199"
+      },
+      {
+       "emoji": "🧹",
+       "title": "Home cleaning",
+       "subtitle": "From ₹1,499",
+       "meta": "₹1,499"
+      },
+      {
+       "emoji": "❄️",
+       "title": "AC service",
+       "subtitle": "From ₹599",
+       "meta": "₹599"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Our team",
+     "items": [
+      {
+       "emoji": "🧑‍🔧",
+       "title": "Mukesh Kumar",
+       "subtitle": "Plumber · 6 yrs",
+       "meta": "4.8★"
+      },
+      {
+       "emoji": "🧑‍🔧",
+       "title": "Rakesh Meena",
+       "subtitle": "Electrician · 8 yrs",
+       "meta": "4.7★"
+      },
+      {
+       "emoji": "🧑‍🔧",
+       "title": "Savita Devi",
+       "subtitle": "Cleaning lead",
+       "meta": "4.9★"
+      },
+      {
+       "emoji": "🧑‍🔧",
+       "title": "Imran Khan",
+       "subtitle": "AC technician",
+       "meta": "4.6★"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Open Book to choose a slot"
+    }
+   ]
+  },
+  {
+   "id": "book",
+   "name": "Book",
+   "icon": "📅",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Plumber · Leaking tap",
+     "subtitle": "Visit ₹199 + parts"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Today",
+      "Tomorrow",
+      "This week"
+     ]
+    },
+    {
+     "type": "calendar",
+     "title": "Choose a slot",
+     "slots": [
+      "Today 4-6pm",
+      "Tomorrow 9-11am",
+      "Tomorrow 12-2pm",
+      "Day after 4-6pm"
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Address",
+      "Short description"
+     ],
+     "submit": "Confirm booking"
+    },
+    {
+     "type": "list",
+     "title": "Estimate",
+     "items": [
+      {
+       "emoji": "🚰",
+       "title": "Visit and inspection",
+       "subtitle": "Includes 30 min",
+       "meta": "₹199"
+      },
+      {
+       "emoji": "🔩",
+       "title": "Parts",
+       "subtitle": "On actuals, you approve",
+       "meta": "Extra"
+      },
+      {
+       "emoji": "🛠️",
+       "title": "Labour",
+       "subtitle": "Fixed rate card",
+       "meta": "₹300"
+      },
+      {
+       "emoji": "🛡️",
+       "title": "Job warranty",
+       "subtitle": "30 days",
+       "meta": "Free"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "You approve the quote before work starts",
+     "emoji": "✅",
+     "feature": "visit-charge"
+    },
+    {
+     "type": "button",
+     "label": "Open Job to track"
+    }
+   ]
+  },
+  {
+   "id": "track",
+   "name": "Job",
+   "icon": "📍",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Job #1042",
+     "subtitle": "Plumber · Tonk Road"
+    },
+    {
+     "type": "tracker",
+     "title": "Technician on the way",
+     "steps": [
+      "Booked",
+      "Assigned",
+      "On the way",
+      "Working",
+      "Done"
+     ],
+     "current": 2,
+     "eta": "Arrives in 15 min",
+     "mover": "🛵"
+    },
+    {
+     "type": "profile",
+     "name": "Mukesh Kumar",
+     "subtitle": "Plumber · 4.8★ · ID verified",
+     "emoji": "🧑‍🔧"
+    },
+    {
+     "type": "list",
+     "title": "Job timeline",
+     "items": [
+      {
+       "emoji": "📍",
+       "title": "Booked",
+       "subtitle": "Sat 9:02 am",
+       "meta": "Done"
+      },
+      {
+       "emoji": "🧑‍🔧",
+       "title": "Mukesh assigned",
+       "subtitle": "ID verified",
+       "meta": "Done"
+      },
+      {
+       "emoji": "🚗",
+       "title": "On the way",
+       "subtitle": "ETA 20 min",
+       "meta": "Now"
+      },
+      {
+       "emoji": "🔧",
+       "title": "Work started",
+       "subtitle": "After your OTP",
+       "meta": "Next"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Quote",
+     "items": [
+      {
+       "title": "Tap cartridge",
+       "subtitle": "Parts",
+       "emoji": "🔩",
+       "meta": "₹250"
+      },
+      {
+       "title": "Labour",
+       "subtitle": "30 min",
+       "emoji": "🛠️",
+       "meta": "₹300"
+      },
+      {
+       "emoji": "🧾",
+       "title": "Visit charge",
+       "subtitle": "Waived with repair",
+       "meta": "₹0"
+      },
+      {
+       "emoji": "🎟️",
+       "title": "Coupon HOME50",
+       "subtitle": "Applied",
+       "meta": "-₹50"
+      }
+     ],
+     "feature": "visit-charge"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Call",
+      "Chat",
+      "Add photos",
+      "Reschedule"
+     ],
+     "feature": "whatsapp-updates"
+    },
+    {
+     "type": "map",
+     "label": "Mukesh is 3.2 km away"
+    },
+    {
+     "type": "button",
+     "label": "Back to Services"
+    }
+   ]
+  },
+  {
+   "id": "jobs",
+   "name": "My jobs",
+   "icon": "🧰",
+   "role": "technician",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Today · 4 jobs",
+     "subtitle": "Mukesh Kumar",
+     "avatar": "🟢"
+    },
+    {
+     "type": "hero",
+     "title": "Next: 4pm · Tonk Road",
+     "subtitle": "Leaking tap · ₹199",
+     "emoji": "🚰",
+     "cta": "Start job"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Jobs",
+       "value": "4"
+      },
+      {
+       "label": "Earned",
+       "value": "₹2.1k"
+      },
+      {
+       "label": "Rating",
+       "value": "4.8"
+      }
+     ]
+    },
+    {
+     "type": "checklist",
+     "title": "Job steps",
+     "items": [
+      "Call customer on arrival",
+      "Take before photos",
+      "Share estimate in app",
+      "Take after photos",
+      "Collect payment"
+     ],
+     "done": [
+      0
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Later",
+     "items": [
+      {
+       "title": "AC check",
+       "subtitle": "6pm · Malviya Nagar",
+       "emoji": "❄️",
+       "meta": "₹499"
+      },
+      {
+       "emoji": "💡",
+       "title": "Switch repair",
+       "subtitle": "Tomorrow 10am",
+       "meta": "₹249"
+      },
+      {
+       "emoji": "🧹",
+       "title": "Bathroom clean",
+       "subtitle": "Tomorrow 2pm",
+       "meta": "₹899"
+      },
+      {
+       "emoji": "🚰",
+       "title": "Water tank clean",
+       "subtitle": "Wed 9am",
+       "meta": "₹1,299"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Job checklist",
+     "items": [
+      {
+       "emoji": "📍",
+       "title": "Reach on time",
+       "subtitle": "Customer notified",
+       "meta": "Done"
+      },
+      {
+       "emoji": "🔢",
+       "title": "Customer OTP",
+       "subtitle": "Start job",
+       "meta": "Pending"
+      },
+      {
+       "emoji": "📸",
+       "title": "Before photos",
+       "subtitle": "Required",
+       "meta": "Pending"
+      },
+      {
+       "emoji": "📸",
+       "title": "After photos",
+       "subtitle": "Required",
+       "meta": "Pending"
+      }
+     ],
+     "feature": "job-photos"
+    },
+    {
+     "type": "button",
+     "label": "Upload job photos",
+     "feature": "job-photos"
+    }
+   ]
+  },
+  {
+   "id": "admin",
+   "name": "Dispatch",
+   "icon": "🛠️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Dispatch board",
+     "subtitle": "Today"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Jobs",
+       "value": "32"
+      },
+      {
+       "label": "Unassigned",
+       "value": "3"
+      },
+      {
+       "label": "Done",
+       "value": "21"
+      },
+      {
+       "label": "Revenue",
+       "value": "₹28k"
+      }
+     ]
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Jobs today",
+       "value": 74,
+       "live": true
+      },
+      {
+       "label": "Technicians out",
+       "value": 19,
+       "live": true
+      },
+      {
+       "label": "AMC renewals",
+       "value": 11
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Revenue this week",
+     "kind": "bar",
+     "values": [
+      18,
+      22,
+      26,
+      24,
+      31,
+      38,
+      28
+     ],
+     "feature": "revenue"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Job",
+      "Service",
+      "Tech",
+      "Status"
+     ],
+     "rows": [
+      [
+       "#1042",
+       "Plumber",
+       "Mukesh",
+       "On way"
+      ],
+      [
+       "#1043",
+       "Electrician",
+       "Rakesh",
+       "Assigned"
+      ],
+      [
+       "#1044",
+       "Cleaning",
+       "-",
+       "Unassigned"
+      ],
+      [
+       "#1045",
+       "AC",
+       "Imran",
+       "Done"
+      ],
+      [
+       "#1046",
+       "Plumber",
+       "Mukesh",
+       "On way"
+      ],
+      [
+       "#1047",
+       "Cleaning",
+       "Savita",
+       "In progress"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "AMC plans",
+     "items": [
+      {
+       "emoji": "🛡️",
+       "title": "AC care",
+       "subtitle": "2 services/yr",
+       "meta": "₹1,299"
+      },
+      {
+       "emoji": "🛡️",
+       "title": "Plumbing care",
+       "subtitle": "4 visits/yr",
+       "meta": "₹1,999"
+      },
+      {
+       "emoji": "🛡️",
+       "title": "Home care",
+       "subtitle": "Plumb + elec",
+       "meta": "₹3,499"
+      },
+      {
+       "emoji": "🛡️",
+       "title": "Kitchen care",
+       "subtitle": "Deep clean x2",
+       "meta": "₹2,499"
+      }
+     ],
+     "feature": "amc"
+    },
+    {
+     "type": "list",
+     "title": "Needs dispatch",
+     "items": [
+      {
+       "emoji": "🔔",
+       "title": "#1044 Cleaning",
+       "subtitle": "Tonk Road · 5pm",
+       "meta": "Assign"
+      },
+      {
+       "emoji": "🔔",
+       "title": "#1048 Electrician",
+       "subtitle": "Mansarovar · 6pm",
+       "meta": "Assign"
+      },
+      {
+       "emoji": "🔔",
+       "title": "#1049 AC",
+       "subtitle": "Vaishali · Tomorrow",
+       "meta": "Assign"
+      },
+      {
+       "emoji": "🔔",
+       "title": "#1050 Plumber",
+       "subtitle": "Jagatpura · Tomorrow",
+       "meta": "Assign"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "highlight": "Describe the problem, AI suggests the right tech"
+}

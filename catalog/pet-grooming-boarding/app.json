@@ -1,0 +1,829 @@
+{
+ "id": "pet-grooming-boarding",
+ "name": "Pet Grooming & Boarding",
+ "tagline": "Pet bookings, profiles and daily photo updates for pet parents",
+ "description": "Bookings, pet profiles and daily photo updates for owners. Pet parents book grooming, day care or overnight boarding, manage pet profiles and get photo updates during the stay. Staff post photos and care notes, and book out kennels and groomers through one schedule.",
+ "category": "Bookings & services",
+ "platform": "mobile",
+ "icon": "🐕",
+ "tags": [
+  "pet grooming",
+  "pet boarding",
+  "day care",
+  "pet profile",
+  "photo updates",
+  "kennel",
+  "dog hotel",
+  "pet sitting"
+ ],
+ "keywords": [
+  "dog boarding",
+  "pet hotel",
+  "dog day care",
+  "cat boarding",
+  "pet spa",
+  "dog walker",
+  "daily photos",
+  "feeding schedule",
+  "pet parents",
+  "overnight stay",
+  "vaccination certificate",
+  "pet sitter",
+  "kennel availability",
+  "dog bath"
+ ],
+ "inspiredBy": [
+  "Rover",
+  "Wag"
+ ],
+ "idealFor": [
+  "Pet grooming salons",
+  "Boarding kennels",
+  "Dog day-care centres",
+  "Home-based pet sitters"
+ ],
+ "channels": [
+  "Web",
+  "Android"
+ ],
+ "pricing": {
+  "tier": "Growth",
+  "oneTime": 50000,
+  "monthly": 7500,
+  "yearOne": 140000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#0EA5E9",
+  "accent": "#F59E0B",
+  "mode": "light",
+  "font": "rounded",
+  "radius": 22
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "WhatsApp Cloud API",
+  "Razorpay",
+  "Cloud Storage"
+ ],
+ "roles": [
+  {
+   "id": "pet-parent",
+   "name": "Pet Parent",
+   "icon": "🐾",
+   "description": "Books stays and grooming and watches daily updates"
+  },
+  {
+   "id": "staff",
+   "name": "Staff",
+   "icon": "🧑‍🍼",
+   "description": "Looks after pets and posts photo updates"
+  }
+ ],
+ "features": [
+  {
+   "id": "booking",
+   "name": "Grooming & boarding booking",
+   "icon": "📅",
+   "description": "Book a groom, day care or multi-night stay by date.",
+   "core": true
+  },
+  {
+   "id": "pet-profiles",
+   "name": "Pet profiles",
+   "icon": "🐶",
+   "description": "Diet, medication, vet contact and vaccine proof per pet.",
+   "core": true
+  },
+  {
+   "id": "photo-updates",
+   "name": "Daily photo updates",
+   "icon": "📸",
+   "description": "Parents get photos and notes during the stay.",
+   "screen": "updates"
+  },
+  {
+   "id": "feeding",
+   "name": "Feeding & meds plan",
+   "icon": "🥣",
+   "description": "Meal times and medicines shown to staff each day."
+  },
+  {
+   "id": "add-ons",
+   "name": "Add-ons",
+   "icon": "➕",
+   "description": "Walks, training and spa at checkout."
+  },
+  {
+   "id": "kennel-availability",
+   "name": "Kennel availability",
+   "icon": "🏠",
+   "description": "Live kennel and groomer capacity by date.",
+   "screen": "stays"
+  },
+  {
+   "id": "whatsapp",
+   "name": "WhatsApp alerts",
+   "icon": "💬",
+   "description": "Pickup-ready and check-in messages."
+  },
+  {
+   "id": "vaccine-check",
+   "name": "Vaccine check",
+   "icon": "💉",
+   "description": "Upload vaccine proof; staff verify before check-in."
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Home",
+   "icon": "🐕",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Hi Sana",
+     "subtitle": "Milo · Beagle · 2 yrs",
+     "avatar": "🐶"
+    },
+    {
+     "type": "hero",
+     "title": "Milo is at day care",
+     "subtitle": "2 new photos · 12:40 pm",
+     "emoji": "📸",
+     "cta": "See photos",
+     "feature": "photo-updates"
+    },
+    {
+     "type": "stories",
+     "items": [
+      {
+       "title": "Bruno",
+       "emoji": "🐕"
+      },
+      {
+       "title": "Mochi",
+       "emoji": "🐈"
+      },
+      {
+       "title": "Max",
+       "emoji": "🐩"
+      },
+      {
+       "title": "Luna",
+       "emoji": "🐶"
+      },
+      {
+       "title": "Simba",
+       "emoji": "🐱"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Grooming",
+      "Day care",
+      "Boarding",
+      "Walks",
+      "Training"
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Book",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Grooming",
+       "subtitle": "Bath + trim",
+       "emoji": "✂️",
+       "meta": "₹899"
+      },
+      {
+       "title": "Day care",
+       "subtitle": "Full day",
+       "emoji": "☀️",
+       "meta": "₹600"
+      },
+      {
+       "title": "Boarding",
+       "subtitle": "Per night",
+       "emoji": "🌙",
+       "meta": "₹799"
+      },
+      {
+       "emoji": "🏃",
+       "title": "Training",
+       "subtitle": "Basic obedience",
+       "meta": "₹700"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Today at the resort",
+     "items": [
+      {
+       "emoji": "📸",
+       "title": "Milo",
+       "subtitle": "Played 20 min, ate well",
+       "meta": "12:40pm"
+      },
+      {
+       "emoji": "📸",
+       "title": "Luna",
+       "subtitle": "Bath done",
+       "meta": "11:30am"
+      },
+      {
+       "emoji": "📸",
+       "title": "Rocky",
+       "subtitle": "Nap time",
+       "meta": "10:15am"
+      },
+      {
+       "emoji": "📸",
+       "title": "Coco",
+       "subtitle": "Evening walk booked",
+       "meta": "Later"
+      }
+     ],
+     "feature": "photo-updates"
+    },
+    {
+     "type": "cards",
+     "title": "Packages",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "☀️",
+       "title": "10 day-care days",
+       "subtitle": "Valid 3 months",
+       "meta": "₹5,400"
+      },
+      {
+       "emoji": "✂️",
+       "title": "Monthly grooming",
+       "subtitle": "Bath + trim x2",
+       "meta": "₹1,599"
+      },
+      {
+       "emoji": "🌙",
+       "title": "Weekend stay",
+       "subtitle": "2 nights + walks",
+       "meta": "₹1,999"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Open Book"
+    }
+   ]
+  },
+  {
+   "id": "book",
+   "name": "Book",
+   "icon": "📅",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Boarding for Milo",
+     "subtitle": "₹799 per night"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Grooming",
+      "Day care",
+      "Boarding"
+     ]
+    },
+    {
+     "type": "calendar",
+     "title": "Pick dates",
+     "slots": [
+      "Fri 6 Dec",
+      "Sat 7 Dec",
+      "Sun 8 Dec",
+      "Mon 9 Dec",
+      "Tue 10 Dec"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Add-ons",
+     "items": [
+      {
+       "emoji": "🚶",
+       "title": "Evening walk",
+       "subtitle": "30 min",
+       "meta": "₹150"
+      },
+      {
+       "emoji": "🛁",
+       "title": "Bath before pickup",
+       "subtitle": "Beagle size",
+       "meta": "₹499"
+      },
+      {
+       "emoji": "🥣",
+       "title": "Special diet meals",
+       "subtitle": "Per day",
+       "meta": "₹100"
+      },
+      {
+       "emoji": "📸",
+       "title": "Daily video call",
+       "subtitle": "Evening",
+       "meta": "₹99"
+      }
+     ],
+     "feature": "add-ons"
+    },
+    {
+     "type": "list",
+     "title": "Kennel options",
+     "items": [
+      {
+       "emoji": "🏠",
+       "title": "Standard kennel",
+       "subtitle": "Shared play area",
+       "meta": "₹799"
+      },
+      {
+       "emoji": "🛏️",
+       "title": "Deluxe suite",
+       "subtitle": "Private, AC",
+       "meta": "₹1,199"
+      },
+      {
+       "emoji": "🐈",
+       "title": "Cat room",
+       "subtitle": "Quiet, separate",
+       "meta": "₹699"
+      },
+      {
+       "emoji": "👨‍👩‍👧",
+       "title": "Family pack",
+       "subtitle": "2 pets together",
+       "meta": "₹1,399"
+      }
+     ],
+     "feature": "kennel-availability"
+    },
+    {
+     "type": "list",
+     "title": "Pets going",
+     "items": [
+      {
+       "emoji": "🐶",
+       "title": "Milo",
+       "subtitle": "Beagle · 2 yrs",
+       "meta": "Selected"
+      },
+      {
+       "emoji": "🐱",
+       "title": "Luna",
+       "subtitle": "Persian · 3 yrs",
+       "meta": "Add"
+      },
+      {
+       "emoji": "🐕",
+       "title": "Rocky",
+       "subtitle": "Lab · 4 yrs",
+       "meta": "Add"
+      },
+      {
+       "emoji": "🐇",
+       "title": "Coco",
+       "subtitle": "Rabbit · 1 yr",
+       "meta": "Add"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Confirm · 3 nights ₹2,397"
+    }
+   ]
+  },
+  {
+   "id": "profile",
+   "name": "Milo",
+   "icon": "🐶",
+   "blocks": [
+    {
+     "type": "profile",
+     "name": "Milo",
+     "subtitle": "Beagle · 2 yrs · 11 kg",
+     "emoji": "🐶"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Weight",
+       "value": "11 kg"
+      },
+      {
+       "label": "Stays",
+       "value": "7"
+      },
+      {
+       "label": "Last visit",
+       "value": "24 Nov"
+      }
+     ]
+    },
+    {
+     "type": "feed",
+     "posts": [
+      {
+       "author": "Kennel Team",
+       "avatar": "🐾",
+       "time": "10 min ago",
+       "text": "Bruno finished his breakfast and played fetch for 20 minutes.",
+       "emoji": "🎾",
+       "likes": 24,
+       "comments": 3
+      },
+      {
+       "author": "Groomer Pooja",
+       "avatar": "✂️",
+       "time": "2 hrs ago",
+       "text": "Mochi's spa bath is done. She was very calm!",
+       "emoji": "🛁",
+       "likes": 31,
+       "comments": 5
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Care plan",
+     "items": [
+      {
+       "title": "Meals",
+       "subtitle": "8am, 6pm · Kibble",
+       "emoji": "🥣",
+       "meta": "2x"
+      },
+      {
+       "title": "Allergy",
+       "subtitle": "Chicken",
+       "emoji": "⚠️",
+       "meta": "Note"
+      },
+      {
+       "emoji": "💊",
+       "title": "Supplement",
+       "subtitle": "With dinner",
+       "meta": "Daily"
+      },
+      {
+       "emoji": "🚶",
+       "title": "Walks",
+       "subtitle": "Morning, 20 min",
+       "meta": "1x"
+      }
+     ],
+     "feature": "feeding"
+    },
+    {
+     "type": "list",
+     "title": "Vaccines",
+     "items": [
+      {
+       "title": "Rabies",
+       "subtitle": "Verified",
+       "emoji": "💉",
+       "meta": "OK"
+      },
+      {
+       "title": "DHPP",
+       "subtitle": "Verified",
+       "emoji": "💉",
+       "meta": "OK"
+      },
+      {
+       "emoji": "💉",
+       "title": "Bordetella",
+       "subtitle": "Verified",
+       "meta": "OK"
+      },
+      {
+       "emoji": "💊",
+       "title": "Deworming",
+       "subtitle": "Due 15 Dec",
+       "meta": "Soon"
+      }
+     ],
+     "feature": "vaccine-check"
+    },
+    {
+     "type": "cards",
+     "title": "Recent photos",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "📸",
+       "title": "Play time",
+       "subtitle": "24 Nov",
+       "meta": "Milo"
+      },
+      {
+       "emoji": "📸",
+       "title": "Bath day",
+       "subtitle": "24 Nov",
+       "meta": "Milo"
+      },
+      {
+       "emoji": "📸",
+       "title": "Nap",
+       "subtitle": "23 Nov",
+       "meta": "Milo"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Vaccine records are checked before every stay",
+     "emoji": "🔒"
+    },
+    {
+     "type": "button",
+     "label": "Book for Milo"
+    }
+   ]
+  },
+  {
+   "id": "updates",
+   "name": "Updates",
+   "icon": "📸",
+   "role": "staff",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Today · 9 guests",
+     "subtitle": "Post an update",
+     "avatar": "🧑‍🍼"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Fed",
+      "Walked",
+      "Groomed",
+      "Medicine",
+      "Played"
+     ]
+    },
+    {
+     "type": "checklist",
+     "title": "Care round",
+     "items": [
+      "Morning feed and water",
+      "Walk, 20 minutes",
+      "Medication given",
+      "Photo sent to parent"
+     ],
+     "done": [
+      0
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Pets",
+     "items": [
+      {
+       "title": "Milo",
+       "subtitle": "Played 20 min, ate well",
+       "emoji": "🐶",
+       "meta": "Post"
+      },
+      {
+       "title": "Luna",
+       "subtitle": "Bath done",
+       "emoji": "🐱",
+       "meta": "Post"
+      },
+      {
+       "emoji": "🐕",
+       "title": "Rocky",
+       "subtitle": "Walked 30 min",
+       "meta": "Post"
+      },
+      {
+       "emoji": "🐇",
+       "title": "Coco",
+       "subtitle": "Meds given",
+       "meta": "Post"
+      },
+      {
+       "emoji": "🐕",
+       "title": "Bella",
+       "subtitle": "Bath pending",
+       "meta": "Post"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Updates posted",
+       "value": "12"
+      },
+      {
+       "label": "Pending",
+       "value": "5"
+      },
+      {
+       "label": "Photos",
+       "value": "28"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Care tasks",
+     "items": [
+      {
+       "emoji": "🥣",
+       "title": "Evening meals",
+       "subtitle": "6pm · 9 pets",
+       "meta": "Due"
+      },
+      {
+       "emoji": "💊",
+       "title": "Rocky medicine",
+       "subtitle": "Joint supplement",
+       "meta": "Due"
+      },
+      {
+       "emoji": "🛁",
+       "title": "Luna bath",
+       "subtitle": "Done",
+       "meta": "Done"
+      },
+      {
+       "emoji": "🚶",
+       "title": "Evening walks",
+       "subtitle": "Batch 2",
+       "meta": "Due"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Add photo"
+    }
+   ]
+  },
+  {
+   "id": "stays",
+   "name": "Stays",
+   "icon": "🏠",
+   "role": "staff",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Kennels",
+     "subtitle": "This week"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "In-house",
+       "value": "9"
+      },
+      {
+       "label": "Arrivals",
+       "value": "3"
+      },
+      {
+       "label": "Free",
+       "value": "5"
+      }
+     ]
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Pets boarding",
+       "value": 23,
+       "live": true
+      },
+      {
+       "label": "Kennels free",
+       "value": 7
+      },
+      {
+       "label": "Today's bookings",
+       "value": 18,
+       "live": true
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Occupancy per night",
+     "kind": "bar",
+     "values": [
+      6,
+      7,
+      9,
+      8,
+      9,
+      10,
+      7
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Pet",
+      "Stay",
+      "Kennel",
+      "Notes"
+     ],
+     "rows": [
+      [
+       "Milo",
+       "Fri-Mon",
+       "K3",
+       "Walk"
+      ],
+      [
+       "Luna",
+       "Day",
+       "-",
+       "Bath"
+      ],
+      [
+       "Rocky",
+       "Sat-Tue",
+       "K6",
+       "Meds"
+      ],
+      [
+       "Bella",
+       "Sat-Wed",
+       "K2",
+       "Diet"
+      ],
+      [
+       "Simba",
+       "Sun-Tue",
+       "K4",
+       "Meds"
+      ],
+      [
+       "Daisy",
+       "Today",
+       "-",
+       "Groom"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Arrivals",
+     "items": [
+      {
+       "emoji": "📥",
+       "title": "Bella · Sat 10am",
+       "subtitle": "Boarding 4 nights",
+       "meta": "Check-in"
+      },
+      {
+       "emoji": "📥",
+       "title": "Simba · Sun 11am",
+       "subtitle": "Boarding 2 nights",
+       "meta": "Check-in"
+      },
+      {
+       "emoji": "📥",
+       "title": "Max · Mon 9am",
+       "subtitle": "Day care",
+       "meta": "Check-in"
+      },
+      {
+       "emoji": "📥",
+       "title": "Pepper · Mon 2pm",
+       "subtitle": "Grooming",
+       "meta": "Check-in"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "highlight": "Daily photo stories and care updates for parents"
+}

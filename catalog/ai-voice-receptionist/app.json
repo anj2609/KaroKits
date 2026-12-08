@@ -1,0 +1,737 @@
+{
+ "id": "ai-voice-receptionist",
+ "name": "AI Voice Receptionist",
+ "tagline": "An AI that answers calls in Hindi or English and books slots",
+ "highlight": "Replay AI-handled calls with summary and slot booking",
+ "description": "Answers calls and books appointments in Indian languages. Callers speak naturally to the receptionist, which answers questions, books a slot and texts a confirmation, and the owner reads the call log and transcripts on the phone. The admin sets greeting, languages and transfer rules, and watches the monthly call-minute cap.",
+ "category": "AI",
+ "platform": "mobile",
+ "icon": "📞",
+ "tags": [
+  "ai receptionist",
+  "voice agent",
+  "call answering",
+  "appointment booking",
+  "call log",
+  "transcripts",
+  "phone ai",
+  "missed calls"
+ ],
+ "keywords": [
+  "ai answers my phone calls",
+  "clinic receptionist ai",
+  "salon appointment calls",
+  "dentist booking by phone",
+  "missed call solution",
+  "after hours calls",
+  "hindi voice bot",
+  "call transcripts",
+  "call forwarding to ai",
+  "lawyer office calls",
+  "coaching admission calls",
+  "sms confirmation",
+  "transfer to owner",
+  "call minutes cap",
+  "virtual receptionist india"
+ ],
+ "inspiredBy": [
+  "Vapi",
+  "Bland AI"
+ ],
+ "idealFor": [
+  "Clinics and dental practices",
+  "Salons and spas",
+  "Coaching and admission desks",
+  "Home-service businesses that miss calls while on the job"
+ ],
+ "channels": [
+  "Phone"
+ ],
+ "pricing": {
+  "tier": "AI",
+  "oneTime": 75000,
+  "monthly": 10000,
+  "yearOne": 195000,
+  "trial": "1 day"
+ },
+ "theme": {
+  "primary": "#0E7490",
+  "accent": "#4ADE80",
+  "mode": "dark",
+  "font": "grotesk",
+  "radius": 14
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Claude API",
+  "Telephony and speech services",
+  "Razorpay"
+ ],
+ "roles": [
+  {
+   "id": "owner",
+   "name": "Owner",
+   "icon": "🧑‍⚕️",
+   "description": "Reads the call log, listens to transcripts and sees booked slots"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Sets greeting, languages and transfer rules and watches the call-minute cap",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "answer",
+   "name": "24x7 call answering",
+   "icon": "📞",
+   "description": "Picks up every call and answers from your info.",
+   "core": true
+  },
+  {
+   "id": "booking",
+   "name": "Appointment booking",
+   "icon": "🗓️",
+   "description": "Books, moves and cancels slots on your calendar.",
+   "core": true
+  },
+  {
+   "id": "transcripts",
+   "name": "Call transcripts",
+   "icon": "📝",
+   "description": "Every call as text with a two-line summary.",
+   "screen": "transcript"
+  },
+  {
+   "id": "languages",
+   "name": "Hindi, Marathi, Tamil & English",
+   "icon": "🌐",
+   "description": "Understands and replies in the caller's language."
+  },
+  {
+   "id": "sms",
+   "name": "SMS & WhatsApp confirmation",
+   "icon": "💬",
+   "description": "Sends the booking details right after the call."
+  },
+  {
+   "id": "transfer",
+   "name": "Transfer to a person",
+   "icon": "↪️",
+   "description": "Forwards urgent or angry callers to you."
+  },
+  {
+   "id": "settings",
+   "name": "Greeting & call rules",
+   "icon": "🎚️",
+   "description": "Set opening line, hours and when to transfer.",
+   "screen": "settings"
+  },
+  {
+   "id": "usage",
+   "name": "Call-minute cap",
+   "icon": "📊",
+   "description": "Monthly cap, per-call limit and alerts.",
+   "screen": "usage"
+  }
+ ],
+ "screens": [
+  {
+   "id": "calls",
+   "name": "Calls",
+   "icon": "📞",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Today's calls",
+     "subtitle": "Dr. Mehta's Dental · 23 calls"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Answered",
+       "value": "23"
+      },
+      {
+       "label": "Booked",
+       "value": "9"
+      },
+      {
+       "label": "Transferred",
+       "value": "2"
+      }
+     ]
+    },
+    {
+     "type": "record",
+     "label": "Play latest call · 2:14",
+     "transcript": "Namaste, Dr. Rao's clinic. Kal shaam paanch baje ka slot chahiye? Ji, paanch baje available hai. Aapka naam aur number bata dijiye. Dhanyavaad, booking confirm ho gayi."
+    },
+    {
+     "type": "hero",
+     "title": "Live call: Kunal S",
+     "subtitle": "On the line 1:12 · Booking root canal",
+     "cta": "Listen in",
+     "emoji": "📞"
+    },
+    {
+     "type": "chart",
+     "title": "Calls per hour",
+     "kind": "bar",
+     "values": [
+      1,
+      3,
+      4,
+      6,
+      5,
+      3,
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Call log",
+     "items": [
+      {
+       "title": "Anita Rao · +91 98•••",
+       "subtitle": "Wants cleaning · Booked Fri",
+       "emoji": "✅",
+       "meta": "2:14"
+      },
+      {
+       "title": "Unknown · +91 99•••",
+       "subtitle": "Fees enquiry · Answered",
+       "emoji": "ℹ️",
+       "meta": "1:02"
+      },
+      {
+       "title": "Suresh P · +91 97•••",
+       "subtitle": "Tooth pain · Transferred",
+       "emoji": "↪️",
+       "meta": "0:48"
+      },
+      {
+       "emoji": "✅",
+       "title": "Meena Kulkarni · +91 96•••",
+       "subtitle": "Braces review · Booked Sat",
+       "meta": "1:35"
+      },
+      {
+       "emoji": "ℹ️",
+       "title": "Unknown · +91 98•••",
+       "subtitle": "Timings enquiry · Answered",
+       "meta": "0:41"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "All",
+      "Booked",
+      "Missed",
+      "Transferred"
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "2 callbacks pending from missed calls",
+     "emoji": "↩️"
+    },
+    {
+     "type": "button",
+     "label": "Go to Bookings"
+    }
+   ]
+  },
+  {
+   "id": "transcript",
+   "name": "Transcript",
+   "icon": "📝",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Anita Rao",
+     "subtitle": "Today 10:42 · 2:14 · Hindi"
+    },
+    {
+     "type": "ai",
+     "prompt": "Summarise this call",
+     "answer": "Caller Sunita Joshi booked a dental check-up for tomorrow 5 PM. She asked about fees; AI quoted ₹500 and sent a confirmation on WhatsApp.",
+     "suggestions": [
+      {
+       "q": "Next steps?",
+       "a": "Send a reminder 2 hours before the appointment."
+      },
+      {
+       "q": "Caller mood?",
+       "a": "Calm and satisfied; the call ended positively."
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Duration",
+       "value": "2:14"
+      },
+      {
+       "label": "Language",
+       "value": "Hindi"
+      },
+      {
+       "label": "Sentiment",
+       "value": "Happy"
+      }
+     ]
+    },
+    {
+     "type": "chat",
+     "messages": [
+      {
+       "from": "them",
+       "text": "Namaste, Dr. Mehta's Dental. Main kaise madad kar sakti hoon?"
+      },
+      {
+       "from": "me",
+       "text": "Cleaning karwani hai, Friday ko slot hai?"
+      },
+      {
+       "from": "them",
+       "text": "Friday ko 11:30 aur 4:00 pm khali hai. Kaunsa theek rahega?"
+      },
+      {
+       "from": "me",
+       "text": "11:30 theek hai"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Summary: Cleaning booked, Fri 11:30",
+     "emoji": "✨"
+    },
+    {
+     "type": "list",
+     "title": "Details captured",
+     "items": [
+      {
+       "emoji": "👤",
+       "title": "Name",
+       "subtitle": "Anita Rao",
+       "meta": "Heard"
+      },
+      {
+       "emoji": "🦷",
+       "title": "Service",
+       "subtitle": "Teeth cleaning",
+       "meta": "Heard"
+      },
+      {
+       "emoji": "🗓️",
+       "title": "Slot",
+       "subtitle": "Fri 11:30 am",
+       "meta": "Booked"
+      },
+      {
+       "emoji": "📱",
+       "title": "Phone",
+       "subtitle": "+91 98••• ••210",
+       "meta": "Saved"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Call back",
+      "Add note",
+      "Share summary"
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Confirmation sent by SMS",
+     "emoji": "💬",
+     "feature": "sms"
+    },
+    {
+     "type": "button",
+     "label": "View Bookings"
+    }
+   ]
+  },
+  {
+   "id": "bookings",
+   "name": "Bookings",
+   "icon": "🗓️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "This week",
+     "subtitle": "14 booked by AI"
+    },
+    {
+     "type": "countdown",
+     "label": "Next appointment in",
+     "minutes": 75,
+     "sub": "Sunita Joshi · Dental check-up"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "This week",
+       "value": "14"
+      },
+      {
+       "label": "Today",
+       "value": "3"
+      },
+      {
+       "label": "No-shows",
+       "value": "1"
+      }
+     ]
+    },
+    {
+     "type": "calendar",
+     "title": "Friday",
+     "slots": [
+      "10:00",
+      "11:30 Anita",
+      "2:00",
+      "4:00"
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Bookings per day",
+     "kind": "bar",
+     "values": [
+      2,
+      3,
+      2,
+      4,
+      3,
+      5,
+      1
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Next",
+     "items": [
+      {
+       "title": "Anita Rao · Cleaning",
+       "subtitle": "Fri 11:30",
+       "emoji": "🦷",
+       "meta": "Booked"
+      },
+      {
+       "title": "Kunal S · Root canal",
+       "subtitle": "Fri 2:00",
+       "emoji": "🦷",
+       "meta": "Booked"
+      },
+      {
+       "emoji": "🦷",
+       "title": "Meena K · Braces review",
+       "subtitle": "Fri 4:00",
+       "meta": "Booked"
+      },
+      {
+       "emoji": "🦷",
+       "title": "Rohit D · Filling",
+       "subtitle": "Sat 10:00",
+       "meta": "Booked"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Services booked",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "🦷",
+       "title": "Cleaning",
+       "subtitle": "6 this week",
+       "meta": "43%"
+      },
+      {
+       "emoji": "🦷",
+       "title": "Root canal",
+       "subtitle": "4 this week",
+       "meta": "29%"
+      },
+      {
+       "emoji": "🦷",
+       "title": "Braces review",
+       "subtitle": "4 this week",
+       "meta": "28%"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Go to Calls"
+    }
+   ]
+  },
+  {
+   "id": "settings",
+   "name": "Call rules",
+   "icon": "🎚️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Greeting & rules",
+     "subtitle": "Dr. Mehta's Dental"
+    },
+    {
+     "type": "checklist",
+     "title": "Go-live checklist",
+     "items": [
+      "Add clinic hours",
+      "Record greeting in Hindi",
+      "Connect Google Calendar",
+      "Test call"
+     ],
+     "done": [
+      0,
+      1
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Rules",
+       "value": "6"
+      },
+      {
+       "label": "Languages",
+       "value": "3"
+      },
+      {
+       "label": "Transfers today",
+       "value": "2"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Opening line",
+      "Working hours",
+      "Transfer number",
+      "Languages"
+     ],
+     "submit": "Save"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Day",
+      "Opens",
+      "Closes",
+      "Mode"
+     ],
+     "rows": [
+      [
+       "Mon-Fri",
+       "9:00 am",
+       "7:00 pm",
+       "AI + staff"
+      ],
+      [
+       "Saturday",
+       "9:00 am",
+       "2:00 pm",
+       "AI + staff"
+      ],
+      [
+       "Sunday",
+       "-",
+       "-",
+       "Emergency"
+      ],
+      [
+       "Lunch",
+       "1:00 pm",
+       "2:00 pm",
+       "AI only"
+      ],
+      [
+       "Holidays",
+       "-",
+       "-",
+       "AI message"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Transfer when",
+     "items": [
+      {
+       "title": "Caller says emergency",
+       "subtitle": "Forward to Dr. Mehta",
+       "emoji": "🚨",
+       "meta": "On"
+      },
+      {
+       "title": "Bot unsure twice",
+       "subtitle": "Forward to reception",
+       "emoji": "🙋",
+       "meta": "On"
+      },
+      {
+       "emoji": "🕘",
+       "title": "After hours",
+       "subtitle": "Take message and SMS",
+       "meta": "On"
+      },
+      {
+       "emoji": "📅",
+       "title": "Sundays",
+       "subtitle": "Emergency calls only",
+       "meta": "On"
+      }
+     ],
+     "feature": "transfer"
+    },
+    {
+     "type": "banner",
+     "text": "Greeting: Namaste, Dr. Mehta's Dental. How can I help?",
+     "emoji": "🎙️"
+    }
+   ]
+  },
+  {
+   "id": "usage",
+   "name": "Usage",
+   "icon": "📊",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Call usage",
+     "subtitle": "December"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Calls today",
+       "value": 184,
+       "live": true
+      },
+      {
+       "label": "Bookings made",
+       "value": 61,
+       "live": true
+      },
+      {
+       "label": "Minutes used",
+       "value": 1420,
+       "live": true
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Monthly cap: 2,350 of 3,000 minutes",
+     "value": 78
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Calls",
+       "value": "612"
+      },
+      {
+       "label": "Booked",
+       "value": "238"
+      },
+      {
+       "label": "Missed",
+       "value": "0"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Minutes per day",
+     "kind": "bar",
+     "values": [
+      70,
+      85,
+      90,
+      110,
+      125,
+      95,
+      60
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Outcome",
+      "Calls",
+      "Share",
+      "Avg time"
+     ],
+     "rows": [
+      [
+       "Booked",
+       "238",
+       "39%",
+       "2:10"
+      ],
+      [
+       "Enquiry answered",
+       "214",
+       "35%",
+       "1:05"
+      ],
+      [
+       "Transferred",
+       "92",
+       "15%",
+       "0:48"
+      ],
+      [
+       "Callback",
+       "46",
+       "8%",
+       "0:55"
+      ],
+      [
+       "Spam",
+       "22",
+       "3%",
+       "0:12"
+      ]
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Alert at 90% of cap by SMS",
+     "emoji": "🔔"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "app-portal",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b && tsc -p server",
+    "add-app": "node scripts/add-app.mjs",
+    "check-catalog": "node scripts/check-catalog.mjs",
+    "sync-demos": "node scripts/sync-demos.mjs",
+    "server": "node --experimental-strip-types --disable-warning=ExperimentalWarning server/index.ts",
+    "blueprint": "node scripts/blueprint.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "canvas-confetti": "^1.9.4",
+    "motion": "^14.14.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/canvas-confetti": "^1.9.0",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8"
+  }
+}

@@ -1,0 +1,712 @@
+{
+ "id": "photo-sharing-app",
+ "name": "Photo Sharing App",
+ "tagline": "A branded photo feed with stories, likes and DMs",
+ "description": "Feed, stories, likes and DMs for a brand, club or community. Launch a photo-first social app for your brand, club or community, with a scrolling feed, 24-hour stories, likes and direct messages. Members post and chat; admins approve members, remove posts and see engagement from the web panel.",
+ "category": "Community & social",
+ "platform": "mobile",
+ "icon": "📸",
+ "tags": [
+  "photo sharing",
+  "feed",
+  "stories",
+  "likes",
+  "dm",
+  "social app",
+  "brand community",
+  "instagram style"
+ ],
+ "keywords": [
+  "photo app",
+  "image sharing",
+  "brand community app",
+  "fan page",
+  "stories feature",
+  "follow and like",
+  "club social network",
+  "college fest app",
+  "fashion community",
+  "travel photographers",
+  "photo contest",
+  "hashtags",
+  "public photo feed",
+  "own social network"
+ ],
+ "inspiredBy": [
+  "Instagram"
+ ],
+ "idealFor": [
+  "Brands building a fan community",
+  "Photography clubs",
+  "Fashion and lifestyle influencers",
+  "College and fest committees"
+ ],
+ "channels": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "pricing": {
+  "tier": "Mobile Lite",
+  "oneTime": 100000,
+  "monthly": 7500,
+  "yearOne": 190000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#DB2777",
+  "accent": "#F59E0B",
+  "mode": "light",
+  "font": "jakarta",
+  "radius": 16
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Firebase Cloud Messaging",
+  "Cloudinary"
+ ],
+ "roles": [
+  {
+   "id": "user",
+   "name": "User",
+   "icon": "📱",
+   "description": "Posts photos, watches stories and messages friends"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Approves members, removes posts and tracks engagement",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "feed",
+   "name": "Public photo feed",
+   "icon": "🖼️",
+   "description": "Scrolling feed of photos from people you follow.",
+   "core": true
+  },
+  {
+   "id": "likes",
+   "name": "Likes & comments",
+   "icon": "❤️",
+   "description": "Double-tap likes and comments under every photo.",
+   "core": true
+  },
+  {
+   "id": "stories",
+   "name": "24-hour stories",
+   "icon": "⭕",
+   "description": "Photo stories that disappear after a day."
+  },
+  {
+   "id": "dms",
+   "name": "Direct messages",
+   "icon": "💬",
+   "description": "One-to-one chats with photo sharing.",
+   "screen": "inbox"
+  },
+  {
+   "id": "hashtags",
+   "name": "Hashtags & explore",
+   "icon": "#️⃣",
+   "description": "Search and browse photos by tag.",
+   "screen": "explore"
+  },
+  {
+   "id": "contests",
+   "name": "Photo contests",
+   "icon": "🏆",
+   "description": "Run weekly themes and show the leaderboard."
+  },
+  {
+   "id": "moderation",
+   "name": "Post moderation",
+   "icon": "🛡️",
+   "description": "Admins review flagged photos and members."
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Feed",
+   "icon": "🖼️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Lens Club",
+     "subtitle": "Hi Ananya, 12 new posts",
+     "avatar": "📸"
+    },
+    {
+     "type": "stories",
+     "items": [
+      {
+       "title": "Your story",
+       "emoji": "➕"
+      },
+      {
+       "title": "Mehfil Club",
+       "emoji": "🎸"
+      },
+      {
+       "title": "Trek Gang",
+       "emoji": "🏔️"
+      },
+      {
+       "title": "Foodies",
+       "emoji": "🍕"
+      },
+      {
+       "title": "Cafe Dosti",
+       "emoji": "☕"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "🧑 You",
+      "Kabir",
+      "Meera",
+      "Dev",
+      "Isha"
+     ],
+     "feature": "stories"
+    },
+    {
+     "type": "feed",
+     "posts": [
+      {
+       "author": "Neha Joshi",
+       "avatar": "🧑",
+       "time": "2h",
+       "text": "Golden hour at Marine Drive, no filter",
+       "emoji": "🌇",
+       "likes": 248,
+       "comments": 18
+      },
+      {
+       "author": "Rahul Menon",
+       "avatar": "🧔",
+       "time": "5h",
+       "text": "Sunday cycling ride, 40 km done",
+       "emoji": "🚴",
+       "likes": 132,
+       "comments": 9
+      }
+     ]
+    },
+    {
+     "type": "hero",
+     "title": "Golden hour at Hampi",
+     "subtitle": "Kabir Rao · 2h ago · 248 likes",
+     "cta": "Like",
+     "emoji": "🌇"
+    },
+    {
+     "type": "banner",
+     "text": "This week's theme: Street Chai",
+     "emoji": "🏆",
+     "feature": "contests"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Monsoon at Munnar",
+       "subtitle": "Meera S · 1h ago",
+       "emoji": "🌧️",
+       "meta": "182"
+      },
+      {
+       "title": "Street chai, Kolkata",
+       "subtitle": "Dev Roy · 3h ago",
+       "emoji": "☕",
+       "meta": "96"
+      },
+      {
+       "title": "Jaipur blue hour",
+       "subtitle": "Isha K · 5h ago",
+       "emoji": "🏰",
+       "meta": "214"
+      },
+      {
+       "title": "Mumbai local, 7 am",
+       "subtitle": "Kabir R · 8h ago",
+       "emoji": "🚆",
+       "meta": "140"
+      }
+     ],
+     "title": "Latest posts"
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Aarav M",
+       "subtitle": "Portraits · Delhi",
+       "emoji": "🧑"
+      },
+      {
+       "title": "Tanya B",
+       "subtitle": "Travel · Goa",
+       "emoji": "👩"
+      },
+      {
+       "title": "Vikram S",
+       "subtitle": "Street · Pune",
+       "emoji": "🧔"
+      }
+     ],
+     "title": "People to follow"
+    },
+    {
+     "type": "button",
+     "label": "Go to Explore"
+    }
+   ]
+  },
+  {
+   "id": "explore",
+   "name": "Explore",
+   "icon": "🔍",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Explore",
+     "subtitle": "Fresh photos near you",
+     "avatar": "🔭"
+    },
+    {
+     "type": "countdown",
+     "label": "This week's photo contest ends",
+     "minutes": 900,
+     "sub": "Theme: Monsoon Streets"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search tags and people"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "#Monsoon",
+      "#StreetFood",
+      "#Portrait",
+      "#Architecture"
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Popular today",
+     "layout": "grid",
+     "items": [
+      {
+       "title": "Charminar night",
+       "subtitle": "1.2k likes",
+       "emoji": "🕌"
+      },
+      {
+       "title": "Kerala backwaters",
+       "subtitle": "980 likes",
+       "emoji": "🛶"
+      },
+      {
+       "title": "Old Delhi lanes",
+       "subtitle": "870 likes",
+       "emoji": "🏮"
+      },
+      {
+       "title": "Spiti sky",
+       "subtitle": "820 likes",
+       "emoji": "🏔️"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Kabir Rao",
+       "subtitle": "Landscapes · Hampi",
+       "emoji": "🧑",
+       "meta": "4.2k"
+      },
+      {
+       "title": "Meera Shah",
+       "subtitle": "Street · Mumbai",
+       "emoji": "👩",
+       "meta": "3.8k"
+      },
+      {
+       "title": "Dev Roy",
+       "subtitle": "Food · Kolkata",
+       "emoji": "🧔",
+       "meta": "2.9k"
+      },
+      {
+       "title": "Isha Khan",
+       "subtitle": "Portraits · Jaipur",
+       "emoji": "👩‍🎤",
+       "meta": "2.4k"
+      }
+     ],
+     "title": "Top photographers this week"
+    },
+    {
+     "type": "banner",
+     "text": "Submit to this week's contest by Friday",
+     "emoji": "🏆",
+     "feature": "contests"
+    },
+    {
+     "type": "button",
+     "label": "Open Inbox"
+    }
+   ]
+  },
+  {
+   "id": "inbox",
+   "name": "Inbox",
+   "icon": "💬",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Messages",
+     "subtitle": "3 unread"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "All",
+      "Unread",
+      "Requests",
+      "Groups"
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Kabir Rao",
+       "subtitle": "Loved the Hampi frame!",
+       "emoji": "🧑",
+       "meta": "2m"
+      },
+      {
+       "title": "Meera S",
+       "subtitle": "Photo walk on Sunday?",
+       "emoji": "👩",
+       "meta": "1h"
+      },
+      {
+       "title": "Dev Roy",
+       "subtitle": "Send me the raw file?",
+       "emoji": "🧔",
+       "meta": "4h"
+      },
+      {
+       "title": "Isha Khan",
+       "subtitle": "Tagged you in a post",
+       "emoji": "📸",
+       "meta": "Yest"
+      }
+     ]
+    },
+    {
+     "type": "chat",
+     "messages": [
+      {
+       "from": "them",
+       "text": "Which lens did you use?"
+      },
+      {
+       "from": "me",
+       "text": "35mm prime, f/2"
+      },
+      {
+       "from": "them",
+       "text": "Stunning colours 😍"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Photo walk group chat: 12 members",
+     "emoji": "👥"
+    },
+    {
+     "type": "button",
+     "label": "Back to Home"
+    }
+   ]
+  },
+  {
+   "id": "moderate",
+   "name": "Admin",
+   "icon": "🛠️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Community admin",
+     "subtitle": "Lens Club"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Photos today",
+       "value": 3820,
+       "live": true
+      },
+      {
+       "label": "Reports",
+       "value": 43
+      },
+      {
+       "label": "Auto-removed",
+       "value": 12
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Members",
+       "value": "3,812"
+      },
+      {
+       "label": "Posts today",
+       "value": "214"
+      },
+      {
+       "label": "Flagged",
+       "value": "6"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Daily active members",
+     "kind": "line",
+     "values": [
+      820,
+      900,
+      860,
+      1010,
+      1120,
+      1090,
+      1230,
+      1180,
+      1260
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Post",
+      "By",
+      "Reports",
+      "Action"
+     ],
+     "rows": [
+      [
+       "Sunset reel",
+       "@kabir",
+       "2",
+       "Review"
+      ],
+      [
+       "Ad link",
+       "@promo9",
+       "5",
+       "Remove"
+      ],
+      [
+       "Nude art post",
+       "@arty_xx",
+       "4",
+       "Review"
+      ],
+      [
+       "Fake giveaway",
+       "@win_now",
+       "8",
+       "Remove"
+      ],
+      [
+       "Rude comment",
+       "@troll77",
+       "3",
+       "Warn"
+      ],
+      [
+       "Copied photo",
+       "@shot_pro",
+       "2",
+       "Review"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Spam links",
+       "subtitle": "41% of reports",
+       "emoji": "🔗",
+       "meta": "41%"
+      },
+      {
+       "title": "Inappropriate",
+       "subtitle": "27% of reports",
+       "emoji": "🚫",
+       "meta": "27%"
+      },
+      {
+       "title": "Copyright",
+       "subtitle": "18% of reports",
+       "emoji": "©️",
+       "meta": "18%"
+      },
+      {
+       "title": "Harassment",
+       "subtitle": "14% of reports",
+       "emoji": "⚠️",
+       "meta": "14%"
+      }
+     ],
+     "title": "Flag reasons"
+    },
+    {
+     "type": "banner",
+     "text": "Auto-moderation caught 38 spam posts today",
+     "emoji": "🛡️",
+     "feature": "moderation"
+    }
+   ]
+  },
+  {
+   "id": "members",
+   "name": "Members",
+   "icon": "👥",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Member requests",
+     "subtitle": "9 waiting"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Pending",
+       "value": "9"
+      },
+      {
+       "label": "Approved today",
+       "value": "24"
+      },
+      {
+       "label": "Banned",
+       "value": "11"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Name",
+      "City",
+      "Followers",
+      "Action"
+     ],
+     "rows": [
+      [
+       "Ananya D",
+       "Kolkata",
+       "1.4k",
+       "Approve"
+      ],
+      [
+       "Zoya K",
+       "Mumbai",
+       "320",
+       "Approve"
+      ],
+      [
+       "Tarun P",
+       "Jaipur",
+       "88",
+       "Review"
+      ],
+      [
+       "Rahul V",
+       "Chennai",
+       "240",
+       "Approve"
+      ],
+      [
+       "Pooja S",
+       "Pune",
+       "1.1k",
+       "Approve"
+      ],
+      [
+       "Imran K",
+       "Lucknow",
+       "56",
+       "Review"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Contest winners",
+     "items": [
+      {
+       "title": "Street Chai week",
+       "subtitle": "Winner: @kabir",
+       "emoji": "🏆",
+       "meta": "842"
+      },
+      {
+       "title": "Monsoon week",
+       "subtitle": "Winner: @meera",
+       "emoji": "🌧️",
+       "meta": "910"
+      },
+      {
+       "title": "Golden hour",
+       "subtitle": "Winner: @dev",
+       "emoji": "🌇",
+       "meta": "776"
+      },
+      {
+       "title": "Portraits",
+       "subtitle": "Winner: @isha",
+       "emoji": "🧑‍🎨",
+       "meta": "690"
+      }
+     ],
+     "feature": "contests"
+    },
+    {
+     "type": "banner",
+     "text": "Invite link: 214 joined this week",
+     "emoji": "🔗"
+    }
+   ]
+  }
+ ],
+ "highlight": "Stories and a double-tap feed for your community"
+}

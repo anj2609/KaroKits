@@ -1,0 +1,755 @@
+{
+ "id": "creator-storefront",
+ "name": "Creator Storefront",
+ "tagline": "Sell PDFs, presets and templates with UPI checkout",
+ "highlight": "Flash-sale countdown, offer carousel and sales ticker",
+ "description": "A small online store for digital products. Creators upload files, set prices and share one link; buyers pay by UPI and get the download instantly. Owners also see sales, coupons and payouts in a dashboard.",
+ "category": "Websites & creators",
+ "platform": "web",
+ "icon": "🛍️",
+ "tags": [
+  "digital products",
+  "creator store",
+  "ebook",
+  "presets",
+  "templates",
+  "download",
+  "upi checkout",
+  "sell online"
+ ],
+ "keywords": [
+  "sell pdf",
+  "sell notes",
+  "lightroom presets",
+  "planner templates",
+  "excel templates",
+  "sell downloads online",
+  "sell ebooks",
+  "paid downloads",
+  "study material",
+  "creator shop",
+  "instant download",
+  "coupon codes",
+  "course notes",
+  "resume templates"
+ ],
+ "inspiredBy": [
+  "Gumroad",
+  "Topmate"
+ ],
+ "idealFor": [
+  "Teachers selling notes",
+  "Photographers selling presets",
+  "Designers selling templates",
+  "Finance creators selling sheets"
+ ],
+ "channels": [
+  "Web"
+ ],
+ "pricing": {
+  "tier": "Growth",
+  "oneTime": 50000,
+  "monthly": 7500,
+  "yearOne": 140000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#16A34A",
+  "accent": "#FBBF24",
+  "mode": "light",
+  "font": "inter",
+  "radius": 14
+ },
+ "stack": [
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay UPI"
+ ],
+ "roles": [
+  {
+   "id": "visitor",
+   "name": "Buyer",
+   "icon": "📱",
+   "description": "Browses products, pays by UPI and downloads",
+   "platform": "mobile"
+  },
+  {
+   "id": "owner",
+   "name": "Creator",
+   "icon": "🧑‍🎨",
+   "description": "Uploads products, sets prices and tracks sales",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "catalog",
+   "name": "Digital product pages",
+   "icon": "📦",
+   "description": "Cover, preview and price for each file.",
+   "core": true
+  },
+  {
+   "id": "checkout",
+   "name": "UPI checkout",
+   "icon": "💸",
+   "description": "Pay by UPI or card in two taps.",
+   "core": true
+  },
+  {
+   "id": "library",
+   "name": "My downloads",
+   "icon": "⬇️",
+   "description": "Buyers re-download their purchases.",
+   "screen": "library"
+  },
+  {
+   "id": "coupons",
+   "name": "Coupon codes",
+   "icon": "🏷️",
+   "description": "Launch offers and festival discounts."
+  },
+  {
+   "id": "bundles",
+   "name": "Bundles",
+   "icon": "🎁",
+   "description": "Group products at a lower price."
+  },
+  {
+   "id": "license",
+   "name": "Download limits",
+   "icon": "🔒",
+   "description": "Limit downloads per purchase and watermark PDFs."
+  },
+  {
+   "id": "sales",
+   "name": "Sales dashboard",
+   "icon": "📊",
+   "description": "Orders, revenue and payouts.",
+   "screen": "sales"
+  },
+  {
+   "id": "upsell",
+   "name": "Order bump",
+   "icon": "➕",
+   "description": "Add a related product at checkout."
+  }
+ ],
+ "screens": [
+  {
+   "id": "shop",
+   "name": "Store",
+   "icon": "🛍️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Ananya's Studio",
+     "subtitle": "Presets, templates, planners",
+     "avatar": "🎨"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search presets, sheets, planners"
+    },
+    {
+     "items": [
+      {
+       "title": "Travel presets",
+       "subtitle": "12 Lightroom looks",
+       "emoji": "📸",
+       "tag": "₹499"
+      },
+      {
+       "title": "Insta grid kit",
+       "subtitle": "40 Canva templates",
+       "emoji": "🧩",
+       "tag": "₹299"
+      },
+      {
+       "title": "Creator bundle",
+       "subtitle": "All 3 products",
+       "emoji": "🎁",
+       "tag": "Save 30%"
+      }
+     ],
+     "type": "carousel"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "All",
+      "Presets",
+      "Templates",
+      "Planners",
+      "Free"
+     ]
+    },
+    {
+     "label": "DIWALI20 ends in",
+     "minutes": 240,
+     "sub": "20% off every product",
+     "feature": "coupons",
+     "type": "countdown"
+    },
+    {
+     "type": "cards",
+     "title": "Best sellers",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Travel presets",
+       "subtitle": "12 Lightroom presets",
+       "emoji": "📷",
+       "meta": "₹399"
+      },
+      {
+       "title": "Budget sheet",
+       "subtitle": "Excel + Sheets",
+       "emoji": "📊",
+       "meta": "₹199"
+      },
+      {
+       "title": "Wedding planner",
+       "subtitle": "Planner template",
+       "emoji": "💍",
+       "meta": "₹299"
+      },
+      {
+       "title": "Content calendar",
+       "subtitle": "Notion-free sheet",
+       "emoji": "📅",
+       "meta": "₹149"
+      }
+     ],
+     "feature": "catalog"
+    },
+    {
+     "type": "cards",
+     "title": "Bundles",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Creator bundle",
+       "subtitle": "3 products",
+       "emoji": "🎁",
+       "meta": "₹599"
+      },
+      {
+       "title": "Wedding bundle",
+       "subtitle": "4 products",
+       "emoji": "🎁",
+       "meta": "₹749"
+      },
+      {
+       "title": "Planner bundle",
+       "subtitle": "3 products",
+       "emoji": "🎁",
+       "meta": "₹449"
+      }
+     ],
+     "feature": "bundles"
+    },
+    {
+     "type": "list",
+     "title": "New this week",
+     "items": [
+      {
+       "title": "Golden hour presets",
+       "subtitle": "8 presets",
+       "emoji": "🌅",
+       "meta": "₹249"
+      },
+      {
+       "title": "GST invoice sheet",
+       "subtitle": "Sheets template",
+       "emoji": "🧾",
+       "meta": "₹179"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Open Product"
+    }
+   ]
+  },
+  {
+   "id": "product",
+   "name": "Product",
+   "icon": "📦",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Travel presets",
+     "subtitle": "12 Lightroom presets · ★ 4.8",
+     "avatar": "📷"
+    },
+    {
+     "type": "hero",
+     "title": "Make every trip look cinematic",
+     "subtitle": "Instant download after UPI payment",
+     "cta": "Buy ₹399",
+     "emoji": "📷",
+     "feature": "checkout"
+    },
+    {
+     "label": "Travel preset on a photo",
+     "before": "Original",
+     "after": "With preset",
+     "beforeEmoji": "🌫️",
+     "afterEmoji": "🌅",
+     "type": "compare"
+    },
+    {
+     "type": "list",
+     "title": "What's included",
+     "items": [
+      {
+       "title": "Works on",
+       "subtitle": "Mobile and desktop",
+       "emoji": "📱"
+      },
+      {
+       "title": "Format",
+       "subtitle": "DNG + XMP",
+       "emoji": "📂"
+      },
+      {
+       "title": "Preview reel",
+       "subtitle": "12 before/after",
+       "emoji": "🎞️"
+      },
+      {
+       "title": "Guide",
+       "subtitle": "How to install",
+       "emoji": "📖"
+      },
+      {
+       "title": "Reviews",
+       "subtitle": "★ 4.8 (240)",
+       "emoji": "⭐"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Reviews",
+     "items": [
+      {
+       "title": "Ritu, Jaipur",
+       "subtitle": "Colours look rich",
+       "emoji": "⭐",
+       "meta": "★ 5"
+      },
+      {
+       "title": "Kunal, Pune",
+       "subtitle": "Saved hours of editing",
+       "emoji": "⭐",
+       "meta": "★ 5"
+      },
+      {
+       "title": "Sara, Goa",
+       "subtitle": "Great for beach shots",
+       "emoji": "⭐",
+       "meta": "★ 4"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Add Instagram grid template for ₹99",
+     "emoji": "➕",
+     "feature": "upsell"
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Email for download link",
+      "Coupon code"
+     ],
+     "submit": "Pay ₹399 with UPI",
+     "feature": "checkout"
+    },
+    {
+     "type": "button",
+     "label": "Go to My downloads"
+    }
+   ]
+  },
+  {
+   "id": "library",
+   "name": "My downloads",
+   "icon": "⬇️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Your purchases",
+     "subtitle": "6 files · 3 updates",
+     "avatar": "⬇️"
+    },
+    {
+     "type": "list",
+     "title": "Downloads",
+     "items": [
+      {
+       "title": "Travel presets",
+       "subtitle": "Bought 2 Nov",
+       "emoji": "📷",
+       "meta": "Download"
+      },
+      {
+       "title": "Budget sheet",
+       "subtitle": "Bought 20 Oct",
+       "emoji": "📊",
+       "meta": "Download"
+      },
+      {
+       "title": "Wedding planner",
+       "subtitle": "Bought 4 Oct",
+       "emoji": "💍",
+       "meta": "Download"
+      },
+      {
+       "title": "Content calendar",
+       "subtitle": "Bought 18 Sep",
+       "emoji": "📅",
+       "meta": "Download"
+      },
+      {
+       "title": "Golden hour presets",
+       "subtitle": "Bought 2 Sep",
+       "emoji": "🌅",
+       "meta": "Download"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "2 downloads left per file",
+     "emoji": "🔒",
+     "feature": "license"
+    },
+    {
+     "type": "cards",
+     "title": "Updated for you",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Travel presets v2",
+       "subtitle": "+4 presets",
+       "emoji": "🆕",
+       "meta": "Free"
+      },
+      {
+       "title": "Budget sheet 2026",
+       "subtitle": "New tabs",
+       "emoji": "🆕",
+       "meta": "Free"
+      },
+      {
+       "title": "Planner PDF",
+       "subtitle": "Print layout",
+       "emoji": "🆕",
+       "meta": "Free"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Receipts",
+     "items": [
+      {
+       "title": "Order #1042",
+       "subtitle": "₹399 · UPI",
+       "emoji": "🧾",
+       "meta": "2 Nov"
+      },
+      {
+       "title": "Order #0987",
+       "subtitle": "₹199 · UPI",
+       "emoji": "🧾",
+       "meta": "20 Oct"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "All",
+      "Presets",
+      "Sheets",
+      "Planners"
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Back to Store"
+    }
+   ]
+  },
+  {
+   "id": "sales",
+   "name": "Sales",
+   "icon": "📊",
+   "role": "owner",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "This month",
+     "subtitle": "Dashboard",
+     "avatar": "📊"
+    },
+    {
+     "items": [
+      {
+       "label": "Orders today",
+       "value": 38,
+       "live": true
+      },
+      {
+       "label": "Revenue",
+       "value": 18450,
+       "prefix": "₹",
+       "live": true
+      },
+      {
+       "label": "Downloads",
+       "value": 212
+      }
+     ],
+     "type": "counter"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Revenue",
+       "value": "₹38.4k"
+      },
+      {
+       "label": "Orders",
+       "value": "112"
+      },
+      {
+       "label": "Refunds",
+       "value": "2"
+      },
+      {
+       "label": "Visitors",
+       "value": "4.1k"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Daily sales",
+     "kind": "bar",
+     "values": [
+      900,
+      1500,
+      1200,
+      2100,
+      3000,
+      2600,
+      3400,
+      2800,
+      3600
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Product",
+      "Sold",
+      "Revenue",
+      "Refunds"
+     ],
+     "rows": [
+      [
+       "Travel presets",
+       "61",
+       "₹24.3k",
+       "1"
+      ],
+      [
+       "Budget sheet",
+       "38",
+       "₹7.5k",
+       "0"
+      ],
+      [
+       "Wedding planner",
+       "29",
+       "₹8.7k",
+       "1"
+      ],
+      [
+       "Content calendar",
+       "22",
+       "₹3.3k",
+       "0"
+      ],
+      [
+       "Creator bundle",
+       "14",
+       "₹8.4k",
+       "0"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Recent orders",
+     "items": [
+      {
+       "title": "Order #1042",
+       "subtitle": "Rohit · UPI",
+       "emoji": "🧾",
+       "meta": "₹399"
+      },
+      {
+       "title": "Order #1041",
+       "subtitle": "Anita · UPI",
+       "emoji": "🧾",
+       "meta": "₹599"
+      },
+      {
+       "title": "Order #1040",
+       "subtitle": "Sandeep · UPI",
+       "emoji": "🧾",
+       "meta": "₹199"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Add new product"
+    }
+   ]
+  },
+  {
+   "id": "products",
+   "name": "Products",
+   "icon": "📤",
+   "role": "owner",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Upload product",
+     "subtitle": "Draft",
+     "avatar": "📤"
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Title",
+      "Price (₹)",
+      "File",
+      "Cover image"
+     ],
+     "submit": "Publish"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Live",
+       "value": "8"
+      },
+      {
+       "label": "Drafts",
+       "value": "2"
+      },
+      {
+       "label": "Bundles",
+       "value": "2"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Your products",
+     "items": [
+      {
+       "title": "Travel presets",
+       "subtitle": "Live",
+       "emoji": "📷",
+       "meta": "₹399"
+      },
+      {
+       "title": "Budget sheet",
+       "subtitle": "Live",
+       "emoji": "📊",
+       "meta": "₹199"
+      },
+      {
+       "title": "Planner",
+       "subtitle": "Draft",
+       "emoji": "💍",
+       "meta": "₹299"
+      },
+      {
+       "title": "Content calendar",
+       "subtitle": "Live",
+       "emoji": "📅",
+       "meta": "₹149"
+      },
+      {
+       "title": "Golden hour presets",
+       "subtitle": "Live",
+       "emoji": "🌅",
+       "meta": "₹249"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Coupon",
+      "Discount",
+      "Used",
+      "Expires"
+     ],
+     "rows": [
+      [
+       "DIWALI20",
+       "20%",
+       "38",
+       "15 Nov"
+      ],
+      [
+       "WELCOME10",
+       "10%",
+       "64",
+       "31 Dec"
+      ],
+      [
+       "BUNDLE50",
+       "₹50",
+       "12",
+       "30 Nov"
+      ],
+      [
+       "CREATOR15",
+       "15%",
+       "9",
+       "31 Jan"
+      ],
+      [
+       "FIRST100",
+       "₹100",
+       "21",
+       "20 Nov"
+      ]
+     ],
+     "feature": "coupons"
+    },
+    {
+     "type": "button",
+     "label": "Publish product"
+    }
+   ]
+  }
+ ]
+}

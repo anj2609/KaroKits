@@ -1,0 +1,822 @@
+{
+ "id": "language-drills-app",
+ "name": "Language Drills App",
+ "tagline": "Daily spoken-English drills for Hindi speakers, with audio practice",
+ "highlight": "Repeat-after-me voice drills, streak and flip cards",
+ "description": "A focused app for one language: daily drills, streaks and audio practice that build confident speaking. Learners follow a 60-day plan, tutors review recorded answers, and the admin manages lessons and subscriptions.",
+ "category": "Education",
+ "platform": "mobile",
+ "icon": "🎧",
+ "tags": [
+  "spoken english",
+  "daily drills",
+  "audio practice",
+  "streak",
+  "single language",
+  "speaking",
+  "pronunciation",
+  "tutor feedback"
+ ],
+ "keywords": [
+  "english speaking course",
+  "hindi to english",
+  "fluency",
+  "interview english",
+  "spoken english app",
+  "grammar drills",
+  "vocabulary daily",
+  "60 day plan",
+  "speaking partner",
+  "english for jobs",
+  "ielts speaking",
+  "business english",
+  "tutor feedback",
+  "english for women"
+ ],
+ "inspiredBy": [
+  "Duolingo"
+ ],
+ "idealFor": [
+  "Spoken-English institutes",
+  "Language trainers and tutors",
+  "Edtech startups",
+  "Placement and finishing schools"
+ ],
+ "channels": [
+  "Web",
+  "Android"
+ ],
+ "pricing": {
+  "tier": "Pro",
+  "oneTime": 100000,
+  "monthly": 10000,
+  "yearOne": 220000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#0891B2",
+  "accent": "#F97316",
+  "mode": "light",
+  "font": "grotesk",
+  "radius": 18
+ },
+ "stack": [
+  "Flutter",
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay UPI",
+  "Speech recognition"
+ ],
+ "roles": [
+  {
+   "id": "learner",
+   "name": "Learner",
+   "icon": "🧑‍🎓",
+   "description": "Does the daily drill, records answers and keeps a streak"
+  },
+  {
+   "id": "tutor",
+   "name": "Tutor",
+   "icon": "👩‍🏫",
+   "description": "Listens to recordings and sends feedback",
+   "platform": "web"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Manages the 60-day plan, learners and plans",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "daily",
+   "name": "Daily drill",
+   "icon": "📆",
+   "description": "One 10-minute lesson set for every day.",
+   "core": true
+  },
+  {
+   "id": "audio",
+   "name": "Audio practice",
+   "icon": "🎤",
+   "description": "Listen, repeat and compare your voice.",
+   "core": true
+  },
+  {
+   "id": "streak",
+   "name": "Streaks & badges",
+   "icon": "🔥",
+   "description": "Daily streak and milestone badges."
+  },
+  {
+   "id": "plan",
+   "name": "60-day plan",
+   "icon": "🗺️",
+   "description": "A day-by-day path from basics to interviews.",
+   "screen": "plan"
+  },
+  {
+   "id": "feedback",
+   "name": "Tutor feedback",
+   "icon": "🧑‍🏫",
+   "description": "Tutors review recorded answers.",
+   "screen": "feedback"
+  },
+  {
+   "id": "hindi",
+   "name": "Hindi explanations",
+   "icon": "🇮🇳",
+   "description": "Grammar rules explained in Hindi."
+  },
+  {
+   "id": "reminders",
+   "name": "Daily reminders",
+   "icon": "🔔",
+   "description": "A gentle nudge at your chosen time."
+  },
+  {
+   "id": "learner-reports",
+   "name": "Learner reports",
+   "icon": "📊",
+   "description": "Completion, streaks and renewals.",
+   "screen": "reports"
+  }
+ ],
+ "screens": [
+  {
+   "id": "today",
+   "name": "Today",
+   "icon": "🎧",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Day 14 of 60",
+     "subtitle": "Ordering and polite requests",
+     "avatar": "🧑‍🎓"
+    },
+    {
+     "days": 14,
+     "label": "Drill streak",
+     "feature": "streak",
+     "type": "streak"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Streak",
+       "value": "14 days"
+      },
+      {
+       "label": "Words",
+       "value": "212"
+      },
+      {
+       "label": "Minutes",
+       "value": "96"
+      }
+     ],
+     "feature": "streak"
+    },
+    {
+     "type": "progress",
+     "label": "Course 23%",
+     "value": 23
+    },
+    {
+     "type": "list",
+     "title": "Today's drill",
+     "items": [
+      {
+       "title": "Warm-up words",
+       "subtitle": "10 words",
+       "emoji": "🔤",
+       "meta": "Start"
+      },
+      {
+       "title": "Speak: At a cafe",
+       "subtitle": "3 phrases",
+       "emoji": "🎤",
+       "meta": "Start"
+      },
+      {
+       "title": "Grammar: Would you...",
+       "subtitle": "Hindi tips",
+       "emoji": "📘",
+       "meta": "Start"
+      },
+      {
+       "title": "Listen: Station talk",
+       "subtitle": "2 min",
+       "emoji": "🎧",
+       "meta": "Start"
+      }
+     ],
+     "feature": "daily"
+    },
+    {
+     "cards": [
+      {
+       "front": "Could I have some water?",
+       "back": "मुझे थोड़ा पानी मिल सकता है?"
+      },
+      {
+       "front": "I am running late",
+       "back": "मुझे देर हो रही है"
+      },
+      {
+       "front": "Nice to meet you",
+       "back": "आपसे मिलकर खुशी हुई"
+      }
+     ],
+     "type": "flashcards"
+    },
+    {
+     "type": "banner",
+     "text": "Reminder set for 8:00 pm",
+     "emoji": "🔔",
+     "feature": "reminders"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Words",
+      "Speaking",
+      "Listening",
+      "Grammar"
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Start Day 14"
+    }
+   ]
+  },
+  {
+   "id": "speak",
+   "name": "Speak",
+   "icon": "🎤",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Repeat after me",
+     "subtitle": "Phrase 2 of 3",
+     "avatar": "🎤"
+    },
+    {
+     "type": "hero",
+     "title": "\"Could I have a glass of water?\"",
+     "subtitle": "Tap and speak",
+     "cta": "Record",
+     "emoji": "🎤",
+     "feature": "audio"
+    },
+    {
+     "label": "Tap and repeat the line",
+     "transcript": "Could I have a glass of water, please?",
+     "feature": "audio",
+     "type": "record"
+    },
+    {
+     "type": "progress",
+     "label": "Match 84%",
+     "value": 84
+    },
+    {
+     "type": "list",
+     "title": "Word help",
+     "items": [
+      {
+       "title": "glass",
+       "subtitle": "Hindi: gilaas",
+       "emoji": "🔊",
+       "meta": "Play"
+      },
+      {
+       "title": "water",
+       "subtitle": "Hindi: paani",
+       "emoji": "🔊",
+       "meta": "Play"
+      },
+      {
+       "title": "could I",
+       "subtitle": "Polite request",
+       "emoji": "🔊",
+       "meta": "Play"
+      }
+     ],
+     "feature": "hindi"
+    },
+    {
+     "type": "chart",
+     "title": "Accuracy this week",
+     "kind": "line",
+     "values": [
+      62,
+      66,
+      70,
+      74,
+      78,
+      81,
+      84
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Slow",
+      "Normal",
+      "Hear again"
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Next"
+    },
+    {
+     "type": "button",
+     "label": "See 60-day plan"
+    }
+   ]
+  },
+  {
+   "id": "plan",
+   "name": "60-day plan",
+   "icon": "🗺️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Your path",
+     "subtitle": "Week 2 of 9",
+     "avatar": "🗺️"
+    },
+    {
+     "type": "progress",
+     "label": "Course 23%",
+     "value": 23
+    },
+    {
+     "type": "list",
+     "title": "Weeks",
+     "items": [
+      {
+       "title": "Week 1: Greetings",
+       "subtitle": "Done",
+       "emoji": "✅",
+       "meta": "7/7"
+      },
+      {
+       "title": "Week 2: Daily life",
+       "subtitle": "In progress",
+       "emoji": "🔄",
+       "meta": "6/7"
+      },
+      {
+       "title": "Week 3: Work talk",
+       "subtitle": "Locked",
+       "emoji": "🔒",
+       "meta": "0/7"
+      },
+      {
+       "title": "Week 4: Travel",
+       "subtitle": "Locked",
+       "emoji": "🔒",
+       "meta": "0/7"
+      },
+      {
+       "title": "Week 5: Shopping",
+       "subtitle": "Locked",
+       "emoji": "🔒",
+       "meta": "0/7"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Days done",
+       "value": "13"
+      },
+      {
+       "label": "Words",
+       "value": "212"
+      },
+      {
+       "label": "Tests",
+       "value": "2"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "This week",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Cafe talk",
+       "subtitle": "Day 14",
+       "emoji": "☕"
+      },
+      {
+       "title": "Market bargaining",
+       "subtitle": "Day 15",
+       "emoji": "🛒"
+      },
+      {
+       "title": "Hotel check-in",
+       "subtitle": "Day 16",
+       "emoji": "🏨"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Finish Week 2 to unlock Work talk",
+     "emoji": "🔓"
+    },
+    {
+     "type": "button",
+     "label": "Back to Today"
+    }
+   ]
+  },
+  {
+   "id": "feedback",
+   "name": "Feedback",
+   "icon": "🧑‍🏫",
+   "role": "tutor",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Recorded answers",
+     "subtitle": "3 waiting",
+     "avatar": "🧑‍🏫"
+    },
+    {
+     "prompt": "Suggest feedback for Ravi",
+     "answer": "Ravi pronounces 'water' as 'vater'. Ask him to start with a soft 'w' and repeat the line three times slowly, then at normal speed.",
+     "suggestions": [
+      {
+       "q": "Praise something",
+       "a": "Great rhythm and clear sentence ending this week."
+      }
+     ],
+     "feature": "feedback",
+     "type": "ai"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Waiting",
+       "value": "3"
+      },
+      {
+       "label": "Today",
+       "value": "12"
+      },
+      {
+       "label": "Avg time",
+       "value": "2 min"
+      },
+      {
+       "label": "Rating",
+       "value": "4.9"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Learner",
+      "Day",
+      "Length",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Karan P",
+       "Day 13",
+       "40 sec",
+       "New"
+      ],
+      [
+       "Isha M",
+       "Day 13",
+       "35 sec",
+       "New"
+      ],
+      [
+       "Dev S",
+       "Day 12",
+       "28 sec",
+       "New"
+      ],
+      [
+       "Anita R",
+       "Day 12",
+       "45 sec",
+       "Done"
+      ],
+      [
+       "Rohit K",
+       "Day 11",
+       "30 sec",
+       "Done"
+      ]
+     ]
+    },
+    {
+     "type": "chat",
+     "messages": [
+      {
+       "from": "them",
+       "text": "Tutor: stress 'water' on the first syllable"
+      },
+      {
+       "from": "me",
+       "text": "Thank you, will practise"
+      }
+     ],
+     "feature": "feedback"
+    },
+    {
+     "type": "list",
+     "title": "Common fixes",
+     "items": [
+      {
+       "title": "Stress on first syllable",
+       "subtitle": "Water, coffee",
+       "emoji": "🗣️",
+       "meta": "Tip"
+      },
+      {
+       "title": "Soft 'th' sound",
+       "subtitle": "Think, three",
+       "emoji": "🗣️",
+       "meta": "Tip"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Send feedback"
+    }
+   ]
+  },
+  {
+   "id": "tutors",
+   "name": "Tutor queue",
+   "icon": "👩‍🏫",
+   "role": "tutor",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Today",
+     "subtitle": "Tutor queue",
+     "avatar": "👩‍🏫"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "To review",
+       "value": "18"
+      },
+      {
+       "label": "Done",
+       "value": "42"
+      },
+      {
+       "label": "Avg time",
+       "value": "2 min"
+      },
+      {
+       "label": "Rating",
+       "value": "4.9"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Reviews per day",
+     "kind": "bar",
+     "values": [
+      28,
+      35,
+      40,
+      32,
+      44,
+      38,
+      42
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Learner",
+      "Phrase",
+      "Level",
+      "Waiting"
+     ],
+     "rows": [
+      [
+       "Karan P",
+       "At a cafe",
+       "A2",
+       "2 hrs"
+      ],
+      [
+       "Isha M",
+       "At a cafe",
+       "A2",
+       "3 hrs"
+      ],
+      [
+       "Dev S",
+       "Greetings",
+       "A1",
+       "5 hrs"
+      ],
+      [
+       "Meera N",
+       "At a market",
+       "A2",
+       "6 hrs"
+      ],
+      [
+       "Rohit K",
+       "Directions",
+       "B1",
+       "8 hrs"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "My learners",
+     "items": [
+      {
+       "title": "Karan P",
+       "subtitle": "Day 14 · 14-day streak",
+       "emoji": "🧑‍🎓",
+       "meta": "Open"
+      },
+      {
+       "title": "Isha M",
+       "subtitle": "Day 13 · 9-day streak",
+       "emoji": "🧑‍🎓",
+       "meta": "Open"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Open next recording"
+    }
+   ]
+  },
+  {
+   "id": "reports",
+   "name": "Reports",
+   "icon": "📊",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Learners",
+     "subtitle": "This month",
+     "avatar": "📊"
+    },
+    {
+     "items": [
+      {
+       "label": "Learners today",
+       "value": 412,
+       "live": true
+      },
+      {
+       "label": "Drills done",
+       "value": 2840,
+       "live": true
+      },
+      {
+       "label": "Avg streak",
+       "value": 9,
+       "suffix": " days"
+      }
+     ],
+     "type": "counter"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Active",
+       "value": "2,140"
+      },
+      {
+       "label": "Paid",
+       "value": "640"
+      },
+      {
+       "label": "Renewals",
+       "value": "71%"
+      },
+      {
+       "label": "Revenue",
+       "value": "₹3.8L"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Active learners",
+     "kind": "line",
+     "values": [
+      1400,
+      1600,
+      1850,
+      1900,
+      2050,
+      2140,
+      2260
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Day",
+      "Completion",
+      "Drop-off",
+      "Avg time"
+     ],
+     "rows": [
+      [
+       "Day 7",
+       "86%",
+       "14%",
+       "12 min"
+      ],
+      [
+       "Day 14",
+       "72%",
+       "28%",
+       "14 min"
+      ],
+      [
+       "Day 30",
+       "51%",
+       "49%",
+       "15 min"
+      ],
+      [
+       "Day 45",
+       "40%",
+       "60%",
+       "13 min"
+      ],
+      [
+       "Day 60",
+       "34%",
+       "66%",
+       "16 min"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Top cities",
+     "items": [
+      {
+       "title": "Pune",
+       "subtitle": "310 learners",
+       "emoji": "📍",
+       "meta": "14%"
+      },
+      {
+       "title": "Bengaluru",
+       "subtitle": "290 learners",
+       "emoji": "📍",
+       "meta": "14%"
+      },
+      {
+       "title": "Mumbai",
+       "subtitle": "260 learners",
+       "emoji": "📍",
+       "meta": "12%"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Export report"
+    }
+   ]
+  }
+ ]
+}

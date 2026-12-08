@@ -1,0 +1,705 @@
+{
+  "id": "simple-crm",
+  "name": "Simple CRM",
+  "tagline": "Track leads, move deals through stages and follow up on WhatsApp",
+  "description": "Leads, pipeline stages, follow-up reminders and WhatsApp click-to-chat. A small business owner keeps every enquiry in one pipeline; sales reps get daily follow-up lists and the admin watches conversion.",
+  "category": "Productivity",
+  "platform": "web",
+  "icon": "🤝",
+  "tags": [
+    "crm",
+    "leads",
+    "pipeline",
+    "follow up",
+    "sales",
+    "whatsapp click to chat",
+    "enquiries",
+    "deal stages"
+  ],
+  "keywords": [
+    "lead management",
+    "customer relationship",
+    "enquiry tracker",
+    "sales funnel",
+    "hubspot alternative",
+    "real estate leads",
+    "coaching enquiries",
+    "call reminder",
+    "lead source",
+    "quote follow up",
+    "conversion rate",
+    "telecalling",
+    "small business crm",
+    "lead sheet"
+  ],
+  "inspiredBy": [
+    "HubSpot",
+    "Zoho CRM"
+  ],
+  "idealFor": [
+    "Real estate and interior firms",
+    "Coaching and education centres",
+    "Service businesses",
+    "Small B2B sales teams"
+  ],
+  "channels": [
+    "Web",
+    "Android"
+  ],
+  "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+  },
+  "theme": {
+    "primary": "#E11D48",
+    "accent": "#0F172A",
+    "mode": "light",
+    "font": "jakarta",
+    "radius": 10
+  },
+  "stack": [
+    "Next.js",
+    "Node.js",
+    "PostgreSQL",
+    "WhatsApp Cloud API"
+  ],
+  "roles": [
+    {
+      "id": "sales",
+      "name": "Sales Rep",
+      "icon": "📞",
+      "description": "Works leads, logs calls and sends WhatsApp follow-ups"
+    },
+    {
+      "id": "admin",
+      "name": "Admin",
+      "icon": "📈",
+      "description": "Assigns leads, tracks conversion and sources"
+    }
+  ],
+  "features": [
+    {
+      "id": "pipeline",
+      "name": "Pipeline stages",
+      "icon": "🧭",
+      "description": "New, contacted, quote sent, won and lost.",
+      "core": true
+    },
+    {
+      "id": "leads",
+      "name": "Lead profiles",
+      "icon": "👤",
+      "description": "Contact, notes, source and full activity timeline.",
+      "core": true
+    },
+    {
+      "id": "followups",
+      "name": "Follow-up reminders",
+      "icon": "⏰",
+      "description": "Daily list of calls due and overdue follow-ups.",
+      "screen": "followups"
+    },
+    {
+      "id": "wa-chat",
+      "name": "WhatsApp click-to-chat",
+      "icon": "💬",
+      "description": "Open a pre-filled WhatsApp message in one tap."
+    },
+    {
+      "id": "import",
+      "name": "Lead import",
+      "icon": "📥",
+      "description": "Bring leads from Excel, website forms or ad sheets."
+    },
+    {
+      "id": "reports",
+      "name": "Source & conversion",
+      "icon": "📊",
+      "description": "See which source and rep closes the most deals.",
+      "screen": "reports"
+    }
+  ],
+  "screens": [
+    {
+      "id": "pipeline",
+      "name": "Pipeline",
+      "icon": "🧭",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Pipeline",
+          "subtitle": "42 open leads · ₹18.6L"
+        },
+        {
+          "type": "kanban",
+          "columns": [
+            {
+              "title": "New",
+              "cards": [
+                "Anita Rao · ₹45k",
+                "Zaid Traders · ₹1.2L"
+              ]
+            },
+            {
+              "title": "Contacted",
+              "cards": [
+                "Pune Interiors · ₹80k"
+              ]
+            },
+            {
+              "title": "Proposal",
+              "cards": [
+                "Kiran Foods · ₹2.4L"
+              ]
+            },
+            {
+              "title": "Won",
+              "cards": [
+                "Dhruv Tech · ₹60k"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Open leads",
+              "value": "42"
+            },
+            {
+              "label": "Pipeline",
+              "value": "₹18.6L"
+            },
+            {
+              "label": "Won (Nov)",
+              "value": "6"
+            },
+            {
+              "label": "Follow-ups",
+              "value": "7"
+            }
+          ],
+          "feature": "pipeline"
+        },
+        {
+          "type": "counter",
+          "items": [
+            {
+              "label": "Open deals",
+              "value": 38,
+              "live": true
+            },
+            {
+              "label": "Pipeline value",
+              "value": 1860000,
+              "prefix": "₹",
+              "live": true
+            },
+            {
+              "label": "Won this month",
+              "value": 7
+            }
+          ]
+        },
+        {
+          "type": "chips",
+          "items": [
+            "New · 12",
+            "Contacted · 15",
+            "Quote sent · 9",
+            "Won · 6"
+          ]
+        },
+        {
+          "type": "cards",
+          "title": "Quote sent",
+          "layout": "row",
+          "items": [
+            {
+              "title": "Kunal Builders",
+              "subtitle": "Modular kitchen",
+              "emoji": "🏗️",
+              "meta": "₹2.4L"
+            },
+            {
+              "title": "Dr. Shetty Clinic",
+              "subtitle": "Interiors",
+              "emoji": "🏥",
+              "meta": "₹4.8L"
+            },
+            {
+              "title": "Patel Residence",
+              "subtitle": "Wardrobes",
+              "emoji": "🏠",
+              "meta": "₹1.2L"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Lead",
+            "Stage",
+            "Value",
+            "Owner"
+          ],
+          "rows": [
+            [
+              "Kunal Builders",
+              "Quote sent",
+              "₹2.4L",
+              "Rohit"
+            ],
+            [
+              "Dr. Shetty Clinic",
+              "Quote sent",
+              "₹4.8L",
+              "Neha"
+            ],
+            [
+              "Patel Residence",
+              "Quote sent",
+              "₹1.2L",
+              "Rohit"
+            ],
+            [
+              "Shah Interiors",
+              "Contacted",
+              "₹3.1L",
+              "Neha"
+            ],
+            [
+              "Joshi Hospitality",
+              "New",
+              "₹6.0L",
+              "Rohit"
+            ],
+            [
+              "Verma Offices",
+              "Contacted",
+              "₹2.7L",
+              "Neha"
+            ]
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Import leads from Excel, Justdial or Facebook",
+          "emoji": "📥",
+          "feature": "import"
+        },
+        {
+          "type": "button",
+          "label": "Import leads",
+          "feature": "import"
+        }
+      ]
+    },
+    {
+      "id": "lead",
+      "name": "Lead",
+      "icon": "👤",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Kunal Builders",
+          "subtitle": "Modular kitchen · Source: Instagram"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Value",
+              "value": "₹2.4L"
+            },
+            {
+              "label": "Stage",
+              "value": "Quote sent"
+            },
+            {
+              "label": "Age",
+              "value": "6 days"
+            },
+            {
+              "label": "Calls",
+              "value": "4"
+            }
+          ]
+        },
+        {
+          "type": "profile",
+          "name": "Kunal Mehra",
+          "subtitle": "Mobile · +91 98200 xxxxx",
+          "emoji": "👷"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "WhatsApp",
+            "Call",
+            "Add note"
+          ],
+          "feature": "wa-chat"
+        },
+        {
+          "type": "list",
+          "title": "Timeline",
+          "items": [
+            {
+              "title": "Quote sent",
+              "subtitle": "Yesterday · ₹2.4L",
+              "emoji": "📄",
+              "meta": "1d"
+            },
+            {
+              "title": "Site visit done",
+              "subtitle": "Mon · Kothrud flat",
+              "emoji": "📍",
+              "meta": "3d"
+            },
+            {
+              "title": "Discovery call",
+              "subtitle": "Fri · 18 min",
+              "emoji": "📞",
+              "meta": "5d"
+            },
+            {
+              "title": "Enquiry received",
+              "subtitle": "Instagram ad",
+              "emoji": "📣",
+              "meta": "6d"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Quote item",
+            "Qty",
+            "Rate",
+            "Total"
+          ],
+          "rows": [
+            [
+              "Modular kitchen",
+              "1",
+              "₹1,60,000",
+              "₹1,60,000"
+            ],
+            [
+              "Chimney + hob",
+              "1",
+              "₹38,000",
+              "₹38,000"
+            ],
+            [
+              "Loft cabinets",
+              "3",
+              "₹8,000",
+              "₹24,000"
+            ],
+            [
+              "Installation",
+              "1",
+              "₹12,000",
+              "₹12,000"
+            ],
+            [
+              "GST 18% on services",
+              "1",
+              "₹6,000",
+              "₹6,000"
+            ]
+          ]
+        },
+        {
+          "type": "button",
+          "label": "Open Follow-ups"
+        }
+      ]
+    },
+    {
+      "id": "followups",
+      "name": "Follow-ups",
+      "icon": "⏰",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Today",
+          "subtitle": "7 calls due · 2 overdue"
+        },
+        {
+          "type": "checklist",
+          "title": "Today's follow-ups",
+          "items": [
+            "Call Anita Rao",
+            "WhatsApp Kiran Foods",
+            "Send quote to Zaid"
+          ],
+          "done": []
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Due today",
+              "value": "7"
+            },
+            {
+              "label": "Overdue",
+              "value": "2"
+            },
+            {
+              "label": "Done",
+              "value": "3"
+            },
+            {
+              "label": "This week",
+              "value": "19"
+            }
+          ],
+          "feature": "followups"
+        },
+        {
+          "type": "list",
+          "title": "Due",
+          "items": [
+            {
+              "title": "Shah Interiors",
+              "subtitle": "Call about revised quote",
+              "emoji": "📞",
+              "meta": "11:00"
+            },
+            {
+              "title": "Dr. Shetty Clinic",
+              "subtitle": "Send brochure",
+              "emoji": "💬",
+              "meta": "2:30 pm"
+            },
+            {
+              "title": "Rakesh Joshi",
+              "subtitle": "Overdue · 2 days",
+              "emoji": "🔴",
+              "meta": "Overdue"
+            },
+            {
+              "title": "Verma Offices",
+              "subtitle": "Site visit · Andheri",
+              "emoji": "📍",
+              "meta": "4:00 pm"
+            },
+            {
+              "title": "Patel Residence",
+              "subtitle": "Payment nudge",
+              "emoji": "💸",
+              "meta": "5:30 pm"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Lead",
+            "Task",
+            "Due",
+            "Owner"
+          ],
+          "rows": [
+            [
+              "Shah Interiors",
+              "Call about quote",
+              "11:00",
+              "Rohit"
+            ],
+            [
+              "Dr. Shetty Clinic",
+              "Send brochure",
+              "2:30 pm",
+              "Neha"
+            ],
+            [
+              "Rakesh Joshi",
+              "Overdue call",
+              "2 days",
+              "Rohit"
+            ],
+            [
+              "Verma Offices",
+              "Site visit",
+              "4:00 pm",
+              "Neha"
+            ],
+            [
+              "Patel Residence",
+              "Payment nudge",
+              "5:30 pm",
+              "Rohit"
+            ]
+          ]
+        },
+        {
+          "type": "progress",
+          "label": "Done today",
+          "value": 43
+        },
+        {
+          "type": "banner",
+          "text": "Tap WhatsApp on any lead to chat in one click",
+          "emoji": "💬",
+          "feature": "wa-chat"
+        },
+        {
+          "type": "button",
+          "label": "Go to Reports"
+        }
+      ]
+    },
+    {
+      "id": "reports",
+      "name": "Reports",
+      "icon": "📊",
+      "role": "admin",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Sales report",
+          "subtitle": "November 2026"
+        },
+        {
+          "type": "counter",
+          "items": [
+            {
+              "label": "Leads this month",
+              "value": 214,
+              "live": true
+            },
+            {
+              "label": "Conversion",
+              "value": 18,
+              "suffix": "%"
+            },
+            {
+              "label": "Revenue",
+              "value": 640000,
+              "prefix": "₹",
+              "live": true
+            }
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "New leads",
+              "value": "86"
+            },
+            {
+              "label": "Won",
+              "value": "14"
+            },
+            {
+              "label": "Conversion",
+              "value": "16%"
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "title": "Leads by week",
+          "kind": "bar",
+          "values": [
+            16,
+            22,
+            18,
+            30,
+            24,
+            28,
+            19,
+            26
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Source",
+            "Leads",
+            "Won",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Instagram",
+              "34",
+              "6",
+              "₹5.1L"
+            ],
+            [
+              "Referral",
+              "18",
+              "5",
+              "₹6.2L"
+            ],
+            [
+              "Justdial",
+              "22",
+              "2",
+              "₹1.4L"
+            ],
+            [
+              "Website",
+              "8",
+              "1",
+              "₹0.9L"
+            ],
+            [
+              "Walk-in",
+              "4",
+              "0",
+              "₹0"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Top performers",
+          "items": [
+            {
+              "title": "Rohit Sawant",
+              "subtitle": "8 deals won",
+              "emoji": "🥇",
+              "meta": "₹9.2L"
+            },
+            {
+              "title": "Neha Kulkarni",
+              "subtitle": "5 deals won",
+              "emoji": "🥈",
+              "meta": "₹6.4L"
+            },
+            {
+              "title": "Imran Qazi",
+              "subtitle": "3 deals won",
+              "emoji": "🥉",
+              "meta": "₹3.1L"
+            },
+            {
+              "title": "Pooja Rane",
+              "subtitle": "2 deals won",
+              "emoji": "⭐",
+              "meta": "₹1.8L"
+            }
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Lost reason #1: price too high (38%)",
+          "emoji": "📉"
+        }
+      ]
+    }
+  ],
+  "highlight": "Drag deals across a kanban pipeline"
+}

@@ -1,0 +1,755 @@
+{
+ "id": "laundry-pickup-app",
+ "name": "Laundry Pickup App",
+ "tagline": "Schedule laundry pickups with per-item pricing and order status",
+ "description": "Pickup scheduling, per-item pricing and order status. Customers schedule a pickup, add items from your per-item price list and follow the order from picked up to washing, ironing and delivered. The store team prints tags, updates status and settles payments.",
+ "category": "Bookings & services",
+ "platform": "mobile",
+ "icon": "🧺",
+ "tags": [
+  "laundry",
+  "pickup",
+  "dry cleaning",
+  "per item pricing",
+  "order status",
+  "ironing",
+  "delivery",
+  "dhobi"
+ ],
+ "keywords": [
+  "laundry service",
+  "wash and fold",
+  "dry clean",
+  "steam iron",
+  "press wala",
+  "clothes pickup",
+  "washing machine",
+  "shoe cleaning",
+  "blanket cleaning",
+  "subscription laundry",
+  "kg pricing",
+  "laundry shop",
+  "pick up and drop",
+  "garment tag"
+ ],
+ "inspiredBy": [
+  "Tumbledry",
+  "Laundrymate"
+ ],
+ "idealFor": [
+  "Neighbourhood laundries",
+  "Dry-cleaning shops",
+  "Hostel and PG laundry vendors",
+  "Laundry franchise stores"
+ ],
+ "channels": [
+  "Web",
+  "Android"
+ ],
+ "pricing": {
+  "tier": "Growth",
+  "oneTime": 50000,
+  "monthly": 7500,
+  "yearOne": 140000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#0284C7",
+  "accent": "#A5F3FC",
+  "mode": "light",
+  "font": "rounded",
+  "radius": 18
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay",
+  "Firebase Cloud Messaging"
+ ],
+ "roles": [
+  {
+   "id": "customer",
+   "name": "Customer",
+   "icon": "🙋",
+   "description": "Schedules pickup, adds items and tracks the order"
+  },
+  {
+   "id": "store-team",
+   "name": "Store Team",
+   "icon": "🧑‍🏭",
+   "description": "Receives clothes, tags items and updates status",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "pickup-scheduling",
+   "name": "Pickup scheduling",
+   "icon": "🗓️",
+   "description": "Choose a pickup and delivery slot from your address.",
+   "core": true
+  },
+  {
+   "id": "item-pricing",
+   "name": "Per-item price list",
+   "icon": "🧾",
+   "description": "Shirts, sarees, suits and bedding priced individually.",
+   "core": true
+  },
+  {
+   "id": "order-status",
+   "name": "Order status",
+   "icon": "📦",
+   "description": "From picked up to washing, ironing, ready and delivered.",
+   "screen": "orders"
+  },
+  {
+   "id": "wash-subscription",
+   "name": "Monthly plans",
+   "icon": "🔁",
+   "description": "Fixed kg or item bundles billed every month."
+  },
+  {
+   "id": "express",
+   "name": "Express service",
+   "icon": "⚡",
+   "description": "Same-day turnaround at a surcharge."
+  },
+  {
+   "id": "garment-tags",
+   "name": "Garment tags",
+   "icon": "🏷️",
+   "description": "Each item is tagged and counted at pickup and drop."
+  },
+  {
+   "id": "upi",
+   "name": "UPI & wallet-free payment",
+   "icon": "💸",
+   "description": "Pay online or cash on delivery."
+  },
+  {
+   "id": "store-board",
+   "name": "Store board",
+   "icon": "🛠️",
+   "description": "Staff see all orders by stage and due time.",
+   "screen": "store"
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Home",
+   "icon": "🧺",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Hi Pooja",
+     "subtitle": "Pickup from Bandra West",
+     "avatar": "🙋"
+    },
+    {
+     "type": "hero",
+     "title": "Next pickup: tomorrow",
+     "subtitle": "Order #5521 · 9–11am",
+     "emoji": "🚚",
+     "cta": "Track"
+    },
+    {
+     "type": "tracker",
+     "title": "Order #L-2041",
+     "steps": [
+      "Picked up",
+      "Washing",
+      "Ironing",
+      "Out for delivery",
+      "Delivered"
+     ],
+     "current": 1,
+     "eta": "Delivery by 6 PM",
+     "mover": "🧺"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Wash & fold",
+      "Dry clean",
+      "Iron",
+      "Shoes",
+      "Curtains"
+     ]
+    },
+    {
+     "type": "countdown",
+     "label": "Express offer ends in",
+     "minutes": 120,
+     "sub": "Wash and fold at ₹59 per kg"
+    },
+    {
+     "type": "cards",
+     "title": "Services",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "🧺",
+       "title": "Wash & fold",
+       "subtitle": "₹89/kg",
+       "meta": "₹89"
+      },
+      {
+       "emoji": "👔",
+       "title": "Dry clean",
+       "subtitle": "From ₹149",
+       "meta": "₹149"
+      },
+      {
+       "emoji": "♨️",
+       "title": "Steam iron",
+       "subtitle": "₹12/piece",
+       "meta": "₹12"
+      },
+      {
+       "emoji": "👟",
+       "title": "Shoe clean",
+       "subtitle": "Sneakers",
+       "meta": "₹249"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Monthly plan: 20 kg for ₹1,499",
+     "emoji": "🔁",
+     "feature": "wash-subscription"
+    },
+    {
+     "type": "list",
+     "title": "Recent orders",
+     "items": [
+      {
+       "emoji": "📦",
+       "title": "#5521 · 9 items",
+       "subtitle": "Washing · due Wed",
+       "meta": "₹630"
+      },
+      {
+       "emoji": "📦",
+       "title": "#5498 · 6 kg",
+       "subtitle": "Delivered 24 Nov",
+       "meta": "₹534"
+      },
+      {
+       "emoji": "📦",
+       "title": "#5470 · 4 items",
+       "subtitle": "Delivered 12 Nov",
+       "meta": "₹420"
+      },
+      {
+       "emoji": "📦",
+       "title": "#5441 · 12 items",
+       "subtitle": "Delivered 2 Nov",
+       "meta": "₹780"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Schedule a pickup"
+    }
+   ]
+  },
+  {
+   "id": "schedule",
+   "name": "Schedule",
+   "icon": "🗓️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "New pickup",
+     "subtitle": "Add items"
+    },
+    {
+     "type": "list",
+     "title": "Items",
+     "items": [
+      {
+       "title": "Shirt, wash + iron",
+       "subtitle": "x 6",
+       "emoji": "👔",
+       "meta": "₹180"
+      },
+      {
+       "title": "Saree, dry clean",
+       "subtitle": "x 1",
+       "emoji": "🥻",
+       "meta": "₹250"
+      },
+      {
+       "title": "Bedsheet",
+       "subtitle": "x 2",
+       "emoji": "🛏️",
+       "meta": "₹200"
+      },
+      {
+       "emoji": "🧥",
+       "title": "Jacket, dry clean",
+       "subtitle": "x 1",
+       "meta": "₹320"
+      },
+      {
+       "emoji": "🧦",
+       "title": "Wash & fold",
+       "subtitle": "x 3 kg",
+       "meta": "₹267"
+      }
+     ]
+    },
+    {
+     "type": "calendar",
+     "title": "Pickup slot",
+     "slots": [
+      "Today 6-8pm",
+      "Tomorrow 9-11am",
+      "Tomorrow 5-7pm"
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Standard 48 hrs",
+      "Express 24 hrs"
+     ],
+     "feature": "express"
+    },
+    {
+     "type": "list",
+     "title": "Order summary",
+     "items": [
+      {
+       "emoji": "🧺",
+       "title": "Items",
+       "subtitle": "13 pieces",
+       "meta": "₹1,217"
+      },
+      {
+       "emoji": "🚚",
+       "title": "Pickup and delivery",
+       "subtitle": "Free above ₹500",
+       "meta": "₹0"
+      },
+      {
+       "emoji": "⚡",
+       "title": "Express",
+       "subtitle": "24 hrs",
+       "meta": "₹99"
+      },
+      {
+       "emoji": "🎟️",
+       "title": "WASH50",
+       "subtitle": "Applied",
+       "meta": "-₹50"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Address",
+      "Landmark",
+      "Notes for rider"
+     ],
+     "submit": "Save address"
+    },
+    {
+     "type": "button",
+     "label": "Place order · ₹630"
+    }
+   ]
+  },
+  {
+   "id": "orders",
+   "name": "Orders",
+   "icon": "📦",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Order #5521",
+     "subtitle": "9 items"
+    },
+    {
+     "type": "progress",
+     "label": "Washing",
+     "value": 45
+    },
+    {
+     "type": "checklist",
+     "title": "Garment tag check",
+     "items": [
+      "8 shirts tagged",
+      "3 sarees noted",
+      "2 blankets noted",
+      "Stains marked"
+     ],
+     "done": [
+      0,
+      1
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Timeline",
+     "items": [
+      {
+       "emoji": "✅",
+       "title": "Pickup scheduled",
+       "subtitle": "Mon 9:00am",
+       "meta": "Done"
+      },
+      {
+       "emoji": "✅",
+       "title": "Picked up",
+       "subtitle": "Mon 9:40am",
+       "meta": "Done"
+      },
+      {
+       "emoji": "🫧",
+       "title": "Washing",
+       "subtitle": "In progress",
+       "meta": "Now"
+      },
+      {
+       "emoji": "♨️",
+       "title": "Ironing + folding",
+       "subtitle": "Tue",
+       "meta": "Next"
+      },
+      {
+       "emoji": "🚚",
+       "title": "Delivery",
+       "subtitle": "Wed 6pm",
+       "meta": "Wed"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Your items",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "👔",
+       "title": "Shirts x 6",
+       "subtitle": "Wash + iron",
+       "meta": "₹180"
+      },
+      {
+       "emoji": "🥻",
+       "title": "Saree x 1",
+       "subtitle": "Dry clean",
+       "meta": "₹250"
+      },
+      {
+       "emoji": "🛏️",
+       "title": "Bedsheets x 2",
+       "subtitle": "Wash",
+       "meta": "₹200"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Call store",
+      "Reschedule",
+      "Add items",
+      "Help"
+     ],
+     "feature": "garment-tags"
+    },
+    {
+     "type": "progress",
+     "label": "Overall: 45% complete",
+     "value": 45
+    },
+    {
+     "type": "button",
+     "label": "Pay ₹630 by UPI",
+     "feature": "upi"
+    },
+    {
+     "type": "button",
+     "label": "Back to Home"
+    }
+   ]
+  },
+  {
+   "id": "store",
+   "name": "Store",
+   "icon": "🛠️",
+   "role": "store-team",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Orders today",
+     "subtitle": "Spin Fresh Laundry"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Pickups",
+       "value": "18"
+      },
+      {
+       "label": "In process",
+       "value": "27"
+      },
+      {
+       "label": "Deliver",
+       "value": "14"
+      }
+     ]
+    },
+    {
+     "type": "kanban",
+     "columns": [
+      {
+       "title": "Received",
+       "cards": [
+        "#L-2043 Rahul, 6 kg",
+        "#L-2044 Anita, 4 items"
+       ]
+      },
+      {
+       "title": "Washing",
+       "cards": [
+        "#L-2041 Meera, 8 kg"
+       ]
+      },
+      {
+       "title": "Ready",
+       "cards": [
+        "#L-2039 Joseph"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Orders per day",
+     "kind": "bar",
+     "values": [
+      42,
+      48,
+      51,
+      46,
+      58,
+      63,
+      55
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Order",
+      "Customer",
+      "Items",
+      "Stage"
+     ],
+     "rows": [
+      [
+       "#5521",
+       "Pooja M",
+       "9",
+       "Washing"
+      ],
+      [
+       "#5519",
+       "Rahul D",
+       "14",
+       "Ironing"
+      ],
+      [
+       "#5517",
+       "Neha K",
+       "6",
+       "Ready"
+      ],
+      [
+       "#5516",
+       "Anil S",
+       "11",
+       "Delivered"
+      ],
+      [
+       "#5514",
+       "Meena T",
+       "5",
+       "Ready"
+      ],
+      [
+       "#5512",
+       "Karan B",
+       "8",
+       "Washing"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Rider runs",
+     "items": [
+      {
+       "emoji": "🚚",
+       "title": "Bandra West",
+       "subtitle": "6 pickups · Raju",
+       "meta": "9am"
+      },
+      {
+       "emoji": "🚚",
+       "title": "Khar",
+       "subtitle": "4 deliveries · Sameer",
+       "meta": "11am"
+      },
+      {
+       "emoji": "🚚",
+       "title": "Santacruz",
+       "subtitle": "5 pickups · Raju",
+       "meta": "2pm"
+      },
+      {
+       "emoji": "🚚",
+       "title": "Juhu",
+       "subtitle": "3 deliveries · Sameer",
+       "meta": "5pm"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Print tags",
+     "feature": "garment-tags"
+    }
+   ]
+  },
+  {
+   "id": "prices",
+   "name": "Prices",
+   "icon": "🧾",
+   "role": "store-team",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Price list",
+     "subtitle": "Per item"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Items",
+       "value": "48"
+      },
+      {
+       "label": "Express",
+       "value": "+50%"
+      },
+      {
+       "label": "Updated",
+       "value": "Today"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Price list",
+     "items": [
+      {
+       "emoji": "👔",
+       "title": "Shirt · wash + iron",
+       "subtitle": "Per piece",
+       "meta": "₹30"
+      },
+      {
+       "emoji": "🥻",
+       "title": "Saree · dry clean",
+       "subtitle": "Per piece",
+       "meta": "₹250"
+      },
+      {
+       "emoji": "🛏️",
+       "title": "Bedsheet · wash",
+       "subtitle": "Per piece",
+       "meta": "₹100"
+      },
+      {
+       "emoji": "🤵",
+       "title": "Suit 2-pc · dry clean",
+       "subtitle": "Per set",
+       "meta": "₹399"
+      },
+      {
+       "emoji": "🧥",
+       "title": "Jacket · dry clean",
+       "subtitle": "Per piece",
+       "meta": "₹320"
+      }
+     ],
+     "feature": "item-pricing"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Item",
+      "Wash",
+      "Iron",
+      "Dry clean"
+     ],
+     "rows": [
+      [
+       "Shirt",
+       "₹25",
+       "₹12",
+       "₹100"
+      ],
+      [
+       "Trousers",
+       "₹30",
+       "₹15",
+       "₹120"
+      ],
+      [
+       "Saree",
+       "₹80",
+       "₹40",
+       "₹250"
+      ],
+      [
+       "Bedsheet",
+       "₹100",
+       "-",
+       "₹180"
+      ],
+      [
+       "Jacket",
+       "-",
+       "-",
+       "₹320"
+      ]
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Add item",
+      "Express +50%",
+      "Bulk discount",
+      "Import prices"
+     ],
+     "feature": "item-pricing"
+    }
+   ]
+  }
+ ],
+ "highlight": "Live wash tracker, flash offer and store board"
+}

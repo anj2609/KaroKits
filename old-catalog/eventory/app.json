@@ -1,0 +1,104 @@
+{
+  "id": "eventory",
+  "name": "Eventory",
+  "tagline": "Discover events nearby and book tickets in seconds",
+  "description": "Fans find concerts, comedy nights and workshops happening around them and book a QR ticket in seconds. Organisers sell ticket tiers, scan entries at the gate and watch sales live.",
+  "category": "Events",
+  "platform": "mobile",
+  "icon": "🎟️",
+  "tags": ["events", "tickets", "concerts", "ticketing", "nightlife", "festivals", "qr", "gigs"],
+  "keywords": ["standup comedy", "workshop", "meetup", "conference", "party", "club night", "rsvp", "guest list", "box office", "concert tickets", "sports screening", "college fest", "exhibition", "live music", "open mic"],
+  "idealFor": ["Event organisers", "Clubs & venues", "College fests", "Comedy & music promoters"],
+  "complexity": "standard",
+  "launchTime": "Launch in ~4 days",
+  "theme": { "primary": "#C026D3", "accent": "#22D3EE", "mode": "dark", "font": "grotesk", "radius": 20 },
+  "stack": ["React Native", "Firebase", "Razorpay"],
+  "sample": true,
+  "features": [
+    { "id": "discovery", "name": "Event discovery", "icon": "🔍", "description": "Browse by city, date and category.", "core": true },
+    { "id": "ticketing", "name": "Ticket booking", "icon": "🎟️", "description": "Multiple tiers with instant QR tickets.", "core": true, "screen": "event" },
+    { "id": "wallet", "name": "Ticket wallet", "icon": "📱", "description": "Every QR ticket in one place, even offline.", "screen": "tickets" },
+    { "id": "nearby-map", "name": "Nearby map", "icon": "📍", "description": "See what's on around you tonight.", "screen": "nearby" },
+    { "id": "friends", "name": "Go with friends", "icon": "👯", "description": "See which friends are going and split tickets." },
+    { "id": "early-bird", "name": "Early-bird pricing", "icon": "🐦", "description": "Cheaper tiers that close automatically." },
+    { "id": "organiser", "name": "Organiser dashboard", "icon": "📊", "description": "Live sales, check-ins and payouts.", "screen": "organiser" }
+  ],
+  "screens": [
+    {
+      "id": "home",
+      "name": "Discover",
+      "icon": "✨",
+      "blocks": [
+        { "type": "header", "title": "What's on, Mumbai", "subtitle": "Fri 13 Dec · 28 events tonight", "avatar": "😎" },
+        { "type": "search", "placeholder": "Search artists, venues, events" },
+        { "type": "hero", "title": "Neon Nights Festival", "subtitle": "Sat 14 Dec · Mahalaxmi", "cta": "Get tickets", "emoji": "🎶" },
+        { "type": "chips", "items": ["Tonight", "Music", "Comedy", "Workshops", "Sports"] },
+        { "type": "cards", "title": "Trending this week", "layout": "row", "items": [
+          { "title": "Late Night Laughs", "subtitle": "Comedy Den · Khar", "emoji": "😂", "meta": "₹499" },
+          { "title": "Pottery workshop", "subtitle": "Sun · Clay Studio, Bandra", "emoji": "🏺", "meta": "₹1,200" },
+          { "title": "Lo-fi Sunday Jam", "subtitle": "The Loft · Lower Parel", "emoji": "🎧", "meta": "₹699" }
+        ] }
+      ]
+    },
+    {
+      "id": "event",
+      "name": "Event",
+      "icon": "🎶",
+      "blocks": [
+        { "type": "header", "title": "Neon Nights Festival", "subtitle": "Sat 14 Dec · 4 PM onwards" },
+        { "type": "banner", "feature": "early-bird", "text": "Early bird ends in 2 days · save 30%", "emoji": "🐦" },
+        { "type": "list", "title": "Pick a ticket", "items": [
+          { "title": "General admission", "subtitle": "Standing · all stages", "emoji": "🎫", "meta": "₹1,499" },
+          { "title": "VIP lounge", "subtitle": "Bar access + seating", "emoji": "🥂", "meta": "₹3,999" },
+          { "title": "Group of 4", "subtitle": "Save ₹800", "emoji": "👯", "meta": "₹5,196" }
+        ] },
+        { "type": "map", "label": "Mahalaxmi Racecourse, Mumbai" },
+        { "type": "list", "title": "Friends going", "feature": "friends", "items": [
+          { "title": "Aisha & 3 others", "subtitle": "Booked GA tickets", "emoji": "👯", "meta": "+4" }
+        ] },
+        { "type": "button", "label": "Book · ₹1,499" }
+      ]
+    },
+    {
+      "id": "tickets",
+      "name": "Tickets",
+      "icon": "🎫",
+      "blocks": [
+        { "type": "header", "title": "My tickets" },
+        { "type": "hero", "title": "Neon Nights Festival", "subtitle": "GA × 2 · Gate 3 · Sat 4 PM", "cta": "Show QR", "emoji": "🎟️" },
+        { "type": "list", "title": "Upcoming", "items": [
+          { "title": "Late Night Laughs", "subtitle": "Fri 20 Dec · 9 PM", "emoji": "😂", "meta": "1 seat" },
+          { "title": "Pottery workshop", "subtitle": "Sun 22 Dec · 11 AM", "emoji": "🏺", "meta": "Paid" }
+        ] },
+        { "type": "banner", "text": "Tickets work offline at the gate", "emoji": "📶" }
+      ]
+    },
+    {
+      "id": "nearby",
+      "name": "Nearby",
+      "icon": "📍",
+      "blocks": [
+        { "type": "header", "title": "Near you", "subtitle": "Within 5 km of Bandra" },
+        { "type": "map", "label": "12 events around you" },
+        { "type": "chips", "items": ["Now", "Tonight", "This weekend"] },
+        { "type": "list", "items": [
+          { "title": "Open mic poetry", "subtitle": "Café Zoe · 1.2 km", "emoji": "🎤", "meta": "Free" },
+          { "title": "Salsa social", "subtitle": "Studio 9 · 2.4 km", "emoji": "💃", "meta": "₹300" },
+          { "title": "Football screening", "subtitle": "Bar Nine · 3 km", "emoji": "⚽", "meta": "₹200" }
+        ] }
+      ]
+    },
+    {
+      "id": "organiser",
+      "name": "Organiser",
+      "icon": "📊",
+      "blocks": [
+        { "type": "header", "title": "Organiser", "subtitle": "Neon Nights Festival" },
+        { "type": "stats", "items": [ { "label": "Sold", "value": "3,412" }, { "label": "Revenue", "value": "₹48.6L" }, { "label": "Days left", "value": "1" } ] },
+        { "type": "chart", "title": "Tickets sold per day", "kind": "bar", "values": [120, 180, 240, 210, 390, 460, 520, 610, 680] },
+        { "type": "progress", "label": "Capacity · 3,412 of 5,000", "value": 68 },
+        { "type": "button", "label": "Scan tickets at gate" }
+      ]
+    }
+  ]
+}

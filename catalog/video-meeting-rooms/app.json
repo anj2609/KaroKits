@@ -1,0 +1,911 @@
+{
+  "id": "video-meeting-rooms",
+  "name": "Video Meeting Rooms",
+  "tagline": "Your own branded video rooms for small team meetings and classes",
+  "description": "Branded video rooms for small teams. Hosts open a permanent room under their own brand, guests join with a link and no download, and admins control recordings, room limits and who can host.",
+  "category": "Productivity",
+  "platform": "web",
+  "icon": "🎥",
+  "tags": [
+    "video meeting",
+    "video rooms",
+    "branded rooms",
+    "video call",
+    "webrtc",
+    "recording",
+    "screen share",
+    "guest join"
+  ],
+  "keywords": [
+    "zoom alternative",
+    "google meet alternative",
+    "online classes",
+    "client calls",
+    "telehealth room",
+    "consultation room",
+    "permanent meeting link",
+    "screen sharing",
+    "meeting recording",
+    "waiting room",
+    "chat in meeting",
+    "raise hand",
+    "whitelabel meetings",
+    "small team calls"
+  ],
+  "inspiredBy": [
+    "Zoom",
+    "Google Meet"
+  ],
+  "idealFor": [
+    "Online coaching and tutors",
+    "Doctors and counsellors on video",
+    "Consulting and sales teams",
+    "Remote agencies"
+  ],
+  "channels": [
+    "Web"
+  ],
+  "pricing": {
+    "tier": "Pro",
+    "oneTime": 100000,
+    "monthly": 10000,
+    "yearOne": 220000,
+    "trial": "2 days"
+  },
+  "theme": {
+    "primary": "#2563EB",
+    "accent": "#22D3EE",
+    "mode": "dark",
+    "font": "inter",
+    "radius": 12
+  },
+  "stack": [
+    "Next.js",
+    "Node.js",
+    "PostgreSQL",
+    "WebRTC",
+    "LiveKit"
+  ],
+  "roles": [
+    {
+      "id": "host",
+      "name": "Host",
+      "icon": "🎙️",
+      "description": "Opens rooms, admits guests and shares screen"
+    },
+    {
+      "id": "guest",
+      "name": "Guest",
+      "icon": "🙋",
+      "description": "Joins with a link from any browser"
+    },
+    {
+      "id": "admin",
+      "name": "Admin",
+      "icon": "🛠️",
+      "description": "Manages rooms, recordings, hosts and limits"
+    }
+  ],
+  "features": [
+    {
+      "id": "rooms",
+      "name": "Branded rooms",
+      "icon": "🏠",
+      "description": "Permanent room links with your logo and name.",
+      "core": true
+    },
+    {
+      "id": "video",
+      "name": "HD video & audio",
+      "icon": "🎥",
+      "description": "Up to 25 people with screen share and chat.",
+      "core": true
+    },
+    {
+      "id": "waiting",
+      "name": "Waiting room",
+      "icon": "🚪",
+      "description": "Admit guests one by one.",
+      "screen": "lobby"
+    },
+    {
+      "id": "chat",
+      "name": "In-meeting chat",
+      "icon": "💬",
+      "description": "Chat and share links during the call."
+    },
+    {
+      "id": "recording",
+      "name": "Cloud recording",
+      "icon": "⏺️",
+      "description": "Record meetings and share the playback link.",
+      "screen": "recordings"
+    },
+    {
+      "id": "schedule",
+      "name": "Scheduled meetings",
+      "icon": "🗓️",
+      "description": "Calendar invites with the room link.",
+      "screen": "schedule"
+    }
+  ],
+  "screens": [
+    {
+      "id": "room",
+      "name": "Rooms",
+      "icon": "🏠",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "My rooms",
+          "subtitle": "Aditi Sharma · Host",
+          "avatar": "🎙️"
+        },
+        {
+          "type": "live",
+          "title": "Daily standup in progress",
+          "viewers": 12,
+          "emoji": "🎥",
+          "host": "Aman Gupta"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Rooms",
+              "value": "6"
+            },
+            {
+              "label": "Hours/mo",
+              "value": "112"
+            },
+            {
+              "label": "Guests",
+              "value": "340"
+            },
+            {
+              "label": "Recordings",
+              "value": "14"
+            }
+          ],
+          "feature": "rooms"
+        },
+        {
+          "type": "hero",
+          "title": "Mentoring Room",
+          "subtitle": "meet.aditi.in/mentoring",
+          "cta": "Start meeting",
+          "emoji": "🎥"
+        },
+        {
+          "type": "list",
+          "title": "Your rooms",
+          "items": [
+            {
+              "title": "Mentoring Room",
+              "subtitle": "Permanent link",
+              "emoji": "🏠",
+              "meta": "Open"
+            },
+            {
+              "title": "Client Reviews",
+              "subtitle": "Waiting room on",
+              "emoji": "🏠",
+              "meta": "Open"
+            },
+            {
+              "title": "Batch 7 Class",
+              "subtitle": "22 learners",
+              "emoji": "🏠",
+              "meta": "Open"
+            },
+            {
+              "title": "Doubt Clinic",
+              "subtitle": "Open to students",
+              "emoji": "🏠",
+              "meta": "Open"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Room",
+            "Link",
+            "Waiting room",
+            "Used"
+          ],
+          "rows": [
+            [
+              "Mentoring Room",
+              "meet.aditi.in/mentoring",
+              "On",
+              "42 times"
+            ],
+            [
+              "Client Reviews",
+              "meet.aditi.in/clients",
+              "On",
+              "18 times"
+            ],
+            [
+              "Batch 7 Class",
+              "meet.aditi.in/batch7",
+              "Off",
+              "26 times"
+            ],
+            [
+              "Doubt Clinic",
+              "meet.aditi.in/doubts",
+              "Off",
+              "31 times"
+            ],
+            [
+              "Team Standup",
+              "meet.aditi.in/team",
+              "Off",
+              "60 times"
+            ]
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Next meeting: Client review · Tue 4 pm",
+          "emoji": "🗓️",
+          "feature": "schedule"
+        },
+        {
+          "type": "button",
+          "label": "Create new room"
+        }
+      ]
+    },
+    {
+      "id": "call",
+      "name": "In call",
+      "icon": "📹",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Mentoring Room",
+          "subtitle": "4 participants · 12:08"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "On call",
+              "value": "4"
+            },
+            {
+              "label": "Time",
+              "value": "12:08"
+            },
+            {
+              "label": "Recording",
+              "value": "On"
+            },
+            {
+              "label": "In lobby",
+              "value": "1"
+            }
+          ],
+          "feature": "video"
+        },
+        {
+          "type": "cards",
+          "title": "Participants",
+          "layout": "grid",
+          "items": [
+            {
+              "title": "Aditi (you)",
+              "subtitle": "Host",
+              "emoji": "🎙️",
+              "meta": "Mic on"
+            },
+            {
+              "title": "Rohan",
+              "subtitle": "Camera on",
+              "emoji": "🧑",
+              "meta": "Mic on"
+            },
+            {
+              "title": "Priya",
+              "subtitle": "Camera off",
+              "emoji": "👩",
+              "meta": "Muted"
+            },
+            {
+              "title": "Dev",
+              "subtitle": "Sharing screen",
+              "emoji": "🖥️",
+              "meta": "Mic on"
+            }
+          ]
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Mute",
+            "Camera",
+            "Share",
+            "Raise hand",
+            "Leave"
+          ]
+        },
+        {
+          "type": "chat",
+          "messages": [
+            {
+              "from": "them",
+              "text": "Rohan: Sharing the sheet"
+            },
+            {
+              "from": "me",
+              "text": "Thanks, opening now"
+            }
+          ],
+          "feature": "chat"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Participant",
+            "Device",
+            "Camera",
+            "Mic"
+          ],
+          "rows": [
+            [
+              "Aditi (you)",
+              "Laptop",
+              "On",
+              "On"
+            ],
+            [
+              "Rohan",
+              "Phone",
+              "On",
+              "On"
+            ],
+            [
+              "Priya",
+              "Laptop",
+              "Off",
+              "Muted"
+            ],
+            [
+              "Dev",
+              "Laptop",
+              "Sharing",
+              "On"
+            ],
+            [
+              "Meera",
+              "Phone",
+              "Waiting",
+              "—"
+            ]
+          ],
+          "feature": "waiting"
+        },
+        {
+          "type": "button",
+          "label": "Open Recordings"
+        }
+      ]
+    },
+    {
+      "id": "schedule",
+      "name": "Schedule",
+      "icon": "🗓️",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Upcoming",
+          "subtitle": "This week"
+        },
+        {
+          "type": "countdown",
+          "label": "Next class starts in",
+          "minutes": 45,
+          "sub": "Maths batch · Room 2"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "This week",
+              "value": "6"
+            },
+            {
+              "label": "Today",
+              "value": "1"
+            },
+            {
+              "label": "Invited",
+              "value": "24"
+            },
+            {
+              "label": "Hours",
+              "value": "7.5"
+            }
+          ],
+          "feature": "schedule"
+        },
+        {
+          "type": "calendar",
+          "title": "Meetings",
+          "slots": [
+            "Mon 10 am",
+            "Tue 4 pm",
+            "Thu 11 am"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Next",
+          "items": [
+            {
+              "title": "Client review · Zest Foods",
+              "subtitle": "Tue 4:00 pm",
+              "emoji": "🗓️",
+              "meta": "Invite"
+            },
+            {
+              "title": "Batch 7 doubt class",
+              "subtitle": "Thu 11:00 am",
+              "emoji": "🗓️",
+              "meta": "Invite"
+            },
+            {
+              "title": "Mentoring · Isha",
+              "subtitle": "Fri 5:00 pm",
+              "emoji": "🗓️",
+              "meta": "Invite"
+            },
+            {
+              "title": "Team standup",
+              "subtitle": "Mon 10:00 am",
+              "emoji": "🗓️",
+              "meta": "Weekly"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Meeting",
+            "When",
+            "Room",
+            "Guests"
+          ],
+          "rows": [
+            [
+              "Team standup",
+              "Mon 10 am",
+              "Team Standup",
+              "6"
+            ],
+            [
+              "Client review",
+              "Tue 4 pm",
+              "Client Reviews",
+              "4"
+            ],
+            [
+              "Batch 7 class",
+              "Thu 11 am",
+              "Batch 7 Class",
+              "22"
+            ],
+            [
+              "Doubt clinic",
+              "Thu 5 pm",
+              "Doubt Clinic",
+              "9"
+            ],
+            [
+              "Mentoring",
+              "Fri 5 pm",
+              "Mentoring Room",
+              "2"
+            ]
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Reminders go to guests 1 hour before on WhatsApp",
+          "emoji": "💬"
+        },
+        {
+          "type": "button",
+          "label": "Start in Rooms"
+        }
+      ]
+    },
+    {
+      "id": "lobby",
+      "name": "Lobby",
+      "icon": "🚪",
+      "role": "guest",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Join Mentoring Room",
+          "subtitle": "Hosted by Aditi"
+        },
+        {
+          "type": "checklist",
+          "title": "Before you join",
+          "items": [
+            "Allow camera",
+            "Allow microphone",
+            "Test speakers"
+          ],
+          "done": []
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Host",
+              "value": "Aditi"
+            },
+            {
+              "label": "On call",
+              "value": "4"
+            },
+            {
+              "label": "Waiting",
+              "value": "1"
+            },
+            {
+              "label": "Limit",
+              "value": "25"
+            }
+          ]
+        },
+        {
+          "type": "form",
+          "fields": [
+            "Your name"
+          ],
+          "submit": "Ask to join"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Mic on",
+            "Camera on"
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "You will be admitted shortly",
+          "emoji": "🚪"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "On call",
+            "Camera",
+            "Mic",
+            "Role"
+          ],
+          "rows": [
+            [
+              "Aditi Sharma",
+              "On",
+              "On",
+              "Host"
+            ],
+            [
+              "Rohan Gupta",
+              "On",
+              "On",
+              "Guest"
+            ],
+            [
+              "Priya Nair",
+              "Off",
+              "Muted",
+              "Guest"
+            ],
+            [
+              "Dev Patel",
+              "On",
+              "On",
+              "Guest"
+            ],
+            [
+              "You",
+              "Test",
+              "Test",
+              "Waiting"
+            ]
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Browser only: no app or login needed",
+          "emoji": "🌐"
+        }
+      ]
+    },
+    {
+      "id": "recordings",
+      "name": "Recordings",
+      "icon": "⏺️",
+      "role": "admin",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Recordings",
+          "subtitle": "8 hrs · 2.1 GB"
+        },
+        {
+          "type": "counter",
+          "items": [
+            {
+              "label": "Meetings today",
+              "value": 23,
+              "live": true
+            },
+            {
+              "label": "Minutes hosted",
+              "value": 1840,
+              "live": true
+            },
+            {
+              "label": "Recordings",
+              "value": 96
+            }
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Recordings",
+              "value": "14"
+            },
+            {
+              "label": "Hours",
+              "value": "8"
+            },
+            {
+              "label": "Storage",
+              "value": "2.1 GB"
+            },
+            {
+              "label": "Auto-delete",
+              "value": "60 d"
+            }
+          ],
+          "feature": "recording"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Meeting",
+            "Length",
+            "Size",
+            "Date"
+          ],
+          "rows": [
+            [
+              "Client review",
+              "46 min",
+              "410 MB",
+              "Mon"
+            ],
+            [
+              "Batch 6 class",
+              "1h 12m",
+              "680 MB",
+              "Sun"
+            ],
+            [
+              "Doubt clinic",
+              "38 min",
+              "260 MB",
+              "Fri"
+            ],
+            [
+              "Mentoring · Isha",
+              "52 min",
+              "340 MB",
+              "Thu"
+            ],
+            [
+              "Team standup",
+              "14 min",
+              "90 MB",
+              "Wed"
+            ],
+            [
+              "Batch 5 class",
+              "1h 05m",
+              "580 MB",
+              "Tue"
+            ]
+          ]
+        },
+        {
+          "type": "progress",
+          "label": "Storage used",
+          "value": 21
+        },
+        {
+          "type": "list",
+          "title": "Recent",
+          "items": [
+            {
+              "title": "Client review",
+              "subtitle": "Zest Foods · 46 min",
+              "emoji": "🎥",
+              "meta": "410 MB"
+            },
+            {
+              "title": "Batch 6 class",
+              "subtitle": "22 learners · 1h 12m",
+              "emoji": "🎥",
+              "meta": "680 MB"
+            },
+            {
+              "title": "Doubt clinic",
+              "subtitle": "9 learners · 38 min",
+              "emoji": "🎥",
+              "meta": "260 MB"
+            },
+            {
+              "title": "Mentoring · Isha",
+              "subtitle": "1:1 · 52 min",
+              "emoji": "🎥",
+              "meta": "340 MB"
+            }
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Recordings are private links by default",
+          "emoji": "🔒"
+        },
+        {
+          "type": "button",
+          "label": "Check Settings"
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "name": "Admin",
+      "icon": "🛠️",
+      "role": "admin",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Room limits",
+          "subtitle": "Plan: 25 per room"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Rooms",
+              "value": "6"
+            },
+            {
+              "label": "Hosts",
+              "value": "4"
+            },
+            {
+              "label": "Hours/mo",
+              "value": "112"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Host",
+            "Rooms",
+            "Minutes",
+            "Guests"
+          ],
+          "rows": [
+            [
+              "Aditi",
+              "2",
+              "2,420",
+              "180"
+            ],
+            [
+              "Vikram",
+              "1",
+              "1,150",
+              "64"
+            ],
+            [
+              "Neeta",
+              "2",
+              "980",
+              "52"
+            ],
+            [
+              "Sameer",
+              "1",
+              "620",
+              "44"
+            ],
+            [
+              "Guest host",
+              "0",
+              "0",
+              "0"
+            ]
+          ]
+        },
+        {
+          "type": "chart",
+          "title": "Meeting minutes per day",
+          "kind": "bar",
+          "values": [
+            240,
+            310,
+            280,
+            420,
+            380,
+            150,
+            90,
+            360,
+            410,
+            300
+          ],
+          "feature": "rooms"
+        },
+        {
+          "type": "list",
+          "title": "Room limits",
+          "items": [
+            {
+              "title": "Max per room",
+              "subtitle": "25 people",
+              "emoji": "👥",
+              "meta": "Edit"
+            },
+            {
+              "title": "Waiting room",
+              "subtitle": "On by default",
+              "emoji": "🚪",
+              "meta": "On"
+            },
+            {
+              "title": "Recording",
+              "subtitle": "Hosts only",
+              "emoji": "⏺️",
+              "meta": "On"
+            },
+            {
+              "title": "Max duration",
+              "subtitle": "3 hours",
+              "emoji": "⏱️",
+              "meta": "Edit"
+            }
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Plan: 25 per room · 4 hosts included",
+          "emoji": "🧾"
+        },
+        {
+          "type": "button",
+          "label": "Back to Rooms"
+        }
+      ]
+    }
+  ],
+  "highlight": "Branded room with live call and waiting lobby"
+}

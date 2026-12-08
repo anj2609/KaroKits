@@ -1,0 +1,685 @@
+{
+ "id": "hotel-homestay-app",
+ "name": "Hotel & Homestay App",
+ "tagline": "Book rooms across many hotels and homestays",
+ "description": "Multi-property booking with availability, reviews and payments. A multi-property stay marketplace: guests search by city and dates, compare rooms with live availability and reviews, and pay by UPI. Hosts list their hotel or homestay and manage calendars and bookings; admins onboard properties, set commission and handle payouts.",
+ "category": "Property & travel",
+ "platform": "mobile",
+ "icon": "🏨",
+ "tags": [
+  "hotel booking",
+  "homestay",
+  "stay",
+  "rooms",
+  "availability",
+  "reviews",
+  "resort",
+  "travel"
+ ],
+ "keywords": [
+  "book hotel",
+  "budget hotel",
+  "homestay booking",
+  "guest house",
+  "resort booking",
+  "hill station stay",
+  "room availability",
+  "check in check out",
+  "property listing",
+  "host app",
+  "commission model",
+  "hotel aggregator",
+  "couple friendly",
+  "dharamshala",
+  "lodge"
+ ],
+ "inspiredBy": [
+  "OYO",
+  "MakeMyTrip"
+ ],
+ "idealFor": [
+  "Regional stay aggregators",
+  "Homestay associations",
+  "Tourism boards",
+  "Hotel chains with many branches"
+ ],
+ "channels": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "pricing": {
+  "tier": "Mobile Pro",
+  "oneTime": 150000,
+  "monthly": 10000,
+  "yearOne": 270000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#E11D48",
+  "accent": "#0EA5E9",
+  "mode": "light",
+  "font": "jakarta",
+  "radius": 16
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Google Maps",
+  "Razorpay",
+  "Firebase Cloud Messaging"
+ ],
+ "roles": [
+  {
+   "id": "guest",
+   "name": "Guest",
+   "icon": "🧳",
+   "description": "Searches, books and pays for stays"
+  },
+  {
+   "id": "host",
+   "name": "Host",
+   "icon": "🏡",
+   "description": "Lists rooms and manages bookings and calendar"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Onboards properties, commission and payouts",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "search",
+   "name": "City & date search",
+   "icon": "🔍",
+   "description": "Search by destination, dates and guests.",
+   "core": true
+  },
+  {
+   "id": "availability",
+   "name": "Live room availability",
+   "icon": "📅",
+   "description": "Real-time inventory and rates across properties.",
+   "core": true
+  },
+  {
+   "id": "reviews",
+   "name": "Ratings & reviews",
+   "icon": "⭐",
+   "description": "Verified guest reviews with photos.",
+   "screen": "trips"
+  },
+  {
+   "id": "upi",
+   "name": "UPI & pay-at-hotel",
+   "icon": "💸",
+   "description": "Pay in full, part, or at check-in."
+  },
+  {
+   "id": "offers",
+   "name": "Coupons & deals",
+   "icon": "🎟️",
+   "description": "Seasonal offers and first-booking discounts."
+  },
+  {
+   "id": "host-cal",
+   "name": "Host calendar",
+   "icon": "🗓️",
+   "description": "Block dates, set rates and see bookings.",
+   "screen": "calendar"
+  },
+  {
+   "id": "commission",
+   "name": "Commission & payouts",
+   "icon": "🏦",
+   "description": "Track commission and settle hosts weekly.",
+   "screen": "finance"
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Stays",
+   "icon": "🏨",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Where to next, Priya?",
+     "subtitle": "Manali · 14-16 Dec · 2 guests",
+     "avatar": "🧳"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search city or property"
+    },
+    {
+     "type": "carousel",
+     "items": [
+      {
+       "title": "Manali pine cottages",
+       "subtitle": "From ₹2,400/night",
+       "emoji": "🏔️",
+       "tag": "15% off"
+      },
+      {
+       "title": "Goa beach homestay",
+       "subtitle": "From ₹3,100/night",
+       "emoji": "🏖️",
+       "tag": "Popular"
+      },
+      {
+       "title": "Udaipur lake haveli",
+       "subtitle": "From ₹4,800/night",
+       "emoji": "🏰",
+       "tag": "Heritage"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Hotels",
+      "Homestays",
+      "Resorts",
+      "Under ₹2,000"
+     ]
+    },
+    {
+     "type": "countdown",
+     "label": "Winter sale ends in",
+     "minutes": 300,
+     "sub": "15% off on 2+ nights"
+    },
+    {
+     "type": "cards",
+     "title": "Top picks in Manali",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Pine Valley Homestay",
+       "subtitle": "★ 4.8 · Old Manali",
+       "emoji": "🏡",
+       "meta": "₹2,400"
+      },
+      {
+       "title": "Snowpeak Resort",
+       "subtitle": "★ 4.5 · Mall Road",
+       "emoji": "🏨",
+       "meta": "₹4,900"
+      },
+      {
+       "title": "Riverside Cottage",
+       "subtitle": "★ 4.6 · Kasol",
+       "emoji": "🛖",
+       "meta": "₹2,100"
+      },
+      {
+       "title": "Himalayan Inn",
+       "subtitle": "★ 4.4 · Naggar",
+       "emoji": "🏔️",
+       "meta": "₹1,800"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Winter sale: 15% off with code SNOW15",
+     "emoji": "🎟️",
+     "feature": "offers"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Hotel Deodar",
+       "subtitle": "Manali · 1 night",
+       "emoji": "🏨",
+       "meta": "₹1,499"
+      },
+      {
+       "title": "Cedar Nest",
+       "subtitle": "Solang · Breakfast",
+       "emoji": "🌲",
+       "meta": "₹1,899"
+      },
+      {
+       "title": "Apple Orchard Stay",
+       "subtitle": "Naggar · 2 guests",
+       "emoji": "🍎",
+       "meta": "₹2,299"
+      },
+      {
+       "title": "Riverbank Camp",
+       "subtitle": "Kullu · Tents",
+       "emoji": "⛺",
+       "meta": "₹1,100"
+      }
+     ],
+     "title": "Last-minute deals"
+    },
+    {
+     "type": "button",
+     "label": "View Room details"
+    }
+   ]
+  },
+  {
+   "id": "room",
+   "name": "Room",
+   "icon": "🛏️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Pine Valley Homestay",
+     "subtitle": "★ 4.8 · 126 reviews"
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Mountain view",
+       "subtitle": "From the balcony",
+       "emoji": "🏔️"
+      },
+      {
+       "title": "Bedroom",
+       "subtitle": "King bed + heater",
+       "emoji": "🛏️"
+      },
+      {
+       "title": "Dining",
+       "subtitle": "Home-cooked meals",
+       "emoji": "🍲"
+      }
+     ],
+     "title": "Photos"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Deluxe Mountain View",
+       "subtitle": "2 guests · Breakfast",
+       "emoji": "🛏️",
+       "meta": "₹2,400"
+      },
+      {
+       "title": "Family Suite",
+       "subtitle": "4 guests · Balcony",
+       "emoji": "🏔️",
+       "meta": "₹4,100"
+      },
+      {
+       "title": "Standard Room",
+       "subtitle": "2 guests · Garden view",
+       "emoji": "🌿",
+       "meta": "₹1,800"
+      },
+      {
+       "title": "Attic Loft",
+       "subtitle": "3 guests · Skylight",
+       "emoji": "🏠",
+       "meta": "₹3,300"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Check-in",
+       "value": "2 pm"
+      },
+      {
+       "label": "Check-out",
+       "value": "11 am"
+      },
+      {
+       "label": "Cancellation",
+       "value": "Free"
+      },
+      {
+       "label": "Rating",
+       "value": "4.8"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Free cancellation until 12 Dec",
+     "emoji": "✅"
+    },
+    {
+     "type": "button",
+     "label": "Book Deluxe · ₹4,800"
+    }
+   ]
+  },
+  {
+   "id": "trips",
+   "name": "Trips",
+   "icon": "🧾",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "My trips",
+     "subtitle": "1 upcoming"
+    },
+    {
+     "type": "qr",
+     "label": "Check-in pass",
+     "code": "STAY-GA-77291",
+     "sub": "Goa Palm Retreat · 14-16 Dec"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Upcoming",
+       "value": "1"
+      },
+      {
+       "label": "Completed",
+       "value": "6"
+      },
+      {
+       "label": "Saved",
+       "value": "12"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Pine Valley Homestay",
+       "subtitle": "14-16 Dec · Paid by UPI",
+       "emoji": "✅",
+       "meta": "Booked"
+      },
+      {
+       "title": "Sea Breeze Goa",
+       "subtitle": "Oct 2026",
+       "emoji": "🌴",
+       "meta": "Done"
+      },
+      {
+       "title": "Hotel Deodar",
+       "subtitle": "Manali · Dec 2025",
+       "emoji": "🏨",
+       "meta": "Done"
+      },
+      {
+       "title": "Cedar Nest",
+       "subtitle": "Solang · Mar 2026",
+       "emoji": "🌲",
+       "meta": "Done"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Rating (1-5)",
+      "Write your review"
+     ],
+     "submit": "Post review"
+    },
+    {
+     "type": "banner",
+     "text": "Rate your Goa stay and get ₹200 off",
+     "emoji": "⭐"
+    },
+    {
+     "type": "button",
+     "label": "Back to Stays"
+    }
+   ]
+  },
+  {
+   "id": "calendar",
+   "name": "Calendar",
+   "icon": "🗓️",
+   "role": "host",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Pine Valley Homestay",
+     "subtitle": "December"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Occupancy",
+       "value": 78,
+       "suffix": "%",
+       "live": true
+      },
+      {
+       "label": "Earnings this month",
+       "value": 184000,
+       "prefix": "₹",
+       "live": true
+      },
+      {
+       "label": "Check-ins today",
+       "value": 5
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Occupancy",
+       "value": "68%"
+      },
+      {
+       "label": "This month",
+       "value": "₹1.4L"
+      },
+      {
+       "label": "Rating",
+       "value": "4.8"
+      }
+     ]
+    },
+    {
+     "type": "calendar",
+     "title": "Open nights",
+     "slots": [
+      "12 Dec",
+      "13 Dec",
+      "14 Dec ●",
+      "15 Dec ●",
+      "16 Dec",
+      "17 Dec"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Upcoming",
+     "items": [
+      {
+       "title": "Priya Nair · 2 guests",
+       "subtitle": "14-16 Dec · Deluxe",
+       "emoji": "🧳",
+       "meta": "₹4,800"
+      },
+      {
+       "title": "Rohit Jain · 3 guests",
+       "subtitle": "18-20 Dec · Family Suite",
+       "emoji": "🧳",
+       "meta": "₹8,200"
+      },
+      {
+       "title": "Sneha P · 2 guests",
+       "subtitle": "22-24 Dec · Deluxe",
+       "emoji": "🧳",
+       "meta": "₹4,800"
+      },
+      {
+       "title": "Block dates",
+       "subtitle": "25 Dec · Maintenance",
+       "emoji": "🔧",
+       "meta": "Blocked"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Nightly rate this week (₹)",
+     "kind": "bar",
+     "values": [
+      2400,
+      2400,
+      2600,
+      3200,
+      3400,
+      3400,
+      2800
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Weekend demand is high: raise rates 15%",
+     "emoji": "📈"
+    }
+   ]
+  },
+  {
+   "id": "finance",
+   "name": "Finance",
+   "icon": "🏦",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Marketplace admin",
+     "subtitle": "This month"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Bookings",
+       "value": "1,842"
+      },
+      {
+       "label": "GMV",
+       "value": "₹46L"
+      },
+      {
+       "label": "Commission",
+       "value": "₹5.5L"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Bookings per week",
+     "kind": "bar",
+     "values": [
+      310,
+      380,
+      420,
+      460,
+      510,
+      540,
+      560,
+      610
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Property",
+      "Bookings",
+      "Payout",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Pine Valley",
+       "32",
+       "₹68k",
+       "Paid"
+      ],
+      [
+       "Snowpeak",
+       "54",
+       "₹2.1L",
+       "Due"
+      ],
+      [
+       "Cedar Nest",
+       "28",
+       "₹54k",
+       "Paid"
+      ],
+      [
+       "Hotel Deodar",
+       "41",
+       "₹1.6L",
+       "Due"
+      ],
+      [
+       "Riverbank Camp",
+       "19",
+       "₹32k",
+       "Paid"
+      ],
+      [
+       "Apple Orchard",
+       "22",
+       "₹48k",
+       "Due"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Mountain Mist Inn",
+       "subtitle": "Docs uploaded",
+       "emoji": "📄",
+       "meta": "Review"
+      },
+      {
+       "title": "Lake View Stay",
+       "subtitle": "PAN missing",
+       "emoji": "⚠️",
+       "meta": "Hold"
+      },
+      {
+       "title": "Pinewood Cottage",
+       "subtitle": "Bank mismatch",
+       "emoji": "🏦",
+       "meta": "Hold"
+      },
+      {
+       "title": "Valley Heights",
+       "subtitle": "New listing",
+       "emoji": "🏨",
+       "meta": "Review"
+      }
+     ],
+     "title": "Pending host KYC"
+    },
+    {
+     "type": "banner",
+     "text": "Payout run on Friday: ₹6.2L to 38 hosts",
+     "emoji": "💸"
+    }
+   ]
+  }
+ ],
+ "highlight": "Offers carousel, flash-sale timer and check-in QR"
+}

@@ -1,0 +1,713 @@
+{
+ "id": "test-series-platform",
+ "name": "Test Series Platform",
+ "tagline": "Timed mock tests with all-India rank and topic-wise analysis",
+ "highlight": "Timed mock questions, rank counter and daily streak",
+ "description": "Sell test series for competitive exams: full-length timed mocks, instant results, all-India rank and a topic-wise weak-area report. Aspirants practise on their phone; the institute uploads papers, sets schedules and sees how every test performed.",
+ "category": "Education",
+ "platform": "mobile",
+ "icon": "⏱️",
+ "tags": [
+  "test series",
+  "mock test",
+  "rank",
+  "exam prep",
+  "timed test",
+  "analysis",
+  "neet",
+  "jee"
+ ],
+ "keywords": [
+  "mock exam",
+  "sectional test",
+  "all india rank",
+  "ssc test series",
+  "bank po mocks",
+  "upsc prelims test",
+  "gate mock",
+  "cat mock",
+  "previous year papers",
+  "negative marking",
+  "question bank",
+  "exam timer",
+  "performance report",
+  "competitive exam"
+ ],
+ "inspiredBy": [
+  "Testbook",
+  "Unacademy"
+ ],
+ "idealFor": [
+  "Exam coaching institutes",
+  "SSC, bank and railway coaches",
+  "Medical and engineering entrance mentors",
+  "Test-prep entrepreneurs"
+ ],
+ "channels": [
+  "Web",
+  "Android"
+ ],
+ "pricing": {
+  "tier": "Growth",
+  "oneTime": 50000,
+  "monthly": 7500,
+  "yearOne": 140000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#DC2626",
+  "accent": "#1E3A8A",
+  "mode": "light",
+  "font": "inter",
+  "radius": 10
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay UPI",
+  "Firebase Cloud Messaging"
+ ],
+ "roles": [
+  {
+   "id": "aspirant",
+   "name": "Aspirant",
+   "icon": "🎯",
+   "description": "Attempts mock tests, checks rank and fixes weak topics"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Uploads papers, sets schedules and reviews results",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "mocks",
+   "name": "Timed mock tests",
+   "icon": "⏱️",
+   "description": "Full-length tests with a live timer and marking scheme.",
+   "core": true
+  },
+  {
+   "id": "results",
+   "name": "Instant results",
+   "icon": "✅",
+   "description": "Score, answers and solutions as soon as time ends.",
+   "core": true
+  },
+  {
+   "id": "rank",
+   "name": "All-India rank",
+   "icon": "🏆",
+   "description": "Rank and percentile among all test takers."
+  },
+  {
+   "id": "analysis",
+   "name": "Topic analysis",
+   "icon": "📈",
+   "description": "Weak and strong topics with time per question."
+  },
+  {
+   "id": "sectional",
+   "name": "Sectional tests",
+   "icon": "🧩",
+   "description": "Short tests by subject or chapter."
+  },
+  {
+   "id": "bookmarks",
+   "name": "Bookmark questions",
+   "icon": "🔖",
+   "description": "Save tough questions to revise."
+  },
+  {
+   "id": "series",
+   "name": "Series store",
+   "icon": "🛒",
+   "description": "Buy test packs by UPI."
+  },
+  {
+   "id": "papers",
+   "name": "Paper manager",
+   "icon": "📄",
+   "description": "Upload questions and schedule tests.",
+   "screen": "papers"
+  }
+ ],
+ "screens": [
+  {
+   "id": "tests",
+   "name": "Tests",
+   "icon": "⏱️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "SSC CGL Mock Series",
+     "subtitle": "24 of 40 attempted",
+     "avatar": "🎯"
+    },
+    {
+     "days": 8,
+     "label": "Practice streak",
+     "type": "streak"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search tests, topics"
+    },
+    {
+     "label": "Mock 25 starts in",
+     "minutes": 90,
+     "sub": "Full length · 100 questions",
+     "feature": "mocks",
+     "type": "countdown"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Full",
+      "Sectional",
+      "Previous year",
+      "Practice"
+     ],
+     "feature": "sectional"
+    },
+    {
+     "type": "list",
+     "title": "Attempted",
+     "items": [
+      {
+       "title": "Mock 24",
+       "subtitle": "Score 142 of 200",
+       "emoji": "✅",
+       "meta": "Rank 812"
+      },
+      {
+       "title": "Mock 23",
+       "subtitle": "Score 128 of 200",
+       "emoji": "✅",
+       "meta": "Rank 1,240"
+      },
+      {
+       "title": "Mock 22",
+       "subtitle": "Score 135 of 200",
+       "emoji": "✅",
+       "meta": "Rank 1,020"
+      },
+      {
+       "title": "Mock 21",
+       "subtitle": "Score 120 of 200",
+       "emoji": "✅",
+       "meta": "Rank 1,610"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Buy a series",
+     "items": [
+      {
+       "title": "SSC CGL 2027",
+       "subtitle": "40 mocks",
+       "emoji": "📘",
+       "meta": "₹799"
+      },
+      {
+       "title": "Banking PO 2027",
+       "subtitle": "30 mocks",
+       "emoji": "📘",
+       "meta": "₹599"
+      },
+      {
+       "title": "Railway NTPC",
+       "subtitle": "25 mocks",
+       "emoji": "📘",
+       "meta": "₹499"
+      }
+     ],
+     "feature": "series"
+    },
+    {
+     "type": "banner",
+     "text": "Free sectional tests every Sunday",
+     "emoji": "🎁"
+    },
+    {
+     "type": "button",
+     "label": "Start Attempt"
+    }
+   ]
+  },
+  {
+   "id": "attempt",
+   "name": "Attempt",
+   "icon": "📝",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Question 14 of 100",
+     "subtitle": "Quant · 00:38:12 left",
+     "avatar": "📝"
+    },
+    {
+     "label": "Time left in section",
+     "seconds": 1500,
+     "kind": "focus",
+     "type": "timer"
+    },
+    {
+     "type": "progress",
+     "label": "14 answered",
+     "value": 14
+    },
+    {
+     "question": "A train 120 m long passes a pole in 6 s. Its speed is?",
+     "options": [
+      "60 km/h",
+      "72 km/h",
+      "80 km/h",
+      "90 km/h"
+     ],
+     "answer": 1,
+     "explain": "120/6 = 20 m/s = 72 km/h.",
+     "feature": "mocks",
+     "type": "quiz"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Mark for review",
+      "Clear",
+      "Next"
+     ],
+     "feature": "bookmarks"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Quant",
+      "Reasoning",
+      "English",
+      "GK"
+     ],
+     "feature": "sectional"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Answered",
+       "value": "14"
+      },
+      {
+       "label": "Marked",
+       "value": "3"
+      },
+      {
+       "label": "Left",
+       "value": "83"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Submit test"
+    },
+    {
+     "type": "button",
+     "label": "See Rank"
+    }
+   ]
+  },
+  {
+   "id": "rank",
+   "name": "Rank",
+   "icon": "🏆",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Mock 24 result",
+     "subtitle": "Score 142 / 200",
+     "avatar": "🏆"
+    },
+    {
+     "items": [
+      {
+       "label": "All-India rank",
+       "value": 4210
+      },
+      {
+       "label": "Score",
+       "value": 132,
+       "suffix": "/200"
+      },
+      {
+       "label": "Aspirants live",
+       "value": 9850,
+       "live": true
+      }
+     ],
+     "feature": "rank",
+     "type": "counter"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Rank",
+       "value": "812"
+      },
+      {
+       "label": "Percentile",
+       "value": "94.2"
+      },
+      {
+       "label": "Accuracy",
+       "value": "78%"
+      },
+      {
+       "label": "Time",
+       "value": "54 min"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Accuracy by topic",
+     "kind": "bar",
+     "values": [
+      82,
+      71,
+      64,
+      55,
+      78,
+      69,
+      74
+     ],
+     "feature": "analysis"
+    },
+    {
+     "type": "list",
+     "title": "Toppers",
+     "items": [
+      {
+       "title": "1. Neha Singh",
+       "subtitle": "189",
+       "emoji": "🥇",
+       "meta": "Delhi"
+      },
+      {
+       "title": "2. Arjun Rao",
+       "subtitle": "184",
+       "emoji": "🥈",
+       "meta": "Hyderabad"
+      },
+      {
+       "title": "3. Kavya Nair",
+       "subtitle": "181",
+       "emoji": "🥉",
+       "meta": "Kochi"
+      },
+      {
+       "title": "812. You",
+       "subtitle": "142",
+       "emoji": "🎯",
+       "meta": "Pune"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Weak topics",
+     "items": [
+      {
+       "title": "Data interpretation",
+       "subtitle": "55% accuracy",
+       "emoji": "📉",
+       "meta": "Practice"
+      },
+      {
+       "title": "Geometry",
+       "subtitle": "64% accuracy",
+       "emoji": "📉",
+       "meta": "Practice"
+      },
+      {
+       "title": "English grammar",
+       "subtitle": "82% accuracy",
+       "emoji": "📈",
+       "meta": "Strong"
+      }
+     ],
+     "feature": "analysis"
+    },
+    {
+     "type": "progress",
+     "label": "Target score 160: 89% there",
+     "value": 89
+    },
+    {
+     "type": "button",
+     "label": "View solutions"
+    },
+    {
+     "type": "button",
+     "label": "Back to Tests"
+    }
+   ]
+  },
+  {
+   "id": "papers",
+   "name": "Papers",
+   "icon": "📄",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Test papers",
+     "subtitle": "November",
+     "avatar": "📄"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Papers",
+       "value": "40"
+      },
+      {
+       "label": "Live",
+       "value": "26"
+      },
+      {
+       "label": "Drafts",
+       "value": "4"
+      },
+      {
+       "label": "Questions",
+       "value": "3.9k"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Test",
+      "Date",
+      "Questions",
+      "Students"
+     ],
+     "rows": [
+      [
+       "Mock 25",
+       "Sat 10 am",
+       "100",
+       "1,420"
+      ],
+      [
+       "Mock 26",
+       "Sat 17 Nov",
+       "100",
+       "Draft"
+      ],
+      [
+       "Sectional Quant 8",
+       "Sun 9 Nov",
+       "25",
+       "980"
+      ],
+      [
+       "Previous year 2024",
+       "Open",
+       "100",
+       "2,310"
+      ],
+      [
+       "Mock 24",
+       "Sat 1 Nov",
+       "100",
+       "3,840"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Question bank",
+     "items": [
+      {
+       "title": "Quant",
+       "subtitle": "1,420 questions",
+       "emoji": "🔢",
+       "meta": "Edit"
+      },
+      {
+       "title": "Reasoning",
+       "subtitle": "1,100 questions",
+       "emoji": "🧠",
+       "meta": "Edit"
+      },
+      {
+       "title": "English",
+       "subtitle": "820 questions",
+       "emoji": "📖",
+       "meta": "Edit"
+      },
+      {
+       "title": "General awareness",
+       "subtitle": "560 questions",
+       "emoji": "🌏",
+       "meta": "Edit"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Test name",
+      "Duration (min)",
+      "Marks"
+     ],
+     "submit": "Create test"
+    },
+    {
+     "type": "button",
+     "label": "Upload paper"
+    }
+   ]
+  },
+  {
+   "id": "results",
+   "name": "Results",
+   "icon": "📊",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Mock 24 summary",
+     "subtitle": "3,840 attempts",
+     "avatar": "📊"
+    },
+    {
+     "items": [
+      {
+       "label": "Attempts today",
+       "value": 2140,
+       "live": true
+      },
+      {
+       "label": "Avg score",
+       "value": 118
+      },
+      {
+       "label": "Series sold",
+       "value": 312,
+       "live": true
+      }
+     ],
+     "type": "counter"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Attempts",
+       "value": "3,840"
+      },
+      {
+       "label": "Avg score",
+       "value": "121"
+      },
+      {
+       "label": "Top",
+       "value": "189"
+      },
+      {
+       "label": "Pass",
+       "value": "62%"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Score distribution",
+     "kind": "bar",
+     "values": [
+      40,
+      120,
+      380,
+      820,
+      1100,
+      720,
+      340,
+      120
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Rank",
+      "Student",
+      "Score",
+      "City"
+     ],
+     "rows": [
+      [
+       "1",
+       "Neha Singh",
+       "189",
+       "Delhi"
+      ],
+      [
+       "2",
+       "Arjun Rao",
+       "184",
+       "Hyderabad"
+      ],
+      [
+       "3",
+       "Kavya Nair",
+       "181",
+       "Kochi"
+      ],
+      [
+       "4",
+       "Imran Khan",
+       "178",
+       "Lucknow"
+      ],
+      [
+       "5",
+       "Sneha Patil",
+       "176",
+       "Pune"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Toughest questions",
+     "items": [
+      {
+       "title": "Q62 Data interpretation",
+       "subtitle": "21% correct",
+       "emoji": "❗",
+       "meta": "Review"
+      },
+      {
+       "title": "Q88 Geometry",
+       "subtitle": "27% correct",
+       "emoji": "❗",
+       "meta": "Review"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Publish results"
+    }
+   ]
+  }
+ ]
+}

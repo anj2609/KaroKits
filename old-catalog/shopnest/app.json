@@ -1,0 +1,111 @@
+{
+  "id": "shopnest",
+  "name": "ShopNest",
+  "tagline": "A full online store with catalogue, cart and order tracking",
+  "description": "Shoppers browse collections, save favourites and check out with UPI or cash on delivery. Store owners manage stock, run sales and ship orders without building a separate website.",
+  "category": "Shopping",
+  "platform": "mobile",
+  "icon": "🛍️",
+  "tags": ["ecommerce", "store", "shopping", "products", "checkout", "catalogue", "orders", "retail"],
+  "keywords": ["online shop", "boutique", "fashion", "clothing", "d2c brand", "handicrafts", "jewellery", "cosmetics", "electronics", "marketplace", "wishlist", "cash on delivery", "sell online", "instagram shop", "sarees", "home decor"],
+  "idealFor": ["D2C brands", "Boutiques & fashion labels", "Local retailers going online"],
+  "complexity": "advanced",
+  "launchTime": "Launch in ~1 week",
+  "theme": { "primary": "#0F766E", "accent": "#F59E0B", "mode": "light", "font": "jakarta", "radius": 14 },
+  "stack": ["Flutter", "Supabase", "Razorpay", "Shiprocket"],
+  "sample": true,
+  "features": [
+    { "id": "catalogue", "name": "Product catalogue", "icon": "🏷️", "description": "Collections, variants, photos and stock levels.", "core": true },
+    { "id": "checkout", "name": "Cart & checkout", "icon": "💳", "description": "UPI, cards and cash on delivery.", "core": true, "screen": "cart" },
+    { "id": "wishlist", "name": "Wishlist", "icon": "❤️", "description": "Save items and get price-drop alerts.", "screen": "wishlist" },
+    { "id": "reviews", "name": "Product reviews", "icon": "⭐", "description": "Photo reviews from verified buyers." },
+    { "id": "flash-sales", "name": "Flash sales", "icon": "⚡", "description": "Time-limited deals with a live countdown." },
+    { "id": "order-tracking", "name": "Order tracking", "icon": "📦", "description": "Updates from packed to delivered, plus easy returns.", "screen": "orders" },
+    { "id": "referrals", "name": "Refer & earn", "icon": "🎁", "description": "Give ₹100, get ₹100 for every friend who buys." }
+  ],
+  "screens": [
+    {
+      "id": "home",
+      "name": "Shop",
+      "icon": "🏠",
+      "blocks": [
+        { "type": "header", "title": "ShopNest", "subtitle": "Free shipping over ₹999", "avatar": "👩" },
+        { "type": "search", "placeholder": "Search kurtas, sarees, bags…" },
+        { "type": "hero", "feature": "flash-sales", "title": "Festive sale · up to 60% off", "subtitle": "Ends in 05:42:10", "cta": "Shop the sale", "emoji": "🪔" },
+        { "type": "chips", "items": ["New in", "Kurtas", "Sarees", "Jewellery", "Bags"] },
+        { "type": "cards", "title": "Trending now", "layout": "grid", "items": [
+          { "title": "Block-print kurta", "subtitle": "Cotton · 4 colours", "emoji": "👘", "meta": "₹1,299" },
+          { "title": "Banarasi saree", "subtitle": "Silk blend", "emoji": "🥻", "meta": "₹3,499" },
+          { "title": "Jhumka earrings", "subtitle": "Oxidised silver", "emoji": "💎", "meta": "₹599" },
+          { "title": "Jute tote bag", "subtitle": "Handmade", "emoji": "👜", "meta": "₹749" }
+        ] },
+        { "type": "banner", "feature": "referrals", "text": "Invite a friend · you both get ₹100", "emoji": "🎁" }
+      ]
+    },
+    {
+      "id": "product",
+      "name": "Product",
+      "icon": "👘",
+      "blocks": [
+        { "type": "header", "title": "Block-print kurta", "subtitle": "Jaipur Threads · ★ 4.4 (212)" },
+        { "type": "hero", "title": "₹1,299", "subtitle": "₹1,999 · 35% off", "emoji": "👘" },
+        { "type": "chips", "items": ["XS", "S", "M", "L", "XL"] },
+        { "type": "list", "title": "Details", "items": [
+          { "title": "100% cotton", "subtitle": "Hand block-printed in Jaipur", "emoji": "🧵" },
+          { "title": "Free delivery", "subtitle": "Arrives by Fri, 6 Dec", "emoji": "🚚", "meta": "Free" },
+          { "title": "Easy returns", "subtitle": "7-day no-questions return", "emoji": "↩️" }
+        ] },
+        { "type": "list", "title": "Reviews", "feature": "reviews", "items": [
+          { "title": "Lovely fabric, true to size", "subtitle": "Meera · Pune", "emoji": "⭐", "meta": "5★" },
+          { "title": "Colour a shade lighter", "subtitle": "Ritika · Delhi", "emoji": "⭐", "meta": "4★" }
+        ] },
+        { "type": "button", "label": "Add to cart" }
+      ]
+    },
+    {
+      "id": "cart",
+      "name": "Cart",
+      "icon": "🛒",
+      "blocks": [
+        { "type": "header", "title": "Cart", "subtitle": "2 items · Deliver to 411045" },
+        { "type": "list", "items": [
+          { "title": "Block-print kurta", "subtitle": "Size M · Indigo", "emoji": "👘", "meta": "₹1,299" },
+          { "title": "Jhumka earrings", "subtitle": "Qty 1", "emoji": "💎", "meta": "₹599" }
+        ] },
+        { "type": "stats", "items": [ { "label": "Subtotal", "value": "₹1,898" }, { "label": "Shipping", "value": "Free" }, { "label": "Total", "value": "₹1,898" } ] },
+        { "type": "banner", "text": "Cash on delivery available", "emoji": "💵" },
+        { "type": "button", "label": "Checkout · ₹1,898" }
+      ]
+    },
+    {
+      "id": "wishlist",
+      "name": "Saved",
+      "icon": "❤️",
+      "blocks": [
+        { "type": "header", "title": "Wishlist", "subtitle": "4 saved items" },
+        { "type": "banner", "text": "Price dropped on 2 items", "emoji": "🔔" },
+        { "type": "cards", "layout": "grid", "items": [
+          { "title": "Banarasi saree", "subtitle": "Now ₹3,299", "emoji": "🥻", "meta": "↓ ₹200" },
+          { "title": "Leather sling bag", "subtitle": "Tan · In stock", "emoji": "👜", "meta": "₹1,899" },
+          { "title": "Kolhapuri chappals", "subtitle": "Size 7 · Now ₹749", "emoji": "🩴", "meta": "↓ ₹150" },
+          { "title": "Brass diya set", "subtitle": "Set of 4", "emoji": "🪔", "meta": "₹899" }
+        ] }
+      ]
+    },
+    {
+      "id": "orders",
+      "name": "Orders",
+      "icon": "📦",
+      "blocks": [
+        { "type": "header", "title": "My orders" },
+        { "type": "progress", "label": "Shipped · arriving Friday", "value": 60 },
+        { "type": "list", "items": [
+          { "title": "#SN1042 · 2 items", "subtitle": "Shipped · in transit to Pune", "emoji": "📦", "meta": "₹1,898" },
+          { "title": "#SN0988 · Jute tote", "subtitle": "Delivered 18 Nov", "emoji": "✅", "meta": "₹749" },
+          { "title": "#SN0951 · Diya set", "subtitle": "Returned · refund done", "emoji": "↩️", "meta": "₹899" }
+        ] },
+        { "type": "button", "label": "Track package" }
+      ]
+    }
+  ]
+}

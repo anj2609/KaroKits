@@ -1,0 +1,746 @@
+{
+ "id": "niche-professional-network",
+ "name": "Niche Professional Network",
+ "tagline": "Profiles, jobs and posts for one industry or trade",
+ "description": "Profiles, jobs and posts for one industry or trade. A professional network built for a single trade, such as chartered accountants, electricians, chefs or pharmacists. Members build a profile, post, find jobs and connect with peers; admins verify credentials and curate the job board from the web panel.",
+ "category": "Community & social",
+ "platform": "mobile",
+ "icon": "🧑‍💼",
+ "tags": [
+  "professional network",
+  "industry network",
+  "trade community",
+  "profiles",
+  "jobs",
+  "connections",
+  "verified members",
+  "networking"
+ ],
+ "keywords": [
+  "linkedin for chefs",
+  "ca network",
+  "doctors network",
+  "electricians community",
+  "engineers group",
+  "pharmacist network",
+  "trade association",
+  "skill profile",
+  "industry jobs board",
+  "connect with peers",
+  "verified credentials",
+  "freelance connections",
+  "b2b networking",
+  "sector specific",
+  "professional posts"
+ ],
+ "inspiredBy": [
+  "LinkedIn",
+  "Apna"
+ ],
+ "idealFor": [
+  "Trade and industry associations",
+  "Professional bodies (CA, CS, pharma)",
+  "Skill-based communities",
+  "Recruiters focused on one sector"
+ ],
+ "channels": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "pricing": {
+  "tier": "Mobile Lite",
+  "oneTime": 100000,
+  "monthly": 7500,
+  "yearOne": 190000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#0A66C2",
+  "accent": "#F59E0B",
+  "mode": "light",
+  "font": "inter",
+  "radius": 10
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Firebase Cloud Messaging"
+ ],
+ "roles": [
+  {
+   "id": "member",
+   "name": "Member",
+   "icon": "🧑‍💼",
+   "description": "Builds a profile, posts and finds jobs"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Verifies members and curates jobs and content",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "profiles",
+   "name": "Trade profiles",
+   "icon": "🪪",
+   "description": "Skills, certifications, experience and portfolio.",
+   "core": true
+  },
+  {
+   "id": "feed",
+   "name": "Industry feed",
+   "icon": "📰",
+   "description": "Posts, tips and news from people in your trade.",
+   "core": true
+  },
+  {
+   "id": "jobs",
+   "name": "Sector job board",
+   "icon": "💼",
+   "description": "Openings and gigs only for your industry.",
+   "screen": "jobs"
+  },
+  {
+   "id": "connections",
+   "name": "Connections & messages",
+   "icon": "🤝",
+   "description": "Connect with peers and message directly.",
+   "screen": "network"
+  },
+  {
+   "id": "verified",
+   "name": "Credential verification",
+   "icon": "✅",
+   "description": "Licence and membership numbers checked by admins."
+  },
+  {
+   "id": "endorse",
+   "name": "Skill endorsements",
+   "icon": "👍",
+   "description": "Peers endorse skills on your profile."
+  },
+  {
+   "id": "curation",
+   "name": "Admin curation",
+   "icon": "🛠️",
+   "description": "Approve members, jobs and featured posts.",
+   "screen": "admin"
+  }
+ ],
+ "screens": [
+  {
+   "id": "feed",
+   "name": "Feed",
+   "icon": "📰",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Hi Farhan",
+     "subtitle": "Chef Network India · 14k members",
+     "avatar": "👨‍🍳"
+    },
+    {
+     "type": "carousel",
+     "items": [
+      {
+       "title": "Chef meetup in Mumbai",
+       "subtitle": "Sat, 14 Dec",
+       "emoji": "👨‍🍳",
+       "tag": "Event"
+      },
+      {
+       "title": "Hiring: sous chefs",
+       "subtitle": "5 openings in Pune",
+       "emoji": "🍽️",
+       "tag": "Jobs"
+      },
+      {
+       "title": "Knife skills workshop",
+       "subtitle": "₹1,200 · limited",
+       "emoji": "🔪",
+       "tag": "Learn"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Chef Anita Rao ✅",
+       "subtitle": "Cost-cutting tips, 40-seat kitchen",
+       "emoji": "👩‍🍳",
+       "meta": "1h"
+      },
+      {
+       "title": "Hotel Taj Vivanta",
+       "subtitle": "Hiring Sous Chef · Hyderabad",
+       "emoji": "💼",
+       "meta": "3h"
+      },
+      {
+       "title": "Chef Rekha M",
+       "subtitle": "Menu costing template 📄",
+       "emoji": "📋",
+       "meta": "6h"
+      },
+      {
+       "title": "Foodie Hub",
+       "subtitle": "Chef meetup in Pune",
+       "emoji": "📅",
+       "meta": "1d"
+      },
+      {
+       "title": "Ravi Kumar",
+       "subtitle": "Looking for a baker, Delhi",
+       "emoji": "🔎",
+       "meta": "2d"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "For you",
+      "Hiring",
+      "Tips",
+      "Events"
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Share something with chefs"
+     ],
+     "submit": "Post"
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Chef Summit",
+       "subtitle": "Mumbai · 12 Jan",
+       "emoji": "🎪",
+       "meta": "420 going"
+      },
+      {
+       "title": "Knife Skills",
+       "subtitle": "Online · 18 Dec",
+       "emoji": "🔪",
+       "meta": "180 going"
+      },
+      {
+       "title": "Pastry Lab",
+       "subtitle": "Pune · 5 Jan",
+       "emoji": "🥐",
+       "meta": "96 going"
+      }
+     ],
+     "title": "Trending events"
+    },
+    {
+     "type": "banner",
+     "text": "Verified chefs get a green badge",
+     "emoji": "✅",
+     "feature": "verified"
+    },
+    {
+     "type": "button",
+     "label": "View Jobs"
+    }
+   ]
+  },
+  {
+   "id": "jobs",
+   "name": "Jobs",
+   "icon": "💼",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Jobs",
+     "subtitle": "212 open roles",
+     "avatar": "💼"
+    },
+    {
+     "type": "search",
+     "placeholder": "Role, city or company"
+    },
+    {
+     "type": "swipe",
+     "title": "Jobs for you",
+     "items": [
+      {
+       "title": "Sous chef",
+       "subtitle": "Taj Group · Mumbai",
+       "emoji": "👨‍🍳",
+       "meta": "₹65k"
+      },
+      {
+       "title": "Pastry chef",
+       "subtitle": "Cafe Mocha · Pune",
+       "emoji": "🥐",
+       "meta": "₹48k"
+      },
+      {
+       "title": "Kitchen manager",
+       "subtitle": "Spice Route · Delhi",
+       "emoji": "🍳",
+       "meta": "₹72k"
+      },
+      {
+       "title": "Commis chef",
+       "subtitle": "Oberoi · Jaipur",
+       "emoji": "🔪",
+       "meta": "₹32k"
+      }
+     ],
+     "left": "Pass",
+     "right": "Save"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Sous Chef",
+       "subtitle": "Taj Vivanta · Hyderabad",
+       "emoji": "🍳",
+       "meta": "₹55k"
+      },
+      {
+       "title": "Pastry Chef",
+       "subtitle": "Cakes & Co · Mumbai",
+       "emoji": "🎂",
+       "meta": "₹48k"
+      },
+      {
+       "title": "Tandoor Master",
+       "subtitle": "Punjab Grill · Delhi",
+       "emoji": "🔥",
+       "meta": "₹40k"
+      },
+      {
+       "title": "Commis Chef",
+       "subtitle": "Spice Route · Kochi",
+       "emoji": "🥘",
+       "meta": "₹28k"
+      },
+      {
+       "title": "Chef de Partie",
+       "subtitle": "Oberoi · Delhi",
+       "emoji": "🍽️",
+       "meta": "₹45k"
+      },
+      {
+       "title": "Baker",
+       "subtitle": "Theobroma · Pune",
+       "emoji": "🥖",
+       "meta": "₹30k"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Hyderabad",
+      "Chef",
+      "Remote",
+      "Full time"
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Your profile is 85% complete",
+     "emoji": "📝"
+    },
+    {
+     "type": "progress",
+     "label": "Profile strength",
+     "value": 85
+    },
+    {
+     "type": "button",
+     "label": "Easy apply with profile"
+    }
+   ]
+  },
+  {
+   "id": "network",
+   "name": "Network",
+   "icon": "🤝",
+   "blocks": [
+    {
+     "type": "profile",
+     "name": "Farhan Qureshi",
+     "subtitle": "Head Chef · Lucknow · 9 yrs",
+     "emoji": "👨‍🍳"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Connections",
+       "value": "412"
+      },
+      {
+       "label": "Endorsements",
+       "value": "87"
+      },
+      {
+       "label": "Posts",
+       "value": "64"
+      }
+     ],
+     "feature": "endorse"
+    },
+    {
+     "type": "checklist",
+     "title": "Complete your profile",
+     "items": [
+      "Add profile photo",
+      "List 5 skills",
+      "Add a work sample",
+      "Get 3 endorsements"
+     ],
+     "done": [
+      0,
+      1
+     ]
+    },
+    {
+     "type": "list",
+     "title": "People you may know",
+     "items": [
+      {
+       "title": "Anita Rao",
+       "subtitle": "Executive Chef · Pune",
+       "emoji": "👩‍🍳",
+       "meta": "Connect"
+      },
+      {
+       "title": "Joseph D'Souza",
+       "subtitle": "Baker · Goa",
+       "emoji": "🥖",
+       "meta": "Connect"
+      },
+      {
+       "title": "Rekha Menon",
+       "subtitle": "Pastry Chef · Kochi",
+       "emoji": "🧁",
+       "meta": "Connect"
+      },
+      {
+       "title": "Ravi Kumar",
+       "subtitle": "Sous Chef · Delhi",
+       "emoji": "🔪",
+       "meta": "Connect"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Profile strength: 90%",
+     "value": 90
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Tandoor",
+       "subtitle": "34 endorsements",
+       "emoji": "🔥"
+      },
+      {
+       "title": "Menu design",
+       "subtitle": "27 endorsements",
+       "emoji": "📋"
+      },
+      {
+       "title": "Costing",
+       "subtitle": "18 endorsements",
+       "emoji": "💰"
+      }
+     ],
+     "title": "Skills endorsed"
+    },
+    {
+     "type": "button",
+     "label": "Back to Feed"
+    }
+   ]
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Network admin",
+     "subtitle": "Chef Network India"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Members",
+       "value": "14.2k"
+      },
+      {
+       "label": "To verify",
+       "value": "36"
+      },
+      {
+       "label": "Open jobs",
+       "value": "212"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Member",
+      "Licence/ID",
+      "City",
+      "Action"
+     ],
+     "rows": [
+      [
+       "Joseph D'Souza",
+       "FSSAI-4421",
+       "Goa",
+       "Verify"
+      ],
+      [
+       "Rekha M",
+       "CHF-9082",
+       "Pune",
+       "Verify"
+      ],
+      [
+       "Imran Sheikh",
+       "CHF-1120",
+       "Lucknow",
+       "Verify"
+      ],
+      [
+       "Sneha Pillai",
+       "CHF-3302",
+       "Kochi",
+       "Verify"
+      ],
+      [
+       "Arun Das",
+       "CHF-7791",
+       "Kolkata",
+       "Verify"
+      ]
+     ],
+     "feature": "verified"
+    },
+    {
+     "type": "chart",
+     "title": "New members per week",
+     "kind": "bar",
+     "values": [
+      120,
+      150,
+      140,
+      190,
+      210,
+      230,
+      250,
+      240,
+      280
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Fake job offer",
+       "subtitle": "By @hr_agency",
+       "emoji": "🚩",
+       "meta": "Review"
+      },
+      {
+       "title": "Spam promo",
+       "subtitle": "By @chef_deals",
+       "emoji": "📢",
+       "meta": "Remove"
+      },
+      {
+       "title": "Plagiarised recipe",
+       "subtitle": "By @cook99",
+       "emoji": "©️",
+       "meta": "Review"
+      },
+      {
+       "title": "Abusive comment",
+       "subtitle": "By @angryfan",
+       "emoji": "⚠️",
+       "meta": "Warn"
+      }
+     ],
+     "title": "Reported posts"
+    },
+    {
+     "type": "banner",
+     "text": "36 members are waiting for verification",
+     "emoji": "⏳"
+    }
+   ]
+  },
+  {
+   "id": "job-review",
+   "name": "Job review",
+   "icon": "💼",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Jobs to approve",
+     "subtitle": "12 pending"
+    },
+    {
+     "type": "kanban",
+     "columns": [
+      {
+       "title": "Submitted",
+       "cards": [
+        "Executive chef",
+        "Bar manager"
+       ]
+      },
+      {
+       "title": "Reviewing",
+       "cards": [
+        "Pastry lead"
+       ]
+      },
+      {
+       "title": "Live",
+       "cards": [
+        "Sous chef",
+        "Line cook"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Pending",
+       "value": "12"
+      },
+      {
+       "label": "Approved",
+       "value": "84"
+      },
+      {
+       "label": "Featured",
+       "value": "6"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Role",
+      "Company",
+      "City",
+      "Action"
+     ],
+     "rows": [
+      [
+       "Commis Chef",
+       "Spice Route",
+       "Kochi",
+       "Approve"
+      ],
+      [
+       "Pastry Lead",
+       "Cakes & Co",
+       "Mumbai",
+       "Approve"
+      ],
+      [
+       "Tandoor Chef",
+       "Punjab Grill",
+       "Delhi",
+       "Approve"
+      ],
+      [
+       "Sous Chef",
+       "Oberoi",
+       "Mumbai",
+       "Approve"
+      ],
+      [
+       "Baker",
+       "Theobroma",
+       "Pune",
+       "Approve"
+      ]
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Jobs posted per week",
+     "kind": "bar",
+     "values": [
+      22,
+      30,
+      28,
+      35,
+      40,
+      38,
+      44
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Sous Chef · Taj Vivanta",
+       "subtitle": "Ends in 5 days",
+       "emoji": "⭐",
+       "meta": "Active"
+      },
+      {
+       "title": "Pastry Lead · Cakes & Co",
+       "subtitle": "Ends in 9 days",
+       "emoji": "⭐",
+       "meta": "Active"
+      },
+      {
+       "title": "Head Chef · Barbeque N.",
+       "subtitle": "Ends in 12 days",
+       "emoji": "⭐",
+       "meta": "Active"
+      },
+      {
+       "title": "Chef · Mainland China",
+       "subtitle": "Ends in 2 days",
+       "emoji": "⭐",
+       "meta": "Active"
+      }
+     ],
+     "title": "Featured jobs"
+    },
+    {
+     "type": "button",
+     "label": "Feature a job"
+    }
+   ]
+  }
+ ],
+ "highlight": "Swipe jobs, trade carousel and profile checklist"
+}

@@ -1,0 +1,732 @@
+{
+  "id": "field-staff-app",
+  "name": "Field Staff App",
+  "tagline": "Selfie and GPS attendance, daily tasks and expense claims on the road",
+  "description": "GPS and selfie attendance, tasks and expense claims for field teams. Run it for technicians, promoters and surveyors who work away from the office: staff punch in from the site and log tasks and bills, while managers see who is where and approve claims.",
+  "category": "Business operations",
+  "platform": "mobile",
+  "icon": "📍",
+  "tags": [
+    "field staff",
+    "attendance",
+    "gps",
+    "selfie punch",
+    "tasks",
+    "expense claim",
+    "field team",
+    "technician"
+  ],
+  "keywords": [
+    "geo fenced attendance",
+    "selfie attendance",
+    "field force",
+    "site visits",
+    "travel allowance",
+    "ta da claim",
+    "promoter app",
+    "service engineer",
+    "surveyor",
+    "daily task list",
+    "live location",
+    "team tracking",
+    "punch in out",
+    "outdoor staff"
+  ],
+  "inspiredBy": [
+    "Unolo",
+    "Lystloc"
+  ],
+  "idealFor": [
+    "Service and installation teams",
+    "Survey and audit agencies",
+    "Promoter and merchandising crews",
+    "Utility and telecom contractors"
+  ],
+  "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+  ],
+  "pricing": {
+    "tier": "Mobile Lite",
+    "oneTime": 100000,
+    "monthly": 7500,
+    "yearOne": 190000,
+    "trial": "2 days"
+  },
+  "theme": {
+    "primary": "#0F766E",
+    "accent": "#F59E0B",
+    "mode": "light",
+    "font": "inter",
+    "radius": 14
+  },
+  "stack": [
+    "Flutter",
+    "Node.js",
+    "PostgreSQL",
+    "Google Maps",
+    "Firebase Cloud Messaging"
+  ],
+  "roles": [
+    {
+      "id": "staff",
+      "name": "Staff",
+      "icon": "🧑‍🔧",
+      "description": "Punches in with selfie and GPS, completes tasks, claims expenses"
+    },
+    {
+      "id": "manager",
+      "name": "Manager",
+      "icon": "🧑‍💼",
+      "description": "Watches team location, assigns tasks and approves claims",
+      "platform": "web"
+    }
+  ],
+  "features": [
+    {
+      "id": "attendance",
+      "name": "Selfie & GPS punch",
+      "icon": "🤳",
+      "description": "Punch in and out with a selfie and a location stamp.",
+      "core": true
+    },
+    {
+      "id": "tasks",
+      "name": "Daily tasks",
+      "icon": "✅",
+      "description": "Assigned jobs with address, notes and completion photo.",
+      "core": true
+    },
+    {
+      "id": "expenses",
+      "name": "Expense claims",
+      "icon": "🧾",
+      "description": "Snap a bill and claim fuel, food and travel.",
+      "screen": "claims"
+    },
+    {
+      "id": "geofence",
+      "name": "Geofenced sites",
+      "icon": "🛑",
+      "description": "Punch-in works only within a set radius of the site."
+    },
+    {
+      "id": "live-team",
+      "name": "Live team map",
+      "icon": "🛰️",
+      "description": "Managers see where every staff member is right now.",
+      "screen": "team"
+    },
+    {
+      "id": "approvals",
+      "name": "Claim approvals",
+      "icon": "👍",
+      "description": "Managers approve or reject claims with a reason.",
+      "screen": "approve"
+    }
+  ],
+  "screens": [
+    {
+      "id": "today",
+      "name": "Today",
+      "icon": "🏠",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Good morning, Sandeep",
+          "subtitle": "Tue · Pune West beat",
+          "avatar": "🧑‍🔧"
+        },
+        {
+          "type": "qr",
+          "label": "Check-in pass",
+          "code": "FS-BLR-0412",
+          "sub": "Scan at the site gate or tap to mark"
+        },
+        {
+          "type": "hero",
+          "title": "Punched in 9:12 am",
+          "subtitle": "Magarpatta Site · inside 100 m radius",
+          "cta": "Punch out",
+          "emoji": "🤳"
+        },
+        {
+          "type": "banner",
+          "text": "You are inside the site geofence",
+          "emoji": "🛑",
+          "feature": "geofence"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Hours",
+              "value": "5h 40m"
+            },
+            {
+              "label": "Tasks",
+              "value": "3/5"
+            },
+            {
+              "label": "Km",
+              "value": "42"
+            }
+          ]
+        },
+        {
+          "type": "calendar",
+          "title": "This week",
+          "slots": [
+            "Mon ✓",
+            "Tue ✓",
+            "Wed ✓",
+            "Thu",
+            "Fri",
+            "Sat"
+          ],
+          "feature": "attendance"
+        },
+        {
+          "type": "list",
+          "title": "Up next",
+          "items": [
+            {
+              "title": "AC service · Kothrud",
+              "subtitle": "Flat 204 · 11:00 am",
+              "emoji": "❄️",
+              "meta": "High"
+            },
+            {
+              "title": "Router install · Baner",
+              "subtitle": "Site B · 1:30 pm",
+              "emoji": "📡",
+              "meta": "Normal"
+            },
+            {
+              "title": "Meter check · Hadapsar",
+              "subtitle": "Shop 6 · 4:00 pm",
+              "emoji": "⚡",
+              "meta": "Normal"
+            },
+            {
+              "title": "Pump repair · Wakad",
+              "subtitle": "Society office · 5:30 pm",
+              "emoji": "🔧",
+              "meta": "Low"
+            }
+          ],
+          "feature": "tasks"
+        },
+        {
+          "type": "banner",
+          "text": "Selfie check-in is on for client sites",
+          "emoji": "🤳",
+          "feature": "attendance"
+        },
+        {
+          "type": "button",
+          "label": "Open Tasks"
+        }
+      ]
+    },
+    {
+      "id": "tasks",
+      "name": "Tasks",
+      "icon": "✅",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "My tasks",
+          "subtitle": "5 assigned today"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "All",
+            "To do · 3",
+            "In progress",
+            "Done · 2"
+          ]
+        },
+        {
+          "type": "tracker",
+          "steps": [
+            "Assigned",
+            "Reached site",
+            "Work started",
+            "Photo proof",
+            "Done"
+          ],
+          "current": 1,
+          "title": "Today's route",
+          "eta": "Next visit 11:30 am",
+          "mover": "🚶"
+        },
+        {
+          "type": "list",
+          "title": "To do",
+          "items": [
+            {
+              "title": "AC service · Kothrud",
+              "subtitle": "Flat 204 · 11:00 am",
+              "emoji": "❄️",
+              "meta": "High"
+            },
+            {
+              "title": "Router install · Baner",
+              "subtitle": "Site B · 1:30 pm",
+              "emoji": "📡",
+              "meta": "Normal"
+            },
+            {
+              "title": "Meter check · Hadapsar",
+              "subtitle": "Shop 6 · 4:00 pm",
+              "emoji": "⚡",
+              "meta": "Normal"
+            },
+            {
+              "title": "Pump repair · Wakad",
+              "subtitle": "Society office · 5:30 pm",
+              "emoji": "🔧",
+              "meta": "Low"
+            }
+          ]
+        },
+        {
+          "type": "map",
+          "label": "Next stop: Kothrud · 4.2 km",
+          "feature": "geofence"
+        },
+        {
+          "type": "progress",
+          "label": "Day progress",
+          "value": 60
+        },
+        {
+          "type": "cards",
+          "title": "Completed today",
+          "layout": "row",
+          "items": [
+            {
+              "title": "Fan replacement",
+              "subtitle": "Aundh · 9:45 am",
+              "emoji": "✅",
+              "meta": "Done"
+            },
+            {
+              "title": "CCTV check",
+              "subtitle": "Baner · 10:30 am",
+              "emoji": "✅",
+              "meta": "Done"
+            },
+            {
+              "title": "UPS service",
+              "subtitle": "Viman Nagar",
+              "emoji": "✅",
+              "meta": "Done"
+            }
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "2 tasks are near your current location",
+          "emoji": "📍"
+        },
+        {
+          "type": "button",
+          "label": "Mark done with photo"
+        }
+      ]
+    },
+    {
+      "id": "claims",
+      "name": "Claims",
+      "icon": "🧾",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Expense claims",
+          "subtitle": "This month · ₹3,420"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Pending",
+              "value": "₹1,260"
+            },
+            {
+              "label": "Approved",
+              "value": "₹2,160"
+            },
+            {
+              "label": "Claims",
+              "value": "9"
+            }
+          ]
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Fuel",
+            "Food",
+            "Toll",
+            "Parking",
+            "Stay"
+          ]
+        },
+        {
+          "type": "form",
+          "fields": [
+            "Category",
+            "Amount (₹)",
+            "Bill photo"
+          ],
+          "submit": "Submit claim"
+        },
+        {
+          "type": "list",
+          "title": "Recent",
+          "items": [
+            {
+              "title": "Fuel · Baner",
+              "subtitle": "Bike · 18 km",
+              "emoji": "⛽",
+              "meta": "₹240"
+            },
+            {
+              "title": "Lunch · Kothrud",
+              "subtitle": "Client visit",
+              "emoji": "🍛",
+              "meta": "₹180"
+            },
+            {
+              "title": "Toll · Expressway",
+              "subtitle": "Pune–Mumbai",
+              "emoji": "🛣️",
+              "meta": "₹330"
+            },
+            {
+              "title": "Parking · Hinjewadi",
+              "subtitle": "Site visit",
+              "emoji": "🅿️",
+              "meta": "₹60"
+            },
+            {
+              "title": "Stay · Nashik",
+              "subtitle": "1 night · bill attached",
+              "emoji": "🏨",
+              "meta": "₹1,800"
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "title": "Spend by day",
+          "kind": "bar",
+          "values": [
+            320,
+            0,
+            240,
+            580,
+            180,
+            420,
+            330,
+            0,
+            260,
+            610
+          ]
+        },
+        {
+          "type": "button",
+          "label": "Track Approvals status"
+        }
+      ]
+    },
+    {
+      "id": "team",
+      "name": "Team",
+      "icon": "🛰️",
+      "role": "manager",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Team today",
+          "subtitle": "18 of 22 punched in"
+        },
+        {
+          "type": "counter",
+          "items": [
+            {
+              "label": "Staff on field",
+              "value": 42,
+              "live": true
+            },
+            {
+              "label": "Check-ins today",
+              "value": 118,
+              "live": true
+            },
+            {
+              "label": "Km covered",
+              "value": 684,
+              "suffix": " km",
+              "live": true
+            }
+          ]
+        },
+        {
+          "type": "map",
+          "label": "18 staff live · 3 late"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Present",
+              "value": "18"
+            },
+            {
+              "label": "Late",
+              "value": "3"
+            },
+            {
+              "label": "On leave",
+              "value": "1"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Staff",
+            "In",
+            "Tasks",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Sandeep P",
+              "9:12",
+              "3/5",
+              "On site"
+            ],
+            [
+              "Meena K",
+              "9:40",
+              "2/4",
+              "Travelling"
+            ],
+            [
+              "Imran S",
+              "9:05",
+              "4/4",
+              "Done"
+            ],
+            [
+              "Kavita J",
+              "9:22",
+              "1/3",
+              "On site"
+            ],
+            [
+              "Rohan D",
+              "10:05",
+              "2/6",
+              "Late"
+            ]
+          ]
+        },
+        {
+          "type": "chart",
+          "title": "Check-ins by hour",
+          "kind": "line",
+          "values": [
+            2,
+            6,
+            14,
+            18,
+            18,
+            19,
+            20,
+            19,
+            17,
+            12
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "3 staff are outside their geofence",
+          "emoji": "⚠️",
+          "feature": "geofence"
+        },
+        {
+          "type": "button",
+          "label": "Open Approvals"
+        }
+      ]
+    },
+    {
+      "id": "approve",
+      "name": "Approvals",
+      "icon": "👍",
+      "role": "manager",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Pending claims",
+          "subtitle": "7 waiting · ₹12,860"
+        },
+        {
+          "type": "kanban",
+          "columns": [
+            {
+              "title": "Pending",
+              "cards": [
+                "Fuel ₹420 · Ravi",
+                "Lunch ₹260 · Sana"
+              ]
+            },
+            {
+              "title": "Approved",
+              "cards": [
+                "Cab ₹610 · Imran"
+              ]
+            },
+            {
+              "title": "Paid",
+              "cards": [
+                "Toll ₹180 · Mehul"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Pending",
+              "value": "7"
+            },
+            {
+              "label": "Amount",
+              "value": "₹12.8k"
+            },
+            {
+              "label": "Approved",
+              "value": "24"
+            },
+            {
+              "label": "Rejected",
+              "value": "2"
+            }
+          ],
+          "feature": "approvals"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Staff",
+            "Type",
+            "Amount",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Sandeep P",
+              "Fuel",
+              "₹240",
+              "Pending"
+            ],
+            [
+              "Meena K",
+              "Travel",
+              "₹680",
+              "Pending"
+            ],
+            [
+              "Imran S",
+              "Hotel",
+              "₹1,800",
+              "Pending"
+            ],
+            [
+              "Rohan D",
+              "Food",
+              "₹320",
+              "Flagged"
+            ],
+            [
+              "Kavita J",
+              "Toll",
+              "₹330",
+              "Pending"
+            ],
+            [
+              "Arjun M",
+              "Fuel",
+              "₹410",
+              "Pending"
+            ]
+          ]
+        },
+        {
+          "type": "chart",
+          "title": "Claims by week (₹k)",
+          "kind": "bar",
+          "values": [
+            8.2,
+            9.4,
+            7.6,
+            12.8,
+            10.1,
+            9.7,
+            11.3,
+            12.9
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Flagged for review",
+          "items": [
+            {
+              "title": "Rohan D · Food",
+              "subtitle": "Bill missing",
+              "emoji": "🚩",
+              "meta": "₹320"
+            },
+            {
+              "title": "Imran S · Hotel",
+              "subtitle": "Over the ₹1,500 limit",
+              "emoji": "🚩",
+              "meta": "₹1,800"
+            },
+            {
+              "title": "Meena K · Travel",
+              "subtitle": "Distance mismatch",
+              "emoji": "🚩",
+              "meta": "₹680"
+            },
+            {
+              "title": "Kavita J · Toll",
+              "subtitle": "Matches route",
+              "emoji": "✅",
+              "meta": "₹330"
+            }
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Claims above ₹1,500 need your approval",
+          "emoji": "💬"
+        },
+        {
+          "type": "button",
+          "label": "Approve all under ₹500"
+        }
+      ]
+    }
+  ],
+  "highlight": "Selfie + GPS check-in with a live team map"
+}

@@ -1,0 +1,773 @@
+{
+  "id": "goals-okr-tracker",
+  "name": "Goals & OKR Tracker",
+  "tagline": "Set quarterly goals, run weekly check-ins and see progress",
+  "description": "Team goals, weekly check-ins and progress dashboards. Leaders set company and team objectives with key results; each employee updates progress in a short Monday check-in and managers see what is on track.",
+  "category": "Productivity",
+  "platform": "web",
+  "icon": "🎯",
+  "tags": [
+    "okr",
+    "goals",
+    "key results",
+    "check-in",
+    "team goals",
+    "progress",
+    "quarterly goals",
+    "performance"
+  ],
+  "keywords": [
+    "objectives and key results",
+    "company goals",
+    "weekly check in",
+    "kpi tracking",
+    "target tracking",
+    "sales targets",
+    "startup okr",
+    "team alignment",
+    "on track at risk",
+    "goal dashboard",
+    "quarterly review",
+    "owner and deadline",
+    "monday update",
+    "north star"
+  ],
+  "inspiredBy": [
+    "Lattice",
+    "Weekdone"
+  ],
+  "idealFor": [
+    "Startups and scale-ups",
+    "Sales and marketing teams",
+    "Multi-branch businesses",
+    "Coaching and consulting firms"
+  ],
+  "channels": [
+    "Web"
+  ],
+  "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+  },
+  "theme": {
+    "primary": "#9333EA",
+    "accent": "#FBBF24",
+    "mode": "light",
+    "font": "inter",
+    "radius": 12
+  },
+  "stack": [
+    "Next.js",
+    "Node.js",
+    "PostgreSQL"
+  ],
+  "roles": [
+    {
+      "id": "employee",
+      "name": "Employee",
+      "icon": "🙋",
+      "description": "Updates own key results and posts weekly check-ins"
+    },
+    {
+      "id": "leader",
+      "name": "Leader",
+      "icon": "🧭",
+      "description": "Sets objectives, reviews progress and flags risks"
+    }
+  ],
+  "features": [
+    {
+      "id": "okrs",
+      "name": "Objectives & key results",
+      "icon": "🎯",
+      "description": "Link measurable key results to each objective.",
+      "core": true
+    },
+    {
+      "id": "progress",
+      "name": "Progress updates",
+      "icon": "📈",
+      "description": "Update numbers and see the percent move.",
+      "core": true
+    },
+    {
+      "id": "checkins",
+      "name": "Weekly check-ins",
+      "icon": "🗓️",
+      "description": "Confidence, wins and blockers in two minutes.",
+      "screen": "checkin"
+    },
+    {
+      "id": "alignment",
+      "name": "Goal alignment tree",
+      "icon": "🌳",
+      "description": "See how team goals roll up to company goals."
+    },
+    {
+      "id": "dashboard",
+      "name": "Leader dashboard",
+      "icon": "📊",
+      "description": "On track, at risk and behind across teams.",
+      "screen": "dashboard"
+    },
+    {
+      "id": "reminders",
+      "name": "Check-in nudges",
+      "icon": "🔔",
+      "description": "Monday reminders on email or WhatsApp."
+    }
+  ],
+  "screens": [
+    {
+      "id": "my-goals",
+      "name": "My goals",
+      "icon": "🎯",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "My goals",
+          "subtitle": "Q4 2026 · Sales"
+        },
+        {
+          "type": "streak",
+          "days": 6,
+          "label": "Weeks of on-time check-ins"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Objective",
+              "value": "72%"
+            },
+            {
+              "label": "Key results",
+              "value": "3"
+            },
+            {
+              "label": "On track",
+              "value": "2"
+            },
+            {
+              "label": "Days left",
+              "value": "30"
+            }
+          ],
+          "feature": "progress"
+        },
+        {
+          "type": "progress",
+          "label": "Objective: Reach ₹1 Cr revenue",
+          "value": 72
+        },
+        {
+          "type": "list",
+          "title": "Key results",
+          "items": [
+            {
+              "title": "Close 40 new accounts",
+              "subtitle": "31 of 40",
+              "emoji": "🤝",
+              "meta": "78%"
+            },
+            {
+              "title": "Raise win rate to 25%",
+              "subtitle": "22% now",
+              "emoji": "📈",
+              "meta": "88%"
+            },
+            {
+              "title": "Cut sales cycle to 21 days",
+              "subtitle": "27 days now",
+              "emoji": "⏳",
+              "meta": "45%"
+            },
+            {
+              "title": "Collect ₹40L advance",
+              "subtitle": "₹29L so far",
+              "emoji": "🧾",
+              "meta": "73%"
+            }
+          ],
+          "feature": "okrs"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Key result",
+            "Start",
+            "Now",
+            "Target"
+          ],
+          "rows": [
+            [
+              "New accounts",
+              "0",
+              "31",
+              "40"
+            ],
+            [
+              "Win rate",
+              "15%",
+              "22%",
+              "25%"
+            ],
+            [
+              "Sales cycle",
+              "34 d",
+              "27 d",
+              "21 d"
+            ],
+            [
+              "Advance (₹L)",
+              "0",
+              "29",
+              "40"
+            ],
+            [
+              "NPS",
+              "38",
+              "46",
+              "55"
+            ]
+          ],
+          "feature": "progress"
+        },
+        {
+          "type": "banner",
+          "text": "Linked to company goal: Grow 2x",
+          "emoji": "🌳",
+          "feature": "alignment"
+        },
+        {
+          "type": "button",
+          "label": "Go to Update"
+        }
+      ]
+    },
+    {
+      "id": "update",
+      "name": "Update",
+      "icon": "✍️",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Update key result",
+          "subtitle": "Close 40 new accounts"
+        },
+        {
+          "type": "checklist",
+          "title": "Key results this week",
+          "items": [
+            "Close 12 enterprise leads",
+            "Cut support wait to 2 hrs",
+            "Launch Hindi app"
+          ],
+          "done": [
+            1
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Current",
+              "value": "31"
+            },
+            {
+              "label": "Target",
+              "value": "40"
+            },
+            {
+              "label": "Last week",
+              "value": "27"
+            },
+            {
+              "label": "Confidence",
+              "value": "7/10"
+            }
+          ],
+          "feature": "progress"
+        },
+        {
+          "type": "form",
+          "fields": [
+            "Current value",
+            "Confidence",
+            "Comment"
+          ],
+          "submit": "Save update"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "On track",
+            "At risk",
+            "Behind"
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Week",
+            "Value",
+            "Confidence",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Wk 44",
+              "18",
+              "8/10",
+              "On track"
+            ],
+            [
+              "Wk 45",
+              "22",
+              "8/10",
+              "On track"
+            ],
+            [
+              "Wk 46",
+              "27",
+              "7/10",
+              "On track"
+            ],
+            [
+              "Wk 47",
+              "31",
+              "7/10",
+              "On track"
+            ],
+            [
+              "Wk 48",
+              "—",
+              "—",
+              "Pending"
+            ]
+          ],
+          "feature": "checkins"
+        },
+        {
+          "type": "banner",
+          "text": "A 4-account gap needs 2 per week to close",
+          "emoji": "📈"
+        },
+        {
+          "type": "button",
+          "label": "Next: Check-in"
+        }
+      ]
+    },
+    {
+      "id": "checkin",
+      "name": "Check-in",
+      "icon": "🗓️",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Weekly check-in",
+          "subtitle": "Week of 23 Nov"
+        },
+        {
+          "type": "poll",
+          "question": "How confident are you?",
+          "options": [
+            "On track",
+            "At risk",
+            "Need help"
+          ],
+          "votes": [
+            18,
+            7,
+            3
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Streak",
+              "value": "6 weeks"
+            },
+            {
+              "label": "Wins",
+              "value": "4"
+            },
+            {
+              "label": "Blockers",
+              "value": "1"
+            },
+            {
+              "label": "Due",
+              "value": "Mon"
+            }
+          ],
+          "feature": "checkins"
+        },
+        {
+          "type": "form",
+          "fields": [
+            "Wins this week",
+            "Blockers",
+            "Priorities next week"
+          ],
+          "submit": "Submit check-in"
+        },
+        {
+          "type": "list",
+          "title": "Last week",
+          "items": [
+            {
+              "title": "Closed Metro Mart deal",
+              "subtitle": "₹4.2L booked",
+              "emoji": "🏆",
+              "meta": "Win"
+            },
+            {
+              "title": "Demo for Rao Group",
+              "subtitle": "Moved to proposal",
+              "emoji": "🏆",
+              "meta": "Win"
+            },
+            {
+              "title": "Slow vendor onboarding",
+              "subtitle": "Waiting on legal",
+              "emoji": "🚧",
+              "meta": "Block"
+            },
+            {
+              "title": "Priority: renewals",
+              "subtitle": "3 accounts due",
+              "emoji": "🎯",
+              "meta": "Plan"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Week",
+            "Wins",
+            "Blockers",
+            "Mood"
+          ],
+          "rows": [
+            [
+              "Wk 47",
+              "4",
+              "1",
+              "Good"
+            ],
+            [
+              "Wk 46",
+              "3",
+              "0",
+              "Great"
+            ],
+            [
+              "Wk 45",
+              "2",
+              "2",
+              "Okay"
+            ],
+            [
+              "Wk 44",
+              "3",
+              "1",
+              "Good"
+            ],
+            [
+              "Wk 43",
+              "5",
+              "0",
+              "Great"
+            ]
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Reminder sent every Monday 10 am",
+          "emoji": "🔔",
+          "feature": "reminders"
+        },
+        {
+          "type": "button",
+          "label": "Open My goals"
+        }
+      ]
+    },
+    {
+      "id": "dashboard",
+      "name": "Company",
+      "icon": "📊",
+      "role": "leader",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Company OKRs",
+          "subtitle": "Q4 · 6 objectives"
+        },
+        {
+          "type": "counter",
+          "items": [
+            {
+              "label": "Company progress",
+              "value": 64,
+              "suffix": "%",
+              "live": true
+            },
+            {
+              "label": "Goals on track",
+              "value": 38
+            },
+            {
+              "label": "Check-ins this week",
+              "value": 92,
+              "live": true
+            }
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "On track",
+              "value": "4"
+            },
+            {
+              "label": "At risk",
+              "value": "1"
+            },
+            {
+              "label": "Behind",
+              "value": "1"
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "title": "Progress by team (%)",
+          "kind": "bar",
+          "values": [
+            72,
+            58,
+            81,
+            40,
+            66,
+            74,
+            52,
+            69
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Team",
+            "Owner",
+            "Progress",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Sales",
+              "Ravi",
+              "72%",
+              "On track"
+            ],
+            [
+              "Ops",
+              "Kavya",
+              "58%",
+              "At risk"
+            ],
+            [
+              "Product",
+              "Zoya",
+              "81%",
+              "On track"
+            ],
+            [
+              "Support",
+              "Imran",
+              "40%",
+              "Behind"
+            ],
+            [
+              "Marketing",
+              "Pooja",
+              "66%",
+              "On track"
+            ]
+          ],
+          "feature": "dashboard"
+        },
+        {
+          "type": "list",
+          "title": "Company objectives",
+          "items": [
+            {
+              "title": "Grow revenue 2x",
+              "subtitle": "Q4 · 74%",
+              "emoji": "🚀",
+              "meta": "On track"
+            },
+            {
+              "title": "Reach 50 NPS",
+              "subtitle": "Q4 · 62%",
+              "emoji": "😊",
+              "meta": "At risk"
+            },
+            {
+              "title": "Cut delivery time 20%",
+              "subtitle": "Q4 · 40%",
+              "emoji": "⚙️",
+              "meta": "Behind"
+            },
+            {
+              "title": "Hire 12 people",
+              "subtitle": "Q4 · 83%",
+              "emoji": "👥",
+              "meta": "On track"
+            }
+          ],
+          "feature": "alignment"
+        },
+        {
+          "type": "banner",
+          "text": "Support is behind: 3 KRs have no update this week",
+          "emoji": "⚠️"
+        },
+        {
+          "type": "button",
+          "label": "Open Check-ins"
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "name": "Check-ins",
+      "icon": "💬",
+      "role": "leader",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Team check-ins",
+          "subtitle": "11 of 14 submitted"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Submitted",
+              "value": "11 of 14"
+            },
+            {
+              "label": "Blocked",
+              "value": "3"
+            },
+            {
+              "label": "Avg confidence",
+              "value": "7.4"
+            },
+            {
+              "label": "Late",
+              "value": "3"
+            }
+          ],
+          "feature": "checkins"
+        },
+        {
+          "type": "list",
+          "title": "Latest",
+          "items": [
+            {
+              "title": "Ravi · Sales",
+              "subtitle": "Confidence 8/10",
+              "emoji": "🙂",
+              "meta": "Today"
+            },
+            {
+              "title": "Kavya · Ops",
+              "subtitle": "Blocked: vendor delay",
+              "emoji": "🚧",
+              "meta": "Today"
+            },
+            {
+              "title": "Zoya · Product",
+              "subtitle": "Confidence 9/10",
+              "emoji": "🙂",
+              "meta": "Today"
+            },
+            {
+              "title": "Imran · Support",
+              "subtitle": "Confidence 4/10",
+              "emoji": "😟",
+              "meta": "Yesterday"
+            },
+            {
+              "title": "Pooja · Marketing",
+              "subtitle": "Confidence 7/10",
+              "emoji": "🙂",
+              "meta": "Yesterday"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Person",
+            "Confidence",
+            "Blockers",
+            "Submitted"
+          ],
+          "rows": [
+            [
+              "Ravi",
+              "8/10",
+              "0",
+              "Mon 9 am"
+            ],
+            [
+              "Kavya",
+              "6/10",
+              "1",
+              "Mon 10 am"
+            ],
+            [
+              "Zoya",
+              "9/10",
+              "0",
+              "Mon 9 am"
+            ],
+            [
+              "Imran",
+              "4/10",
+              "2",
+              "Tue 11 am"
+            ],
+            [
+              "Pooja",
+              "7/10",
+              "0",
+              "Mon 2 pm"
+            ]
+          ]
+        },
+        {
+          "type": "progress",
+          "label": "Submitted this week",
+          "value": 79
+        },
+        {
+          "type": "button",
+          "label": "Back to Company"
+        }
+      ]
+    }
+  ],
+  "highlight": "Quarterly goals with weekly streak and a leaderboard"
+}

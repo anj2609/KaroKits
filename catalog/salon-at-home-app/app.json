@@ -1,0 +1,895 @@
+{
+ "id": "salon-at-home-app",
+ "name": "Salon at Home App",
+ "tagline": "Beauticians at your door: book by slot, with packages",
+ "description": "Book beauticians at home by slot, with packages and ratings. Customers book a beautician to visit their home for facials, waxing, bridal prep and more, choosing a time slot and a package. Professionals get a jobs app with a route and kit checklist, and admins manage the service menu, coverage areas and payouts.",
+ "category": "Bookings & services",
+ "platform": "mobile",
+ "icon": "💅",
+ "tags": [
+  "salon at home",
+  "beautician",
+  "beauty services",
+  "bridal makeup",
+  "facial",
+  "waxing",
+  "packages",
+  "women"
+ ],
+ "keywords": [
+  "parlour at home",
+  "beauty parlour booking",
+  "home salon",
+  "mehndi",
+  "threading",
+  "manicure pedicure",
+  "bridal package",
+  "ladies parlour",
+  "makeup artist",
+  "hair spa",
+  "de-tan",
+  "at home spa",
+  "wedding makeup",
+  "beauty on demand"
+ ],
+ "inspiredBy": [
+  "Yes Madam",
+  "Urban Company"
+ ],
+ "idealFor": [
+  "Beauty-on-demand startups",
+  "Parlour owners expanding to home visits",
+  "Bridal makeup studios",
+  "Wellness and spa brands"
+ ],
+ "channels": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "pricing": {
+  "tier": "Mobile Pro",
+  "oneTime": 150000,
+  "monthly": 10000,
+  "yearOne": 270000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#DB2777",
+  "accent": "#FDE68A",
+  "mode": "light",
+  "font": "serif",
+  "radius": 22
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Google Maps",
+  "Razorpay",
+  "Firebase Cloud Messaging"
+ ],
+ "roles": [
+  {
+   "id": "customer",
+   "name": "Customer",
+   "icon": "🙋‍♀️",
+   "description": "Picks services or a package, books a slot at home"
+  },
+  {
+   "id": "professional",
+   "name": "Professional",
+   "icon": "💆‍♀️",
+   "description": "Accepts visits, follows the checklist and gets paid"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Manages menu, areas and professional payouts",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "service-menu",
+   "name": "Service menu",
+   "icon": "📋",
+   "description": "Facials, waxing, hair and bridal with duration and price.",
+   "core": true
+  },
+  {
+   "id": "home-slots",
+   "name": "Home visit slots",
+   "icon": "🗓️",
+   "description": "Pick a day and arrival time at your address.",
+   "core": true
+  },
+  {
+   "id": "packages",
+   "name": "Beauty packages",
+   "icon": "🎁",
+   "description": "Bundles like pre-bridal or monthly glow with savings.",
+   "screen": "packages"
+  },
+  {
+   "id": "ratings",
+   "name": "Ratings & feedback",
+   "icon": "⭐",
+   "description": "Rate the beautician and hygiene after each visit."
+  },
+  {
+   "id": "safety",
+   "name": "Safety & verified pros",
+   "icon": "🛡️",
+   "description": "Verified beauticians, visit OTP and SOS for customers."
+  },
+  {
+   "id": "visit-checklist",
+   "name": "Visit checklist",
+   "icon": "✅",
+   "description": "Pros confirm kit, sanitising and products before starting.",
+   "screen": "visits"
+  },
+  {
+   "id": "upsell",
+   "name": "Add-ons",
+   "icon": "➕",
+   "description": "Suggest add-ons at checkout like head massage."
+  },
+  {
+   "id": "payouts",
+   "name": "Professional payouts",
+   "icon": "💰",
+   "description": "Per-visit earnings with weekly bank transfer.",
+   "screen": "ops"
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Salon",
+   "icon": "💅",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Hi Priya",
+     "subtitle": "Home visit · Indiranagar",
+     "avatar": "🙋‍♀️"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search facial, waxing, mehndi..."
+    },
+    {
+     "type": "carousel",
+     "items": [
+      {
+       "title": "Bridal glow package",
+       "subtitle": "Facial + mehendi at home",
+       "emoji": "💄",
+       "tag": "₹4,999"
+      },
+      {
+       "title": "Keratin smoothing",
+       "subtitle": "Frizz-free for 4 months",
+       "emoji": "💇",
+       "tag": "Trending"
+      },
+      {
+       "title": "Spa day at home",
+       "subtitle": "Massage + pedicure",
+       "emoji": "🧖",
+       "tag": "₹2,299"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Facial",
+      "Waxing",
+      "Hair",
+      "Bridal",
+      "Mani-pedi",
+      "Massage"
+     ]
+    },
+    {
+     "type": "hero",
+     "title": "Pre-bridal glow, 5 visits",
+     "subtitle": "Skin, hair and nails at home · ₹7,999",
+     "cta": "See Packages",
+     "emoji": "👰"
+    },
+    {
+     "type": "cards",
+     "title": "Most booked",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Classic facial",
+       "subtitle": "60 min",
+       "emoji": "✨",
+       "meta": "₹899"
+      },
+      {
+       "title": "Full arms wax",
+       "subtitle": "30 min",
+       "emoji": "🌸",
+       "meta": "₹449"
+      },
+      {
+       "title": "Hair spa",
+       "subtitle": "75 min",
+       "emoji": "💆‍♀️",
+       "meta": "₹1,099"
+      },
+      {
+       "emoji": "💅",
+       "title": "Gel manicure",
+       "subtitle": "45 min",
+       "meta": "₹799"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Book again",
+     "items": [
+      {
+       "emoji": "✨",
+       "title": "Classic facial",
+       "subtitle": "Last: 4 Nov · Rekha N.",
+       "meta": "₹899"
+      },
+      {
+       "emoji": "🌸",
+       "title": "Full legs wax",
+       "subtitle": "Last: 4 Nov · Rekha N.",
+       "meta": "₹549"
+      },
+      {
+       "emoji": "💆‍♀️",
+       "title": "Hair spa",
+       "subtitle": "Last: 18 Oct · Divya P.",
+       "meta": "₹1,099"
+      },
+      {
+       "emoji": "💅",
+       "title": "Pedicure",
+       "subtitle": "Last: 2 Oct · Salma B.",
+       "meta": "₹699"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Book a slot"
+    }
+   ]
+  },
+  {
+   "id": "book",
+   "name": "Book",
+   "icon": "🗓️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Classic facial + Waxing",
+     "subtitle": "₹1,348 · 90 min"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Today",
+      "Tomorrow",
+      "This week"
+     ]
+    },
+    {
+     "type": "calendar",
+     "title": "Pick a time",
+     "slots": [
+      "Today 5pm",
+      "Tomorrow 10am",
+      "Tomorrow 2pm",
+      "Sat 11am"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Your beautician",
+     "items": [
+      {
+       "title": "Rekha Nair",
+       "subtitle": "Verified · 320 visits",
+       "emoji": "👩‍🎨",
+       "meta": "4.9★"
+      },
+      {
+       "emoji": "👩‍🎨",
+       "title": "Salma Begum",
+       "subtitle": "280 visits · Verified",
+       "meta": "4.8★"
+      },
+      {
+       "emoji": "👩‍🎨",
+       "title": "Divya Patil",
+       "subtitle": "210 visits · Verified",
+       "meta": "4.7★"
+      },
+      {
+       "emoji": "👩‍🎨",
+       "title": "Anita Gowda",
+       "subtitle": "190 visits · Verified",
+       "meta": "4.8★"
+      }
+     ],
+     "feature": "ratings"
+    },
+    {
+     "type": "list",
+     "title": "Order summary",
+     "items": [
+      {
+       "emoji": "✨",
+       "title": "Classic facial",
+       "subtitle": "60 min",
+       "meta": "₹899"
+      },
+      {
+       "emoji": "🌸",
+       "title": "Full arms wax",
+       "subtitle": "30 min",
+       "meta": "₹449"
+      },
+      {
+       "emoji": "➕",
+       "title": "Head massage",
+       "subtitle": "Add-on",
+       "meta": "₹149"
+      },
+      {
+       "emoji": "🎟️",
+       "title": "PRIYA100",
+       "subtitle": "Coupon applied",
+       "meta": "-₹100"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Address",
+      "Landmark",
+      "Notes for beautician"
+     ],
+     "submit": "Save address"
+    },
+    {
+     "type": "banner",
+     "text": "Rekha carries sealed, single-use kits",
+     "emoji": "🧴",
+     "feature": "safety"
+    },
+    {
+     "type": "button",
+     "label": "Confirm · Pay by UPI"
+    }
+   ]
+  },
+  {
+   "id": "packages",
+   "name": "Packages",
+   "icon": "🎁",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Packages",
+     "subtitle": "Save up to 30%"
+    },
+    {
+     "type": "cards",
+     "layout": "grid",
+     "items": [
+      {
+       "title": "Pre-bridal glow",
+       "subtitle": "5 sessions · 4 wks",
+       "emoji": "👰",
+       "meta": "₹7,999"
+      },
+      {
+       "title": "Monthly glow",
+       "subtitle": "Facial + wax",
+       "emoji": "🌟",
+       "meta": "₹1,999"
+      },
+      {
+       "title": "Mom & me",
+       "subtitle": "2 people",
+       "emoji": "👩‍👧",
+       "meta": "₹2,499"
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "label": "Glow facial result",
+     "before": "Dull skin",
+     "after": "Fresh glow",
+     "beforeEmoji": "😐",
+     "afterEmoji": "✨"
+    },
+    {
+     "type": "cards",
+     "title": "Bridal",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "👰",
+       "title": "Pre-bridal glow",
+       "subtitle": "5 sessions",
+       "meta": "₹7,999"
+      },
+      {
+       "emoji": "💍",
+       "title": "Bridal day look",
+       "subtitle": "Makeup + hair",
+       "meta": "₹12,999"
+      },
+      {
+       "emoji": "🌸",
+       "title": "Mehndi bridal",
+       "subtitle": "Both hands + feet",
+       "meta": "₹3,499"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "What's in Pre-bridal glow",
+     "items": [
+      {
+       "emoji": "✨",
+       "title": "Deep cleanse facial",
+       "subtitle": "Session 1",
+       "meta": "Incl"
+      },
+      {
+       "emoji": "🌸",
+       "title": "Full body wax",
+       "subtitle": "Session 2",
+       "meta": "Incl"
+      },
+      {
+       "emoji": "💆‍♀️",
+       "title": "Hair spa",
+       "subtitle": "Session 3",
+       "meta": "Incl"
+      },
+      {
+       "emoji": "💅",
+       "title": "Mani-pedi",
+       "subtitle": "Session 4",
+       "meta": "Incl"
+      },
+      {
+       "emoji": "👰",
+       "title": "Bridal trial look",
+       "subtitle": "Session 5",
+       "meta": "Incl"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Gift a package to a friend",
+     "emoji": "🎀"
+    },
+    {
+     "type": "progress",
+     "label": "Your Monthly glow: 1 of 3 used",
+     "value": 33
+    },
+    {
+     "type": "button",
+     "label": "Book a slot with your package"
+    }
+   ]
+  },
+  {
+   "id": "visits",
+   "name": "Visits",
+   "icon": "🧳",
+   "role": "professional",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Today's visits",
+     "subtitle": "3 booked",
+     "avatar": "🟢"
+    },
+    {
+     "type": "hero",
+     "title": "Next: 11am · Koramangala",
+     "subtitle": "Classic facial · ₹899",
+     "emoji": "🗺️",
+     "cta": "Navigate"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Today",
+       "value": "₹2.6k"
+      },
+      {
+       "label": "Visits",
+       "value": "3"
+      },
+      {
+       "label": "Rating",
+       "value": "4.9"
+      }
+     ]
+    },
+    {
+     "type": "checklist",
+     "title": "Safety kit check",
+     "items": [
+      "Sanitised tools packed",
+      "Fresh towels and disposables",
+      "Mask and gloves on",
+      "Customer ID verified"
+     ],
+     "done": [
+      0,
+      1
+     ]
+    },
+    {
+     "type": "map",
+     "label": "Koramangala 5th Block · 3.1 km"
+    },
+    {
+     "type": "list",
+     "title": "Checklist",
+     "items": [
+      {
+       "emoji": "🧴",
+       "title": "Kit and sanitiser packed",
+       "subtitle": "Before leaving",
+       "meta": "Done"
+      },
+      {
+       "emoji": "🩺",
+       "title": "Ask patch-test allergies",
+       "subtitle": "At arrival",
+       "meta": "Pending"
+      },
+      {
+       "emoji": "🔢",
+       "title": "Collect OTP from customer",
+       "subtitle": "At arrival",
+       "meta": "Pending"
+      },
+      {
+       "emoji": "📷",
+       "title": "Photo of kit before use",
+       "subtitle": "Required",
+       "meta": "Pending"
+      }
+     ],
+     "feature": "visit-checklist"
+    },
+    {
+     "type": "list",
+     "title": "Later today",
+     "items": [
+      {
+       "emoji": "💅",
+       "title": "Mani-pedi",
+       "subtitle": "2:30pm · HSR",
+       "meta": "₹1,199"
+      },
+      {
+       "emoji": "💆‍♀️",
+       "title": "Hair spa",
+       "subtitle": "5pm · Indiranagar",
+       "meta": "₹1,099"
+      },
+      {
+       "emoji": "✨",
+       "title": "Facial",
+       "subtitle": "7pm · Domlur",
+       "meta": "₹899"
+      },
+      {
+       "emoji": "🌸",
+       "title": "Waxing",
+       "subtitle": "8:30pm · BTM",
+       "meta": "₹549"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Open Earnings"
+    }
+   ]
+  },
+  {
+   "id": "earn",
+   "name": "Earnings",
+   "icon": "💰",
+   "role": "professional",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "My earnings",
+     "subtitle": "This week"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Earned",
+       "value": "₹9.6k"
+      },
+      {
+       "label": "Visits",
+       "value": "14"
+      },
+      {
+       "label": "Rating",
+       "value": "4.9"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Per day",
+     "kind": "bar",
+     "values": [
+      900,
+      1400,
+      1100,
+      1800,
+      1500,
+      2200,
+      700,
+      1600
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Recent visits",
+     "items": [
+      {
+       "emoji": "✨",
+       "title": "Facial · Ananya S.",
+       "subtitle": "Today 9am",
+       "meta": "₹899"
+      },
+      {
+       "emoji": "🌸",
+       "title": "Waxing · Pooja K.",
+       "subtitle": "Yesterday",
+       "meta": "₹549"
+      },
+      {
+       "emoji": "💆‍♀️",
+       "title": "Hair spa · Neha D.",
+       "subtitle": "Yesterday",
+       "meta": "₹1,099"
+      },
+      {
+       "emoji": "💅",
+       "title": "Mani-pedi · Sunita R.",
+       "subtitle": "Mon",
+       "meta": "₹1,199"
+      },
+      {
+       "emoji": "⭐",
+       "title": "Tip from Priya M.",
+       "subtitle": "UPI",
+       "meta": "₹100"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Weekly target: 14 of 18 visits",
+     "value": 78
+    },
+    {
+     "type": "banner",
+     "text": "Payout every Monday to your UPI ID",
+     "emoji": "💰",
+     "feature": "payouts"
+    },
+    {
+     "type": "button",
+     "label": "Back to Visits"
+    }
+   ]
+  },
+  {
+   "id": "ops",
+   "name": "Operations",
+   "icon": "🛠️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Operations",
+     "subtitle": "Bengaluru"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Visits today",
+       "value": "186"
+      },
+      {
+       "label": "Pros active",
+       "value": "74"
+      },
+      {
+       "label": "Rating",
+       "value": "4.8"
+      },
+      {
+       "label": "Revenue",
+       "value": "₹2.2L"
+      }
+     ]
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Visits today",
+       "value": 214,
+       "live": true
+      },
+      {
+       "label": "Pros on duty",
+       "value": 87,
+       "live": true
+      },
+      {
+       "label": "Avg rating",
+       "value": 4.8
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Visits per day",
+     "kind": "bar",
+     "values": [
+      142,
+      156,
+      171,
+      168,
+      186,
+      203,
+      198
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Pro",
+      "Visits",
+      "Rating",
+      "Payout"
+     ],
+     "rows": [
+      [
+       "Rekha N",
+       "14",
+       "4.9",
+       "₹9.6k"
+      ],
+      [
+       "Salma B",
+       "11",
+       "4.8",
+       "₹7.8k"
+      ],
+      [
+       "Divya P",
+       "9",
+       "4.7",
+       "₹6.1k"
+      ],
+      [
+       "Anita G",
+       "12",
+       "4.8",
+       "₹8.2k"
+      ],
+      [
+       "Pooja T",
+       "10",
+       "4.6",
+       "₹6.9k"
+      ],
+      [
+       "Meera L",
+       "8",
+       "4.7",
+       "₹5.4k"
+      ]
+     ],
+     "feature": "payouts"
+    },
+    {
+     "type": "list",
+     "title": "Service menu",
+     "items": [
+      {
+       "title": "Classic facial",
+       "subtitle": "₹899 · 60 min",
+       "emoji": "✨",
+       "meta": "Edit"
+      },
+      {
+       "emoji": "💅",
+       "title": "Gel manicure",
+       "subtitle": "₹799 · 45 min",
+       "meta": "Edit"
+      },
+      {
+       "emoji": "💆‍♀️",
+       "title": "Hair spa",
+       "subtitle": "₹1,099 · 75 min",
+       "meta": "Edit"
+      },
+      {
+       "emoji": "🌸",
+       "title": "Full arms wax",
+       "subtitle": "₹449 · 30 min",
+       "meta": "Edit"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Safety checks",
+     "items": [
+      {
+       "emoji": "🪪",
+       "title": "Rekha N.",
+       "subtitle": "Police check valid",
+       "meta": "OK"
+      },
+      {
+       "emoji": "🪪",
+       "title": "Divya P.",
+       "subtitle": "Renewal due",
+       "meta": "Due"
+      },
+      {
+       "emoji": "🧴",
+       "title": "Kit audit",
+       "subtitle": "12 pros this week",
+       "meta": "Pending"
+      },
+      {
+       "emoji": "🚨",
+       "title": "SOS alerts",
+       "subtitle": "None today",
+       "meta": "0"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "highlight": "Before/after looks, safety kit and live visits"
+}

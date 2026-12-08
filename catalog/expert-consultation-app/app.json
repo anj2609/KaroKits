@@ -1,0 +1,850 @@
+{
+ "id": "expert-consultation-app",
+ "name": "Expert Consultation App",
+ "tagline": "Pay-per-session chat and call advice from verified experts",
+ "description": "Paid chat and call consultations with experts (astrology, legal, career), paid per session by UPI with no stored wallet. Experts set their own per-minute or per-session fee, and customers pay each session by UPI with no wallet to top up. Customers browse and chat, experts take bookings and see earnings, and admins verify experts and handle refunds.",
+ "category": "Bookings & services",
+ "platform": "mobile",
+ "icon": "🧑‍⚖️",
+ "tags": [
+  "consultation",
+  "experts",
+  "astrology",
+  "legal advice",
+  "career guidance",
+  "chat",
+  "call",
+  "pay per session"
+ ],
+ "keywords": [
+  "astrologer app",
+  "kundli consultation",
+  "jyotish",
+  "lawyer consultation online",
+  "career counselling",
+  "ask an expert",
+  "paid chat",
+  "paid call",
+  "vedic",
+  "tarot",
+  "vastu",
+  "ca consultation",
+  "upi per session",
+  "no wallet"
+ ],
+ "inspiredBy": [
+  "Astrotalk",
+  "Topmate"
+ ],
+ "idealFor": [
+  "Astrologers and vastu experts",
+  "Independent lawyers and CAs",
+  "Career counsellors",
+  "Platforms listing many experts"
+ ],
+ "channels": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "pricing": {
+  "tier": "Mobile Pro",
+  "oneTime": 150000,
+  "monthly": 10000,
+  "yearOne": 270000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#4F46E5",
+  "accent": "#F97316",
+  "mode": "dark",
+  "font": "serif",
+  "radius": 14
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay",
+  "Agora",
+  "Firebase Cloud Messaging"
+ ],
+ "roles": [
+  {
+   "id": "customer",
+   "name": "Customer",
+   "icon": "🙋",
+   "description": "Finds an expert, pays by UPI and chats or calls"
+  },
+  {
+   "id": "expert",
+   "name": "Expert",
+   "icon": "🧑‍🏫",
+   "description": "Sets fees, takes sessions and tracks earnings"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Verifies experts and manages refunds",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "expert-profiles",
+   "name": "Expert profiles",
+   "icon": "🪪",
+   "description": "Bio, languages, experience, fee and reviews for each expert.",
+   "core": true
+  },
+  {
+   "id": "session-payment",
+   "name": "Per-session UPI",
+   "icon": "💸",
+   "description": "Pay for each session by UPI; no wallet, no stored balance.",
+   "core": true
+  },
+  {
+   "id": "chat",
+   "name": "Paid chat",
+   "icon": "💬",
+   "description": "Text consultation with a timer that runs for the paid minutes.",
+   "screen": "chat"
+  },
+  {
+   "id": "calls",
+   "name": "Audio & video calls",
+   "icon": "📞",
+   "description": "Book a call slot with the expert for the paid duration."
+  },
+  {
+   "id": "reviews",
+   "name": "Reviews",
+   "icon": "⭐",
+   "description": "Customers rate the session and experts can reply."
+  },
+  {
+   "id": "scheduling",
+   "name": "Slot scheduling",
+   "icon": "🗓️",
+   "description": "Experts publish slots and customers book ahead."
+  },
+  {
+   "id": "expert-dashboard",
+   "name": "Expert earnings",
+   "icon": "💰",
+   "description": "Sessions, ratings and payouts in one dashboard.",
+   "screen": "earnings"
+  },
+  {
+   "id": "refunds",
+   "name": "Refund requests",
+   "icon": "↩️",
+   "description": "Admin reviews disputes and refunds a session back to UPI."
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Experts",
+   "icon": "🧑‍🏫",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Find an expert",
+     "subtitle": "Chat from ₹15/min",
+     "avatar": "🙋"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search astrology, legal, career..."
+    },
+    {
+     "type": "stories",
+     "items": [
+      {
+       "title": "Astro Meera",
+       "emoji": "🔮"
+      },
+      {
+       "title": "Adv. Rohan",
+       "emoji": "⚖️"
+      },
+      {
+       "title": "Career Isha",
+       "emoji": "🎯"
+      },
+      {
+       "title": "Tax CA Nair",
+       "emoji": "📊"
+      },
+      {
+       "title": "Vastu Sharma",
+       "emoji": "🏠"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Astrology",
+      "Legal",
+      "Career",
+      "Tax",
+      "Vastu"
+     ]
+    },
+    {
+     "type": "hero",
+     "title": "First 3 minutes free",
+     "subtitle": "New here? Try any expert risk-free",
+     "cta": "Find an expert",
+     "emoji": "🎁"
+    },
+    {
+     "type": "cards",
+     "title": "Online now",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Pt. Ramesh Joshi",
+       "subtitle": "Vedic · Hindi, English",
+       "emoji": "🔮",
+       "meta": "₹25/min"
+      },
+      {
+       "title": "Adv. Kavita Rao",
+       "subtitle": "Property law · 12 yrs",
+       "emoji": "⚖️",
+       "meta": "₹40/min"
+      },
+      {
+       "title": "Sana Sheikh",
+       "subtitle": "Career coach · IIM",
+       "emoji": "🎯",
+       "meta": "₹30/min"
+      },
+      {
+       "emoji": "💼",
+       "title": "Rakesh Iyer",
+       "subtitle": "Tax & GST · CA",
+       "meta": "₹35/min"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Top rated this week",
+     "items": [
+      {
+       "emoji": "🔮",
+       "title": "Pt. Ramesh Joshi",
+       "subtitle": "Vedic · 18 yrs",
+       "meta": "4.9★"
+      },
+      {
+       "emoji": "⚖️",
+       "title": "Adv. Kavita Rao",
+       "subtitle": "Property law",
+       "meta": "4.8★"
+      },
+      {
+       "emoji": "📈",
+       "title": "CA Rakesh Iyer",
+       "subtitle": "Tax filing",
+       "meta": "4.8★"
+      },
+      {
+       "emoji": "🏠",
+       "title": "Meenal Deshpande",
+       "subtitle": "Vastu · Pune",
+       "meta": "4.7★"
+      },
+      {
+       "emoji": "🎯",
+       "title": "Sana Sheikh",
+       "subtitle": "Career coach",
+       "meta": "4.9★"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Open Session"
+    }
+   ]
+  },
+  {
+   "id": "profile",
+   "name": "Expert",
+   "icon": "🪪",
+   "blocks": [
+    {
+     "type": "profile",
+     "name": "Adv. Kavita Rao",
+     "subtitle": "Property & family law · 12 yrs · ★ 4.8",
+     "emoji": "⚖️"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Sessions",
+       "value": "2,140"
+      },
+      {
+       "label": "Rating",
+       "value": "4.8"
+      },
+      {
+       "label": "Reply",
+       "value": "< 2 min"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Languages",
+     "items": [
+      {
+       "emoji": "🗣️",
+       "title": "Hindi",
+       "subtitle": "Native",
+       "meta": "Fluent"
+      },
+      {
+       "emoji": "🗣️",
+       "title": "English",
+       "subtitle": "Court and client work",
+       "meta": "Fluent"
+      },
+      {
+       "emoji": "🗣️",
+       "title": "Marathi",
+       "subtitle": "Mumbai clients",
+       "meta": "Fluent"
+      },
+      {
+       "emoji": "📍",
+       "title": "Mumbai",
+       "subtitle": "Bombay High Court",
+       "meta": "Based"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Reviews",
+     "items": [
+      {
+       "title": "Clear advice on my tenancy",
+       "subtitle": "Nikhil D.",
+       "emoji": "⭐",
+       "meta": "5.0"
+      },
+      {
+       "title": "Very patient",
+       "subtitle": "Pooja M.",
+       "emoji": "⭐",
+       "meta": "4.8"
+      },
+      {
+       "emoji": "⭐",
+       "title": "Saved my deposit",
+       "subtitle": "Rahul T.",
+       "meta": "5.0"
+      },
+      {
+       "emoji": "⭐",
+       "title": "Honest and to the point",
+       "subtitle": "Sunita K.",
+       "meta": "4.7"
+      }
+     ],
+     "feature": "reviews"
+    },
+    {
+     "type": "calendar",
+     "title": "Book a call",
+     "slots": [
+      "Today 6pm",
+      "Tomorrow 11am",
+      "Tomorrow 5pm",
+      "Sat 10am",
+      "Sun 4pm"
+     ],
+     "feature": "scheduling"
+    },
+    {
+     "type": "cards",
+     "title": "Session options",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "💬",
+       "title": "Chat",
+       "subtitle": "Text advice",
+       "meta": "₹40/min"
+      },
+      {
+       "emoji": "📞",
+       "title": "Voice call",
+       "subtitle": "Talk live",
+       "meta": "₹55/min"
+      },
+      {
+       "emoji": "🎥",
+       "title": "Video call",
+       "subtitle": "Face to face",
+       "meta": "₹70/min"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Start a chat session"
+    }
+   ]
+  },
+  {
+   "id": "chat",
+   "name": "Session",
+   "icon": "💬",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Session with Pt. Ramesh",
+     "subtitle": "12:40 min left · Paid ₹300",
+     "avatar": "🔮"
+    },
+    {
+     "type": "chat",
+     "messages": [
+      {
+       "from": "me",
+       "text": "Is this a good year for a job change?"
+      },
+      {
+       "from": "them",
+       "text": "Share your birth date, time and place."
+      },
+      {
+       "from": "me",
+       "text": "14 Mar 1994, 6:10am, Indore"
+      },
+      {
+       "from": "them",
+       "text": "Thanks. Venus is strong in your chart, so a switch after April looks good."
+      },
+      {
+       "from": "me",
+       "text": "Should I accept the Pune offer?"
+      }
+     ]
+    },
+    {
+     "type": "ai",
+     "prompt": "Summarise my session",
+     "answer": "You discussed a job switch in Q1 2027. Your expert suggested preparing for interviews in January and negotiating a 20 to 25 percent hike.",
+     "suggestions": [
+      {
+       "q": "Next steps?",
+       "a": "Update your resume this week, then book a follow-up with Isha for mock interviews."
+      },
+      {
+       "q": "Is it a good time?",
+       "a": "Hiring picks up in January, so applying then gives you the most options."
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Session time used 17 of 30 min",
+     "value": 57
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Send photo",
+      "Share document",
+      "Voice note",
+      "End session"
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Extend by 10 min · ₹250",
+     "feature": "session-payment"
+    },
+    {
+     "type": "button",
+     "label": "Back to Experts"
+    }
+   ]
+  },
+  {
+   "id": "requests",
+   "name": "Requests",
+   "icon": "🔔",
+   "role": "expert",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Hello Kavita",
+     "subtitle": "3 sessions today",
+     "avatar": "🟢"
+    },
+    {
+     "type": "hero",
+     "title": "New chat request",
+     "subtitle": "Property dispute · ₹40/min",
+     "emoji": "💬",
+     "cta": "Accept"
+    },
+    {
+     "type": "countdown",
+     "label": "Next session starts in",
+     "minutes": 18,
+     "sub": "Priya S. - Career guidance, 30 min"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Today",
+       "value": "₹5.2k"
+      },
+      {
+       "label": "Sessions",
+       "value": "3"
+      },
+      {
+       "label": "Wait",
+       "value": "2 min"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Booked calls",
+     "items": [
+      {
+       "title": "Nikhil D.",
+       "subtitle": "6:00 pm · 30 min",
+       "emoji": "📞",
+       "meta": "₹1,200"
+      },
+      {
+       "title": "Pooja M.",
+       "subtitle": "Tomorrow · 20 min",
+       "emoji": "📞",
+       "meta": "₹800"
+      },
+      {
+       "emoji": "📞",
+       "title": "Sunita K.",
+       "subtitle": "Tomorrow 11am",
+       "meta": "₹1,000"
+      },
+      {
+       "emoji": "📞",
+       "title": "Aditya N.",
+       "subtitle": "Tomorrow 4pm",
+       "meta": "₹600"
+      },
+      {
+       "emoji": "📞",
+       "title": "Farah Q.",
+       "subtitle": "Sat 10am",
+       "meta": "₹1,400"
+      }
+     ],
+     "feature": "calls"
+    },
+    {
+     "type": "chat",
+     "messages": [
+      {
+       "from": "them",
+       "text": "Hello, I need help with a tenancy notice."
+      },
+      {
+       "from": "me",
+       "text": "Sure, please share the notice details."
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Go to Earnings"
+    }
+   ]
+  },
+  {
+   "id": "earnings",
+   "name": "Earnings",
+   "icon": "💰",
+   "role": "expert",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Earnings",
+     "subtitle": "This month"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Earned",
+       "value": "₹46k"
+      },
+      {
+       "label": "Sessions",
+       "value": "112"
+      },
+      {
+       "label": "Rating",
+       "value": "4.8"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Weekly sessions",
+     "kind": "line",
+     "values": [
+      20,
+      26,
+      31,
+      28,
+      34,
+      39,
+      36,
+      42
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Payout goal ₹50k",
+     "value": 92
+    },
+    {
+     "type": "list",
+     "title": "Recent payouts",
+     "items": [
+      {
+       "emoji": "💰",
+       "title": "Nov 1-15 payout",
+       "subtitle": "To UPI kavita@okaxis",
+       "meta": "₹22,400"
+      },
+      {
+       "emoji": "💰",
+       "title": "Oct 16-31 payout",
+       "subtitle": "To UPI kavita@okaxis",
+       "meta": "₹19,800"
+      },
+      {
+       "emoji": "💰",
+       "title": "Oct 1-15 payout",
+       "subtitle": "To UPI kavita@okaxis",
+       "meta": "₹17,200"
+      },
+      {
+       "emoji": "📉",
+       "title": "Platform fee 20%",
+       "subtitle": "Deducted",
+       "meta": "-₹11,500"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Keep rating above 4.5 to stay in Top Rated",
+     "emoji": "🏆"
+    }
+   ]
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Platform overview",
+     "subtitle": "Today"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Sessions",
+       "value": "1,840"
+      },
+      {
+       "label": "Experts live",
+       "value": "214"
+      },
+      {
+       "label": "Revenue",
+       "value": "₹2.9L"
+      }
+     ]
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Sessions today",
+       "value": 326,
+       "live": true
+      },
+      {
+       "label": "Experts online",
+       "value": 58,
+       "live": true
+      },
+      {
+       "label": "Payouts due",
+       "value": 92400,
+       "prefix": "₹"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Sessions per day",
+     "kind": "line",
+     "values": [
+      1200,
+      1340,
+      1410,
+      1520,
+      1480,
+      1690,
+      1840,
+      1760
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Expert",
+      "Field",
+      "Rating",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Kavita R",
+       "Legal",
+       "4.8",
+       "Verified"
+      ],
+      [
+       "Ramesh J",
+       "Astrology",
+       "4.7",
+       "Verified"
+      ],
+      [
+       "Amit T",
+       "Career",
+       "-",
+       "Pending"
+      ],
+      [
+       "Rakesh I",
+       "Tax",
+       "4.8",
+       "Verified"
+      ],
+      [
+       "Meenal D",
+       "Vastu",
+       "4.6",
+       "Verified"
+      ],
+      [
+       "Zoya H",
+       "Legal",
+       "-",
+       "Pending"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Refund requests",
+     "items": [
+      {
+       "title": "Session #8841",
+       "subtitle": "Dropped call · ₹300",
+       "emoji": "↩️",
+       "meta": "Review"
+      },
+      {
+       "emoji": "↩️",
+       "title": "Session #8832",
+       "subtitle": "No reply from expert · ₹450",
+       "meta": "Approve"
+      },
+      {
+       "emoji": "↩️",
+       "title": "Session #8827",
+       "subtitle": "Call quality · ₹200",
+       "meta": "Review"
+      },
+      {
+       "emoji": "↩️",
+       "title": "Session #8815",
+       "subtitle": "Wrong category · ₹600",
+       "meta": "Review"
+      },
+      {
+       "emoji": "↩️",
+       "title": "Session #8809",
+       "subtitle": "Double charge · ₹300",
+       "meta": "Approve"
+      }
+     ],
+     "feature": "refunds"
+    },
+    {
+     "type": "list",
+     "title": "Verification queue",
+     "items": [
+      {
+       "emoji": "🪪",
+       "title": "Amit Tiwari",
+       "subtitle": "Career coach · docs in",
+       "meta": "Review"
+      },
+      {
+       "emoji": "🪪",
+       "title": "Zoya Hashmi",
+       "subtitle": "Advocate · bar ID",
+       "meta": "Review"
+      },
+      {
+       "emoji": "🪪",
+       "title": "Deepa Nair",
+       "subtitle": "Astrologer · test call",
+       "meta": "Today"
+      },
+      {
+       "emoji": "🪪",
+       "title": "Manoj Rao",
+       "subtitle": "CA · certificate",
+       "meta": "Pending"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "highlight": "Chat or call experts, AI session summary"
+}

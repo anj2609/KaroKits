@@ -1,0 +1,755 @@
+{
+ "id": "fitness-workout-app",
+ "name": "Fitness & Workout App",
+ "tagline": "Self-paced workout programmes, timers and progress tracking",
+ "description": "Workout programmes, timers, progress tracking and paid plans. Members follow programmes from your trainers at home or in the gym, time each set, log weight and unlock paid plans. The admin uploads programmes, sets pricing and sees which plans members finish.",
+ "category": "Health & fitness",
+ "platform": "mobile",
+ "icon": "🏋️",
+ "tags": [
+  "workout",
+  "fitness app",
+  "programmes",
+  "exercise",
+  "timer",
+  "progress tracking",
+  "paid plans",
+  "home workout"
+ ],
+ "keywords": [
+  "home workouts",
+  "weight loss plan",
+  "muscle gain",
+  "hiit",
+  "yoga videos",
+  "fitness subscription",
+  "workout timer",
+  "sets and reps",
+  "bmi",
+  "diet and workout",
+  "fitness creator app",
+  "no equipment",
+  "30 day challenge",
+  "body transformation"
+ ],
+ "inspiredBy": [
+  "Cult.fit",
+  "Nike Training Club"
+ ],
+ "idealFor": [
+  "Fitness creators and influencers",
+  "Gym chains with a digital plan",
+  "Online trainers selling programmes",
+  "Yoga and HIIT brands"
+ ],
+ "channels": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "pricing": {
+  "tier": "Mobile Lite",
+  "oneTime": 100000,
+  "monthly": 7500,
+  "yearOne": 190000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#E11D48",
+  "accent": "#FB923C",
+  "mode": "light",
+  "font": "rounded",
+  "radius": 20
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay",
+  "Firebase Cloud Messaging",
+  "Video CDN"
+ ],
+ "roles": [
+  {
+   "id": "user",
+   "name": "User",
+   "icon": "🙋",
+   "description": "Picks a programme, trains with timers and tracks progress"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Uploads programmes and manages paid plans",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "programmes",
+   "name": "Workout programmes",
+   "icon": "📋",
+   "description": "Multi-week plans by goal and level with daily workouts.",
+   "core": true
+  },
+  {
+   "id": "timers",
+   "name": "Set & rest timers",
+   "icon": "⏱️",
+   "description": "Interval timer with rep counts and rest countdown.",
+   "core": true
+  },
+  {
+   "id": "progress",
+   "name": "Progress tracking",
+   "icon": "📈",
+   "description": "Weight, workouts done and personal bests over time.",
+   "screen": "progress"
+  },
+  {
+   "id": "paid-plans",
+   "name": "Paid plans",
+   "icon": "💎",
+   "description": "Free workouts plus premium plans billed monthly by UPI."
+  },
+  {
+   "id": "challenges",
+   "name": "Challenges",
+   "icon": "🏆",
+   "description": "30-day challenges with a streak and leaderboard."
+  },
+  {
+   "id": "video-guides",
+   "name": "Video guides",
+   "icon": "🎬",
+   "description": "Short form-check videos for each exercise."
+  },
+  {
+   "id": "reminders",
+   "name": "Workout reminders",
+   "icon": "🔔",
+   "description": "Daily push at the time the user picks."
+  },
+  {
+   "id": "plan-manager",
+   "name": "Plan manager",
+   "icon": "🗂️",
+   "description": "Admin adds programmes and sets which are premium.",
+   "screen": "manage"
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Today",
+   "icon": "🏋️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Good morning, Aman",
+     "subtitle": "Day 12 of Lean 30",
+     "avatar": "🙋"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search workouts and programmes"
+    },
+    {
+     "type": "reels",
+     "items": [
+      {
+       "title": "10-min HIIT burn",
+       "author": "Coach Arjun",
+       "emoji": "🔥",
+       "likes": "12.4k"
+      },
+      {
+       "title": "Desk stretch break",
+       "author": "Coach Neha",
+       "emoji": "🧘",
+       "likes": "8.1k"
+      },
+      {
+       "title": "Core in 5 minutes",
+       "author": "Coach Vikram",
+       "emoji": "💪",
+       "likes": "9.7k"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "For you",
+      "HIIT",
+      "Strength",
+      "Yoga",
+      "Cardio",
+      "Stretch"
+     ]
+    },
+    {
+     "type": "streak",
+     "days": 6,
+     "label": "Workout streak"
+    },
+    {
+     "type": "hero",
+     "title": "Today: Upper body · 35 min",
+     "subtitle": "6 exercises · Dumbbells",
+     "emoji": "💪",
+     "cta": "Start"
+    },
+    {
+     "type": "cards",
+     "title": "Programmes",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Lean 30",
+       "subtitle": "4 wks · Beginner",
+       "emoji": "🔥",
+       "meta": "Free"
+      },
+      {
+       "title": "Strength Basics",
+       "subtitle": "8 wks · Gym",
+       "emoji": "🏋️",
+       "meta": "₹499"
+      },
+      {
+       "title": "Yoga Flow",
+       "subtitle": "2 wks · Home",
+       "emoji": "🧘",
+       "meta": "Free"
+      },
+      {
+       "emoji": "🏃",
+       "title": "Couch to 5K",
+       "subtitle": "6 wks · Outdoor",
+       "meta": "₹399"
+      }
+     ],
+     "feature": "paid-plans"
+    },
+    {
+     "type": "list",
+     "title": "This week",
+     "items": [
+      {
+       "emoji": "✅",
+       "title": "Mon · Full body",
+       "subtitle": "40 min · Done",
+       "meta": "Done"
+      },
+      {
+       "emoji": "✅",
+       "title": "Tue · Core blast",
+       "subtitle": "20 min · Done",
+       "meta": "Done"
+      },
+      {
+       "emoji": "💪",
+       "title": "Wed · Upper body",
+       "subtitle": "35 min · Today",
+       "meta": "Today"
+      },
+      {
+       "emoji": "🧘",
+       "title": "Thu · Mobility",
+       "subtitle": "25 min",
+       "meta": "Next"
+      },
+      {
+       "emoji": "🔥",
+       "title": "Fri · HIIT cardio",
+       "subtitle": "30 min",
+       "meta": "Fri"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Start workout"
+    }
+   ]
+  },
+  {
+   "id": "workout",
+   "name": "Workout",
+   "icon": "⏱️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Goblet squat",
+     "subtitle": "Set 2 of 4 · 12 reps"
+    },
+    {
+     "type": "hero",
+     "title": "00:45",
+     "subtitle": "Rest · next: Push-ups",
+     "emoji": "⏱️",
+     "cta": "Skip"
+    },
+    {
+     "type": "timer",
+     "label": "Plank hold",
+     "seconds": 60,
+     "kind": "workout"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Reps",
+      "Weight",
+      "Tempo",
+      "Notes"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Up next",
+     "items": [
+      {
+       "title": "Push-ups",
+       "subtitle": "3 x 15",
+       "emoji": "💪",
+       "meta": "2 min"
+      },
+      {
+       "title": "Lunges",
+       "subtitle": "3 x 12",
+       "emoji": "🦵",
+       "meta": "2 min"
+      },
+      {
+       "emoji": "🏋️",
+       "title": "Dumbbell row",
+       "subtitle": "3 x 12",
+       "meta": "3 min"
+      },
+      {
+       "emoji": "🔥",
+       "title": "Plank hold",
+       "subtitle": "3 x 45 sec",
+       "meta": "2 min"
+      },
+      {
+       "emoji": "🧘",
+       "title": "Cool-down stretch",
+       "subtitle": "5 min",
+       "meta": "5 min"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Form video",
+      "Swap exercise",
+      "Log weight"
+     ],
+     "feature": "video-guides"
+    },
+    {
+     "type": "progress",
+     "label": "Workout progress: 4 of 8 exercises",
+     "value": 50
+    },
+    {
+     "type": "button",
+     "label": "View Progress"
+    }
+   ]
+  },
+  {
+   "id": "progress",
+   "name": "Progress",
+   "icon": "📈",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Your progress",
+     "subtitle": "Last 8 weeks"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Workouts",
+       "value": "34"
+      },
+      {
+       "label": "Streak",
+       "value": "12 days"
+      },
+      {
+       "label": "Weight",
+       "value": "-3.2 kg"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Weight (kg)",
+     "kind": "line",
+     "values": [
+      78,
+      77.4,
+      76.9,
+      76.2,
+      75.8,
+      75.1,
+      74.8,
+      74.4
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Weekly goal: 4 of 5 workouts",
+     "value": 80
+    },
+    {
+     "type": "list",
+     "title": "Personal bests",
+     "items": [
+      {
+       "emoji": "🏋️",
+       "title": "Goblet squat",
+       "subtitle": "20 kg x 12",
+       "meta": "New PB"
+      },
+      {
+       "emoji": "💪",
+       "title": "Push-ups",
+       "subtitle": "22 in a row",
+       "meta": "+4"
+      },
+      {
+       "emoji": "🔥",
+       "title": "Burpees",
+       "subtitle": "3 min · 42 reps",
+       "meta": "PB"
+      },
+      {
+       "emoji": "🏃",
+       "title": "5K run",
+       "subtitle": "29:40",
+       "meta": "-1:10"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "You hit 4 of 5 workouts. One more for a badge",
+     "emoji": "🏅"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Weight",
+      "Waist",
+      "Body fat",
+      "Photos"
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Back to Today"
+    }
+   ]
+  },
+  {
+   "id": "manage",
+   "name": "Programmes",
+   "icon": "🗂️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Programme manager",
+     "subtitle": "24 programmes live"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Active subs",
+       "value": "1,420"
+      },
+      {
+       "label": "MRR",
+       "value": "₹4.2L"
+      },
+      {
+       "label": "Completion",
+       "value": "61%"
+      }
+     ]
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Active members",
+       "value": 2840,
+       "live": true
+      },
+      {
+       "label": "Workouts today",
+       "value": 914,
+       "live": true
+      },
+      {
+       "label": "Paid plans",
+       "value": 612
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "New subscribers",
+     "kind": "bar",
+     "values": [
+      62,
+      71,
+      58,
+      84,
+      90,
+      77,
+      86,
+      94
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Programme",
+      "Plan",
+      "Users",
+      "Done"
+     ],
+     "rows": [
+      [
+       "Lean 30",
+       "Free",
+       "3,210",
+       "58%"
+      ],
+      [
+       "Strength Basics",
+       "₹499",
+       "640",
+       "64%"
+      ],
+      [
+       "Yoga Flow",
+       "Free",
+       "1,890",
+       "71%"
+      ],
+      [
+       "Couch to 5K",
+       "₹399",
+       "412",
+       "49%"
+      ],
+      [
+       "Core in 21",
+       "₹299",
+       "530",
+       "66%"
+      ],
+      [
+       "HIIT Home",
+       "Free",
+       "2,140",
+       "54%"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Needs review",
+     "items": [
+      {
+       "emoji": "🎬",
+       "title": "Squat form video",
+       "subtitle": "Pending upload",
+       "meta": "Draft"
+      },
+      {
+       "emoji": "📝",
+       "title": "Lean 30 week 5",
+       "subtitle": "Edited yesterday",
+       "meta": "Review"
+      },
+      {
+       "emoji": "💬",
+       "title": "Programme feedback",
+       "subtitle": "18 new comments",
+       "meta": "New"
+      },
+      {
+       "emoji": "🖼️",
+       "title": "Thumbnail missing",
+       "subtitle": "Yoga Flow day 4",
+       "meta": "Fix"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Add new programme"
+    }
+   ]
+  },
+  {
+   "id": "subs",
+   "name": "Subscribers",
+   "icon": "💎",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Subscribers",
+     "subtitle": "Premium plans"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Active",
+       "value": "1,420"
+      },
+      {
+       "label": "New",
+       "value": "86"
+      },
+      {
+       "label": "Churn",
+       "value": "4%"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "MRR (₹ lakh)",
+     "kind": "line",
+     "values": [
+      2.4,
+      2.8,
+      3.1,
+      3.5,
+      3.9,
+      4.2,
+      4.4,
+      4.7
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Plans",
+     "items": [
+      {
+       "title": "Monthly",
+       "subtitle": "₹299",
+       "emoji": "💎",
+       "meta": "980"
+      },
+      {
+       "title": "Yearly",
+       "subtitle": "₹2,499",
+       "emoji": "💎",
+       "meta": "440"
+      },
+      {
+       "emoji": "💎",
+       "title": "Quarterly",
+       "subtitle": "₹749",
+       "meta": "220"
+      },
+      {
+       "emoji": "🎁",
+       "title": "Corporate",
+       "subtitle": "₹199/seat",
+       "meta": "310"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Subscriber",
+      "Plan",
+      "Since",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Aman Gupta",
+       "Monthly",
+       "Mar 24",
+       "Active"
+      ],
+      [
+       "Rhea Menon",
+       "Yearly",
+       "Jan 24",
+       "Active"
+      ],
+      [
+       "Karan Shah",
+       "Monthly",
+       "Oct 24",
+       "Trial"
+      ],
+      [
+       "Divya Rao",
+       "Quarterly",
+       "Aug 24",
+       "Active"
+      ],
+      [
+       "Nitin Joshi",
+       "Monthly",
+       "Nov 24",
+       "Failed UPI"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Failed payments",
+     "items": [
+      {
+       "emoji": "⚠️",
+       "title": "Nitin Joshi",
+       "subtitle": "UPI mandate declined",
+       "meta": "₹299"
+      },
+      {
+       "emoji": "⚠️",
+       "title": "Pallavi S.",
+       "subtitle": "Insufficient balance",
+       "meta": "₹299"
+      },
+      {
+       "emoji": "⚠️",
+       "title": "Gaurav T.",
+       "subtitle": "Mandate expired",
+       "meta": "₹749"
+      },
+      {
+       "emoji": "⚠️",
+       "title": "Isha K.",
+       "subtitle": "Bank timeout",
+       "meta": "₹299"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "highlight": "Workout timer, clip reels and daily streaks"
+}

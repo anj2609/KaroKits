@@ -1,0 +1,732 @@
+{
+ "id": "podcast-site",
+ "name": "Podcast Site",
+ "tagline": "Your podcast's own site: episodes, show notes, RSS and player",
+ "highlight": "Built-in audio player with next-episode countdown",
+ "description": "A website for a podcast with an embedded player, show notes, transcripts and an RSS feed that publishes to every listening app. The host uploads episodes and sees download stats; listeners browse and play on their phones.",
+ "category": "Websites & creators",
+ "platform": "web",
+ "icon": "🎙️",
+ "tags": [
+  "podcast",
+  "episodes",
+  "show notes",
+  "rss feed",
+  "audio player",
+  "host",
+  "listeners",
+  "transcripts"
+ ],
+ "keywords": [
+  "podcast website",
+  "hindi podcast",
+  "upload episodes",
+  "audio feed",
+  "podcast apps feed",
+  "audio show",
+  "interview show",
+  "guest page",
+  "sponsor slots",
+  "podcaster",
+  "episode player",
+  "transcript",
+  "listen online",
+  "radio show"
+ ],
+ "inspiredBy": [
+  "Spotify for Creators",
+  "Buzzsprout"
+ ],
+ "idealFor": [
+  "Independent podcasters",
+  "Business and startup shows",
+  "Regional-language audio creators",
+  "Colleges and radio clubs"
+ ],
+ "channels": [
+  "Web"
+ ],
+ "pricing": {
+  "tier": "Starter",
+  "oneTime": 25000,
+  "monthly": 5000,
+  "yearOne": 85000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#F43F5E",
+  "accent": "#FBBF24",
+  "mode": "dark",
+  "font": "grotesk",
+  "radius": 14
+ },
+ "stack": [
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Amazon S3",
+  "RSS"
+ ],
+ "roles": [
+  {
+   "id": "visitor",
+   "name": "Listener",
+   "icon": "📱",
+   "description": "Plays episodes, reads notes and subscribes",
+   "platform": "mobile"
+  },
+  {
+   "id": "host",
+   "name": "Host",
+   "icon": "🎧",
+   "description": "Uploads episodes, writes notes and watches downloads",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "player",
+   "name": "Embedded player",
+   "icon": "▶️",
+   "description": "Play any episode right on the page.",
+   "core": true
+  },
+  {
+   "id": "rss",
+   "name": "RSS feed",
+   "icon": "📡",
+   "description": "One feed that publishes to every listening app.",
+   "core": true
+  },
+  {
+   "id": "notes",
+   "name": "Show notes",
+   "icon": "📝",
+   "description": "Links, timestamps and guest bios per episode.",
+   "screen": "notes"
+  },
+  {
+   "id": "transcript",
+   "name": "Transcripts",
+   "icon": "🔤",
+   "description": "Searchable text for every episode."
+  },
+  {
+   "id": "subscribe",
+   "name": "Listen-on buttons",
+   "icon": "🔗",
+   "description": "Apple, YouTube, JioSaavn and app links."
+  },
+  {
+   "id": "sponsors",
+   "name": "Sponsor slots",
+   "icon": "🤝",
+   "description": "Pre-roll and sponsor blocks you can sell."
+  },
+  {
+   "id": "downloads",
+   "name": "Download stats",
+   "icon": "📊",
+   "description": "Downloads by episode, city and app.",
+   "screen": "stats"
+  },
+  {
+   "id": "guests",
+   "name": "Guest pages",
+   "icon": "🧑‍🎤",
+   "description": "A page per guest with their episodes."
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Episodes",
+   "icon": "🎙️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Chai pe Charcha",
+     "subtitle": "Startups, money and life · weekly",
+     "avatar": "🎙️"
+    },
+    {
+     "title": "Ep 48: Building in tier-2",
+     "subtitle": "Chai pe Charcha · with Neha Joshi",
+     "emoji": "🎙️",
+     "duration": "42:18",
+     "queue": [
+      {
+       "title": "Ep 47: Cold emails",
+       "subtitle": "38 min",
+       "emoji": "🎧"
+      },
+      {
+       "title": "Ep 46: First 10 customers",
+       "subtitle": "44 min",
+       "emoji": "🎧"
+      }
+     ],
+     "feature": "player",
+     "type": "player"
+    },
+    {
+     "label": "Ep 49 drops in",
+     "minutes": 720,
+     "sub": "Thursday, 7 am",
+     "type": "countdown"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Apps",
+      "YouTube",
+      "JioSaavn",
+      "RSS"
+     ],
+     "feature": "subscribe"
+    },
+    {
+     "type": "list",
+     "title": "All episodes",
+     "items": [
+      {
+       "title": "Ep 47: Why kirana tech wins",
+       "subtitle": "38 min",
+       "emoji": "🎧",
+       "meta": "2 Nov"
+      },
+      {
+       "title": "Ep 46: Hiring first 10",
+       "subtitle": "44 min",
+       "emoji": "🎧",
+       "meta": "26 Oct"
+      },
+      {
+       "title": "Ep 45: GST for founders",
+       "subtitle": "31 min",
+       "emoji": "🎧",
+       "meta": "19 Oct"
+      },
+      {
+       "title": "Ep 44: Pricing in rupees",
+       "subtitle": "36 min",
+       "emoji": "🎧",
+       "meta": "12 Oct"
+      },
+      {
+       "title": "Ep 43: Founder burnout",
+       "subtitle": "49 min",
+       "emoji": "🎧",
+       "meta": "5 Oct"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Guests",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Nidhi Jain",
+       "subtitle": "Bazaarly",
+       "emoji": "🧑‍🎤",
+       "meta": "Ep 48"
+      },
+      {
+       "title": "Sameer Rao",
+       "subtitle": "PayEasy",
+       "emoji": "🧑‍💼",
+       "meta": "Ep 44"
+      },
+      {
+       "title": "Lata Iyer",
+       "subtitle": "Kirana Co",
+       "emoji": "👩‍💻",
+       "meta": "Ep 47"
+      }
+     ],
+     "feature": "guests"
+    },
+    {
+     "type": "banner",
+     "text": "Sponsored by PayEasy: UPI for small shops",
+     "emoji": "🤝",
+     "feature": "sponsors"
+    },
+    {
+     "type": "button",
+     "label": "Open Now playing"
+    }
+   ]
+  },
+  {
+   "id": "player",
+   "name": "Now playing",
+   "icon": "▶️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Ep 48: Building in tier-2 India",
+     "subtitle": "Nidhi Jain",
+     "avatar": "🎧"
+    },
+    {
+     "type": "progress",
+     "label": "12:40 / 42:10",
+     "value": 30
+    },
+    {
+     "question": "Who should we host next?",
+     "options": [
+      "A Kolkata founder",
+      "A D2C seller",
+      "An ex-banker"
+     ],
+     "votes": [
+      88,
+      141,
+      63
+     ],
+     "feature": "guests",
+     "type": "poll"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "0.75x",
+      "1x",
+      "1.5x",
+      "2x",
+      "Sleep timer"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Guest",
+     "items": [
+      {
+       "title": "Nidhi Jain",
+       "subtitle": "Founder, Bazaarly",
+       "emoji": "🧑‍🎤",
+       "meta": "Follow"
+      },
+      {
+       "title": "Host: Aman Desai",
+       "subtitle": "Founder, Chai pe Charcha",
+       "emoji": "🎙️",
+       "meta": "Follow"
+      }
+     ],
+     "feature": "guests"
+    },
+    {
+     "type": "list",
+     "title": "Up next",
+     "items": [
+      {
+       "title": "Ep 47: Why kirana tech wins",
+       "subtitle": "38 min",
+       "emoji": "🎧",
+       "meta": "Next"
+      },
+      {
+       "title": "Ep 46: Hiring first 10",
+       "subtitle": "44 min",
+       "emoji": "🎧",
+       "meta": "Queue"
+      },
+      {
+       "title": "Ep 45: GST for founders",
+       "subtitle": "31 min",
+       "emoji": "🎧",
+       "meta": "Queue"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Share",
+      "Download",
+      "Add to queue",
+      "Copy RSS"
+     ],
+     "feature": "rss"
+    },
+    {
+     "type": "banner",
+     "text": "Support the show on UPI",
+     "emoji": "💸"
+    },
+    {
+     "type": "button",
+     "label": "Read Show notes"
+    }
+   ]
+  },
+  {
+   "id": "notes",
+   "name": "Show notes",
+   "icon": "📝",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Ep 48 notes",
+     "subtitle": "Timestamps & links",
+     "avatar": "📝"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search transcript",
+     "feature": "transcript"
+    },
+    {
+     "prompt": "Summarise this episode",
+     "answer": "Neha explains how she built a logistics startup from Indore, hired locally and reached ₹1 crore revenue without raising funds. Her main advice: sell to five customers by hand before building anything.",
+     "suggestions": [
+      {
+       "q": "Key takeaway?",
+       "a": "Talk to customers daily; revenue before fundraising."
+      },
+      {
+       "q": "Books mentioned?",
+       "a": "The Mom Test and Zero to One, linked in the notes."
+      }
+     ],
+     "feature": "transcript",
+     "type": "ai"
+    },
+    {
+     "type": "list",
+     "title": "Chapters",
+     "items": [
+      {
+       "title": "02:10 Why Indore",
+       "subtitle": "Starting small",
+       "emoji": "🕑",
+       "meta": "Play"
+      },
+      {
+       "title": "14:30 First hires",
+       "subtitle": "Local talent",
+       "emoji": "🕑",
+       "meta": "Play"
+      },
+      {
+       "title": "24:15 Customers",
+       "subtitle": "Cash vs UPI",
+       "emoji": "🕑",
+       "meta": "Play"
+      },
+      {
+       "title": "31:00 Funding",
+       "subtitle": "Bootstrap vs raise",
+       "emoji": "🕑",
+       "meta": "Play"
+      },
+      {
+       "title": "38:40 Advice",
+       "subtitle": "Three lessons",
+       "emoji": "🕑",
+       "meta": "Play"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Links mentioned",
+     "items": [
+      {
+       "title": "Bazaarly",
+       "subtitle": "bazaarly.in",
+       "emoji": "🔗",
+       "meta": "Open"
+      },
+      {
+       "title": "The Lean Startup",
+       "subtitle": "Book",
+       "emoji": "📘",
+       "meta": "Open"
+      },
+      {
+       "title": "GST filing guide",
+       "subtitle": "PDF",
+       "emoji": "🧾",
+       "meta": "Open"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Transcript auto-generated, 94% accurate",
+     "emoji": "🤖",
+     "feature": "transcript"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Funding",
+      "Hiring",
+      "Tier-2",
+      "UPI"
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Read full transcript",
+     "feature": "transcript"
+    }
+   ]
+  },
+  {
+   "id": "upload",
+   "name": "Upload",
+   "icon": "⬆️",
+   "role": "host",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "New episode",
+     "subtitle": "Draft",
+     "avatar": "⬆️"
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Title",
+      "Audio file",
+      "Show notes",
+      "Guest"
+     ],
+     "submit": "Publish"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Episodes",
+       "value": "48"
+      },
+      {
+       "label": "Drafts",
+       "value": "2"
+      },
+      {
+       "label": "Scheduled",
+       "value": "1"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Queue",
+     "items": [
+      {
+       "title": "Ep 49: Festive sales",
+       "subtitle": "Scheduled Sat 7 am",
+       "emoji": "⏰",
+       "meta": "Draft"
+      },
+      {
+       "title": "Ep 50: AI for kirana",
+       "subtitle": "Recording done",
+       "emoji": "📝",
+       "meta": "Edit"
+      },
+      {
+       "title": "Ep 51: Hiring abroad",
+       "subtitle": "Guest confirmed",
+       "emoji": "🎙️",
+       "meta": "Plan"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Episode",
+      "Length",
+      "Status",
+      "Plays"
+     ],
+     "rows": [
+      [
+       "Ep 48",
+       "42:10",
+       "Live",
+       "1.9k"
+      ],
+      [
+       "Ep 47",
+       "38:05",
+       "Live",
+       "3.1k"
+      ],
+      [
+       "Ep 46",
+       "44:20",
+       "Live",
+       "2.6k"
+      ],
+      [
+       "Ep 45",
+       "31:40",
+       "Live",
+       "2.0k"
+      ],
+      [
+       "Ep 49",
+       "40:00",
+       "Scheduled",
+       "0"
+      ]
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Add sponsor read",
+     "feature": "sponsors"
+    }
+   ]
+  },
+  {
+   "id": "stats",
+   "name": "Downloads",
+   "icon": "📊",
+   "role": "host",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Downloads",
+     "subtitle": "Last 30 days",
+     "avatar": "📊"
+    },
+    {
+     "items": [
+      {
+       "label": "Plays today",
+       "value": 2480,
+       "live": true
+      },
+      {
+       "label": "Subscribers",
+       "value": 9120,
+       "live": true
+      },
+      {
+       "label": "Episodes",
+       "value": 48
+      }
+     ],
+     "type": "counter"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Plays",
+       "value": "18.4k"
+      },
+      {
+       "label": "Listeners",
+       "value": "6.2k"
+      },
+      {
+       "label": "Avg time",
+       "value": "71%"
+      },
+      {
+       "label": "Subscribers",
+       "value": "2.1k"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Daily downloads",
+     "kind": "line",
+     "values": [
+      420,
+      510,
+      480,
+      720,
+      690,
+      880,
+      1020,
+      960,
+      1100
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Episode",
+      "Plays",
+      "Top app",
+      "Completion"
+     ],
+     "rows": [
+      [
+       "Ep 47",
+       "3.1k",
+       "JioSaavn",
+       "72%"
+      ],
+      [
+       "Ep 46",
+       "2.6k",
+       "YouTube",
+       "68%"
+      ],
+      [
+       "Ep 45",
+       "2.0k",
+       "Apple",
+       "74%"
+      ],
+      [
+       "Ep 44",
+       "1.8k",
+       "JioSaavn",
+       "70%"
+      ],
+      [
+       "Ep 43",
+       "1.5k",
+       "YouTube",
+       "65%"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Top cities",
+     "items": [
+      {
+       "title": "Bengaluru",
+       "subtitle": "2,100 plays",
+       "emoji": "📍",
+       "meta": "11%"
+      },
+      {
+       "title": "Mumbai",
+       "subtitle": "1,800 plays",
+       "emoji": "📍",
+       "meta": "10%"
+      },
+      {
+       "title": "Indore",
+       "subtitle": "1,200 plays",
+       "emoji": "📍",
+       "meta": "7%"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Export report"
+    }
+   ]
+  }
+ ]
+}

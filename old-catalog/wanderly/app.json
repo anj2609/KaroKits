@@ -1,0 +1,95 @@
+{
+  "id": "wanderly",
+  "name": "Wanderly",
+  "tagline": "Trip planner with day-by-day itineraries and shared budgets",
+  "description": "Travellers build day-by-day itineraries, keep flights and stays in one place and split costs with the group. Travel agents and tour operators share ready-made packages that customers tweak and book.",
+  "category": "Travel",
+  "platform": "mobile",
+  "icon": "🧳",
+  "tags": ["travel", "trips", "itinerary", "planner", "tourism", "holidays", "vacation", "maps"],
+  "keywords": ["travel agency", "tour operator", "backpacking", "road trip", "honeymoon", "group tour", "packing list", "hotel", "flights", "visa", "homestay", "weekend getaway", "pilgrimage", "holiday package", "trek"],
+  "idealFor": ["Travel agencies", "Tour operators", "Travel creators", "Homestay networks"],
+  "complexity": "starter",
+  "launchTime": "Launch in ~3 days",
+  "theme": { "primary": "#C2553A", "accent": "#2A9D8F", "mode": "light", "font": "jakarta", "radius": 18 },
+  "stack": ["React Native", "Supabase", "Mapbox"],
+  "sample": true,
+  "features": [
+    { "id": "itinerary", "name": "Day-by-day itinerary", "icon": "🗓️", "description": "Plan each day with places, times and notes.", "core": true, "screen": "itinerary" },
+    { "id": "bookings", "name": "Bookings wallet", "icon": "🎫", "description": "Flights, stays and tickets saved for offline use." },
+    { "id": "explore", "name": "Explore places", "icon": "🗺️", "description": "Must-see spots, cafés and hidden gems.", "screen": "explore" },
+    { "id": "group-budget", "name": "Group budget", "icon": "💸", "description": "Track shared costs and settle up after the trip.", "screen": "budget" },
+    { "id": "packing", "name": "Packing list", "icon": "🎒", "description": "Checklists by destination and weather." },
+    { "id": "packages", "name": "Tour packages", "icon": "🏝️", "description": "Ready-made trips from local operators." }
+  ],
+  "screens": [
+    {
+      "id": "home",
+      "name": "Trips",
+      "icon": "🏠",
+      "blocks": [
+        { "type": "header", "title": "Hi Kabir ✈️", "subtitle": "Goa in 12 days", "avatar": "🧑" },
+        { "type": "hero", "title": "Goa with the gang", "subtitle": "20–25 Dec · 4 travellers", "cta": "Open trip", "emoji": "🏖️" },
+        { "type": "progress", "feature": "packing", "label": "Packing · 14 of 22 items", "value": 64 },
+        { "type": "list", "title": "Bookings", "feature": "bookings", "items": [
+          { "title": "Flight BLR → GOI", "subtitle": "Fri 20 Dec · 07:15", "emoji": "✈️", "meta": "PNR K7Q2" },
+          { "title": "Casa Azul homestay", "subtitle": "Anjuna · 5 nights", "emoji": "🏡", "meta": "Paid" },
+          { "title": "Scooter rental", "subtitle": "2 scooters · 5 days", "emoji": "🛵", "meta": "₹2,500" }
+        ] },
+        { "type": "cards", "title": "Popular packages", "layout": "row", "feature": "packages", "items": [
+          { "title": "Kerala backwaters", "subtitle": "4N/5D · Houseboat", "emoji": "🛶", "meta": "₹18,999" },
+          { "title": "Ladakh bike trip", "subtitle": "7N/8D · Leh–Nubra", "emoji": "🏍️", "meta": "₹34,500" },
+          { "title": "Rishikesh rafting", "subtitle": "2N/3D · Camp stay", "emoji": "🌊", "meta": "₹6,499" }
+        ] }
+      ]
+    },
+    {
+      "id": "itinerary",
+      "name": "Plan",
+      "icon": "🗓️",
+      "blocks": [
+        { "type": "header", "title": "Day 2 · Sat 21 Dec", "subtitle": "North Goa" },
+        { "type": "chips", "items": ["Day 1", "Day 2", "Day 3", "Day 4", "Day 5"] },
+        { "type": "list", "items": [
+          { "title": "Breakfast in Anjuna", "subtitle": "08:30 · Garden café", "emoji": "🥐", "meta": "₹600" },
+          { "title": "Chapora Fort", "subtitle": "10:30 · Best views", "emoji": "🏰", "meta": "Free" },
+          { "title": "Vagator Beach", "subtitle": "12:30 · Swim & lunch", "emoji": "🏖️", "meta": "₹1,200" },
+          { "title": "Saturday night market", "subtitle": "19:00 · Arpora", "emoji": "🛍️", "meta": "Free" }
+        ] },
+        { "type": "map", "label": "4 stops · 18 km today" },
+        { "type": "button", "label": "Add a stop" }
+      ]
+    },
+    {
+      "id": "explore",
+      "name": "Explore",
+      "icon": "🗺️",
+      "blocks": [
+        { "type": "header", "title": "Explore Goa", "subtitle": "Picked for a 5-day trip" },
+        { "type": "search", "placeholder": "Beaches, cafés, forts…" },
+        { "type": "chips", "items": ["Beaches", "Food", "Nightlife", "Heritage"] },
+        { "type": "cards", "layout": "grid", "items": [
+          { "title": "Palolem Beach", "subtitle": "South Goa · 1h 40m", "emoji": "🌴", "meta": "★ 4.7" },
+          { "title": "Fontainhas", "subtitle": "Latin quarter, Panjim", "emoji": "🏘️", "meta": "★ 4.6" },
+          { "title": "Dudhsagar Falls", "subtitle": "Day trip · Jeep safari", "emoji": "💧", "meta": "★ 4.8" },
+          { "title": "Fish thali trail", "subtitle": "Panjim · ₹350 avg", "emoji": "🐟", "meta": "★ 4.5" }
+        ] }
+      ]
+    },
+    {
+      "id": "budget",
+      "name": "Budget",
+      "icon": "💸",
+      "blocks": [
+        { "type": "header", "title": "Trip budget", "subtitle": "4 people · ₹62,400 planned" },
+        { "type": "stats", "items": [ { "label": "Spent", "value": "₹38.2k" }, { "label": "Per head", "value": "₹9.5k" }, { "label": "Left", "value": "₹24.2k" } ] },
+        { "type": "chart", "title": "Spend by category (₹k)", "kind": "bar", "values": [14.6, 9.8, 6.4, 3.9, 2.5, 1.0] },
+        { "type": "list", "title": "Settle up", "items": [
+          { "title": "Rohit owes Kabir", "subtitle": "Homestay share", "emoji": "🧑", "meta": "₹3,200" },
+          { "title": "Kabir owes Megha", "subtitle": "Scooters & fuel", "emoji": "👩", "meta": "₹850" }
+        ] },
+        { "type": "button", "label": "Settle via UPI" }
+      ]
+    }
+  ]
+}

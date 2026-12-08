@@ -1,0 +1,918 @@
+{
+ "id": "audio-streaming-app",
+ "name": "Audio Streaming App",
+ "tagline": "A branded app for your podcasts, live radio and music with ad slots",
+ "highlight": "Live radio, podcasts and ad-slot revenue in one app",
+ "description": "Branded app streaming your own music or podcasts. Publishers upload shows and episodes or import an RSS feed, schedule live radio and sell sponsor slots, while listeners get a clean app with downloads and the admin manages access, ads and reports.",
+ "category": "Media & events",
+ "platform": "mobile",
+ "icon": "📻",
+ "tags": [
+  "podcast app",
+  "audio streaming",
+  "live radio",
+  "rss import",
+  "audio ads",
+  "community radio",
+  "bhajan streaming",
+  "branded app"
+ ],
+ "keywords": [
+  "own podcast app",
+  "radio station app",
+  "online radio",
+  "fm app",
+  "import rss feed",
+  "sponsor ad slots",
+  "audio network",
+  "spiritual talks audio",
+  "kirtan streaming",
+  "pravachan app",
+  "college radio",
+  "business podcast",
+  "episode downloads",
+  "listener subscriptions",
+  "audio publisher"
+ ],
+ "inspiredBy": [
+  "Spotify",
+  "Pocket FM"
+ ],
+ "idealFor": [
+  "Podcast networks",
+  "Community and college radio",
+  "Spiritual and devotional organisations",
+  "Business media houses with audio shows"
+ ],
+ "channels": [
+  "Web",
+  "Android"
+ ],
+ "pricing": {
+  "tier": "Pro",
+  "oneTime": 100000,
+  "monthly": 10000,
+  "yearOne": 220000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#0891B2",
+  "accent": "#FB923C",
+  "mode": "dark",
+  "font": "grotesk",
+  "radius": 16
+ },
+ "stack": [
+  "Flutter",
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Audio CDN",
+  "Razorpay"
+ ],
+ "roles": [
+  {
+   "id": "listener",
+   "name": "Listener",
+   "icon": "🎧",
+   "description": "Streams live radio, podcasts and music, and downloads episodes"
+  },
+  {
+   "id": "publisher",
+   "name": "Publisher",
+   "icon": "🎙️",
+   "description": "Uploads shows, imports RSS and schedules live streams",
+   "platform": "web"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Manages ad slots, access and listener reports",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "shows",
+   "name": "Podcasts & music",
+   "icon": "🎧",
+   "description": "Shows, episodes and tracks in one branded app.",
+   "core": true
+  },
+  {
+   "id": "player",
+   "name": "Background player",
+   "icon": "▶️",
+   "description": "Lock-screen controls, speed and sleep timer.",
+   "core": true
+  },
+  {
+   "id": "radio",
+   "name": "Live radio",
+   "icon": "📻",
+   "description": "A 24x7 live stream with a programme guide.",
+   "screen": "live"
+  },
+  {
+   "id": "downloads",
+   "name": "Episode downloads",
+   "icon": "⬇️",
+   "description": "Save episodes to listen offline."
+  },
+  {
+   "id": "chapters",
+   "name": "Chapters & show notes",
+   "icon": "🔖",
+   "description": "Jump to topics inside long episodes."
+  },
+  {
+   "id": "rss",
+   "name": "RSS import",
+   "icon": "🔄",
+   "description": "Pull in existing podcast feeds automatically.",
+   "screen": "publish"
+  },
+  {
+   "id": "ads",
+   "name": "Sponsor & ad slots",
+   "icon": "📢",
+   "description": "Pre-roll and mid-roll slots sold by the admin.",
+   "screen": "ads"
+  },
+  {
+   "id": "reports",
+   "name": "Listener reports",
+   "icon": "📊",
+   "description": "Listens, retention and top shows.",
+   "screen": "reports"
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Home",
+   "icon": "🎧",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Good morning, Vikram",
+     "subtitle": "Continue listening",
+     "avatar": "🎧"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search shows, episodes, RJs"
+    },
+    {
+     "type": "carousel",
+     "items": [
+      {
+       "title": "Subah Ki Chai",
+       "subtitle": "Morning radio · live now",
+       "emoji": "📻",
+       "tag": "LIVE"
+      },
+      {
+       "title": "Startup Stories",
+       "subtitle": "New podcast episode",
+       "emoji": "🎙️",
+       "tag": "NEW"
+      },
+      {
+       "title": "Purane Gaane",
+       "subtitle": "Retro hits 24x7",
+       "emoji": "🎶"
+      }
+     ]
+    },
+    {
+     "type": "hero",
+     "title": "Startup Chai · Ep 63",
+     "subtitle": "Funding winter, explained · 38 min",
+     "cta": "Play now",
+     "emoji": "☕"
+    },
+    {
+     "type": "cards",
+     "title": "Continue",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Startup Chai · Ep 62",
+       "subtitle": "18 min left",
+       "emoji": "☕",
+       "meta": "62%"
+      },
+      {
+       "title": "Gita Sar · Day 14",
+       "subtitle": "9 min left",
+       "emoji": "🪔",
+       "meta": "40%"
+      },
+      {
+       "emoji": "🎵",
+       "title": "Bhajan Sandhya",
+       "subtitle": "Live archive · 55 min",
+       "meta": "Done"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "New episodes",
+     "items": [
+      {
+       "title": "Budget 2025 Explained",
+       "subtitle": "Startup Chai · 41 min",
+       "emoji": "🎙️",
+       "meta": "New"
+      },
+      {
+       "title": "Bhajan Sandhya",
+       "subtitle": "Live archive · 55 min",
+       "emoji": "🎵",
+       "meta": "New"
+      },
+      {
+       "emoji": "🎙️",
+       "title": "Founders Diary",
+       "subtitle": "Startup Chai · 36 min",
+       "meta": "New"
+      },
+      {
+       "emoji": "🎵",
+       "title": "Retro Rewind",
+       "subtitle": "Radio Mitra · 48 min",
+       "meta": "New"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Podcasts",
+      "Music",
+      "Talks",
+      "Kids"
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Top podcasts",
+     "layout": "grid",
+     "items": [
+      {
+       "emoji": "☕",
+       "title": "Startup Chai",
+       "subtitle": "Business · 62 eps",
+       "meta": "4.8"
+      },
+      {
+       "emoji": "🪔",
+       "title": "Gita Sar",
+       "subtitle": "Spiritual · 180 eps",
+       "meta": "4.9"
+      },
+      {
+       "emoji": "🧒",
+       "title": "Kahaani Time",
+       "subtitle": "Kids · 90 eps",
+       "meta": "4.7"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Go to Live"
+    }
+   ]
+  },
+  {
+   "id": "live",
+   "name": "Live",
+   "icon": "📻",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Radio Mitra",
+     "subtitle": "Live · 1,240 listening",
+     "avatar": "📻"
+    },
+    {
+     "type": "live",
+     "title": "Subah Ki Chai · Radio",
+     "viewers": 1860,
+     "emoji": "📻",
+     "host": "RJ Meera"
+    },
+    {
+     "type": "hero",
+     "title": "On air: Subah Ki Dhun",
+     "subtitle": "Radio Mitra · Now till 9 am",
+     "cta": "Listen live",
+     "emoji": "📻"
+    },
+    {
+     "type": "list",
+     "title": "Today's programme",
+     "items": [
+      {
+       "title": "9:00 Startup Chai Live",
+       "subtitle": "Call-in show",
+       "emoji": "🎙️",
+       "meta": "9 am"
+      },
+      {
+       "title": "12:00 Lunch Time Hits",
+       "subtitle": "Hindi retro",
+       "emoji": "🎵",
+       "meta": "12 pm"
+      },
+      {
+       "title": "7:00 Gita Sar",
+       "subtitle": "Evening talk",
+       "emoji": "🪔",
+       "meta": "7 pm"
+      },
+      {
+       "emoji": "🌙",
+       "title": "10:00 Raat Ki Baat",
+       "subtitle": "Late-night calls",
+       "meta": "10 pm"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Listening",
+       "value": "1,240"
+      },
+      {
+       "label": "Peak today",
+       "value": "1,820"
+      },
+      {
+       "label": "Songs played",
+       "value": "312"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Your RJs",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "🎙️",
+       "title": "RJ Mitali",
+       "subtitle": "Morning show",
+       "meta": "9 am"
+      },
+      {
+       "emoji": "🎙️",
+       "title": "RJ Sahil",
+       "subtitle": "Lunch hits",
+       "meta": "12 pm"
+      },
+      {
+       "emoji": "🎙️",
+       "title": "RJ Anaya",
+       "subtitle": "Late night",
+       "meta": "10 pm"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Request a song",
+      "Dedicate",
+      "Call in"
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Sponsored by Sharma Sweets",
+     "emoji": "📢",
+     "feature": "ads"
+    },
+    {
+     "type": "button",
+     "label": "Open Now playing"
+    }
+   ]
+  },
+  {
+   "id": "player",
+   "name": "Now playing",
+   "icon": "▶️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Now playing",
+     "subtitle": "Startup Chai",
+     "avatar": "🎧"
+    },
+    {
+     "type": "player",
+     "title": "Startup Stories · Ep 14",
+     "subtitle": "From chaiwala to founder",
+     "emoji": "🎙️",
+     "duration": "32:40",
+     "queue": [
+      {
+       "title": "Ep 15 · Funding 101",
+       "subtitle": "28 min",
+       "emoji": "💰"
+      },
+      {
+       "title": "Ep 16 · First Hire",
+       "subtitle": "35 min",
+       "emoji": "🤝"
+      }
+     ]
+    },
+    {
+     "type": "profile",
+     "name": "Budget 2025 Explained",
+     "subtitle": "Startup Chai · Ep 62",
+     "emoji": "🎙️"
+    },
+    {
+     "type": "progress",
+     "label": "12:30 of 41:10",
+     "value": 30
+    },
+    {
+     "type": "list",
+     "title": "Chapters",
+     "items": [
+      {
+       "title": "What changed for MSMEs",
+       "subtitle": "3:10",
+       "emoji": "🔖",
+       "meta": "Go"
+      },
+      {
+       "title": "Tax slabs",
+       "subtitle": "12:30",
+       "emoji": "🔖",
+       "meta": "Playing"
+      },
+      {
+       "title": "Q&A",
+       "subtitle": "31:00",
+       "emoji": "🔖",
+       "meta": "Go"
+      },
+      {
+       "emoji": "🔖",
+       "title": "Closing thoughts",
+       "subtitle": "38:40",
+       "meta": "Go"
+      }
+     ],
+     "feature": "chapters"
+    },
+    {
+     "type": "banner",
+     "text": "Sponsored by Sharma Sweets",
+     "emoji": "📢",
+     "feature": "ads"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "1.25x",
+      "Sleep timer",
+      "Download"
+     ],
+     "feature": "downloads"
+    },
+    {
+     "type": "cards",
+     "title": "More from Startup Chai",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "🎙️",
+       "title": "Ep 61 · GST for startups",
+       "subtitle": "38 min",
+       "meta": "Played"
+      },
+      {
+       "emoji": "🎙️",
+       "title": "Ep 60 · Hiring in tier-2",
+       "subtitle": "44 min",
+       "meta": "New"
+      },
+      {
+       "emoji": "🎙️",
+       "title": "Ep 59 · Bootstrapping",
+       "subtitle": "40 min",
+       "meta": "New"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Back to Home"
+    }
+   ]
+  },
+  {
+   "id": "publish",
+   "name": "Publish",
+   "icon": "🎙️",
+   "role": "publisher",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Publisher desk",
+     "subtitle": "Startup Chai"
+    },
+    {
+     "type": "record",
+     "label": "Record a new episode",
+     "transcript": "Namaste doston, aaj ke episode mein hum baat karenge ek chhote shehar ke founder ki jisne sirf ₹5,000 se apna business shuru kiya."
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Shows",
+       "value": "6"
+      },
+      {
+       "label": "Episodes",
+       "value": "410"
+      },
+      {
+       "label": "Scheduled",
+       "value": "4"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Episode audio",
+      "Title",
+      "Show notes",
+      "Publish time"
+     ],
+     "submit": "Schedule episode"
+    },
+    {
+     "type": "chart",
+     "title": "Downloads per episode (k)",
+     "kind": "bar",
+     "values": [
+      8,
+      11,
+      9,
+      14,
+      12,
+      16,
+      13,
+      18
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Recent episodes",
+     "items": [
+      {
+       "emoji": "🎙️",
+       "title": "Budget 2025 Explained",
+       "subtitle": "Published · 41 min",
+       "meta": "18k"
+      },
+      {
+       "emoji": "🎙️",
+       "title": "Founders Diary Ep 12",
+       "subtitle": "Scheduled · Fri",
+       "meta": "-"
+      },
+      {
+       "emoji": "🎵",
+       "title": "Bhajan Sandhya",
+       "subtitle": "Published · 55 min",
+       "meta": "9k"
+      },
+      {
+       "emoji": "🧒",
+       "title": "Kahaani Time Ep 90",
+       "subtitle": "Published · 12 min",
+       "meta": "6k"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Feed",
+      "Episodes",
+      "Synced"
+     ],
+     "rows": [
+      [
+       "Startup Chai RSS",
+       "62",
+       "2 hr ago"
+      ],
+      [
+       "Gita Sar RSS",
+       "180",
+       "Today"
+      ],
+      [
+       "Kahaani Time RSS",
+       "90",
+       "Today"
+      ],
+      [
+       "Founders Diary RSS",
+       "24",
+       "Yesterday"
+      ],
+      [
+       "Retro Rewind RSS",
+       "48",
+       "3 hr ago"
+      ]
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Add RSS feed"
+    }
+   ]
+  },
+  {
+   "id": "ads",
+   "name": "Ad slots",
+   "icon": "📢",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Sponsor slots",
+     "subtitle": "December"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Ad impressions",
+       "value": 92400,
+       "live": true
+      },
+      {
+       "label": "Ad revenue",
+       "value": 34800,
+       "prefix": "₹",
+       "live": true
+      },
+      {
+       "label": "Fill rate",
+       "value": 87,
+       "suffix": "%"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Slot",
+      "Sponsor",
+      "Rate"
+     ],
+     "rows": [
+      [
+       "Pre-roll",
+       "Sharma Sweets",
+       "₹4,000"
+      ],
+      [
+       "Mid-roll",
+       "Open",
+       "₹6,000"
+      ],
+      [
+       "Radio spot",
+       "Nova Gym",
+       "₹2,500"
+      ],
+      [
+       "Home banner",
+       "Joshi Sweets",
+       "₹3,000"
+      ],
+      [
+       "Post-roll",
+       "Open",
+       "₹3,500"
+      ],
+      [
+       "Live bumper",
+       "Zen Spa",
+       "₹2,000"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Sponsor requests",
+     "items": [
+      {
+       "emoji": "📩",
+       "title": "Nova Gym",
+       "subtitle": "Pre-roll · 2 weeks",
+       "meta": "₹8,000"
+      },
+      {
+       "emoji": "📩",
+       "title": "Taste Cafe",
+       "subtitle": "Radio spot · 1 week",
+       "meta": "₹2,500"
+      },
+      {
+       "emoji": "📩",
+       "title": "Zen Spa",
+       "subtitle": "Mid-roll · 1 month",
+       "meta": "₹12,000"
+      },
+      {
+       "emoji": "📩",
+       "title": "Patil Motors",
+       "subtitle": "Banner · 1 week",
+       "meta": "₹3,000"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Booked",
+       "value": "14"
+      },
+      {
+       "label": "Revenue",
+       "value": "₹86k"
+      },
+      {
+       "label": "Fill rate",
+       "value": "78%"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Ad revenue (₹k)",
+     "kind": "bar",
+     "values": [
+      44,
+      52,
+      48,
+      61,
+      70,
+      66,
+      78,
+      86
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Mid-roll slots are 60% cheaper to book in Jan",
+     "emoji": "💡"
+    }
+   ]
+  },
+  {
+   "id": "reports",
+   "name": "Reports",
+   "icon": "📊",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Listening",
+     "subtitle": "Last 30 days"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Listens",
+       "value": "3.4L"
+      },
+      {
+       "label": "Avg time",
+       "value": "24 min"
+      },
+      {
+       "label": "Live peak",
+       "value": "1,820"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Listens per week (k)",
+     "kind": "bar",
+     "values": [
+      64,
+      78,
+      92,
+      106,
+      98,
+      115,
+      124,
+      138
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Episode",
+      "Listens",
+      "Avg time",
+      "Completion"
+     ],
+     "rows": [
+      [
+       "Budget 2025 Explained",
+       "18k",
+       "29 min",
+       "71%"
+      ],
+      [
+       "Gita Sar · Day 14",
+       "12k",
+       "8 min",
+       "88%"
+      ],
+      [
+       "Founders Diary Ep 12",
+       "9k",
+       "22 min",
+       "64%"
+      ],
+      [
+       "Kahaani Time Ep 90",
+       "6k",
+       "11 min",
+       "92%"
+      ],
+      [
+       "Bhajan Sandhya",
+       "9k",
+       "31 min",
+       "58%"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Top shows",
+     "items": [
+      {
+       "title": "Startup Chai",
+       "subtitle": "1.1L listens",
+       "emoji": "🏆",
+       "meta": "48%"
+      },
+      {
+       "title": "Gita Sar",
+       "subtitle": "92k listens",
+       "emoji": "🏆",
+       "meta": "61%"
+      },
+      {
+       "emoji": "🏆",
+       "title": "Kahaani Time",
+       "subtitle": "74k listens",
+       "meta": "55%"
+      },
+      {
+       "emoji": "🏆",
+       "title": "Retro Rewind",
+       "subtitle": "61k listens",
+       "meta": "44%"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Live shows peak between 8 and 9 pm",
+     "emoji": "📈"
+    }
+   ]
+  }
+ ]
+}

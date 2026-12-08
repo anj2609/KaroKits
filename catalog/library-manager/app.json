@@ -1,0 +1,768 @@
+{
+ "id": "library-manager",
+ "name": "Library Manager",
+ "tagline": "Library catalogue with issue and return, fines and member cards",
+ "highlight": "Issue-journey tracker, QR member card, due countdown",
+ "description": "A simple library system for schools, societies and private libraries: book catalogue, issue and return, due dates, fines and member cards. The librarian runs it at a desk; members search the catalogue and see their books on a phone.",
+ "category": "Education",
+ "platform": "web",
+ "icon": "📖",
+ "tags": [
+  "library",
+  "books",
+  "issue return",
+  "fines",
+  "catalogue",
+  "member card",
+  "librarian",
+  "barcode"
+ ],
+ "keywords": [
+  "school library software",
+  "society library",
+  "private library",
+  "book lending",
+  "reading room",
+  "study library",
+  "due date reminder",
+  "late fee",
+  "isbn scan",
+  "barcode scanner",
+  "open library software",
+  "membership",
+  "book reservation",
+  "college library"
+ ],
+ "inspiredBy": [
+  "Koha",
+  "Libib"
+ ],
+ "idealFor": [
+  "School and college libraries",
+  "Residential society libraries",
+  "Private reading rooms and study libraries",
+  "NGO and community book banks"
+ ],
+ "channels": [
+  "Web"
+ ],
+ "pricing": {
+  "tier": "Starter",
+  "oneTime": 25000,
+  "monthly": 5000,
+  "yearOne": 85000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#92400E",
+  "accent": "#0D9488",
+  "mode": "light",
+  "font": "serif",
+  "radius": 6
+ },
+ "stack": [
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Barcode scanning"
+ ],
+ "roles": [
+  {
+   "id": "librarian",
+   "name": "Librarian",
+   "icon": "🧑‍💼",
+   "description": "Catalogues books, issues, returns and collects fines",
+   "platform": "web"
+  },
+  {
+   "id": "member",
+   "name": "Member",
+   "icon": "📖",
+   "description": "Searches books, reserves and tracks due dates",
+   "platform": "mobile"
+  }
+ ],
+ "features": [
+  {
+   "id": "catalogue",
+   "name": "Book catalogue",
+   "icon": "📚",
+   "description": "Title, author, ISBN, shelf and copies.",
+   "core": true
+  },
+  {
+   "id": "issue",
+   "name": "Issue & return",
+   "icon": "🔁",
+   "description": "Scan a book and a member card.",
+   "core": true
+  },
+  {
+   "id": "fines",
+   "name": "Fines",
+   "icon": "💰",
+   "description": "Auto late fees and a payment record."
+  },
+  {
+   "id": "cards",
+   "name": "Member cards",
+   "icon": "🪪",
+   "description": "Printed or digital cards with a QR code."
+  },
+  {
+   "id": "reserve",
+   "name": "Reservations",
+   "icon": "🔖",
+   "description": "Members reserve a book that is out."
+  },
+  {
+   "id": "reminders",
+   "name": "Due reminders",
+   "icon": "🔔",
+   "description": "SMS or WhatsApp before the due date."
+  },
+  {
+   "id": "reports",
+   "name": "Reports",
+   "icon": "📊",
+   "description": "Most borrowed books and overdue list.",
+   "screen": "reports"
+  },
+  {
+   "id": "barcode",
+   "name": "Barcode scan",
+   "icon": "📷",
+   "description": "Scan with a phone camera or USB scanner."
+  }
+ ],
+ "screens": [
+  {
+   "id": "catalogue",
+   "name": "Catalogue",
+   "icon": "📚",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Sunrise Library",
+     "subtitle": "4,820 books · 312 members",
+     "avatar": "📚"
+    },
+    {
+     "items": [
+      {
+       "title": "Wings of Fire",
+       "subtitle": "A. P. J. Abdul Kalam",
+       "emoji": "📘",
+       "tag": "New"
+      },
+      {
+       "title": "Godaan",
+       "subtitle": "Premchand · Hindi",
+       "emoji": "📕",
+       "tag": "Classic"
+      },
+      {
+       "title": "The Alchemist",
+       "subtitle": "Paulo Coelho",
+       "emoji": "📗",
+       "tag": "Popular"
+      }
+     ],
+     "type": "carousel"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Books",
+       "value": "4,820"
+      },
+      {
+       "label": "Issued",
+       "value": "386"
+      },
+      {
+       "label": "Overdue",
+       "value": "17"
+      },
+      {
+       "label": "Members",
+       "value": "312"
+      }
+     ]
+    },
+    {
+     "type": "search",
+     "placeholder": "Search title, author or ISBN"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Fiction",
+      "Science",
+      "History",
+      "Children",
+      "Hindi"
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Title",
+      "Author",
+      "Shelf",
+      "Status"
+     ],
+     "rows": [
+      [
+       "The Alchemist",
+       "Paulo Coelho",
+       "A-12",
+       "In"
+      ],
+      [
+       "Wings of Fire",
+       "A.P.J. Abdul Kalam",
+       "B-04",
+       "Out"
+      ],
+      [
+       "Godaan",
+       "Premchand",
+       "H-02",
+       "In"
+      ],
+      [
+       "Atomic Habits",
+       "James Clear",
+       "C-09",
+       "In"
+      ],
+      [
+       "Ikigai",
+       "Hector Garcia",
+       "C-11",
+       "Out"
+      ],
+      [
+       "Panchatantra",
+       "Vishnu Sharma",
+       "K-01",
+       "In"
+      ]
+     ],
+     "feature": "catalogue"
+    },
+    {
+     "type": "list",
+     "title": "New arrivals",
+     "items": [
+      {
+       "title": "The Psychology of Money",
+       "subtitle": "Morgan Housel",
+       "emoji": "📘",
+       "meta": "3 copies"
+      },
+      {
+       "title": "Sapiens",
+       "subtitle": "Yuval Harari",
+       "emoji": "📗",
+       "meta": "2 copies"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Add book"
+    }
+   ]
+  },
+  {
+   "id": "issue",
+   "name": "Issue / Return",
+   "icon": "🔁",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Issue a book",
+     "subtitle": "Scan to start",
+     "avatar": "🔁"
+    },
+    {
+     "title": "Book journey",
+     "steps": [
+      "Reserved",
+      "Issued",
+      "Due soon",
+      "Returned"
+     ],
+     "current": 1,
+     "eta": "Due 14 Nov",
+     "mover": "📖",
+     "feature": "issue",
+     "type": "tracker"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Issued today",
+       "value": "14"
+      },
+      {
+       "label": "Returned",
+       "value": "11"
+      },
+      {
+       "label": "Overdue",
+       "value": "17"
+      },
+      {
+       "label": "Fines",
+       "value": "₹1,240"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Member ID",
+      "Book barcode"
+     ],
+     "submit": "Issue book"
+    },
+    {
+     "type": "button",
+     "label": "Scan with camera",
+     "feature": "barcode"
+    },
+    {
+     "type": "list",
+     "title": "Out today",
+     "items": [
+      {
+       "title": "Aman Verma",
+       "subtitle": "Wings of Fire · due 18 Nov",
+       "emoji": "📗",
+       "meta": "Return"
+      },
+      {
+       "title": "Riya S",
+       "subtitle": "Godaan · due 12 Nov",
+       "emoji": "📙",
+       "meta": "Return"
+      },
+      {
+       "title": "Kunal M",
+       "subtitle": "Atomic Habits · due 20 Nov",
+       "emoji": "📘",
+       "meta": "Return"
+      },
+      {
+       "title": "Neha P",
+       "subtitle": "Ikigai · due 21 Nov",
+       "emoji": "📕",
+       "meta": "Return"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Member",
+      "Book",
+      "Days late",
+      "Fine"
+     ],
+     "rows": [
+      [
+       "Riya S",
+       "Godaan",
+       "4",
+       "₹40"
+      ],
+      [
+       "Kunal M",
+       "Wings of Fire",
+       "9",
+       "₹90"
+      ],
+      [
+       "Dev K",
+       "Sapiens",
+       "3",
+       "₹30"
+      ],
+      [
+       "Anita R",
+       "Panchatantra",
+       "6",
+       "₹60"
+      ],
+      [
+       "Sameer J",
+       "Ikigai",
+       "2",
+       "₹20"
+      ]
+     ],
+     "feature": "fines"
+    },
+    {
+     "type": "button",
+     "label": "Send due reminders",
+     "feature": "reminders"
+    }
+   ]
+  },
+  {
+   "id": "reports",
+   "name": "Reports",
+   "icon": "📊",
+   "role": "librarian",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Library report",
+     "subtitle": "November",
+     "avatar": "📊"
+    },
+    {
+     "items": [
+      {
+       "label": "Books issued today",
+       "value": 46,
+       "live": true
+      },
+      {
+       "label": "Members",
+       "value": 812
+      },
+      {
+       "label": "Fines this month",
+       "value": 2480,
+       "prefix": "₹",
+       "live": true
+      }
+     ],
+     "type": "counter"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Issued",
+       "value": "412"
+      },
+      {
+       "label": "Returned",
+       "value": "388"
+      },
+      {
+       "label": "New members",
+       "value": "24"
+      },
+      {
+       "label": "Fines",
+       "value": "₹3.4k"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Books issued per week",
+     "kind": "bar",
+     "values": [
+      42,
+      55,
+      61,
+      48,
+      72,
+      66,
+      70,
+      64
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Book",
+      "Issues",
+      "Category",
+      "Copies"
+     ],
+     "rows": [
+      [
+       "The Alchemist",
+       "38",
+       "Fiction",
+       "3"
+      ],
+      [
+       "Atomic Habits",
+       "34",
+       "Self-help",
+       "2"
+      ],
+      [
+       "Wings of Fire",
+       "31",
+       "Biography",
+       "3"
+      ],
+      [
+       "Godaan",
+       "22",
+       "Hindi",
+       "2"
+      ],
+      [
+       "Sapiens",
+       "20",
+       "History",
+       "2"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Highlights",
+     "items": [
+      {
+       "title": "Most borrowed",
+       "subtitle": "The Alchemist · 38",
+       "emoji": "🏆",
+       "meta": "Top"
+      },
+      {
+       "title": "Overdue",
+       "subtitle": "17 books",
+       "emoji": "⏰",
+       "meta": "Chase"
+      },
+      {
+       "title": "Most active member",
+       "subtitle": "Riya S · 14 books",
+       "emoji": "👥",
+       "meta": "Top"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Send due reminders",
+     "feature": "reminders"
+    }
+   ]
+  },
+  {
+   "id": "card",
+   "name": "My card",
+   "icon": "🪪",
+   "role": "member",
+   "blocks": [
+    {
+     "type": "profile",
+     "name": "Riya Sharma",
+     "subtitle": "Member ID LIB-0231 · valid to Mar 2027",
+     "emoji": "👩‍🎓",
+     "feature": "cards"
+    },
+    {
+     "label": "Member card barcode",
+     "code": "SUN-LIB-00418",
+     "sub": "Scan at the issue desk",
+     "feature": "barcode",
+     "type": "qr"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Borrowed",
+       "value": "2"
+      },
+      {
+       "label": "Read",
+       "value": "28"
+      },
+      {
+       "label": "Fines",
+       "value": "₹40"
+      },
+      {
+       "label": "Reserved",
+       "value": "1"
+      }
+     ]
+    },
+    {
+     "label": "Return due in",
+     "minutes": 1200,
+     "sub": "Wings of Fire · 14 Nov",
+     "type": "countdown"
+    },
+    {
+     "type": "list",
+     "title": "My books",
+     "items": [
+      {
+       "title": "Wings of Fire",
+       "subtitle": "Due 18 Nov",
+       "emoji": "📗",
+       "meta": "4 days"
+      },
+      {
+       "title": "Godaan",
+       "subtitle": "Due 12 Nov",
+       "emoji": "📙",
+       "meta": "Overdue"
+      },
+      {
+       "title": "Ikigai",
+       "subtitle": "Reserved · ready Thu",
+       "emoji": "🔖",
+       "meta": "Ready"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Fine due: ₹40",
+     "emoji": "💰",
+     "feature": "fines"
+    },
+    {
+     "type": "banner",
+     "text": "Reminder 2 days before due date",
+     "emoji": "🔔",
+     "feature": "reminders"
+    },
+    {
+     "type": "list",
+     "title": "Reading history",
+     "items": [
+      {
+       "title": "Atomic Habits",
+       "subtitle": "Returned 2 Nov",
+       "emoji": "✅",
+       "meta": "★ 5"
+      },
+      {
+       "title": "Sapiens",
+       "subtitle": "Returned 20 Oct",
+       "emoji": "✅",
+       "meta": "★ 4"
+      },
+      {
+       "title": "The Alchemist",
+       "subtitle": "Returned 5 Oct",
+       "emoji": "✅",
+       "meta": "★ 5"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Find books"
+    }
+   ]
+  },
+  {
+   "id": "search",
+   "name": "Find books",
+   "icon": "🔎",
+   "role": "member",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Search books",
+     "subtitle": "4,820 titles",
+     "avatar": "🔎"
+    },
+    {
+     "type": "search",
+     "placeholder": "Title or author"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Fiction",
+      "Science",
+      "History",
+      "Children",
+      "Hindi"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Results",
+     "items": [
+      {
+       "title": "Atomic Habits",
+       "subtitle": "James Clear · 2 copies",
+       "emoji": "📘",
+       "meta": "In"
+      },
+      {
+       "title": "Ikigai",
+       "subtitle": "Garcia · 0 copies",
+       "emoji": "📗",
+       "meta": "Reserve"
+      },
+      {
+       "title": "Godaan",
+       "subtitle": "Premchand · 1 copy",
+       "emoji": "📙",
+       "meta": "In"
+      },
+      {
+       "title": "Sapiens",
+       "subtitle": "Harari · 1 copy",
+       "emoji": "📕",
+       "meta": "In"
+      },
+      {
+       "title": "Wings of Fire",
+       "subtitle": "Kalam · 0 copies",
+       "emoji": "📘",
+       "meta": "Reserve"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Trending",
+     "layout": "row",
+     "items": [
+      {
+       "title": "The Alchemist",
+       "subtitle": "Paulo Coelho",
+       "emoji": "🔥"
+      },
+      {
+       "title": "Rich Dad Poor Dad",
+       "subtitle": "Kiyosaki",
+       "emoji": "🔥"
+      },
+      {
+       "title": "Ikigai",
+       "subtitle": "Garcia",
+       "emoji": "🔥"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Reserved books wait 3 days",
+     "emoji": "🔖",
+     "feature": "reserve"
+    },
+    {
+     "type": "button",
+     "label": "Back to My card"
+    }
+   ]
+  }
+ ]
+}

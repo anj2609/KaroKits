@@ -1,0 +1,109 @@
+{
+  "id": "fitpulse",
+  "name": "FitPulse",
+  "tagline": "Workout plans, streaks and progress for gyms and coaches",
+  "description": "Members follow guided workout plans, log every set in seconds and watch their streak grow. Gyms and trainers publish programmes, run challenges and keep members coming back.",
+  "category": "Health & Fitness",
+  "platform": "mobile",
+  "icon": "🏋️",
+  "tags": ["fitness", "workout", "gym", "training", "exercise", "tracking", "streaks", "health"],
+  "keywords": ["gym membership", "personal trainer", "crossfit", "zumba", "weight loss", "bodybuilding", "calories", "steps", "running", "hiit", "diet plan", "fitness studio", "coach", "pilates", "muscle gain"],
+  "idealFor": ["Gyms & fitness studios", "Personal trainers", "Online fitness coaches"],
+  "complexity": "standard",
+  "launchTime": "Launch in ~4 days",
+  "theme": { "primary": "#EA580C", "accent": "#A3E635", "mode": "dark", "font": "grotesk", "radius": 12 },
+  "stack": ["Flutter", "Firebase", "Google Fit"],
+  "sample": true,
+  "features": [
+    { "id": "workouts", "name": "Workout plans", "icon": "🏋️", "description": "Guided plans with sets, reps and rest timers.", "core": true, "screen": "workouts" },
+    { "id": "tracking", "name": "Progress tracking", "icon": "📈", "description": "Weight, lifts and personal bests over time.", "core": true, "screen": "progress" },
+    { "id": "streaks", "name": "Streaks & badges", "icon": "🔥", "description": "Daily streaks and badges that keep members going." },
+    { "id": "challenges", "name": "Group challenges", "icon": "🏆", "description": "Monthly step and workout challenges with a leaderboard.", "screen": "challenges" },
+    { "id": "coach-chat", "name": "Coach chat", "icon": "💬", "description": "Message your trainer between sessions.", "screen": "coach" },
+    { "id": "nutrition", "name": "Meal plans", "icon": "🥗", "description": "Simple calorie-counted meals for each goal." }
+  ],
+  "screens": [
+    {
+      "id": "home",
+      "name": "Today",
+      "icon": "🏠",
+      "blocks": [
+        { "type": "header", "title": "Morning, Arjun 💪", "subtitle": "Leg day. Let's go.", "avatar": "🧑" },
+        { "type": "hero", "title": "Lower body power", "subtitle": "45 min · 6 exercises · 380 kcal", "cta": "Start workout", "emoji": "🔥" },
+        { "type": "stats", "feature": "streaks", "items": [ { "label": "Streak", "value": "12 days" }, { "label": "This week", "value": "4/5" }, { "label": "kcal", "value": "2,140" } ] },
+        { "type": "progress", "label": "Weekly goal · 4 of 5 workouts", "value": 80 },
+        { "type": "cards", "title": "Today's meals", "layout": "row", "feature": "nutrition", "items": [
+          { "title": "Oats & banana", "subtitle": "Breakfast", "emoji": "🥣", "meta": "420 kcal" },
+          { "title": "Paneer bowl", "subtitle": "Lunch", "emoji": "🥗", "meta": "610 kcal" },
+          { "title": "Dal, rice, sabzi", "subtitle": "Dinner", "emoji": "🍛", "meta": "540 kcal" }
+        ] }
+      ]
+    },
+    {
+      "id": "workouts",
+      "name": "Plans",
+      "icon": "🏋️",
+      "blocks": [
+        { "type": "header", "title": "Workout plans", "subtitle": "Picked for muscle gain" },
+        { "type": "chips", "items": ["Strength", "HIIT", "Yoga", "Cardio", "Mobility"] },
+        { "type": "cards", "title": "Programmes", "layout": "grid", "items": [
+          { "title": "Push Pull Legs", "subtitle": "6 weeks · Intermediate", "emoji": "🏋️", "meta": "4×/wk" },
+          { "title": "Fat-burn HIIT", "subtitle": "4 weeks · Beginner", "emoji": "⚡", "meta": "3×/wk" },
+          { "title": "Morning yoga", "subtitle": "Daily · All levels", "emoji": "🧘", "meta": "20 min" },
+          { "title": "Couch to 5K", "subtitle": "8 weeks · Beginner", "emoji": "🏃", "meta": "3×/wk" }
+        ] },
+        { "type": "list", "title": "Today · Lower body", "items": [
+          { "title": "Back squat", "subtitle": "4 × 8 · 60 kg", "emoji": "🦵", "meta": "90s rest" },
+          { "title": "Romanian deadlift", "subtitle": "3 × 10 · 50 kg", "emoji": "🏋️", "meta": "90s rest" },
+          { "title": "Walking lunges", "subtitle": "3 × 12 each leg", "emoji": "🚶", "meta": "60s rest" }
+        ] },
+        { "type": "button", "label": "Start workout" }
+      ]
+    },
+    {
+      "id": "progress",
+      "name": "Progress",
+      "icon": "📈",
+      "blocks": [
+        { "type": "header", "title": "Your progress", "subtitle": "Last 12 weeks" },
+        { "type": "chart", "title": "Body weight (kg)", "kind": "line", "values": [82.4, 82.0, 81.6, 81.7, 81.1, 80.6, 80.2, 80.3, 79.8, 79.4, 79.1, 78.6] },
+        { "type": "stats", "items": [ { "label": "Squat PR", "value": "100 kg" }, { "label": "Bench PR", "value": "72.5 kg" }, { "label": "Deadlift", "value": "130 kg" } ] },
+        { "type": "list", "title": "Badges", "feature": "streaks", "items": [
+          { "title": "30-day streak", "subtitle": "Unlocked 2 Nov", "emoji": "🔥", "meta": "Earned" },
+          { "title": "Early bird", "subtitle": "10 workouts before 7 AM", "emoji": "🌅", "meta": "Earned" },
+          { "title": "100 workouts", "subtitle": "66 done, 34 to go", "emoji": "💯", "meta": "66%" }
+        ] }
+      ]
+    },
+    {
+      "id": "challenges",
+      "name": "Compete",
+      "icon": "🏆",
+      "blocks": [
+        { "type": "header", "title": "Challenges", "subtitle": "Compete with your gym" },
+        { "type": "hero", "title": "December 100K steps", "subtitle": "1,240 members joined", "cta": "Join challenge", "emoji": "🏆" },
+        { "type": "progress", "label": "68,400 of 100,000 steps", "value": 68 },
+        { "type": "list", "title": "Leaderboard", "items": [
+          { "title": "Kavya R.", "subtitle": "92,310 steps", "emoji": "🥇", "meta": "#1" },
+          { "title": "Imran S.", "subtitle": "88,045 steps", "emoji": "🥈", "meta": "#2" },
+          { "title": "Arjun (you)", "subtitle": "68,400 steps", "emoji": "🙋", "meta": "#14" }
+        ] }
+      ]
+    },
+    {
+      "id": "coach",
+      "name": "Coach",
+      "icon": "💬",
+      "blocks": [
+        { "type": "header", "title": "Coach Vikram", "subtitle": "Online · replies in ~1h", "avatar": "🧔" },
+        { "type": "chat", "messages": [
+          { "from": "them", "text": "Great squat numbers this week 🔥" },
+          { "from": "me", "text": "Knee felt a bit sore on the last set" },
+          { "from": "them", "text": "Drop to 55 kg and add box squats. Form check on Friday?" },
+          { "from": "me", "text": "Deal 👍" }
+        ] },
+        { "type": "button", "label": "Book a PT session" }
+      ]
+    }
+  ]
+}

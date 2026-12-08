@@ -1,0 +1,866 @@
+{
+  "id": "delivery-rider-tracking",
+  "name": "Delivery Rider Tracking",
+  "tagline": "See your own riders live and collect proof of every delivery",
+  "description": "Track your own riders with live location and proof of delivery. A dispatcher assigns orders to the shop's riders and watches them on a map; riders navigate and capture OTP or photo proof, and customers follow their order.",
+  "category": "Business operations",
+  "platform": "web",
+  "icon": "🛵",
+  "tags": [
+    "rider tracking",
+    "delivery",
+    "dispatch",
+    "proof of delivery",
+    "own riders",
+    "live location",
+    "otp delivery",
+    "last mile"
+  ],
+  "keywords": [
+    "shipday alternative",
+    "locus alternative",
+    "dispatcher panel",
+    "rider app",
+    "delivery boy tracking",
+    "local delivery",
+    "restaurant own delivery",
+    "order assignment",
+    "delivery otp",
+    "delivery photo",
+    "eta for customer",
+    "pharmacy delivery",
+    "cake shop delivery",
+    "rider payout"
+  ],
+  "inspiredBy": [
+    "Shipday",
+    "Locus"
+  ],
+  "idealFor": [
+    "Restaurants and cloud kitchens",
+    "Pharmacies and grocery stores",
+    "Bakeries and florists",
+    "Local courier and distributors"
+  ],
+  "channels": [
+    "Web",
+    "Android"
+  ],
+  "pricing": {
+    "tier": "Pro",
+    "oneTime": 100000,
+    "monthly": 10000,
+    "yearOne": 220000,
+    "trial": "2 days"
+  },
+  "theme": {
+    "primary": "#06B6D4",
+    "accent": "#FACC15",
+    "mode": "dark",
+    "font": "grotesk",
+    "radius": 14
+  },
+  "stack": [
+    "Next.js",
+    "Node.js",
+    "PostgreSQL",
+    "Flutter",
+    "Google Maps",
+    "Firebase Cloud Messaging"
+  ],
+  "roles": [
+    {
+      "id": "dispatcher",
+      "name": "Dispatcher",
+      "icon": "🖥️",
+      "description": "Assigns orders to riders and watches them live"
+    },
+    {
+      "id": "rider",
+      "name": "Rider",
+      "icon": "🛵",
+      "description": "Picks up, navigates and captures proof of delivery",
+      "platform": "mobile"
+    },
+    {
+      "id": "customer",
+      "name": "Customer",
+      "icon": "🙋",
+      "description": "Follows the rider and shares delivery OTP",
+      "platform": "mobile"
+    }
+  ],
+  "features": [
+    {
+      "id": "live-map",
+      "name": "Live rider map",
+      "icon": "🛰️",
+      "description": "All active riders and orders on one map.",
+      "core": true
+    },
+    {
+      "id": "assign",
+      "name": "Order assignment",
+      "icon": "📋",
+      "description": "Assign manually or to the nearest free rider.",
+      "core": true
+    },
+    {
+      "id": "pod",
+      "name": "Proof of delivery",
+      "icon": "📸",
+      "description": "OTP or photo captured at the doorstep.",
+      "screen": "pod"
+    },
+    {
+      "id": "customer-link",
+      "name": "Customer tracking link",
+      "icon": "🔗",
+      "description": "Customers follow the rider from an SMS link.",
+      "screen": "track"
+    },
+    {
+      "id": "eta",
+      "name": "ETA & delays",
+      "icon": "⏱️",
+      "description": "Live ETA with alerts for late orders."
+    },
+    {
+      "id": "rider-pay",
+      "name": "Rider payouts",
+      "icon": "💰",
+      "description": "Per-delivery earnings and daily cash reconciliation.",
+      "screen": "payouts"
+    }
+  ],
+  "screens": [
+    {
+      "id": "dispatch",
+      "name": "Dispatch",
+      "icon": "🖥️",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Live dispatch",
+          "subtitle": "Andheri · 9 riders on duty"
+        },
+        {
+          "type": "counter",
+          "items": [
+            {
+              "label": "Riders online",
+              "value": 24,
+              "live": true
+            },
+            {
+              "label": "Orders live",
+              "value": 37,
+              "live": true
+            },
+            {
+              "label": "Delivered today",
+              "value": 412
+            }
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Active",
+              "value": "14"
+            },
+            {
+              "label": "Delivered",
+              "value": "63"
+            },
+            {
+              "label": "Late",
+              "value": "2"
+            }
+          ]
+        },
+        {
+          "type": "map",
+          "label": "9 riders · 14 active orders"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Order",
+            "Rider",
+            "ETA",
+            "Status"
+          ],
+          "rows": [
+            [
+              "#2087",
+              "Imran S",
+              "8 min late",
+              "On trip"
+            ],
+            [
+              "#2088",
+              "Suresh K",
+              "12 min",
+              "On trip"
+            ],
+            [
+              "#2089",
+              "Aman R",
+              "20 min",
+              "Picked up"
+            ],
+            [
+              "#2090",
+              "Imran S",
+              "25 min",
+              "Assigned"
+            ],
+            [
+              "#2091",
+              "—",
+              "—",
+              "Unassigned"
+            ],
+            [
+              "#2092",
+              "—",
+              "—",
+              "Unassigned"
+            ]
+          ],
+          "feature": "live-map"
+        },
+        {
+          "type": "banner",
+          "text": "Order #2087 is 8 min behind ETA",
+          "emoji": "⏱️",
+          "feature": "eta"
+        },
+        {
+          "type": "list",
+          "title": "Riders nearby",
+          "items": [
+            {
+              "title": "Suresh K",
+              "subtitle": "Free · 0.6 km from pickup",
+              "emoji": "🛵",
+              "meta": "Assign"
+            },
+            {
+              "title": "Aman R",
+              "subtitle": "Dropping · 1.2 km away",
+              "emoji": "🛵",
+              "meta": "Soon"
+            },
+            {
+              "title": "Farhan T",
+              "subtitle": "Free · 1.9 km away",
+              "emoji": "🛵",
+              "meta": "Assign"
+            },
+            {
+              "title": "Dinesh P",
+              "subtitle": "On break · 2.4 km",
+              "emoji": "🛵",
+              "meta": "Break"
+            }
+          ],
+          "feature": "assign"
+        },
+        {
+          "type": "button",
+          "label": "Open Orders"
+        }
+      ]
+    },
+    {
+      "id": "orders",
+      "name": "Orders",
+      "icon": "📋",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Orders",
+          "subtitle": "Unassigned: 3"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Unassigned",
+              "value": "3"
+            },
+            {
+              "label": "On trip",
+              "value": "11"
+            },
+            {
+              "label": "Delivered",
+              "value": "63"
+            },
+            {
+              "label": "Cancelled",
+              "value": "1"
+            }
+          ],
+          "feature": "assign"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Order",
+            "Area",
+            "Rider",
+            "ETA"
+          ],
+          "rows": [
+            [
+              "#2091",
+              "Lokhandwala",
+              "—",
+              "—"
+            ],
+            [
+              "#2092",
+              "Oshiwara",
+              "—",
+              "—"
+            ],
+            [
+              "#2090",
+              "Versova",
+              "Imran",
+              "25 min"
+            ],
+            [
+              "#2089",
+              "DN Nagar",
+              "Suresh",
+              "20 min"
+            ],
+            [
+              "#2088",
+              "Four Bungalows",
+              "Aman",
+              "12 min"
+            ],
+            [
+              "#2087",
+              "Juhu",
+              "Imran",
+              "8 min late"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Unassigned",
+          "items": [
+            {
+              "title": "#2091 · Lokhandwala",
+              "subtitle": "Pizza · 2.1 km",
+              "emoji": "📦",
+              "meta": "₹640"
+            },
+            {
+              "title": "#2092 · Oshiwara",
+              "subtitle": "Grocery · 3.4 km",
+              "emoji": "📦",
+              "meta": "₹1,120"
+            },
+            {
+              "title": "#2093 · Andheri West",
+              "subtitle": "Cake · 1.8 km",
+              "emoji": "📦",
+              "meta": "₹890"
+            },
+            {
+              "title": "#2094 · Versova",
+              "subtitle": "Medicines · 1.2 km",
+              "emoji": "📦",
+              "meta": "₹420"
+            }
+          ],
+          "feature": "assign"
+        },
+        {
+          "type": "banner",
+          "text": "COD orders: collect cash and deposit by 9 pm",
+          "emoji": "💵"
+        },
+        {
+          "type": "button",
+          "label": "Auto-assign nearest"
+        }
+      ]
+    },
+    {
+      "id": "riders",
+      "name": "Riders",
+      "icon": "🧑‍✈️",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Riders",
+          "subtitle": "On duty today"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "On duty",
+              "value": "9"
+            },
+            {
+              "label": "On trip",
+              "value": "6"
+            },
+            {
+              "label": "Free",
+              "value": "3"
+            },
+            {
+              "label": "Avg trips",
+              "value": "7"
+            }
+          ],
+          "feature": "live-map"
+        },
+        {
+          "type": "chart",
+          "title": "Deliveries by hour",
+          "kind": "bar",
+          "values": [
+            4,
+            9,
+            14,
+            18,
+            12,
+            8,
+            15,
+            20
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Rider",
+            "Trips",
+            "Rating",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Imran S",
+              "12",
+              "4.8",
+              "On trip"
+            ],
+            [
+              "Suresh K",
+              "9",
+              "4.7",
+              "Free"
+            ],
+            [
+              "Aman R",
+              "7",
+              "4.6",
+              "On trip"
+            ],
+            [
+              "Farhan T",
+              "8",
+              "4.9",
+              "Free"
+            ],
+            [
+              "Dinesh P",
+              "6",
+              "4.5",
+              "Break"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Documents",
+          "items": [
+            {
+              "title": "Imran S · Licence",
+              "subtitle": "Valid till Mar 2028",
+              "emoji": "🪪",
+              "meta": "OK"
+            },
+            {
+              "title": "Suresh K · RC book",
+              "subtitle": "Valid till Jun 2027",
+              "emoji": "🛵",
+              "meta": "OK"
+            },
+            {
+              "title": "Aman R · Insurance",
+              "subtitle": "Expires in 12 days",
+              "emoji": "🛡️",
+              "meta": "Renew"
+            },
+            {
+              "title": "Dinesh P · Licence",
+              "subtitle": "Expires in 20 days",
+              "emoji": "🪪",
+              "meta": "Renew"
+            }
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "2 riders need document renewal this month",
+          "emoji": "📄"
+        },
+        {
+          "type": "button",
+          "label": "Check Payouts"
+        }
+      ]
+    },
+    {
+      "id": "payouts",
+      "name": "Payouts",
+      "icon": "💰",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Rider payouts",
+          "subtitle": "This week"
+        },
+        {
+          "type": "kanban",
+          "columns": [
+            {
+              "title": "Earned",
+              "cards": [
+                "Rakesh ₹1,240",
+                "Imran ₹980"
+              ]
+            },
+            {
+              "title": "Processing",
+              "cards": [
+                "Salim ₹1,100"
+              ]
+            },
+            {
+              "title": "Paid",
+              "cards": [
+                "Vijay ₹1,350"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "This week",
+              "value": "₹38.6k"
+            },
+            {
+              "label": "Trips",
+              "value": "412"
+            },
+            {
+              "label": "Cash due",
+              "value": "₹9.8k"
+            },
+            {
+              "label": "Bonus",
+              "value": "₹2.4k"
+            }
+          ],
+          "feature": "rider-pay"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Rider",
+            "Trips",
+            "Payout",
+            "Cash due"
+          ],
+          "rows": [
+            [
+              "Imran S",
+              "68",
+              "₹6,800",
+              "₹3,200"
+            ],
+            [
+              "Suresh K",
+              "54",
+              "₹5,400",
+              "₹1,850"
+            ],
+            [
+              "Aman R",
+              "49",
+              "₹4,900",
+              "₹2,100"
+            ],
+            [
+              "Farhan T",
+              "61",
+              "₹6,100",
+              "₹900"
+            ],
+            [
+              "Dinesh P",
+              "44",
+              "₹4,400",
+              "₹1,750"
+            ]
+          ],
+          "feature": "rider-pay"
+        },
+        {
+          "type": "chart",
+          "title": "Payout per day (₹k)",
+          "kind": "bar",
+          "values": [
+            4.8,
+            5.2,
+            5.6,
+            6.1,
+            5.4,
+            6.8,
+            4.7
+          ],
+          "feature": "rider-pay"
+        },
+        {
+          "type": "list",
+          "title": "Cash to deposit",
+          "items": [
+            {
+              "title": "Imran S",
+              "subtitle": "COD collected",
+              "emoji": "💵",
+              "meta": "₹3,200"
+            },
+            {
+              "title": "Suresh K",
+              "subtitle": "COD collected",
+              "emoji": "💵",
+              "meta": "₹1,850"
+            },
+            {
+              "title": "Aman R",
+              "subtitle": "COD collected",
+              "emoji": "💵",
+              "meta": "₹2,100"
+            },
+            {
+              "title": "Dinesh P",
+              "subtitle": "COD collected",
+              "emoji": "💵",
+              "meta": "₹1,750"
+            }
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Rates: ₹40 base + ₹8/km + ₹30 night bonus",
+          "emoji": "🧾"
+        }
+      ]
+    },
+    {
+      "id": "pod",
+      "name": "Deliver",
+      "icon": "📸",
+      "role": "rider",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Order #2090",
+          "subtitle": "Versova · 1.8 km"
+        },
+        {
+          "type": "checklist",
+          "title": "Proof of delivery",
+          "items": [
+            "Reach the address",
+            "Take photo",
+            "Get OTP",
+            "Mark delivered"
+          ],
+          "done": [
+            0
+          ]
+        },
+        {
+          "type": "map",
+          "label": "Turn left on Yari Road"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Distance",
+              "value": "1.8 km"
+            },
+            {
+              "label": "ETA",
+              "value": "6 min"
+            },
+            {
+              "label": "COD",
+              "value": "₹640"
+            },
+            {
+              "label": "Item",
+              "value": "1 bag"
+            }
+          ],
+          "feature": "pod"
+        },
+        {
+          "type": "list",
+          "title": "Order #2090",
+          "items": [
+            {
+              "title": "Margherita pizza × 2",
+              "subtitle": "Hot bag",
+              "emoji": "🍕",
+              "meta": "₹480"
+            },
+            {
+              "title": "Cold drink 750ml",
+              "subtitle": "Pack of 2",
+              "emoji": "🥤",
+              "meta": "₹160"
+            },
+            {
+              "title": "Flat 304, Sea Breeze",
+              "subtitle": "Versova · 400061",
+              "emoji": "📍",
+              "meta": "Drop"
+            },
+            {
+              "title": "Customer: Neha M",
+              "subtitle": "Tap to call",
+              "emoji": "📞",
+              "meta": "Call"
+            }
+          ]
+        },
+        {
+          "type": "form",
+          "fields": [
+            "Customer OTP"
+          ],
+          "submit": "Verify and deliver"
+        },
+        {
+          "type": "button",
+          "label": "Take photo proof"
+        }
+      ]
+    },
+    {
+      "id": "track",
+      "name": "Track",
+      "icon": "🔗",
+      "role": "customer",
+      "blocks": [
+        {
+          "type": "map",
+          "label": "Imran is 6 min away"
+        },
+        {
+          "type": "tracker",
+          "steps": [
+            "Picked up",
+            "On the way",
+            "Nearby",
+            "Delivered"
+          ],
+          "current": 1,
+          "title": "Order #DR-5120",
+          "eta": "ETA 12 min",
+          "mover": "🛵"
+        },
+        {
+          "type": "profile",
+          "name": "Imran S",
+          "subtitle": "Black Activa · MH 02 xx 4419",
+          "emoji": "🛵"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "ETA",
+              "value": "6 min"
+            },
+            {
+              "label": "Distance",
+              "value": "1.4 km"
+            },
+            {
+              "label": "Order",
+              "value": "#2090"
+            },
+            {
+              "label": "Pay",
+              "value": "COD ₹640"
+            }
+          ],
+          "feature": "customer-link"
+        },
+        {
+          "type": "list",
+          "title": "Order status",
+          "items": [
+            {
+              "title": "Order placed",
+              "subtitle": "7:42 pm",
+              "emoji": "✅",
+              "meta": "Done"
+            },
+            {
+              "title": "Restaurant packed it",
+              "subtitle": "7:55 pm",
+              "emoji": "✅",
+              "meta": "Done"
+            },
+            {
+              "title": "Rider picked up",
+              "subtitle": "8:02 pm",
+              "emoji": "🛵",
+              "meta": "Done"
+            },
+            {
+              "title": "Arriving at Sea Breeze",
+              "subtitle": "8:12 pm",
+              "emoji": "📍",
+              "meta": "ETA"
+            }
+          ],
+          "feature": "eta"
+        },
+        {
+          "type": "banner",
+          "text": "Share OTP 7314 with the rider",
+          "emoji": "🔢"
+        },
+        {
+          "type": "button",
+          "label": "Call rider"
+        }
+      ]
+    }
+  ],
+  "highlight": "Live rider map with ETA and proof of delivery"
+}

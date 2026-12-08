@@ -1,0 +1,778 @@
+{
+ "id": "queue-token-manager",
+ "name": "Queue & Token Manager",
+ "tagline": "A digital walk-in queue with WhatsApp token alerts",
+ "description": "Walk-in digital queue with WhatsApp token alerts. Walk-in customers scan a QR, take a token and get a WhatsApp alert when their turn is near, so the waiting room stays empty. The counter staff call the next token, skip no-shows and see average wait times.",
+ "category": "Bookings & services",
+ "platform": "web",
+ "icon": "🎟️",
+ "tags": [
+  "queue",
+  "token",
+  "walk-in",
+  "waiting list",
+  "whatsapp alerts",
+  "qr",
+  "counter",
+  "wait time"
+ ],
+ "keywords": [
+  "digital token",
+  "queue management",
+  "waiting room",
+  "clinic queue",
+  "salon walk-ins",
+  "bank token",
+  "service centre queue",
+  "rto",
+  "pharmacy queue",
+  "call next",
+  "skip token",
+  "now serving",
+  "display screen",
+  "crowd control"
+ ],
+ "inspiredBy": [
+  "Qminder",
+  "Waitwhile"
+ ],
+ "idealFor": [
+  "Walk-in clinics and diagnostic labs",
+  "Salons and barbers",
+  "Service centres and showrooms",
+  "Government and utility offices"
+ ],
+ "channels": [
+  "Web"
+ ],
+ "pricing": {
+  "tier": "Starter",
+  "oneTime": 25000,
+  "monthly": 5000,
+  "yearOne": 85000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#2563EB",
+  "accent": "#F43F5E",
+  "mode": "light",
+  "font": "mono",
+  "radius": 8
+ },
+ "stack": [
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "WhatsApp Cloud API"
+ ],
+ "roles": [
+  {
+   "id": "visitor",
+   "name": "Visitor",
+   "icon": "🙋",
+   "description": "Scans the QR, takes a token and waits anywhere"
+  },
+  {
+   "id": "counter-staff",
+   "name": "Counter Staff",
+   "icon": "🧑‍💼",
+   "description": "Calls the next token and manages the queue"
+  }
+ ],
+ "features": [
+  {
+   "id": "digital-token",
+   "name": "Digital token",
+   "icon": "🎟️",
+   "description": "Join by QR or link and get a token number instantly.",
+   "core": true
+  },
+  {
+   "id": "live-position",
+   "name": "Live position",
+   "icon": "📍",
+   "description": "See how many are ahead and the estimated wait.",
+   "core": true
+  },
+  {
+   "id": "whatsapp-alerts",
+   "name": "WhatsApp alerts",
+   "icon": "💬",
+   "description": "Message when 3 turns away and when called."
+  },
+  {
+   "id": "multi-counter",
+   "name": "Multiple counters",
+   "icon": "🪟",
+   "description": "Separate queues per service, like billing and consultation."
+  },
+  {
+   "id": "display-screen",
+   "name": "TV display board",
+   "icon": "📺",
+   "description": "Show now-serving tokens on a lobby screen.",
+   "screen": "board"
+  },
+  {
+   "id": "wait-analytics",
+   "name": "Wait analytics",
+   "icon": "📊",
+   "description": "Average wait, peak hours and no-show rate.",
+   "screen": "insights"
+  },
+  {
+   "id": "priority",
+   "name": "Priority tokens",
+   "icon": "⭐",
+   "description": "Seniors and appointments skip ahead by rule."
+  },
+  {
+   "id": "feedback",
+   "name": "Exit feedback",
+   "icon": "😊",
+   "description": "One-tap rating after service."
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Join",
+   "icon": "🎟️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Sharma Diagnostics",
+     "subtitle": "Open · 8 waiting",
+     "avatar": "🧪"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Blood test",
+      "Reports",
+      "X-ray"
+     ]
+    },
+    {
+     "type": "countdown",
+     "label": "Your turn in about",
+     "minutes": 20,
+     "sub": "Token B-24, 5 people ahead"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Waiting",
+       "value": "8"
+      },
+      {
+       "label": "Avg wait",
+       "value": "9 min"
+      },
+      {
+       "label": "Counters",
+       "value": "3"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Name",
+      "Mobile number"
+     ],
+     "submit": "Get my token"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Service",
+      "Waiting",
+      "Wait",
+      "Counter"
+     ],
+     "rows": [
+      [
+       "Blood test",
+       "4",
+       "8 min",
+       "1"
+      ],
+      [
+       "Reports",
+       "2",
+       "3 min",
+       "2"
+      ],
+      [
+       "X-ray",
+       "2",
+       "14 min",
+       "3"
+      ],
+      [
+       "Ultrasound",
+       "1",
+       "20 min",
+       "3"
+      ],
+      [
+       "ECG",
+       "1",
+       "5 min",
+       "2"
+      ]
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Get a WhatsApp alert when you are 3 away",
+     "emoji": "💬",
+     "feature": "whatsapp-alerts"
+    },
+    {
+     "type": "button",
+     "label": "Get my token and open My token"
+    }
+   ]
+  },
+  {
+   "id": "token",
+   "name": "My token",
+   "icon": "📍",
+   "blocks": [
+    {
+     "type": "hero",
+     "title": "Token B-27",
+     "subtitle": "Now serving B-23",
+     "emoji": "🎟️"
+    },
+    {
+     "type": "qr",
+     "label": "Your token B-24",
+     "code": "TOKEN-B24-2026",
+     "sub": "Show at counter 3"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Ahead",
+       "value": "4"
+      },
+      {
+       "label": "Wait",
+       "value": "12 min"
+      },
+      {
+       "label": "Counter",
+       "value": "1"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Token",
+      "Service",
+      "Status",
+      "Wait"
+     ],
+     "rows": [
+      [
+       "B-23",
+       "Blood test",
+       "Serving",
+       "Now"
+      ],
+      [
+       "B-24",
+       "Blood test",
+       "Waiting",
+       "3 min"
+      ],
+      [
+       "B-25",
+       "Reports",
+       "Waiting",
+       "6 min"
+      ],
+      [
+       "B-26",
+       "Blood test",
+       "Waiting",
+       "9 min"
+      ],
+      [
+       "B-27",
+       "You",
+       "Waiting",
+       "12 min"
+      ]
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Leave queue",
+      "Priority?"
+     ],
+     "feature": "priority"
+    },
+    {
+     "type": "banner",
+     "text": "We will message you at B-25",
+     "emoji": "💬",
+     "feature": "whatsapp-alerts"
+    },
+    {
+     "type": "button",
+     "label": "View Board"
+    }
+   ]
+  },
+  {
+   "id": "board",
+   "name": "Board",
+   "icon": "📺",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Now serving",
+     "subtitle": "Lobby display"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Counter 1",
+       "value": "B-23"
+      },
+      {
+       "label": "Counter 2",
+       "value": "B-24"
+      },
+      {
+       "label": "Next",
+       "value": "B-25"
+      }
+     ]
+    },
+    {
+     "type": "kanban",
+     "columns": [
+      {
+       "title": "Waiting",
+       "cards": [
+        "B-25 Sunita",
+        "B-26 Karan",
+        "B-27 Dev"
+       ]
+      },
+      {
+       "title": "Serving",
+       "cards": [
+        "B-24 Rekha, Counter 3"
+       ]
+      },
+      {
+       "title": "Done",
+       "cards": [
+        "B-22",
+        "B-23"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Tokens served per hour",
+     "kind": "bar",
+     "values": [
+      6,
+      12,
+      14,
+      11,
+      7,
+      9,
+      15,
+      12
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Up next",
+     "items": [
+      {
+       "emoji": "🧪",
+       "title": "B-25",
+       "subtitle": "Reports",
+       "meta": "Counter 2"
+      },
+      {
+       "emoji": "🧪",
+       "title": "B-26",
+       "subtitle": "Blood test",
+       "meta": "Counter 1"
+      },
+      {
+       "emoji": "🧪",
+       "title": "B-27",
+       "subtitle": "Blood test",
+       "meta": "Counter 1"
+      },
+      {
+       "emoji": "🧪",
+       "title": "B-28",
+       "subtitle": "X-ray",
+       "meta": "Counter 3"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Token",
+      "Service",
+      "Counter",
+      "Status"
+     ],
+     "rows": [
+      [
+       "B-23",
+       "Blood test",
+       "1",
+       "Serving"
+      ],
+      [
+       "B-24",
+       "Blood test",
+       "2",
+       "Serving"
+      ],
+      [
+       "B-25",
+       "Reports",
+       "2",
+       "Next"
+      ],
+      [
+       "B-26",
+       "Blood test",
+       "1",
+       "Waiting"
+      ],
+      [
+       "B-27",
+       "Blood test",
+       "1",
+       "Waiting"
+      ]
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Please keep your phone on for WhatsApp alerts",
+     "emoji": "💬",
+     "feature": "whatsapp-alerts"
+    },
+    {
+     "type": "button",
+     "label": "Back to Join"
+    }
+   ]
+  },
+  {
+   "id": "counter",
+   "name": "Counter",
+   "icon": "🪟",
+   "role": "counter-staff",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Counter 1",
+     "subtitle": "Blood test queue"
+    },
+    {
+     "type": "hero",
+     "title": "Now serving B-23",
+     "subtitle": "Ravi T. · waiting 9 min",
+     "emoji": "📣",
+     "cta": "Call next"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Waiting",
+       "value": 14,
+       "live": true
+      },
+      {
+       "label": "Served today",
+       "value": 96,
+       "live": true
+      },
+      {
+       "label": "Avg wait min",
+       "value": 11
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Served",
+       "value": "86"
+      },
+      {
+       "label": "Waiting",
+       "value": "12"
+      },
+      {
+       "label": "Avg wait",
+       "value": "9 min"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Token",
+      "Name",
+      "Wait",
+      "Status"
+     ],
+     "rows": [
+      [
+       "B-24",
+       "Meena S",
+       "11 min",
+       "Waiting"
+      ],
+      [
+       "B-25",
+       "Imran K",
+       "7 min",
+       "Waiting"
+      ],
+      [
+       "B-26",
+       "Walk-in",
+       "3 min",
+       "Waiting"
+      ],
+      [
+       "B-27",
+       "Anil P",
+       "15 min",
+       "Waiting"
+      ],
+      [
+       "B-28",
+       "Walk-in",
+       "2 min",
+       "Waiting"
+      ],
+      [
+       "B-29",
+       "Seema R",
+       "1 min",
+       "Waiting"
+      ]
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Skip",
+      "Recall",
+      "Transfer"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Priority queue",
+     "items": [
+      {
+       "emoji": "♿",
+       "title": "Senior citizen",
+       "subtitle": "B-31 · Meena S.",
+       "meta": "Priority"
+      },
+      {
+       "emoji": "🤰",
+       "title": "Pregnant",
+       "subtitle": "B-33 · Divya K.",
+       "meta": "Priority"
+      },
+      {
+       "emoji": "🚑",
+       "title": "Urgent report",
+       "subtitle": "B-35 · Anil P.",
+       "meta": "Priority"
+      },
+      {
+       "emoji": "♿",
+       "title": "Differently abled",
+       "subtitle": "B-36 · Raju T.",
+       "meta": "Priority"
+      }
+     ],
+     "feature": "priority"
+    }
+   ]
+  },
+  {
+   "id": "insights",
+   "name": "Insights",
+   "icon": "📊",
+   "role": "counter-staff",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Today",
+     "subtitle": "Queue analytics"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Served",
+       "value": "86"
+      },
+      {
+       "label": "Avg wait",
+       "value": "9 min"
+      },
+      {
+       "label": "No-show",
+       "value": "4%"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Tokens per hour",
+     "kind": "bar",
+     "values": [
+      6,
+      12,
+      14,
+      11,
+      7,
+      9,
+      15,
+      12,
+      10
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Counter",
+      "Served",
+      "Avg wait",
+      "No-show"
+     ],
+     "rows": [
+      [
+       "Counter 1",
+       "38",
+       "8 min",
+       "3%"
+      ],
+      [
+       "Counter 2",
+       "31",
+       "10 min",
+       "5%"
+      ],
+      [
+       "Counter 3",
+       "17",
+       "14 min",
+       "6%"
+      ],
+      [
+       "Walk-in desk",
+       "12",
+       "4 min",
+       "0%"
+      ],
+      [
+       "Reports",
+       "24",
+       "3 min",
+       "2%"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Busiest hours",
+     "items": [
+      {
+       "emoji": "📈",
+       "title": "10-11 am",
+       "subtitle": "Peak load",
+       "meta": "15 tokens"
+      },
+      {
+       "emoji": "📈",
+       "title": "4-5 pm",
+       "subtitle": "Second peak",
+       "meta": "14 tokens"
+      },
+      {
+       "emoji": "📉",
+       "title": "1-2 pm",
+       "subtitle": "Lunch dip",
+       "meta": "7 tokens"
+      },
+      {
+       "emoji": "📉",
+       "title": "8-9 am",
+       "subtitle": "Opening",
+       "meta": "6 tokens"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Feedback",
+     "items": [
+      {
+       "emoji": "⭐",
+       "title": "Quick and smooth",
+       "subtitle": "Meena S.",
+       "meta": "5.0"
+      },
+      {
+       "emoji": "⭐",
+       "title": "Waited too long",
+       "subtitle": "Anil P.",
+       "meta": "3.0"
+      },
+      {
+       "emoji": "⭐",
+       "title": "Alerts were helpful",
+       "subtitle": "Divya K.",
+       "meta": "4.8"
+      },
+      {
+       "emoji": "⭐",
+       "title": "Clean waiting area",
+       "subtitle": "Raju T.",
+       "meta": "4.5"
+      }
+     ],
+     "feature": "feedback"
+    }
+   ]
+  }
+ ],
+ "highlight": "Live token position, QR token and serving board"
+}

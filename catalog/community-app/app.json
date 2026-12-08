@@ -1,0 +1,706 @@
+{
+ "id": "community-app",
+ "name": "Community App",
+ "tagline": "Groups, posts, events and polls for your community",
+ "description": "Groups, posts, events and polls for a society, alumni body or club. One home for a society, alumni batch or club: members join interest groups, share posts, RSVP to events and vote in polls. Members get the community feed; admins create groups, approve members and send announcements from the web panel.",
+ "category": "Community & social",
+ "platform": "mobile",
+ "icon": "🤝",
+ "tags": [
+  "community",
+  "groups",
+  "events",
+  "polls",
+  "members",
+  "club",
+  "feed",
+  "announcements"
+ ],
+ "keywords": [
+  "community app",
+  "alumni group",
+  "society community",
+  "club app",
+  "interest groups",
+  "facebook group alternative",
+  "discord like",
+  "member feed",
+  "event rsvp",
+  "polls and voting",
+  "residents group",
+  "college batch",
+  "professional group",
+  "neighbourhood",
+  "free community"
+ ],
+ "inspiredBy": [
+  "Facebook Groups",
+  "Discord"
+ ],
+ "idealFor": [
+  "Alumni associations",
+  "Residential societies",
+  "Hobby and sports clubs",
+  "Professional associations"
+ ],
+ "channels": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "pricing": {
+  "tier": "Mobile Lite",
+  "oneTime": 100000,
+  "monthly": 7500,
+  "yearOne": 190000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#4F46E5",
+  "accent": "#F59E0B",
+  "mode": "light",
+  "font": "rounded",
+  "radius": 16
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Firebase Cloud Messaging"
+ ],
+ "roles": [
+  {
+   "id": "member",
+   "name": "Member",
+   "icon": "🙋",
+   "description": "Joins groups, posts and RSVPs to events"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Creates groups, approves members and announces",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "groups",
+   "name": "Interest groups",
+   "icon": "👥",
+   "description": "Sub-groups like Cricket, Books or Parents.",
+   "core": true
+  },
+  {
+   "id": "posts",
+   "name": "Posts & comments",
+   "icon": "📝",
+   "description": "Share updates, photos and questions.",
+   "core": true
+  },
+  {
+   "id": "events",
+   "name": "Events & RSVP",
+   "icon": "📅",
+   "description": "Create events, collect RSVPs and send reminders.",
+   "screen": "events"
+  },
+  {
+   "id": "polls",
+   "name": "Polls",
+   "icon": "🗳️",
+   "description": "Quick votes on decisions and dates."
+  },
+  {
+   "id": "directory",
+   "name": "Member directory",
+   "icon": "📇",
+   "description": "Find members by batch, area or skill.",
+   "screen": "members"
+  },
+  {
+   "id": "announcements",
+   "name": "Pinned announcements",
+   "icon": "📌",
+   "description": "Admins push important notices to all."
+  },
+  {
+   "id": "approval",
+   "name": "Join approval",
+   "icon": "✅",
+   "description": "New members are screened by admins.",
+   "screen": "admin"
+  }
+ ],
+ "screens": [
+  {
+   "id": "feed",
+   "name": "Feed",
+   "icon": "🤝",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Batch of 2012",
+     "subtitle": "1,248 members · 18 online",
+     "avatar": "🎓"
+    },
+    {
+     "type": "poll",
+     "question": "Where should we hold the reunion?",
+     "options": [
+      "Pune",
+      "Bengaluru",
+      "Goa"
+     ],
+     "votes": [
+      46,
+      31,
+      58
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "All",
+      "Photos",
+      "Questions",
+      "Jobs"
+     ]
+    },
+    {
+     "type": "feed",
+     "posts": [
+      {
+       "author": "Anita Rao",
+       "avatar": "👩",
+       "time": "1h",
+       "text": "Who is joining the Sunday cleanup drive?",
+       "emoji": "🧹",
+       "likes": 64,
+       "comments": 12
+      },
+      {
+       "author": "Vikram Shah",
+       "avatar": "🧔",
+       "time": "3h",
+       "text": "Our batch of 2008 just crossed 200 members",
+       "emoji": "🎉",
+       "likes": 118,
+       "comments": 24
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Reunion on 25 Jan: RSVP by 10 Jan",
+     "emoji": "📌",
+     "feature": "announcements"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Nikhil posted a photo",
+       "subtitle": "Canteen 12 years ago 😂",
+       "emoji": "📷",
+       "meta": "1h"
+      },
+      {
+       "title": "Ask: CA mentor in Pune?",
+       "subtitle": "Radhika · 8 replies",
+       "emoji": "❓",
+       "meta": "3h"
+      },
+      {
+       "title": "Sameer shared an article",
+       "subtitle": "Hiring trends in Pune",
+       "emoji": "📰",
+       "meta": "5h"
+      },
+      {
+       "title": "Aarti created an event",
+       "subtitle": "Cricket match · 12 Jan",
+       "emoji": "🏏",
+       "meta": "1d"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Poll: Reunion venue · 62% voted Hotel Orchid",
+     "value": 62,
+     "feature": "polls"
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Cricket",
+       "subtitle": "212 members",
+       "emoji": "🏏"
+      },
+      {
+       "title": "Careers",
+       "subtitle": "540 members",
+       "emoji": "💼"
+      },
+      {
+       "title": "Foodies",
+       "subtitle": "188 members",
+       "emoji": "🍛"
+      }
+     ],
+     "title": "Groups to join"
+    },
+    {
+     "type": "button",
+     "label": "Go to Events"
+    }
+   ]
+  },
+  {
+   "id": "events",
+   "name": "Events",
+   "icon": "📅",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Upcoming events",
+     "subtitle": "3 this month"
+    },
+    {
+     "type": "countdown",
+     "label": "Reunion starts in",
+     "minutes": 1440,
+     "sub": "25 Jan · Lonavala"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "This month",
+      "Online",
+      "In person"
+     ]
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Alumni Meet",
+       "subtitle": "25 Jan · Pune",
+       "emoji": "🎉",
+       "meta": "214 going"
+      },
+      {
+       "title": "Career Talk",
+       "subtitle": "8 Jan · Online",
+       "emoji": "🎤",
+       "meta": "96 going"
+      },
+      {
+       "title": "Cricket Day",
+       "subtitle": "12 Jan · Pune",
+       "emoji": "🏏",
+       "meta": "88 going"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Diwali Dinner",
+       "subtitle": "Oct 2026 · 180 came",
+       "emoji": "🪔",
+       "meta": "Photos"
+      },
+      {
+       "title": "Yoga Sunday",
+       "subtitle": "Nov 2026 · 42 came",
+       "emoji": "🧘",
+       "meta": "Photos"
+      },
+      {
+       "title": "Startup Talk",
+       "subtitle": "Nov 2026 · 96 came",
+       "emoji": "🚀",
+       "meta": "Notes"
+      },
+      {
+       "title": "Trek to Rajmachi",
+       "subtitle": "Sep 2026 · 35 came",
+       "emoji": "⛰️",
+       "meta": "Photos"
+      }
+     ],
+     "title": "Past events"
+    },
+    {
+     "type": "progress",
+     "label": "Alumni Meet: 214 of 300 seats booked",
+     "value": 71
+    },
+    {
+     "type": "banner",
+     "text": "Early bird fee ends on 10 Jan",
+     "emoji": "⏰"
+    },
+    {
+     "type": "button",
+     "label": "RSVP to Alumni Meet"
+    }
+   ]
+  },
+  {
+   "id": "members",
+   "name": "Members",
+   "icon": "👥",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Directory",
+     "subtitle": "1,248 members",
+     "avatar": "📖"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search by name, city or skill"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Pune",
+      "Mumbai",
+      "Bengaluru",
+      "Abroad"
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Radhika Joshi",
+       "subtitle": "CA · Pune",
+       "emoji": "👩",
+       "meta": "Connect"
+      },
+      {
+       "title": "Nikhil Patil",
+       "subtitle": "Chef · Mumbai",
+       "emoji": "👨‍🍳",
+       "meta": "Connect"
+      },
+      {
+       "title": "Sameer Deshmukh",
+       "subtitle": "Architect · Delhi",
+       "emoji": "📐",
+       "meta": "Connect"
+      },
+      {
+       "title": "Aarti Kulkarni",
+       "subtitle": "Doctor · Pune",
+       "emoji": "🩺",
+       "meta": "Connect"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Radhika J",
+       "subtitle": "CA · 14 yrs",
+       "emoji": "👩"
+      },
+      {
+       "title": "Nikhil P",
+       "subtitle": "Chef · 11 yrs",
+       "emoji": "👨‍🍳"
+      },
+      {
+       "title": "Aarti K",
+       "subtitle": "Doctor · 12 yrs",
+       "emoji": "🩺"
+      }
+     ],
+     "title": "Open to mentor"
+    },
+    {
+     "type": "banner",
+     "text": "94 members are open to mentor juniors",
+     "emoji": "🧭"
+    },
+    {
+     "type": "button",
+     "label": "Back to Feed"
+    }
+   ]
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Community admin",
+     "subtitle": "Batch of 2012"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Members",
+       "value": 2140,
+       "live": true
+      },
+      {
+       "label": "Posts today",
+       "value": 186,
+       "live": true
+      },
+      {
+       "label": "Pending requests",
+       "value": 9
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Members",
+       "value": "1,248"
+      },
+      {
+       "label": "Pending",
+       "value": "9"
+      },
+      {
+       "label": "Posts/wk",
+       "value": "312"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Name",
+      "Batch",
+      "City",
+      "Action"
+     ],
+     "rows": [
+      [
+       "Aarti K",
+       "2012",
+       "Pune",
+       "Approve"
+      ],
+      [
+       "Sameer D",
+       "2013",
+       "Delhi",
+       "Review"
+      ],
+      [
+       "Tanvi R",
+       "2013",
+       "Mumbai",
+       "Approve"
+      ],
+      [
+       "Omkar S",
+       "2011",
+       "Nagpur",
+       "Approve"
+      ],
+      [
+       "Yash M",
+       "2012",
+       "Pune",
+       "Review"
+      ]
+     ],
+     "feature": "approval"
+    },
+    {
+     "type": "chart",
+     "title": "Weekly active members",
+     "kind": "line",
+     "values": [
+      310,
+      340,
+      390,
+      360,
+      420,
+      450,
+      430,
+      480,
+      510
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Spam link in Careers",
+       "subtitle": "2 reports",
+       "emoji": "🚩",
+       "meta": "Review"
+      },
+      {
+       "title": "Rude comment",
+       "subtitle": "3 reports",
+       "emoji": "⚠️",
+       "meta": "Warn"
+      },
+      {
+       "title": "Off-topic ad",
+       "subtitle": "1 report",
+       "emoji": "📢",
+       "meta": "Remove"
+      },
+      {
+       "title": "Fake profile",
+       "subtitle": "4 reports",
+       "emoji": "🕵️",
+       "meta": "Review"
+      }
+     ],
+     "title": "Reported posts"
+    },
+    {
+     "type": "banner",
+     "text": "9 join requests are waiting for approval",
+     "emoji": "⏳"
+    }
+   ]
+  },
+  {
+   "id": "groups-admin",
+   "name": "Groups",
+   "icon": "👥",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Manage groups",
+     "subtitle": "12 groups"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Groups",
+       "value": "12"
+      },
+      {
+       "label": "Posts/wk",
+       "value": "312"
+      },
+      {
+       "label": "Active",
+       "value": "74%"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Group",
+      "Members",
+      "Posts/wk",
+      "Owner"
+     ],
+     "rows": [
+      [
+       "Cricket",
+       "212",
+       "48",
+       "Sameer D"
+      ],
+      [
+       "Careers",
+       "540",
+       "92",
+       "Radhika J"
+      ],
+      [
+       "Pune Chapter",
+       "388",
+       "61",
+       "Aarti K"
+      ],
+      [
+       "Foodies",
+       "188",
+       "34",
+       "Tanvi R"
+      ],
+      [
+       "Trekking",
+       "96",
+       "18",
+       "Omkar S"
+      ]
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Posts per day",
+     "kind": "line",
+     "values": [
+      40,
+      52,
+      48,
+      61,
+      58,
+      72,
+      66,
+      80
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Book club",
+       "subtitle": "Requested by Aarti K",
+       "emoji": "📚",
+       "meta": "Review"
+      },
+      {
+       "title": "Photography",
+       "subtitle": "Requested by Yash M",
+       "emoji": "📸",
+       "meta": "Review"
+      },
+      {
+       "title": "Music",
+       "subtitle": "Requested by Tanvi R",
+       "emoji": "🎶",
+       "meta": "Review"
+      },
+      {
+       "title": "Parents",
+       "subtitle": "Requested by Sameer D",
+       "emoji": "👨‍👩‍👧",
+       "meta": "Review"
+      }
+     ],
+     "title": "Group requests"
+    },
+    {
+     "type": "button",
+     "label": "Send announcement to all"
+    }
+   ]
+  }
+ ],
+ "highlight": "Community feed with live polls and event countdown"
+}

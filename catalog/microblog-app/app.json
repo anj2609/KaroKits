@@ -1,0 +1,727 @@
+{
+ "id": "microblog-app",
+ "name": "Microblog App",
+ "tagline": "Short posts, replies and follows for a niche community",
+ "description": "Short posts, replies and follows for a niche community. A text-first social network for one topic, such as cricket, startups or Hindi poetry, where members post short updates, reply in threads and follow each other. Members get the timeline; admins curate topics, verify accounts and handle reports from the web panel.",
+ "category": "Community & social",
+ "platform": "mobile",
+ "icon": "🐦",
+ "tags": [
+  "microblog",
+  "short posts",
+  "timeline",
+  "follow",
+  "replies",
+  "trending topics",
+  "niche network",
+  "text social"
+ ],
+ "keywords": [
+  "twitter alternative",
+  "own social network",
+  "niche community",
+  "hashtag trends",
+  "thread replies",
+  "verified badge",
+  "repost",
+  "quote post",
+  "cricket fans",
+  "startup community",
+  "poetry shayari",
+  "news commentary",
+  "180 characters",
+  "topic feed",
+  "tweet like"
+ ],
+ "inspiredBy": [
+  "X",
+  "Threads"
+ ],
+ "idealFor": [
+  "Niche interest communities",
+  "News and media brands",
+  "Sports fan groups",
+  "Startup and tech communities"
+ ],
+ "channels": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "pricing": {
+  "tier": "Mobile Lite",
+  "oneTime": 100000,
+  "monthly": 7500,
+  "yearOne": 190000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#0284C7",
+  "accent": "#111827",
+  "mode": "dark",
+  "font": "inter",
+  "radius": 12
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Redis",
+  "Firebase Cloud Messaging"
+ ],
+ "roles": [
+  {
+   "id": "user",
+   "name": "User",
+   "icon": "📱",
+   "description": "Posts, replies and follows others"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Curates topics, verifies accounts and handles reports",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "timeline",
+   "name": "Following timeline",
+   "icon": "📰",
+   "description": "Latest short posts from people you follow.",
+   "core": true
+  },
+  {
+   "id": "replies",
+   "name": "Replies & reposts",
+   "icon": "🔁",
+   "description": "Threaded replies, reposts and quote posts.",
+   "core": true
+  },
+  {
+   "id": "trending",
+   "name": "Trending topics",
+   "icon": "📈",
+   "description": "Live trending hashtags in your niche.",
+   "screen": "explore"
+  },
+  {
+   "id": "verified",
+   "name": "Verified badges",
+   "icon": "☑️",
+   "description": "Admins verify experts and public figures."
+  },
+  {
+   "id": "notifications",
+   "name": "Mentions & notifications",
+   "icon": "🔔",
+   "description": "Alerts for replies, mentions and new followers.",
+   "screen": "alerts"
+  },
+  {
+   "id": "char-limit",
+   "name": "Custom post limit",
+   "icon": "✍️",
+   "description": "Set 140, 280 or longer posts to suit your community."
+  },
+  {
+   "id": "reports",
+   "name": "Report & mute tools",
+   "icon": "🛡️",
+   "description": "Users report posts; admins action them.",
+   "screen": "moderation"
+  }
+ ],
+ "screens": [
+  {
+   "id": "timeline",
+   "name": "Home",
+   "icon": "🐦",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Home",
+     "subtitle": "Following · 182 new posts",
+     "avatar": "🧑"
+    },
+    {
+     "type": "live",
+     "title": "Auction night: live space",
+     "viewers": 1240,
+     "emoji": "🎙️",
+     "host": "@cricketkaro"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Following",
+      "For you",
+      "Cricket",
+      "IPL"
+     ]
+    },
+    {
+     "type": "feed",
+     "posts": [
+      {
+       "author": "Rohan Gupta",
+       "avatar": "🧑",
+       "time": "12m",
+       "text": "Spin will decide this match. Pitch is already turning.",
+       "emoji": "🏏",
+       "likes": 412,
+       "comments": 56
+      },
+      {
+       "author": "Isha Kulkarni",
+       "avatar": "👩",
+       "time": "40m",
+       "text": "Hot take: Test cricket is still the best format",
+       "emoji": "🔥",
+       "likes": 236,
+       "comments": 81
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Rohit S ☑️ @rohit_cric",
+       "subtitle": "Rahul at 4 is the real fix.",
+       "emoji": "🏏",
+       "meta": "4m"
+      },
+      {
+       "title": "Meghna @meghna_sports",
+       "subtitle": "Women's league auction day thread 🧵",
+       "emoji": "🧵",
+       "meta": "22m"
+      },
+      {
+       "title": "Ajay @ajay_stats",
+       "subtitle": "Powerplay scoring up 11% this year",
+       "emoji": "📊",
+       "meta": "1h"
+      },
+      {
+       "title": "Neha Rao @neha_rao",
+       "subtitle": "Ashwin's carrom ball is underrated",
+       "emoji": "🎯",
+       "meta": "2h"
+      },
+      {
+       "title": "Imran Q @imran_q",
+       "subtitle": "That DRS call was absurd 😤",
+       "emoji": "📺",
+       "meta": "3h"
+      },
+      {
+       "title": "Sanjay @sanjay_c",
+       "subtitle": "Stats thread: 5 yrs of Wankhede 🧵",
+       "emoji": "📈",
+       "meta": "5h"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Following",
+      "For you",
+      "Cricket",
+      "IPL"
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "What's happening?"
+     ],
+     "submit": "Post"
+    },
+    {
+     "type": "banner",
+     "text": "Trending now: #AuctionDay with 12.4k posts",
+     "emoji": "🔥"
+    },
+    {
+     "type": "button",
+     "label": "Open Explore"
+    }
+   ]
+  },
+  {
+   "id": "explore",
+   "name": "Explore",
+   "icon": "📈",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Explore",
+     "subtitle": "What's happening in cricket",
+     "avatar": "🔭"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search posts and people"
+    },
+    {
+     "type": "ai",
+     "prompt": "Summarise this thread",
+     "answer": "The thread debates whether spinners should open the bowling in T20s. Most replies favour it on dry pitches, while a few say pace gives early wickets.",
+     "suggestions": [
+      {
+       "q": "Who agrees?",
+       "a": "About 62% of replies agree, mostly citing last season's economy rates."
+      },
+      {
+       "q": "Key stats?",
+       "a": "Spinners averaged 7.1 runs per over in powerplays this season."
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Trending in cricket",
+     "items": [
+      {
+       "title": "#AuctionDay",
+       "subtitle": "12.4k posts",
+       "emoji": "🔥",
+       "meta": "1"
+      },
+      {
+       "title": "#TestCricket",
+       "subtitle": "8.1k posts",
+       "emoji": "🏏",
+       "meta": "2"
+      },
+      {
+       "title": "#TeamIndia",
+       "subtitle": "6.7k posts",
+       "emoji": "🇮🇳",
+       "meta": "3"
+      },
+      {
+       "title": "#WomensIPL",
+       "subtitle": "5.2k posts",
+       "emoji": "🏆",
+       "meta": "4"
+      },
+      {
+       "title": "#Dhoni",
+       "subtitle": "4.9k posts",
+       "emoji": "🧢",
+       "meta": "5"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "News",
+      "Players",
+      "Memes",
+      "Stats"
+     ]
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Meghna S",
+       "subtitle": "Women's league",
+       "emoji": "🧵"
+      },
+      {
+       "title": "Anil Mehra",
+       "subtitle": "Journalist",
+       "emoji": "🎙️"
+      },
+      {
+       "title": "Ajay Stats",
+       "subtitle": "Numbers guy",
+       "emoji": "📊"
+      }
+     ],
+     "title": "Who to follow"
+    },
+    {
+     "type": "banner",
+     "text": "Verified accounts now have a blue tick",
+     "emoji": "☑️",
+     "feature": "verified"
+    },
+    {
+     "type": "button",
+     "label": "Go to Alerts"
+    }
+   ]
+  },
+  {
+   "id": "alerts",
+   "name": "Alerts",
+   "icon": "🔔",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Notifications",
+     "subtitle": "7 new"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Meghna replied to you",
+       "subtitle": "Agree on the death overs point",
+       "emoji": "💬",
+       "meta": "2m"
+      },
+      {
+       "title": "Ajay followed you",
+       "subtitle": "Now following you",
+       "emoji": "➕",
+       "meta": "1h"
+      },
+      {
+       "title": "Rohit mentioned you",
+       "subtitle": "@you what's your take?",
+       "emoji": "@",
+       "meta": "3h"
+      },
+      {
+       "title": "Meghna @meghna_sports",
+       "subtitle": "Liked your reply",
+       "emoji": "❤️",
+       "meta": "4h"
+      },
+      {
+       "title": "Rohit @rohit_cric",
+       "subtitle": "Reposted your post",
+       "emoji": "🔁",
+       "meta": "5h"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "All",
+      "Mentions",
+      "Replies",
+      "Follows"
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Turn on push for replies and mentions",
+     "emoji": "📲"
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Sanjay C",
+       "subtitle": "Stats nerd",
+       "emoji": "📈"
+      },
+      {
+       "title": "Neha Rao",
+       "subtitle": "Spin analyst",
+       "emoji": "🎯"
+      },
+      {
+       "title": "Imran Q",
+       "subtitle": "Match thread",
+       "emoji": "📺"
+      }
+     ],
+     "title": "Suggested follows"
+    },
+    {
+     "type": "button",
+     "label": "Back to Home"
+    }
+   ]
+  },
+  {
+   "id": "moderation",
+   "name": "Moderation",
+   "icon": "🛡️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Community admin",
+     "subtitle": "CricTalk"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Users",
+       "value": "48k"
+      },
+      {
+       "label": "Posts today",
+       "value": "9.2k"
+      },
+      {
+       "label": "Reports",
+       "value": "31"
+      }
+     ]
+    },
+    {
+     "type": "kanban",
+     "columns": [
+      {
+       "title": "Reported",
+       "cards": [
+        "Abusive reply",
+        "Spam link"
+       ]
+      },
+      {
+       "title": "Reviewing",
+       "cards": [
+        "Fake account"
+       ]
+      },
+      {
+       "title": "Resolved",
+       "cards": [
+        "Misleading post"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Post",
+      "Reason",
+      "Reports",
+      "Action"
+     ],
+     "rows": [
+      [
+       "@user91",
+       "Abuse",
+       "6",
+       "Remove"
+      ],
+      [
+       "@promo22",
+       "Spam",
+       "9",
+       "Ban"
+      ],
+      [
+       "@sam_t",
+       "Misinfo",
+       "3",
+       "Review"
+      ],
+      [
+       "@troll12",
+       "Harassment",
+       "8",
+       "Ban"
+      ],
+      [
+       "@fake_news",
+       "Misinfo",
+       "5",
+       "Review"
+      ],
+      [
+       "@bet_tips",
+       "Spam",
+       "11",
+       "Ban"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Verification requests",
+     "items": [
+      {
+       "title": "Anil Mehra",
+       "subtitle": "Cricket journalist",
+       "emoji": "☑️",
+       "meta": "Review"
+      },
+      {
+       "title": "Meghna Sharma",
+       "subtitle": "Sports analyst",
+       "emoji": "🎙️",
+       "meta": "Review"
+      },
+      {
+       "title": "Dr. Raj Patil",
+       "subtitle": "Sports doctor",
+       "emoji": "🩺",
+       "meta": "Review"
+      },
+      {
+       "title": "Anil Mehra",
+       "subtitle": "Cricket journalist",
+       "emoji": "☑️",
+       "meta": "Review"
+      }
+     ],
+     "feature": "verified"
+    },
+    {
+     "type": "chart",
+     "title": "Reports per day",
+     "kind": "bar",
+     "values": [
+      18,
+      22,
+      25,
+      31,
+      28,
+      26,
+      33,
+      31
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Auto-filter blocked 214 spam posts today",
+     "emoji": "🛡️",
+     "feature": "reports"
+    }
+   ]
+  },
+  {
+   "id": "topics-admin",
+   "name": "Topics",
+   "icon": "📈",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Curate topics",
+     "subtitle": "Trending and pinned"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Pinned",
+       "value": "3"
+      },
+      {
+       "label": "Trending",
+       "value": "12"
+      },
+      {
+       "label": "Banned tags",
+       "value": "7"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "#AuctionDay",
+       "subtitle": "Pinned to Explore",
+       "emoji": "📌",
+       "meta": "Pinned"
+      },
+      {
+       "title": "#TeamIndia",
+       "subtitle": "Auto-trending",
+       "emoji": "🔥",
+       "meta": "Auto"
+      },
+      {
+       "title": "#WomensIPL",
+       "subtitle": "Pinned to Explore",
+       "emoji": "📌",
+       "meta": "Pinned"
+      },
+      {
+       "title": "#BCCI",
+       "subtitle": "Auto-trending",
+       "emoji": "🔥",
+       "meta": "Auto"
+      },
+      {
+       "title": "#Wankhede",
+       "subtitle": "Local interest",
+       "emoji": "🏟️",
+       "meta": "Auto"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Posts per hour",
+     "kind": "line",
+     "values": [
+      220,
+      180,
+      150,
+      300,
+      640,
+      820,
+      760,
+      900
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Tag",
+      "Posts",
+      "Growth",
+      "Action"
+     ],
+     "rows": [
+      [
+       "#AuctionDay",
+       "12.4k",
+       "+240%",
+       "Pin"
+      ],
+      [
+       "#TestCricket",
+       "8.1k",
+       "+12%",
+       "Auto"
+      ],
+      [
+       "#TeamIndia",
+       "6.7k",
+       "+30%",
+       "Pin"
+      ],
+      [
+       "#WomensIPL",
+       "5.2k",
+       "+88%",
+       "Pin"
+      ],
+      [
+       "#Fantasy",
+       "3.9k",
+       "+5%",
+       "Auto"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "highlight": "Short-post timeline, live spaces and AI thread summary"
+}

@@ -1,0 +1,769 @@
+{
+ "id": "short-video-app",
+ "name": "Short-Video App",
+ "tagline": "Vertical short videos for your own creator community",
+ "description": "Vertical short videos with likes, comments and follows for a creator community, with moderation tools. Run your own Reels-style app where creators post 30-second clips, followers like and comment, and a moderation team keeps the feed clean. Users get the feed and creator tools, moderators clear reports on their phone, and admins manage creators, music and bans from the web panel.",
+ "category": "Community & social",
+ "platform": "mobile",
+ "icon": "🎬",
+ "tags": [
+  "short video",
+  "reels",
+  "creator",
+  "vertical video",
+  "shorts",
+  "viral",
+  "influencer",
+  "follow"
+ ],
+ "keywords": [
+  "video app",
+  "reels app",
+  "creator community",
+  "shorts app",
+  "like and comment",
+  "regional language videos",
+  "dance videos",
+  "lip sync",
+  "talent hunt",
+  "influencer platform",
+  "video moderation",
+  "trending audio",
+  "hashtag challenge",
+  "content creators"
+ ],
+ "inspiredBy": [
+  "Instagram Reels",
+  "Moj",
+  "Josh"
+ ],
+ "idealFor": [
+  "Regional-language creator communities",
+  "Media houses launching a shorts product",
+  "Talent-hunt and influencer agencies",
+  "College and fan communities"
+ ],
+ "channels": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "pricing": {
+  "tier": "Mobile Pro",
+  "oneTime": 150000,
+  "monthly": 10000,
+  "yearOne": 270000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#E11D74",
+  "accent": "#7C3AED",
+  "mode": "dark",
+  "font": "rounded",
+  "radius": 20
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Firebase Cloud Messaging",
+  "Mux Video"
+ ],
+ "roles": [
+  {
+   "id": "user",
+   "name": "User",
+   "icon": "📱",
+   "description": "Watches, creates and follows creators"
+  },
+  {
+   "id": "moderator",
+   "name": "Moderator",
+   "icon": "🛡️",
+   "description": "Reviews reported videos and comments"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Manages creators, sounds, bans and reports",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "vertical-feed",
+   "name": "Vertical video feed",
+   "icon": "📱",
+   "description": "Full-screen swipe feed with For You and Following tabs.",
+   "core": true
+  },
+  {
+   "id": "follows",
+   "name": "Likes, comments & follows",
+   "icon": "❤️",
+   "description": "Creators build a following with likes and threaded comments.",
+   "core": true
+  },
+  {
+   "id": "trending",
+   "name": "Trending & hashtags",
+   "icon": "🔥",
+   "description": "Discover page with trending sounds, hashtags and challenges.",
+   "screen": "discover"
+  },
+  {
+   "id": "studio",
+   "name": "In-app video studio",
+   "icon": "🎞️",
+   "description": "Record, trim, add music and filters before posting."
+  },
+  {
+   "id": "creator-stats",
+   "name": "Creator analytics",
+   "icon": "📊",
+   "description": "Views, watch time and follower growth for each creator."
+  },
+  {
+   "id": "moderation",
+   "name": "Moderation queue",
+   "icon": "🛡️",
+   "description": "Reported videos reviewed with remove, warn or ban actions.",
+   "screen": "reports"
+  },
+  {
+   "id": "gifts",
+   "name": "Gifts & payouts",
+   "icon": "🎁",
+   "description": "Fans send UPI gifts; creators withdraw earnings."
+  }
+ ],
+ "screens": [
+  {
+   "id": "feed",
+   "name": "For You",
+   "icon": "🎬",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "For You",
+     "subtitle": "Mumbai · 12 new videos",
+     "avatar": "🎬"
+    },
+    {
+     "type": "stories",
+     "items": [
+      {
+       "title": "Your story",
+       "emoji": "➕"
+      },
+      {
+       "title": "Riya",
+       "emoji": "🧕"
+      },
+      {
+       "title": "Aman",
+       "emoji": "😂"
+      },
+      {
+       "title": "Sneha",
+       "emoji": "🍛"
+      },
+      {
+       "title": "Kabir",
+       "emoji": "🏔️"
+      },
+      {
+       "title": "Pooja",
+       "emoji": "💄"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Following",
+      "For You",
+      "Nearby"
+     ]
+    },
+    {
+     "type": "reels",
+     "items": [
+      {
+       "title": "Chai pe charcha",
+       "author": "@riya.rants",
+       "emoji": "🎥",
+       "likes": "42k"
+      },
+      {
+       "title": "Monsoon street food",
+       "author": "@foodie.pune",
+       "emoji": "🍜",
+       "likes": "82k"
+      },
+      {
+       "title": "Kathak in 1 min",
+       "author": "@nritya.diaries",
+       "emoji": "💃",
+       "likes": "63k"
+      },
+      {
+       "title": "Dog reacts to dhol",
+       "author": "@bruno.the.lab",
+       "emoji": "🐶",
+       "likes": "1.2L"
+      }
+     ]
+    },
+    {
+     "type": "hero",
+     "title": "Chai pe charcha with Riya",
+     "subtitle": "@riya.rants · 🎵 Original sound",
+     "cta": "Follow",
+     "emoji": "🎥"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Likes",
+       "value": "42.1k"
+      },
+      {
+       "label": "Comments",
+       "value": "1,208"
+      },
+      {
+       "label": "Shares",
+       "value": "3.4k"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "🎞️ Make a video",
+      "🎁 Send gift"
+     ],
+     "feature": "studio"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Monsoon street food tour",
+       "subtitle": "@foodie.pune · 🎵 Trending",
+       "emoji": "🍜",
+       "meta": "82k"
+      },
+      {
+       "title": "Gym day in 30 seconds",
+       "subtitle": "@fitwithsahil · Original",
+       "emoji": "💪",
+       "meta": "41k"
+      },
+      {
+       "title": "Kathak basics in 1 min",
+       "subtitle": "@nritya.diaries · Classical",
+       "emoji": "💃",
+       "meta": "63k"
+      },
+      {
+       "title": "Dog reacts to dhol",
+       "subtitle": "@bruno.the.lab · Funny",
+       "emoji": "🐶",
+       "meta": "1.2L"
+      }
+     ],
+     "title": "Up next"
+    },
+    {
+     "type": "button",
+     "label": "Open Discover"
+    }
+   ]
+  },
+  {
+   "id": "discover",
+   "name": "Discover",
+   "icon": "🔥",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Discover",
+     "subtitle": "Trending across India",
+     "avatar": "🔥"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search sounds, tags, creators"
+    },
+    {
+     "type": "cards",
+     "title": "Trending challenges",
+     "layout": "row",
+     "items": [
+      {
+       "title": "#MonsoonMood",
+       "subtitle": "2.3M videos",
+       "emoji": "🌧️"
+      },
+      {
+       "title": "#DesiDance",
+       "subtitle": "1.8M videos",
+       "emoji": "💃"
+      },
+      {
+       "title": "#ChaiTime",
+       "subtitle": "940k videos",
+       "emoji": "☕"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Rising creators",
+     "items": [
+      {
+       "title": "Aman Verma",
+       "subtitle": "Comedy · Lucknow",
+       "emoji": "😂",
+       "meta": "120k"
+      },
+      {
+       "title": "Sneha Iyer",
+       "subtitle": "Cooking · Chennai",
+       "emoji": "🍛",
+       "meta": "86k"
+      },
+      {
+       "title": "Kabir Singh",
+       "subtitle": "Travel · Manali",
+       "emoji": "🏔️",
+       "meta": "54k"
+      },
+      {
+       "title": "Pooja Nair",
+       "subtitle": "Makeup · Kochi",
+       "emoji": "💄",
+       "meta": "97k"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "layout": "grid",
+     "items": [
+      {
+       "title": "Kala Chashma remix",
+       "subtitle": "1.1M videos",
+       "emoji": "🎶"
+      },
+      {
+       "title": "Lo-fi chai beats",
+       "subtitle": "420k videos",
+       "emoji": "☕"
+      },
+      {
+       "title": "Garba mashup",
+       "subtitle": "690k videos",
+       "emoji": "🪘"
+      },
+      {
+       "title": "Rain jazz",
+       "subtitle": "310k videos",
+       "emoji": "🎷"
+      }
+     ],
+     "title": "Popular sounds"
+    },
+    {
+     "type": "banner",
+     "text": "Follow 5 creators to tune your feed",
+     "emoji": "✨"
+    },
+    {
+     "type": "button",
+     "label": "Go to Profile"
+    }
+   ]
+  },
+  {
+   "id": "profile",
+   "name": "Profile",
+   "icon": "👤",
+   "blocks": [
+    {
+     "type": "profile",
+     "name": "Riya Kapoor",
+     "subtitle": "@riya.rants · 48 videos",
+     "emoji": "🧕"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Followers",
+       "value": "18.2k"
+      },
+      {
+       "label": "Following",
+       "value": "312"
+      },
+      {
+       "label": "Likes",
+       "value": "402k"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Views this week",
+     "kind": "line",
+     "values": [
+      1200,
+      1800,
+      1500,
+      4200,
+      3900,
+      5100,
+      6000
+     ],
+     "feature": "creator-stats"
+    },
+    {
+     "type": "list",
+     "title": "Earnings",
+     "items": [
+      {
+       "title": "Gifts received",
+       "subtitle": "This month",
+       "emoji": "🎁",
+       "meta": "₹3,450"
+      },
+      {
+       "title": "Gifts this week",
+       "subtitle": "Roses, crowns, coins",
+       "emoji": "🌹",
+       "meta": "₹820"
+      },
+      {
+       "title": "Next payout",
+       "subtitle": "Every Monday to UPI",
+       "emoji": "💸",
+       "meta": "₹3,450"
+      },
+      {
+       "title": "Top gifter",
+       "subtitle": "@rohit_88",
+       "emoji": "👑",
+       "meta": "₹600"
+      }
+     ],
+     "feature": "gifts"
+    },
+    {
+     "type": "progress",
+     "label": "Creator level 3: 60% to level 4",
+     "value": 60
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Chai pe charcha",
+       "subtitle": "42k views · 3 days ago",
+       "emoji": "🎥",
+       "meta": "42k"
+      },
+      {
+       "title": "Rooftop reel",
+       "subtitle": "18k views · 1 week ago",
+       "emoji": "🌆",
+       "meta": "18k"
+      },
+      {
+       "title": "Dubbing: Hera Pheri",
+       "subtitle": "66k views · 2 weeks ago",
+       "emoji": "🎭",
+       "meta": "66k"
+      },
+      {
+       "title": "Pani puri challenge",
+       "subtitle": "9k views · 3 weeks ago",
+       "emoji": "🥟",
+       "meta": "9k"
+      }
+     ],
+     "title": "My videos"
+    },
+    {
+     "type": "banner",
+     "text": "Complete KYC to withdraw gifts",
+     "emoji": "🪪"
+    },
+    {
+     "type": "button",
+     "label": "Back to Feed"
+    }
+   ]
+  },
+  {
+   "id": "reports",
+   "name": "Reports",
+   "icon": "🛡️",
+   "role": "moderator",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Reports queue",
+     "subtitle": "14 waiting · oldest 2h"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Open",
+       "value": "14"
+      },
+      {
+       "label": "Cleared today",
+       "value": "52"
+      },
+      {
+       "label": "Avg time",
+       "value": "6 min"
+      }
+     ]
+    },
+    {
+     "type": "kanban",
+     "columns": [
+      {
+       "title": "Open",
+       "cards": [
+        "Spam link in comments",
+        "Fake giveaway"
+       ]
+      },
+      {
+       "title": "Reviewing",
+       "cards": [
+        "Copyrighted song"
+       ]
+      },
+      {
+       "title": "Cleared",
+       "cards": [
+        "Abusive language"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Spam link in comments",
+       "subtitle": "Video by @gaurav_m",
+       "emoji": "🚩",
+       "meta": "Open"
+      },
+      {
+       "title": "Copyrighted song",
+       "subtitle": "Video by @deepa.d",
+       "emoji": "🎵",
+       "meta": "Open"
+      },
+      {
+       "title": "Abusive language",
+       "subtitle": "Comment by @user8841",
+       "emoji": "⚠️",
+       "meta": "Open"
+      },
+      {
+       "title": "Fake giveaway",
+       "subtitle": "Video by @win_iphone",
+       "emoji": "🎁",
+       "meta": "Open"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Remove",
+      "Warn",
+      "Ban 7 days",
+      "Dismiss"
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Queue cleared today: 78%",
+     "value": 78
+    },
+    {
+     "type": "banner",
+     "text": "Policy update: strict on dangerous stunts",
+     "emoji": "📋"
+    }
+   ]
+  },
+  {
+   "id": "overview",
+   "name": "Admin panel",
+   "icon": "🛠️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Platform overview",
+     "subtitle": "Today"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Live viewers",
+       "value": 84210,
+       "live": true
+      },
+      {
+       "label": "Uploads today",
+       "value": 6420,
+       "live": true
+      },
+      {
+       "label": "Creator payouts",
+       "value": 420000,
+       "prefix": "₹"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Daily users",
+       "value": "84k"
+      },
+      {
+       "label": "Uploads",
+       "value": "6,420"
+      },
+      {
+       "label": "Reports",
+       "value": "96"
+      },
+      {
+       "label": "Watch time",
+       "value": "41 min"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Uploads per hour",
+     "kind": "bar",
+     "values": [
+      120,
+      90,
+      60,
+      80,
+      220,
+      380,
+      520,
+      610,
+      700,
+      640
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Creator",
+      "Videos",
+      "Strikes",
+      "Status"
+     ],
+     "rows": [
+      [
+       "@riya.rants",
+       "48",
+       "0",
+       "Active"
+      ],
+      [
+       "@gaurav_m",
+       "12",
+       "2",
+       "Warned"
+      ],
+      [
+       "@deepa.d",
+       "30",
+       "1",
+       "Active"
+      ],
+      [
+       "@aman.comedy",
+       "64",
+       "0",
+       "Active"
+      ],
+      [
+       "@sneha.cooks",
+       "41",
+       "0",
+       "Active"
+      ],
+      [
+       "@win_iphone",
+       "3",
+       "3",
+       "Banned"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Creator KYC pending",
+       "subtitle": "18 applications",
+       "emoji": "🪪",
+       "meta": "18"
+      },
+      {
+       "title": "Payout run Monday",
+       "subtitle": "₹4.2L to 212 creators",
+       "emoji": "💸",
+       "meta": "Review"
+      },
+      {
+       "title": "Copyright claims",
+       "subtitle": "7 new this week",
+       "emoji": "©️",
+       "meta": "7"
+      },
+      {
+       "title": "Trending audio licence",
+       "subtitle": "Expires in 5 days",
+       "emoji": "🎵",
+       "meta": "5d"
+      }
+     ],
+     "title": "Needs attention"
+    },
+    {
+     "type": "banner",
+     "text": "Server load normal across all regions",
+     "emoji": "🟢"
+    }
+   ]
+  }
+ ],
+ "highlight": "Reels feed with double-tap likes and stories"
+}

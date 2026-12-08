@@ -1,0 +1,762 @@
+{
+ "id": "job-board",
+ "name": "Job Board",
+ "tagline": "Post jobs, collect applications and shortlist candidates",
+ "description": "Post jobs, collect applications and shortlist candidates. A job portal for a city, industry or company group: employers post openings, candidates search and apply with a resume, and employers shortlist from a simple applications table. Candidates track their applications; employers manage listings, applicants and shortlists.",
+ "category": "Jobs & hiring",
+ "platform": "web",
+ "icon": "💼",
+ "tags": [
+  "job board",
+  "job portal",
+  "post jobs",
+  "apply online",
+  "resume",
+  "shortlist",
+  "hiring",
+  "careers"
+ ],
+ "keywords": [
+  "naukri like",
+  "job posting site",
+  "employer dashboard",
+  "candidate login",
+  "resume upload",
+  "white collar jobs",
+  "city job portal",
+  "fresher jobs",
+  "it jobs",
+  "startup jobs",
+  "paid job listing",
+  "job alerts",
+  "apply with resume",
+  "careers page",
+  "industry job board"
+ ],
+ "inspiredBy": [
+  "Naukri",
+  "Wellfound"
+ ],
+ "idealFor": [
+  "City or industry job portals",
+  "Placement cells and colleges",
+  "Staffing and consulting firms",
+  "Startup communities and trade bodies"
+ ],
+ "channels": [
+  "Web"
+ ],
+ "pricing": {
+  "tier": "Growth",
+  "oneTime": 50000,
+  "monthly": 7500,
+  "yearOne": 140000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#0369A1",
+  "accent": "#EAB308",
+  "mode": "light",
+  "font": "inter",
+  "radius": 8
+ },
+ "stack": [
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay"
+ ],
+ "roles": [
+  {
+   "id": "candidate",
+   "name": "Candidate",
+   "icon": "🙋",
+   "description": "Searches jobs and applies with a resume"
+  },
+  {
+   "id": "employer",
+   "name": "Employer",
+   "icon": "🏢",
+   "description": "Posts jobs and shortlists applicants"
+  }
+ ],
+ "features": [
+  {
+   "id": "search",
+   "name": "Job search & filters",
+   "icon": "🔍",
+   "description": "Role, city, experience and salary filters.",
+   "core": true
+  },
+  {
+   "id": "apply",
+   "name": "Apply with resume",
+   "icon": "📄",
+   "description": "Upload a resume or build one in the app.",
+   "core": true
+  },
+  {
+   "id": "alerts",
+   "name": "Job alerts",
+   "icon": "🔔",
+   "description": "Email alerts for new jobs matching your search."
+  },
+  {
+   "id": "tracker",
+   "name": "Application tracker",
+   "icon": "📍",
+   "description": "See if you are viewed, shortlisted or rejected.",
+   "screen": "applications"
+  },
+  {
+   "id": "post",
+   "name": "Post a job",
+   "icon": "📝",
+   "description": "Employers publish openings with questions.",
+   "screen": "post"
+  },
+  {
+   "id": "shortlist",
+   "name": "Applicant shortlist",
+   "icon": "⭐",
+   "description": "Review applicants, star and reject in a table.",
+   "screen": "applicants"
+  },
+  {
+   "id": "paid",
+   "name": "Paid & featured listings",
+   "icon": "💸",
+   "description": "Charge employers per posting by UPI."
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Jobs",
+   "icon": "💼",
+   "blocks": [
+    {
+     "type": "hero",
+     "title": "Find your next job in Indore",
+     "subtitle": "1,420 open roles from 380 companies",
+     "cta": "Search jobs",
+     "emoji": "💼"
+    },
+    {
+     "type": "search",
+     "placeholder": "Job title, skill or company"
+    },
+    {
+     "type": "swipe",
+     "title": "Jobs picked for you",
+     "items": [
+      {
+       "title": "Frontend developer",
+       "subtitle": "Razorpay · Bengaluru",
+       "emoji": "💻",
+       "meta": "₹18 LPA"
+      },
+      {
+       "title": "Product designer",
+       "subtitle": "Zepto · Mumbai",
+       "emoji": "🎨",
+       "meta": "₹16 LPA"
+      },
+      {
+       "title": "Data analyst",
+       "subtitle": "Swiggy · Bengaluru",
+       "emoji": "📊",
+       "meta": "₹14 LPA"
+      },
+      {
+       "title": "Sales manager",
+       "subtitle": "Urban Co · Gurugram",
+       "emoji": "📈",
+       "meta": "₹12 LPA"
+      }
+     ],
+     "left": "Skip",
+     "right": "Apply"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "IT",
+      "Sales",
+      "Accounts",
+      "Marketing",
+      "Fresher"
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Role",
+      "Company",
+      "Exp",
+      "Salary"
+     ],
+     "rows": [
+      [
+       "Accountant",
+       "Sharma & Co",
+       "2-4 yrs",
+       "₹3.4L"
+      ],
+      [
+       "React Developer",
+       "Bytes Labs",
+       "1-3 yrs",
+       "₹6L"
+      ],
+      [
+       "Sales Executive",
+       "Raj Motors",
+       "0-2 yrs",
+       "₹2.8L"
+      ],
+      [
+       "Telecaller",
+       "Kiran Services",
+       "0-1 yr",
+       "₹1.8L"
+      ],
+      [
+       "Graphic Designer",
+       "Pixel Co",
+       "1-3 yrs",
+       "₹4L"
+      ],
+      [
+       "Office Admin",
+       "Sunrise Hospital",
+       "2-4 yrs",
+       "₹3L"
+      ]
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Jobs",
+       "value": "1,420"
+      },
+      {
+       "label": "Companies",
+       "value": "380"
+      },
+      {
+       "label": "Hired",
+       "value": "2,100"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Bytes Labs",
+       "subtitle": "12 openings",
+       "emoji": "💻"
+      },
+      {
+       "title": "Raj Motors",
+       "subtitle": "8 openings",
+       "emoji": "🚗"
+      },
+      {
+       "title": "Sunrise Hospital",
+       "subtitle": "15 openings",
+       "emoji": "🏥"
+      }
+     ],
+     "title": "Top companies"
+    },
+    {
+     "type": "button",
+     "label": "View Job details"
+    }
+   ]
+  },
+  {
+   "id": "detail",
+   "name": "Job",
+   "icon": "📄",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "React Developer",
+     "subtitle": "Bytes Labs · Indore · Full time"
+    },
+    {
+     "type": "ai",
+     "prompt": "Draft a cover note",
+     "answer": "I'm excited to apply for this role. With 3 years in React and a track record of shipping fast dashboards, I can help your team reduce load times and improve conversions.",
+     "suggestions": [
+      {
+       "q": "Make it shorter",
+       "a": "Hi team, I build fast React apps and shipped 3 dashboards. Would love to join."
+      },
+      {
+       "q": "Add salary ask",
+       "a": "My expected CTC is ₹18 LPA, open to discussion."
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Build UIs",
+       "subtitle": "React and TypeScript",
+       "emoji": "⚛️",
+       "meta": "Core"
+      },
+      {
+       "title": "Work with",
+       "subtitle": "Designers and API team",
+       "emoji": "🤝",
+       "meta": "Team"
+      },
+      {
+       "title": "Timing",
+       "subtitle": "10 am to 7 pm",
+       "emoji": "🕙",
+       "meta": "Mon-Fri"
+      },
+      {
+       "title": "Perks",
+       "subtitle": "Health cover, learning budget",
+       "emoji": "🎁",
+       "meta": "Yes"
+      }
+     ],
+     "title": "About the role"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Salary",
+       "value": "₹6L"
+      },
+      {
+       "label": "Exp",
+       "value": "1-3 yrs"
+      },
+      {
+       "label": "Applicants",
+       "value": "42"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Get alerts for similar jobs",
+     "emoji": "🔔",
+     "feature": "alerts"
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Resume (PDF)",
+      "Notice period",
+      "Expected CTC"
+     ],
+     "submit": "Apply now"
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "UI Developer",
+       "subtitle": "Appify",
+       "emoji": "🎨",
+       "meta": "₹5L"
+      },
+      {
+       "title": "Frontend Dev",
+       "subtitle": "Pixel Co",
+       "emoji": "💻",
+       "meta": "₹5.5L"
+      },
+      {
+       "title": "Web Developer",
+       "subtitle": "Cloudnine",
+       "emoji": "🌐",
+       "meta": "₹4.5L"
+      }
+     ],
+     "title": "Similar jobs"
+    },
+    {
+     "type": "button",
+     "label": "Back to Jobs"
+    }
+   ]
+  },
+  {
+   "id": "applications",
+   "name": "Applications",
+   "icon": "📍",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "My applications",
+     "subtitle": "5 active"
+    },
+    {
+     "type": "tracker",
+     "title": "Razorpay application",
+     "steps": [
+      "Applied",
+      "Viewed",
+      "Interview",
+      "Offer"
+     ],
+     "current": 1,
+     "eta": "Reply in 3 days",
+     "mover": "📄"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "All",
+      "Shortlisted",
+      "Viewed",
+      "Rejected"
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "React Dev · Bytes Labs",
+       "subtitle": "Applied 2 days ago",
+       "emoji": "⭐",
+       "meta": "Shortlist"
+      },
+      {
+       "title": "Frontend Dev · Pixel Co",
+       "subtitle": "Applied 5 days ago",
+       "emoji": "👀",
+       "meta": "Viewed"
+      },
+      {
+       "title": "UI Dev · Appify",
+       "subtitle": "Applied 1 week ago",
+       "emoji": "❌",
+       "meta": "Rejected"
+      },
+      {
+       "title": "Web Developer · Cloudnine",
+       "subtitle": "Applied 2 weeks ago",
+       "emoji": "📨",
+       "meta": "Applied"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Applied",
+       "value": "5"
+      },
+      {
+       "label": "Shortlisted",
+       "value": "1"
+      },
+      {
+       "label": "Interviews",
+       "value": "1"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "2 employers viewed your profile this week",
+     "emoji": "👀"
+    },
+    {
+     "type": "button",
+     "label": "Find more jobs"
+    }
+   ]
+  },
+  {
+   "id": "post",
+   "name": "Post job",
+   "icon": "📝",
+   "role": "employer",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Post a job",
+     "subtitle": "Bytes Labs"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Live jobs",
+       "value": "4"
+      },
+      {
+       "label": "Applicants",
+       "value": "96"
+      },
+      {
+       "label": "Views",
+       "value": "1.8k"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Job title",
+      "Location",
+      "Salary range",
+      "Experience",
+      "Description"
+     ],
+     "submit": "Publish job"
+    },
+    {
+     "type": "banner",
+     "text": "Featured listing: ₹999 for 30 days",
+     "emoji": "💸",
+     "feature": "paid"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Job",
+      "Views",
+      "Applicants",
+      "Status"
+     ],
+     "rows": [
+      [
+       "React Developer",
+       "620",
+       "42",
+       "Live"
+      ],
+      [
+       "UI Designer",
+       "410",
+       "28",
+       "Live"
+      ],
+      [
+       "Sales Manager",
+       "380",
+       "19",
+       "Live"
+      ],
+      [
+       "Accountant",
+       "220",
+       "7",
+       "Live"
+      ],
+      [
+       "HR Intern",
+       "140",
+       "0",
+       "Closed"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Free",
+       "subtitle": "1 job for 15 days",
+       "emoji": "🆓",
+       "meta": "₹0"
+      },
+      {
+       "title": "Standard",
+       "subtitle": "5 jobs for 30 days",
+       "emoji": "📦",
+       "meta": "₹2,999"
+      },
+      {
+       "title": "Featured",
+       "subtitle": "Top of search",
+       "emoji": "⭐",
+       "meta": "₹999"
+      },
+      {
+       "title": "Unlimited",
+       "subtitle": "All jobs for a year",
+       "emoji": "🚀",
+       "meta": "₹24,999"
+      }
+     ],
+     "title": "Hiring plans"
+    }
+   ]
+  },
+  {
+   "id": "applicants",
+   "name": "Applicants",
+   "icon": "⭐",
+   "role": "employer",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "React Developer",
+     "subtitle": "42 applicants · 6 shortlisted"
+    },
+    {
+     "type": "kanban",
+     "columns": [
+      {
+       "title": "Applied",
+       "cards": [
+        "Neha S.",
+        "Karthik R.",
+        "Divya M."
+       ]
+      },
+      {
+       "title": "Shortlisted",
+       "cards": [
+        "Aman K."
+       ]
+      },
+      {
+       "title": "Interview",
+       "cards": [
+        "Ritu P."
+       ]
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Applicants",
+       "value": "42"
+      },
+      {
+       "label": "Shortlisted",
+       "value": "6"
+      },
+      {
+       "label": "Interviews",
+       "value": "3"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Name",
+      "Exp",
+      "Notice",
+      "Action"
+     ],
+     "rows": [
+      [
+       "Aditi Jain",
+       "2 yrs",
+       "30 days",
+       "Shortlist"
+      ],
+      [
+       "Mohit Verma",
+       "3 yrs",
+       "Immediate",
+       "Shortlist"
+      ],
+      [
+       "Kriti S",
+       "1 yr",
+       "60 days",
+       "Reject"
+      ],
+      [
+       "Rohit Singh",
+       "2 yrs",
+       "15 days",
+       "Shortlist"
+      ],
+      [
+       "Sneha P",
+       "1 yr",
+       "Immediate",
+       "Shortlist"
+      ],
+      [
+       "Arjun D",
+       "4 yrs",
+       "90 days",
+       "Reject"
+      ]
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Applications per day",
+     "kind": "bar",
+     "values": [
+      4,
+      9,
+      12,
+      7,
+      6,
+      4,
+      8,
+      10
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Mohit Verma",
+       "subtitle": "3 yrs · Indore",
+       "emoji": "⭐",
+       "meta": "₹7L"
+      },
+      {
+       "title": "Aditi Jain",
+       "subtitle": "2 yrs · Bhopal",
+       "emoji": "⭐",
+       "meta": "₹6L"
+      },
+      {
+       "title": "Rohit Singh",
+       "subtitle": "2 yrs · Indore",
+       "emoji": "⭐",
+       "meta": "₹6.5L"
+      },
+      {
+       "title": "Sneha P",
+       "subtitle": "1 yr · Ujjain",
+       "emoji": "⭐",
+       "meta": "₹5L"
+      }
+     ],
+     "title": "Shortlisted"
+    },
+    {
+     "type": "banner",
+     "text": "Interviews for 3 candidates are tomorrow",
+     "emoji": "📅"
+    }
+   ]
+  }
+ ],
+ "highlight": "Swipe candidates, track applications, kanban screen"
+}

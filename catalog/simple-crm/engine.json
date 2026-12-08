@@ -1,0 +1,24 @@
+{
+  "module": "pipeline",
+  "roles": { "sales": "rep", "admin": "manager" },
+  "capabilities": { "followups": "followups", "wa-chat": "whatsapp", "import": "import", "reports": "reports" },
+  "stages": [
+    { "id": "new", "name": "New", "emoji": "🆕" },
+    { "id": "contacted", "name": "Contacted", "emoji": "📞" },
+    { "id": "quote", "name": "Quote sent", "emoji": "📄" },
+    { "id": "negotiation", "name": "Negotiation", "emoji": "🤝" },
+    { "id": "won", "name": "Won", "emoji": "🏆", "outcome": "won" },
+    { "id": "lost", "name": "Lost", "emoji": "🥀", "outcome": "lost" }
+  ],
+  "sources": ["Website", "Referral", "Walk-in", "Instagram", "Trade fair", "Cold call"],
+  "leads": [
+    { "name": "Suresh Agarwal", "company": "Agarwal Traders", "phone": "9829012345", "source": "Referral", "value": 85000, "stage": "new", "note": "Needs 40 units by Diwali" },
+    { "name": "Pooja Nair", "company": "Nair Interiors", "phone": "9846012345", "source": "Website", "value": 42000, "stage": "contacted", "note": "Asked for catalogue on WhatsApp" },
+    { "name": "Imran Khan", "company": "Khan Builders", "phone": "9820098765", "source": "Trade fair", "value": 260000, "stage": "quote", "note": "Quote v2 sent with 8% discount" },
+    { "name": "Deepa Reddy", "company": "Sri Sai Hospital", "phone": "9849011122", "source": "Cold call", "value": 175000, "stage": "negotiation", "note": "Wants 60-day credit" },
+    { "name": "Harpreet Singh", "company": "Punjab Motors", "phone": "9815033344", "source": "Walk-in", "value": 64000, "stage": "won", "note": "Advance received" },
+    { "name": "Ankit Shah", "company": "Shah Textiles", "phone": "9825055566", "source": "Instagram", "value": 30000, "stage": "lost", "note": "Went with a cheaper vendor" },
+    { "name": "Lakshmi Iyer", "company": "Iyer & Co. CA", "phone": "9840077788", "source": "Referral", "value": 52000, "stage": "contacted" },
+    { "name": "Vikram Joshi", "company": "Joshi Foods", "phone": "9822099900", "source": "Website", "value": 98000, "stage": "new" }
+  ]
+}

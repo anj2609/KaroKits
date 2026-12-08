@@ -1,0 +1,678 @@
+{
+  "id": "team-wiki",
+  "name": "Team Wiki",
+  "tagline": "One searchable place for SOPs, policies and how-to pages",
+  "description": "Shared docs and wiki pages with search and permissions. An office manager or founder writes SOPs and policies once; employees search and read them, and editors keep pages current with page-level access.",
+  "category": "Productivity",
+  "platform": "web",
+  "icon": "📚",
+  "tags": [
+    "wiki",
+    "knowledge base",
+    "sop",
+    "docs",
+    "internal docs",
+    "search",
+    "permissions",
+    "team handbook"
+  ],
+  "keywords": [
+    "company handbook",
+    "process documentation",
+    "onboarding docs",
+    "notion alternative",
+    "hr policies",
+    "how to guides",
+    "standard operating procedure",
+    "internal portal",
+    "document library",
+    "page history",
+    "staff training notes",
+    "training material",
+    "version history",
+    "office manual"
+  ],
+  "inspiredBy": [
+    "Notion",
+    "Confluence"
+  ],
+  "idealFor": [
+    "Growing agencies and startups",
+    "Clinics and chains with SOPs",
+    "Franchise head offices",
+    "Manufacturers with floor procedures"
+  ],
+  "channels": [
+    "Web"
+  ],
+  "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+  },
+  "theme": {
+    "primary": "#0EA5E9",
+    "accent": "#1E293B",
+    "mode": "light",
+    "font": "serif",
+    "radius": 6
+  },
+  "stack": [
+    "Next.js",
+    "Node.js",
+    "PostgreSQL",
+    "OpenSearch"
+  ],
+  "roles": [
+    {
+      "id": "reader",
+      "name": "Reader",
+      "icon": "📖",
+      "description": "Searches and reads pages the team has shared"
+    },
+    {
+      "id": "editor",
+      "name": "Editor",
+      "icon": "✏️",
+      "description": "Writes pages, sets access and reviews changes"
+    }
+  ],
+  "features": [
+    {
+      "id": "pages",
+      "name": "Nested pages",
+      "icon": "📄",
+      "description": "Spaces, pages and sub-pages in a clean tree.",
+      "core": true
+    },
+    {
+      "id": "search",
+      "name": "Full-text search",
+      "icon": "🔎",
+      "description": "Find any word across every page instantly.",
+      "core": true
+    },
+    {
+      "id": "permissions",
+      "name": "Page permissions",
+      "icon": "🔐",
+      "description": "Restrict HR or finance pages to chosen people.",
+      "screen": "access"
+    },
+    {
+      "id": "history",
+      "name": "Version history",
+      "icon": "🕘",
+      "description": "See who changed what and restore old versions."
+    },
+    {
+      "id": "comments",
+      "name": "Page comments",
+      "icon": "💬",
+      "description": "Discuss and suggest edits without changing text."
+    },
+    {
+      "id": "editor-tools",
+      "name": "Page editor",
+      "icon": "✏️",
+      "description": "Write with headings, tables, checklists and files.",
+      "screen": "edit"
+    }
+  ],
+  "screens": [
+    {
+      "id": "home",
+      "name": "Wiki",
+      "icon": "📚",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Team Wiki",
+          "subtitle": "Rao Logistics · 128 pages",
+          "avatar": "📚"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Pages",
+              "value": "128"
+            },
+            {
+              "label": "Spaces",
+              "value": "4"
+            },
+            {
+              "label": "Editors",
+              "value": "11"
+            },
+            {
+              "label": "Views today",
+              "value": "342"
+            }
+          ]
+        },
+        {
+          "type": "ai",
+          "prompt": "How do I request leave?",
+          "answer": "Apply in the HR portal at least 3 days ahead and pick your manager as approver. Leave over 5 days also needs HR sign-off, per the Leave Policy page.",
+          "suggestions": [
+            {
+              "q": "Notice period rules?",
+              "a": "The notice period is 60 days for staff and 30 days during probation, as per the HR Policy page."
+            },
+            {
+              "q": "Who approves WFH?",
+              "a": "Your reporting manager approves WFH, with up to 2 days a week allowed."
+            }
+          ]
+        },
+        {
+          "type": "search",
+          "placeholder": "Search policies, SOPs, how-tos"
+        },
+        {
+          "type": "cards",
+          "title": "Spaces",
+          "layout": "grid",
+          "items": [
+            {
+              "title": "HR & Policies",
+              "subtitle": "24 pages",
+              "emoji": "👥",
+              "meta": "Open"
+            },
+            {
+              "title": "Warehouse SOPs",
+              "subtitle": "31 pages",
+              "emoji": "📦",
+              "meta": "Open"
+            },
+            {
+              "title": "Finance",
+              "subtitle": "18 pages",
+              "emoji": "💰",
+              "meta": "Open"
+            },
+            {
+              "title": "IT Help",
+              "subtitle": "12 pages",
+              "emoji": "💻",
+              "meta": "Open"
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "title": "Pinned",
+          "layout": "row",
+          "items": [
+            {
+              "title": "Leave policy 2026",
+              "subtitle": "HR & Policies",
+              "emoji": "🏖️",
+              "meta": "Pinned"
+            },
+            {
+              "title": "Dock safety checklist",
+              "subtitle": "Warehouse SOPs",
+              "emoji": "🦺",
+              "meta": "Pinned"
+            },
+            {
+              "title": "Expense claim steps",
+              "subtitle": "Finance",
+              "emoji": "🧾",
+              "meta": "Pinned"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Page",
+            "Space",
+            "Owner",
+            "Updated"
+          ],
+          "rows": [
+            [
+              "Leave policy 2026",
+              "HR & Policies",
+              "Meera N",
+              "2h ago"
+            ],
+            [
+              "Dock safety checklist",
+              "Warehouse SOPs",
+              "Iqbal S",
+              "Yesterday"
+            ],
+            [
+              "GST invoice SOP",
+              "Finance",
+              "Pradeep J",
+              "2 days"
+            ],
+            [
+              "VPN setup guide",
+              "IT Help",
+              "Sana K",
+              "3 days"
+            ],
+            [
+              "Driver onboarding",
+              "HR & Policies",
+              "Meera N",
+              "1 week"
+            ],
+            [
+              "Cold storage rules",
+              "Warehouse SOPs",
+              "Iqbal S",
+              "1 week"
+            ]
+          ]
+        },
+        {
+          "type": "button",
+          "label": "Open Page"
+        }
+      ]
+    },
+    {
+      "id": "page",
+      "name": "Page",
+      "icon": "📄",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Leave policy 2026",
+          "subtitle": "HR & Policies · v7"
+        },
+        {
+          "type": "checklist",
+          "title": "Onboarding SOP steps",
+          "items": [
+            "Laptop request",
+            "Email & Slack access",
+            "Read the handbook",
+            "Meet your buddy"
+          ],
+          "done": [
+            0,
+            1
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Views",
+              "value": "1,204"
+            },
+            {
+              "label": "Editors",
+              "value": "3"
+            },
+            {
+              "label": "Comments",
+              "value": "6"
+            },
+            {
+              "label": "Version",
+              "value": "v7"
+            }
+          ],
+          "feature": "history"
+        },
+        {
+          "type": "list",
+          "title": "Details",
+          "items": [
+            {
+              "title": "Casual leave",
+              "subtitle": "12 days a year",
+              "emoji": "🏖️",
+              "meta": "Policy"
+            },
+            {
+              "title": "Sick leave",
+              "subtitle": "8 days with note",
+              "emoji": "🤒",
+              "meta": "Policy"
+            },
+            {
+              "title": "Comp-off",
+              "subtitle": "Approved by manager",
+              "emoji": "🔁",
+              "meta": "Policy"
+            },
+            {
+              "title": "Festival leave",
+              "subtitle": "5 fixed holidays",
+              "emoji": "🪔",
+              "meta": "Policy"
+            },
+            {
+              "title": "Parental leave",
+              "subtitle": "26 weeks paid",
+              "emoji": "👶",
+              "meta": "Policy"
+            }
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Last edited by Meera Nair · 2h ago",
+          "emoji": "🕘",
+          "feature": "history"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Version",
+            "Edited by",
+            "When",
+            "Change"
+          ],
+          "rows": [
+            [
+              "v7",
+              "Meera Nair",
+              "2h ago",
+              "Added shift swap"
+            ],
+            [
+              "v6",
+              "Meera Nair",
+              "12 Nov",
+              "Updated sick leave"
+            ],
+            [
+              "v5",
+              "Iqbal Shaikh",
+              "2 Oct",
+              "Typo fixes"
+            ],
+            [
+              "v4",
+              "Meera Nair",
+              "15 Sep",
+              "New comp-off rule"
+            ],
+            [
+              "v3",
+              "Pradeep Joshi",
+              "1 Aug",
+              "Added table"
+            ]
+          ],
+          "feature": "history"
+        },
+        {
+          "type": "chat",
+          "messages": [
+            {
+              "from": "them",
+              "text": "Can we add Diwali shift swap?"
+            },
+            {
+              "from": "me",
+              "text": "Added in section 4"
+            }
+          ],
+          "feature": "comments"
+        },
+        {
+          "type": "button",
+          "label": "Edit this page"
+        }
+      ]
+    },
+    {
+      "id": "edit",
+      "name": "Edit",
+      "icon": "✏️",
+      "role": "editor",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Edit page",
+          "subtitle": "Draft · autosaved"
+        },
+        {
+          "type": "record",
+          "label": "Dictate a page",
+          "transcript": "Steps for closing the shop: count the cash drawer, lock the stock room, switch off the AC and send the day report to Meena before 9 pm."
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Words",
+              "value": "842"
+            },
+            {
+              "label": "Headings",
+              "value": "6"
+            },
+            {
+              "label": "Links",
+              "value": "9"
+            },
+            {
+              "label": "Autosaved",
+              "value": "Just now"
+            }
+          ]
+        },
+        {
+          "type": "form",
+          "fields": [
+            "Title",
+            "Space",
+            "Content"
+          ],
+          "submit": "Publish"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Heading",
+            "Table",
+            "Checklist",
+            "File"
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Section",
+            "Words",
+            "Last edit",
+            "Editor"
+          ],
+          "rows": [
+            [
+              "Casual leave",
+              "120",
+              "2h ago",
+              "Meera"
+            ],
+            [
+              "Sick leave",
+              "95",
+              "12 Nov",
+              "Meera"
+            ],
+            [
+              "Comp-off",
+              "110",
+              "12 Nov",
+              "Meera"
+            ],
+            [
+              "Festival leave",
+              "160",
+              "2 Oct",
+              "Iqbal"
+            ],
+            [
+              "Parental leave",
+              "180",
+              "15 Sep",
+              "Meera"
+            ]
+          ],
+          "feature": "editor-tools"
+        },
+        {
+          "type": "banner",
+          "text": "Draft visible only to editors until published",
+          "emoji": "🔒"
+        },
+        {
+          "type": "button",
+          "label": "Manage Access"
+        }
+      ]
+    },
+    {
+      "id": "access",
+      "name": "Access",
+      "icon": "🔐",
+      "role": "editor",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Who can see this?",
+          "subtitle": "Salary Bands · Private"
+        },
+        {
+          "type": "counter",
+          "items": [
+            {
+              "label": "Pages",
+              "value": 248,
+              "live": true
+            },
+            {
+              "label": "Views today",
+              "value": 1320,
+              "live": true
+            },
+            {
+              "label": "Editors",
+              "value": 12
+            }
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Groups",
+              "value": "6"
+            },
+            {
+              "label": "People",
+              "value": "42"
+            },
+            {
+              "label": "Private pages",
+              "value": "9"
+            },
+            {
+              "label": "Shared links",
+              "value": "3"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Group",
+            "Access",
+            "People",
+            "Updated"
+          ],
+          "rows": [
+            [
+              "HR team",
+              "Can edit",
+              "4",
+              "Today"
+            ],
+            [
+              "Managers",
+              "Can view",
+              "11",
+              "Today"
+            ],
+            [
+              "Finance",
+              "Can view",
+              "6",
+              "3 Nov"
+            ],
+            [
+              "Warehouse",
+              "No access",
+              "18",
+              "3 Nov"
+            ],
+            [
+              "Everyone",
+              "No access",
+              "42",
+              "1 Oct"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Recent access changes",
+          "items": [
+            {
+              "title": "Salary Bands made private",
+              "subtitle": "By Meera N",
+              "emoji": "🔐",
+              "meta": "Today"
+            },
+            {
+              "title": "Finance added as viewer",
+              "subtitle": "By Pradeep J",
+              "emoji": "➕",
+              "meta": "3 Nov"
+            },
+            {
+              "title": "Iqbal given edit rights",
+              "subtitle": "By Meera N",
+              "emoji": "✏️",
+              "meta": "1 Nov"
+            },
+            {
+              "title": "Share link expired",
+              "subtitle": "Leave policy",
+              "emoji": "🔗",
+              "meta": "28 Oct"
+            }
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Private pages do not show in search for others",
+          "emoji": "🔍"
+        },
+        {
+          "type": "button",
+          "label": "Share with a person"
+        }
+      ]
+    }
+  ],
+  "highlight": "Ask the wiki: AI answers from your own SOPs"
+}

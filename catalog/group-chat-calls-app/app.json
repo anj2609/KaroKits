@@ -1,0 +1,707 @@
+{
+ "id": "group-chat-calls-app",
+ "name": "Group Chat & Calls App",
+ "tagline": "Private chat, groups, voice notes and calls for your organisation",
+ "description": "Private messaging, groups, voice notes and calls for an organisation. A secure messenger your organisation owns: one-to-one and group chats, voice notes, file sharing and voice or video calls, without staff using personal apps. Users chat and call; admins add people, create groups and control who can message whom from the web panel.",
+ "category": "Community & social",
+ "platform": "mobile",
+ "icon": "💬",
+ "tags": [
+  "messenger",
+  "group chat",
+  "voice calls",
+  "voice notes",
+  "private chat",
+  "video call",
+  "team messaging",
+  "secure"
+ ],
+ "keywords": [
+  "whatsapp alternative",
+  "own messaging app",
+  "company chat",
+  "staff communication",
+  "school parents chat",
+  "hospital staff chat",
+  "society chat",
+  "voice note",
+  "file sharing",
+  "broadcast groups",
+  "end to end",
+  "internal messenger",
+  "call recording",
+  "telegram like",
+  "closed group"
+ ],
+ "inspiredBy": [
+  "WhatsApp",
+  "Telegram"
+ ],
+ "idealFor": [
+  "Schools and colleges",
+  "Hospitals and clinics",
+  "Companies with field staff",
+  "Security-conscious organisations"
+ ],
+ "channels": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "pricing": {
+  "tier": "Mobile Pro",
+  "oneTime": 150000,
+  "monthly": 10000,
+  "yearOne": 270000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#0F766E",
+  "accent": "#22C55E",
+  "mode": "light",
+  "font": "inter",
+  "radius": 18
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "WebRTC",
+  "Firebase Cloud Messaging"
+ ],
+ "roles": [
+  {
+   "id": "user",
+   "name": "User",
+   "icon": "📱",
+   "description": "Chats, shares files and calls colleagues"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Manages members, groups and policies",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "chats",
+   "name": "One-to-one & group chats",
+   "icon": "💬",
+   "description": "Text, emoji, reply and read receipts.",
+   "core": true
+  },
+  {
+   "id": "directory",
+   "name": "Organisation directory",
+   "icon": "📇",
+   "description": "Only people your admin adds can be found and messaged.",
+   "core": true
+  },
+  {
+   "id": "voice-notes",
+   "name": "Voice notes",
+   "icon": "🎙️",
+   "description": "Hold to record and send a voice message."
+  },
+  {
+   "id": "calls",
+   "name": "Voice & video calls",
+   "icon": "📞",
+   "description": "Free in-app calls and group calls.",
+   "screen": "calls"
+  },
+  {
+   "id": "files",
+   "name": "File sharing",
+   "icon": "📎",
+   "description": "Share PDFs, photos and documents up to 100 MB."
+  },
+  {
+   "id": "broadcast",
+   "name": "Broadcast announcements",
+   "icon": "📢",
+   "description": "Admins send one-way notices to everyone or a group.",
+   "screen": "policies"
+  },
+  {
+   "id": "disappearing",
+   "name": "Disappearing messages",
+   "icon": "⏳",
+   "description": "Messages auto-delete after 24 hours or 7 days."
+  }
+ ],
+ "screens": [
+  {
+   "id": "chats",
+   "name": "Chats",
+   "icon": "💬",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Chats",
+     "subtitle": "6 unread · Lakshya School",
+     "avatar": "💬"
+    },
+    {
+     "type": "stories",
+     "items": [
+      {
+       "title": "My status",
+       "emoji": "➕"
+      },
+      {
+       "title": "Ops Team",
+       "emoji": "💼"
+      },
+      {
+       "title": "Sales",
+       "emoji": "📈"
+      },
+      {
+       "title": "HR Desk",
+       "emoji": "🧑‍💼"
+      },
+      {
+       "title": "Support",
+       "emoji": "🎧"
+      }
+     ]
+    },
+    {
+     "type": "search",
+     "placeholder": "Search people and groups"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Staff Room · 24",
+       "subtitle": "Meena: Notes are uploaded",
+       "emoji": "👥",
+       "meta": "9:12"
+      },
+      {
+       "title": "Rahul Sharma",
+       "subtitle": "🎙️ Voice note 0:18",
+       "emoji": "🧑",
+       "meta": "8:40",
+       "feature": "voice-notes"
+      },
+      {
+       "title": "Transport Team",
+       "subtitle": "Bus 4 is running late",
+       "emoji": "🚌",
+       "meta": "Yest"
+      },
+      {
+       "title": "Imran Ali",
+       "subtitle": "Van 3 is on route",
+       "emoji": "🚐",
+       "meta": "8:05"
+      },
+      {
+       "title": "Class 8 Parents",
+       "subtitle": "Meena: Homework updated",
+       "emoji": "📣",
+       "meta": "Yest"
+      },
+      {
+       "title": "Principal Office",
+       "subtitle": "Circular for Monday",
+       "emoji": "🏫",
+       "meta": "Mon"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "All",
+      "Groups",
+      "Unread",
+      "Announcements"
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Backup complete · 2,418 messages safe",
+     "emoji": "☁️"
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Staff Room",
+       "subtitle": "24 members",
+       "emoji": "👥"
+      },
+      {
+       "title": "Exam Cell",
+       "subtitle": "9 members",
+       "emoji": "📝"
+      },
+      {
+       "title": "Sports Day",
+       "subtitle": "31 members",
+       "emoji": "🏆"
+      }
+     ],
+     "title": "Pinned groups"
+    },
+    {
+     "type": "button",
+     "label": "Open Calls"
+    }
+   ]
+  },
+  {
+   "id": "thread",
+   "name": "Conversation",
+   "icon": "🗨️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Staff Room",
+     "subtitle": "24 members · 6 online",
+     "avatar": "👥"
+    },
+    {
+     "type": "progress",
+     "label": "Voice note playing 0:12 of 0:18",
+     "value": 66,
+     "feature": "voice-notes"
+    },
+    {
+     "type": "record",
+     "label": "Hold to record a voice note",
+     "transcript": "Team, the Pune dispatch will leave at 4 pm. Please keep the invoices ready and confirm stock with Ravi before loading."
+    },
+    {
+     "type": "chat",
+     "messages": [
+      {
+       "from": "them",
+       "text": "PTM notice is in the files"
+      },
+      {
+       "from": "me",
+       "text": "Got it, sharing with class 8"
+      },
+      {
+       "from": "them",
+       "text": "Thanks, call me if parents ask"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "📎 File",
+      "🎙️ Voice",
+      "📍 Location"
+     ],
+     "feature": "files"
+    },
+    {
+     "type": "banner",
+     "text": "Disappearing messages are on: 24 hours",
+     "emoji": "⏳",
+     "feature": "disappearing"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "PTM_notice.pdf",
+       "subtitle": "Meena J · 340 KB",
+       "emoji": "📄",
+       "meta": "Today"
+      },
+      {
+       "title": "Timetable_v3.xlsx",
+       "subtitle": "Rahul S · 92 KB",
+       "emoji": "📊",
+       "meta": "Mon"
+      },
+      {
+       "title": "Sports_day_photo.jpg",
+       "subtitle": "Imran A · 2.1 MB",
+       "emoji": "🖼️",
+       "meta": "Sun"
+      },
+      {
+       "title": "Voice note 0:42",
+       "subtitle": "Meena J",
+       "emoji": "🎙️",
+       "meta": "Sat"
+      }
+     ],
+     "title": "Shared in this chat"
+    },
+    {
+     "type": "button",
+     "label": "Go to Calls"
+    }
+   ]
+  },
+  {
+   "id": "calls",
+   "name": "Calls",
+   "icon": "📞",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Calls",
+     "subtitle": "Recent"
+    },
+    {
+     "type": "live",
+     "title": "Monday ops standup",
+     "viewers": 42,
+     "emoji": "📞",
+     "host": "Priya Nair"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Rahul Sharma",
+       "subtitle": "Video · 12 min",
+       "emoji": "📹",
+       "meta": "Today"
+      },
+      {
+       "title": "Staff Room",
+       "subtitle": "Group voice · 18 min",
+       "emoji": "👥",
+       "meta": "Mon"
+      },
+      {
+       "title": "Meena Joshi",
+       "subtitle": "Missed voice call",
+       "emoji": "📵",
+       "meta": "Sun"
+      },
+      {
+       "title": "Principal Office",
+       "subtitle": "Incoming voice · 4 min",
+       "emoji": "📞",
+       "meta": "Sat"
+      },
+      {
+       "title": "Exam Cell",
+       "subtitle": "Group video · 26 min",
+       "emoji": "📹",
+       "meta": "Fri"
+      },
+      {
+       "title": "Imran Ali",
+       "subtitle": "Outgoing voice · 2 min",
+       "emoji": "📞",
+       "meta": "Thu"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Calls this week",
+       "value": "14"
+      },
+      {
+       "label": "Talk time",
+       "value": "3h 20m"
+      },
+      {
+       "label": "Missed",
+       "value": "2"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Call minutes per day",
+     "kind": "bar",
+     "values": [
+      12,
+      34,
+      18,
+      45,
+      26,
+      9,
+      15
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Group calls support up to 32 people",
+     "emoji": "📞"
+    },
+    {
+     "type": "button",
+     "label": "Start group call"
+    }
+   ]
+  },
+  {
+   "id": "policies",
+   "name": "Admin",
+   "icon": "🛠️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Workspace admin",
+     "subtitle": "Lakshya School Network"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Active users",
+       "value": 1840,
+       "live": true
+      },
+      {
+       "label": "Messages today",
+       "value": 52300,
+       "live": true
+      },
+      {
+       "label": "Calls today",
+       "value": 214
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Members",
+       "value": "1,240"
+      },
+      {
+       "label": "Groups",
+       "value": "86"
+      },
+      {
+       "label": "Messages/day",
+       "value": "18k"
+      },
+      {
+       "label": "Calls/day",
+       "value": "640"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Group",
+      "Members",
+      "Type",
+      "Owner"
+     ],
+     "rows": [
+      [
+       "Staff Room",
+       "24",
+       "Closed",
+       "Meena J"
+      ],
+      [
+       "Class 8 Parents",
+       "58",
+       "Broadcast",
+       "Rahul S"
+      ],
+      [
+       "Transport",
+       "12",
+       "Closed",
+       "Admin"
+      ],
+      [
+       "Sports Day",
+       "31",
+       "Closed",
+       "Imran A"
+      ],
+      [
+       "Exam Cell",
+       "9",
+       "Private",
+       "Principal"
+      ],
+      [
+       "Alumni",
+       "412",
+       "Broadcast",
+       "Admin"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Policies",
+     "items": [
+      {
+       "title": "Who can start groups",
+       "subtitle": "Teachers only",
+       "emoji": "🔒",
+       "meta": "Edit"
+      },
+      {
+       "title": "Disappearing messages",
+       "subtitle": "Off by default",
+       "emoji": "⏳",
+       "meta": "Edit"
+      },
+      {
+       "title": "Message retention",
+       "subtitle": "90 days",
+       "emoji": "🗂️",
+       "meta": "Edit"
+      },
+      {
+       "title": "File size limit",
+       "subtitle": "50 MB per file",
+       "emoji": "📎",
+       "meta": "Edit"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "2 groups exceed 500 members: review them",
+     "emoji": "⚠️"
+    }
+   ]
+  },
+  {
+   "id": "members",
+   "name": "Members",
+   "icon": "👥",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Add and manage people",
+     "subtitle": "1,240 active"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Active",
+       "value": "1,240"
+      },
+      {
+       "label": "Invited",
+       "value": "38"
+      },
+      {
+       "label": "Suspended",
+       "value": "6"
+      }
+     ]
+    },
+    {
+     "type": "search",
+     "placeholder": "Search by name or phone"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Name",
+      "Dept",
+      "Groups",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Rahul Sharma",
+       "Science",
+       "6",
+       "Active"
+      ],
+      [
+       "Meena Joshi",
+       "Admin",
+       "4",
+       "Active"
+      ],
+      [
+       "Imran Ali",
+       "Transport",
+       "2",
+       "Suspended"
+      ],
+      [
+       "Kavita Rao",
+       "Maths",
+       "5",
+       "Active"
+      ],
+      [
+       "Sunil Pawar",
+       "Sports",
+       "3",
+       "Active"
+      ],
+      [
+       "Divya N",
+       "Admin",
+       "7",
+       "Active"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Priya Menon",
+       "subtitle": "Class 3 teacher",
+       "emoji": "🧑‍🏫",
+       "meta": "Today"
+      },
+      {
+       "title": "Arvind K",
+       "subtitle": "Lab assistant",
+       "emoji": "🔬",
+       "meta": "Today"
+      },
+      {
+       "title": "Neelam S",
+       "subtitle": "Librarian",
+       "emoji": "📚",
+       "meta": "Yest"
+      },
+      {
+       "title": "Faisal M",
+       "subtitle": "Bus driver",
+       "emoji": "🚌",
+       "meta": "Mon"
+      }
+     ],
+     "title": "Recent joins"
+    },
+    {
+     "type": "banner",
+     "text": "38 invites are waiting for acceptance",
+     "emoji": "📨"
+    },
+    {
+     "type": "button",
+     "label": "Invite new members"
+    }
+   ]
+  }
+ ],
+ "highlight": "Status stories, voice notes and live group calls"
+}

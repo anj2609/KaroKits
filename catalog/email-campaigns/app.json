@@ -1,0 +1,970 @@
+{
+  "id": "email-campaigns",
+  "name": "Email Campaigns",
+  "tagline": "Build lists, design emails and see who opened and clicked",
+  "description": "Contact lists, templates, campaigns and open tracking. A shop owner or marketer imports customers, designs an email from a template and sends it; the admin reviews opens, clicks and unsubscribes.",
+  "category": "Productivity",
+  "platform": "web",
+  "icon": "📧",
+  "tags": [
+    "email marketing",
+    "campaigns",
+    "newsletter",
+    "contact list",
+    "templates",
+    "open tracking",
+    "bulk email",
+    "unsubscribe"
+  ],
+  "keywords": [
+    "mailchimp alternative",
+    "email blast",
+    "festival offers mail",
+    "customer mailing list",
+    "subscriber list",
+    "open rate",
+    "click rate",
+    "email template",
+    "send newsletter",
+    "segmentation",
+    "ab test subject",
+    "mailer",
+    "diwali offer email",
+    "double opt in"
+  ],
+  "inspiredBy": [
+    "Mailchimp"
+  ],
+  "idealFor": [
+    "Retail and D2C brands",
+    "Coaching and training firms",
+    "Real estate marketing teams",
+    "Local newsletters and publishers"
+  ],
+  "channels": [
+    "Web"
+  ],
+  "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+  },
+  "theme": {
+    "primary": "#D97706",
+    "accent": "#1D4ED8",
+    "mode": "light",
+    "font": "grotesk",
+    "radius": 12
+  },
+  "stack": [
+    "Next.js",
+    "Node.js",
+    "PostgreSQL",
+    "Amazon SES"
+  ],
+  "roles": [
+    {
+      "id": "marketer",
+      "name": "Marketer",
+      "icon": "📣",
+      "description": "Builds lists, designs emails and sends campaigns"
+    },
+    {
+      "id": "admin",
+      "name": "Admin",
+      "icon": "🛠️",
+      "description": "Verifies sender domain, limits and unsubscribes"
+    }
+  ],
+  "features": [
+    {
+      "id": "lists",
+      "name": "Contact lists",
+      "icon": "👥",
+      "description": "Import CSV and keep tags and segments.",
+      "core": true
+    },
+    {
+      "id": "campaigns",
+      "name": "Campaign sender",
+      "icon": "🚀",
+      "description": "Schedule or send a campaign to any list.",
+      "core": true
+    },
+    {
+      "id": "templates",
+      "name": "Email templates",
+      "icon": "🎨",
+      "description": "Ready layouts for offers, newsletters and launches.",
+      "screen": "templates"
+    },
+    {
+      "id": "tracking",
+      "name": "Open & click tracking",
+      "icon": "📈",
+      "description": "See who opened, clicked and unsubscribed.",
+      "screen": "stats"
+    },
+    {
+      "id": "segments",
+      "name": "Segments",
+      "icon": "🎯",
+      "description": "Target by city, tag or last purchase."
+    },
+    {
+      "id": "domain",
+      "name": "Sender domain setup",
+      "icon": "🛡️",
+      "description": "SPF and DKIM checks to reach the inbox.",
+      "screen": "domain"
+    }
+  ],
+  "screens": [
+    {
+      "id": "campaigns",
+      "name": "Campaigns",
+      "icon": "🚀",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Campaigns",
+          "subtitle": "Last sent: Diwali Sale"
+        },
+        {
+          "type": "countdown",
+          "label": "Diwali sale goes out in",
+          "minutes": 240,
+          "sub": "To 12,400 subscribers"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Sent",
+              "value": "12,400"
+            },
+            {
+              "label": "Opened",
+              "value": "38%"
+            },
+            {
+              "label": "Clicked",
+              "value": "6.2%"
+            }
+          ]
+        },
+        {
+          "type": "counter",
+          "items": [
+            {
+              "label": "Opens",
+              "value": 4820,
+              "live": true
+            },
+            {
+              "label": "Clicks",
+              "value": 1240,
+              "live": true
+            },
+            {
+              "label": "Unsubscribes",
+              "value": 18
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "title": "Opens over last 10 campaigns (%)",
+          "kind": "line",
+          "values": [
+            31,
+            34,
+            29,
+            38,
+            42,
+            36,
+            33,
+            40,
+            38,
+            44
+          ],
+          "feature": "tracking"
+        },
+        {
+          "type": "list",
+          "title": "Recent",
+          "items": [
+            {
+              "title": "Winter Collection",
+              "subtitle": "Scheduled 3 Dec · 9 am",
+              "emoji": "🗓️",
+              "meta": "Draft"
+            },
+            {
+              "title": "Diwali Sale",
+              "subtitle": "Sent 28 Oct · 12,400",
+              "emoji": "✅",
+              "meta": "38%"
+            },
+            {
+              "title": "Welcome series",
+              "subtitle": "Automated · 3 emails",
+              "emoji": "🔁",
+              "meta": "52%"
+            },
+            {
+              "title": "Navratri Preview",
+              "subtitle": "Sent 12 Oct · 11,800",
+              "emoji": "✅",
+              "meta": "41%"
+            },
+            {
+              "title": "September Newsletter",
+              "subtitle": "Sent 5 Sep · 11,200",
+              "emoji": "✅",
+              "meta": "33%"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Campaign",
+            "Sent",
+            "Opened",
+            "Clicked"
+          ],
+          "rows": [
+            [
+              "Diwali Sale",
+              "12,400",
+              "38%",
+              "6.2%"
+            ],
+            [
+              "Navratri Preview",
+              "11,800",
+              "41%",
+              "7.0%"
+            ],
+            [
+              "September Newsletter",
+              "11,200",
+              "33%",
+              "3.4%"
+            ],
+            [
+              "Welcome series",
+              "1,860",
+              "52%",
+              "9.1%"
+            ],
+            [
+              "Monsoon Offer",
+              "10,900",
+              "35%",
+              "4.8%"
+            ]
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Best send time for your list: Tuesday 9 am",
+          "emoji": "⏰"
+        },
+        {
+          "type": "button",
+          "label": "New campaign"
+        }
+      ]
+    },
+    {
+      "id": "compose",
+      "name": "Compose",
+      "icon": "✉️",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "New campaign",
+          "subtitle": "Step 2 of 3"
+        },
+        {
+          "type": "ai",
+          "prompt": "Write a subject line",
+          "answer": "Try: Your Diwali offer inside, 20% off ends Sunday. Short subjects with a deadline get more opens.",
+          "suggestions": [
+            {
+              "q": "Another option",
+              "a": "Last call, Priya: your Diwali offer ends tonight."
+            },
+            {
+              "q": "Add emoji",
+              "a": "🪔 Diwali sale: 20% off ends Sunday"
+            }
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Audience",
+              "value": "4,200"
+            },
+            {
+              "label": "Subject score",
+              "value": "92"
+            },
+            {
+              "label": "Spam score",
+              "value": "Low"
+            },
+            {
+              "label": "Send",
+              "value": "3 Dec 9 am"
+            }
+          ],
+          "feature": "segments"
+        },
+        {
+          "type": "form",
+          "fields": [
+            "Subject line",
+            "Preview text",
+            "From name"
+          ],
+          "submit": "Choose template"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Newsletter",
+            "Offer",
+            "Launch",
+            "Event"
+          ],
+          "feature": "templates"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Customers · 4.2k",
+            "Delhi · 1.1k",
+            "VIP · 320"
+          ],
+          "feature": "segments"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Segment",
+            "People",
+            "Opens",
+            "Tag"
+          ],
+          "rows": [
+            [
+              "Customers",
+              "4,200",
+              "41%",
+              "Active"
+            ],
+            [
+              "Delhi",
+              "1,100",
+              "36%",
+              "City"
+            ],
+            [
+              "VIP",
+              "320",
+              "58%",
+              "Loyal"
+            ],
+            [
+              "New this month",
+              "640",
+              "47%",
+              "Fresh"
+            ],
+            [
+              "Inactive 90 days",
+              "2,150",
+              "12%",
+              "Win back"
+            ]
+          ],
+          "feature": "segments"
+        },
+        {
+          "type": "button",
+          "label": "Pick a Template"
+        }
+      ]
+    },
+    {
+      "id": "lists",
+      "name": "Contacts",
+      "icon": "👥",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Contacts",
+          "subtitle": "12,400 subscribers"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Subscribers",
+              "value": "12,400"
+            },
+            {
+              "label": "New (30 days)",
+              "value": "640"
+            },
+            {
+              "label": "Unsubscribed",
+              "value": "48"
+            },
+            {
+              "label": "Bounced",
+              "value": "31"
+            }
+          ],
+          "feature": "lists"
+        },
+        {
+          "type": "search",
+          "placeholder": "Search by email or name"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "All",
+            "VIP",
+            "Delhi",
+            "New",
+            "Unsubscribed"
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Name",
+            "Email",
+            "Tag",
+            "Joined"
+          ],
+          "rows": [
+            [
+              "Ritu Bansal",
+              "ritu@mail.com",
+              "VIP",
+              "Jan 2025"
+            ],
+            [
+              "Sanjay K",
+              "sanjay@mail.com",
+              "Delhi",
+              "Mar 2025"
+            ],
+            [
+              "Nisha V",
+              "nisha@mail.com",
+              "New",
+              "Nov 2026"
+            ],
+            [
+              "Amit Joshi",
+              "amit@mail.com",
+              "Customer",
+              "Aug 2025"
+            ],
+            [
+              "Farah S",
+              "farah@mail.com",
+              "VIP",
+              "Feb 2026"
+            ],
+            [
+              "Deepak R",
+              "deepak@mail.com",
+              "Delhi",
+              "Jun 2026"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Lists",
+          "items": [
+            {
+              "title": "All customers",
+              "subtitle": "9,800 people",
+              "emoji": "👥",
+              "meta": "Main"
+            },
+            {
+              "title": "VIP buyers",
+              "subtitle": "320 people",
+              "emoji": "⭐",
+              "meta": "Tag"
+            },
+            {
+              "title": "Cart abandoners",
+              "subtitle": "1,240 people",
+              "emoji": "🛒",
+              "meta": "Auto"
+            },
+            {
+              "title": "Diwali shoppers",
+              "subtitle": "3,010 people",
+              "emoji": "🎁",
+              "meta": "Event"
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "label": "Import CSV"
+        }
+      ]
+    },
+    {
+      "id": "templates",
+      "name": "Templates",
+      "icon": "🎨",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Email templates",
+          "subtitle": "12 ready layouts"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Layouts",
+              "value": "12"
+            },
+            {
+              "label": "Used",
+              "value": "46 times"
+            },
+            {
+              "label": "Custom",
+              "value": "3"
+            },
+            {
+              "label": "Avg opens",
+              "value": "39%"
+            }
+          ],
+          "feature": "templates"
+        },
+        {
+          "type": "cards",
+          "title": "Pick a layout",
+          "layout": "grid",
+          "items": [
+            {
+              "title": "Festival offer",
+              "subtitle": "Hero + 3 products",
+              "emoji": "🪔",
+              "meta": "41%"
+            },
+            {
+              "title": "Newsletter",
+              "subtitle": "Articles list",
+              "emoji": "📰",
+              "meta": "33%"
+            },
+            {
+              "title": "Product launch",
+              "subtitle": "Big image",
+              "emoji": "🚀",
+              "meta": "38%"
+            },
+            {
+              "title": "Event invite",
+              "subtitle": "Date and RSVP",
+              "emoji": "🎟️",
+              "meta": "44%"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Template",
+            "Best for",
+            "Used",
+            "Avg open"
+          ],
+          "rows": [
+            [
+              "Festival offer",
+              "Sales",
+              "14",
+              "41%"
+            ],
+            [
+              "Newsletter",
+              "Monthly update",
+              "12",
+              "33%"
+            ],
+            [
+              "Product launch",
+              "New items",
+              "8",
+              "38%"
+            ],
+            [
+              "Event invite",
+              "RSVP",
+              "6",
+              "44%"
+            ],
+            [
+              "Abandoned cart",
+              "Automation",
+              "6",
+              "52%"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Your saved",
+          "items": [
+            {
+              "title": "Diwali 2026 offer",
+              "subtitle": "Edited 20 Oct",
+              "emoji": "🪔",
+              "meta": "Mine"
+            },
+            {
+              "title": "November newsletter",
+              "subtitle": "Edited 1 Nov",
+              "emoji": "📰",
+              "meta": "Mine"
+            },
+            {
+              "title": "Winter sale invite",
+              "subtitle": "Edited 28 Nov",
+              "emoji": "🎟️",
+              "meta": "Mine"
+            },
+            {
+              "title": "Cart reminder",
+              "subtitle": "Edited 3 Sep",
+              "emoji": "🛒",
+              "meta": "Mine"
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "label": "Use template"
+        },
+        {
+          "type": "banner",
+          "text": "Next: schedule it from Campaigns",
+          "emoji": "📅"
+        }
+      ]
+    },
+    {
+      "id": "stats",
+      "name": "Results",
+      "icon": "📈",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Diwali Sale results",
+          "subtitle": "12,400 sent"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Sent",
+              "value": "12,400"
+            },
+            {
+              "label": "Opened",
+              "value": "38%"
+            },
+            {
+              "label": "Clicked",
+              "value": "6.2%"
+            },
+            {
+              "label": "Unsub",
+              "value": "0.3%"
+            }
+          ],
+          "feature": "tracking"
+        },
+        {
+          "type": "chart",
+          "title": "Opens by hour",
+          "kind": "bar",
+          "values": [
+            120,
+            480,
+            920,
+            1260,
+            840,
+            560,
+            300
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Link",
+            "Clicks",
+            "Unique",
+            "Share"
+          ],
+          "rows": [
+            [
+              "Shop now",
+              "412",
+              "380",
+              "42%"
+            ],
+            [
+              "Gift hampers",
+              "198",
+              "176",
+              "20%"
+            ],
+            [
+              "Free delivery",
+              "144",
+              "130",
+              "15%"
+            ],
+            [
+              "Track order",
+              "96",
+              "88",
+              "10%"
+            ],
+            [
+              "Unsubscribe",
+              "34",
+              "34",
+              "3%"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Top clickers",
+          "items": [
+            {
+              "title": "Ritu Bansal",
+              "subtitle": "Clicked 4 links",
+              "emoji": "🥇",
+              "meta": "4"
+            },
+            {
+              "title": "Amit Joshi",
+              "subtitle": "Clicked 3 links",
+              "emoji": "🥈",
+              "meta": "3"
+            },
+            {
+              "title": "Farah S",
+              "subtitle": "Clicked 3 links",
+              "emoji": "🥉",
+              "meta": "3"
+            },
+            {
+              "title": "Deepak R",
+              "subtitle": "Clicked 2 links",
+              "emoji": "⭐",
+              "meta": "2"
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "title": "Device split",
+          "layout": "row",
+          "items": [
+            {
+              "title": "Mobile",
+              "subtitle": "72% of opens",
+              "emoji": "📱",
+              "meta": "72%"
+            },
+            {
+              "title": "Desktop",
+              "subtitle": "23% of opens",
+              "emoji": "💻",
+              "meta": "23%"
+            },
+            {
+              "title": "Tablet",
+              "subtitle": "5% of opens",
+              "emoji": "📟",
+              "meta": "5%"
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "label": "Back to Campaigns"
+        }
+      ]
+    },
+    {
+      "id": "domain",
+      "name": "Domain",
+      "icon": "🛡️",
+      "role": "admin",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Sender domain",
+          "subtitle": "mail.rajshop.in"
+        },
+        {
+          "type": "checklist",
+          "title": "Domain setup",
+          "items": [
+            "Add SPF record",
+            "Add DKIM key",
+            "Verify DMARC",
+            "Send test mail"
+          ],
+          "done": [
+            0,
+            1
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Sent (24h)",
+              "value": "3,420"
+            },
+            {
+              "label": "Daily limit",
+              "value": "10,000"
+            },
+            {
+              "label": "Reputation",
+              "value": "Good"
+            },
+            {
+              "label": "Bounce",
+              "value": "0.4%"
+            }
+          ],
+          "feature": "domain"
+        },
+        {
+          "type": "list",
+          "title": "Checks",
+          "items": [
+            {
+              "title": "SPF record",
+              "subtitle": "Verified",
+              "emoji": "✅",
+              "meta": "Pass"
+            },
+            {
+              "title": "DKIM key",
+              "subtitle": "Verified",
+              "emoji": "✅",
+              "meta": "Pass"
+            },
+            {
+              "title": "DMARC",
+              "subtitle": "Add a record",
+              "emoji": "⚠️",
+              "meta": "Fix"
+            },
+            {
+              "title": "MX record",
+              "subtitle": "Verified",
+              "emoji": "✅",
+              "meta": "Pass"
+            },
+            {
+              "title": "Return-path",
+              "subtitle": "Verified",
+              "emoji": "✅",
+              "meta": "Pass"
+            }
+          ]
+        },
+        {
+          "type": "progress",
+          "label": "Daily send limit used",
+          "value": 32
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Record",
+            "Host",
+            "Value",
+            "Status"
+          ],
+          "rows": [
+            [
+              "SPF",
+              "mail.rajshop.in",
+              "v=spf1 include:…",
+              "Pass"
+            ],
+            [
+              "DKIM",
+              "k1._domainkey",
+              "MIIBIjANB…",
+              "Pass"
+            ],
+            [
+              "DMARC",
+              "_dmarc",
+              "Not set",
+              "Fix"
+            ],
+            [
+              "MX",
+              "mail.rajshop.in",
+              "Verified",
+              "Pass"
+            ],
+            [
+              "Return-path",
+              "bounce.rajshop.in",
+              "Verified",
+              "Pass"
+            ]
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Add a DMARC record to avoid Gmail spam folder",
+          "emoji": "⚠️"
+        },
+        {
+          "type": "button",
+          "label": "Verify again"
+        }
+      ]
+    }
+  ],
+  "highlight": "Send-countdown with live opens and clicks"
+}

@@ -1,0 +1,731 @@
+{
+ "id": "blog-newsletter",
+ "name": "Blog & Newsletter",
+ "tagline": "Write posts, grow subscribers and email them every week",
+ "highlight": "AI issue summary, reading streak and reader polls",
+ "description": "A blog with a built-in email list: publish posts, collect subscribers and send each new post as a newsletter. The writer gets an editor, subscriber list and open-rate stats; readers read on any phone and subscribe with one field.",
+ "category": "Websites & creators",
+ "platform": "web",
+ "icon": "✍️",
+ "tags": [
+  "blog",
+  "newsletter",
+  "subscribers",
+  "writing",
+  "posts",
+  "email list",
+  "subscribe",
+  "author"
+ ],
+ "keywords": [
+  "email newsletter",
+  "paid newsletter",
+  "write online",
+  "blogging site",
+  "hindi blog",
+  "tech blog",
+  "finance newsletter",
+  "weekly digest",
+  "subscribe form",
+  "open rate",
+  "journalist",
+  "independent writer",
+  "blogging platform",
+  "content creator"
+ ],
+ "inspiredBy": [
+  "Substack",
+  "Ghost"
+ ],
+ "idealFor": [
+  "Independent writers and journalists",
+  "Finance and career coaches",
+  "Startup founders",
+  "Regional-language bloggers"
+ ],
+ "channels": [
+  "Web"
+ ],
+ "pricing": {
+  "tier": "Starter",
+  "oneTime": 25000,
+  "monthly": 5000,
+  "yearOne": 85000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#EA580C",
+  "accent": "#1F2937",
+  "mode": "light",
+  "font": "serif",
+  "radius": 6
+ },
+ "stack": [
+  "Next.js",
+  "Node.js",
+  "PostgreSQL"
+ ],
+ "roles": [
+  {
+   "id": "visitor",
+   "name": "Reader",
+   "icon": "📱",
+   "description": "Reads posts and subscribes by email",
+   "platform": "mobile"
+  },
+  {
+   "id": "owner",
+   "name": "Writer",
+   "icon": "🖋️",
+   "description": "Writes posts, manages subscribers and sends issues",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "posts",
+   "name": "Blog posts",
+   "icon": "📝",
+   "description": "Clean article pages with images and reading time.",
+   "core": true
+  },
+  {
+   "id": "subscribe",
+   "name": "Email subscribe",
+   "icon": "✉️",
+   "description": "One-field signup on every post.",
+   "core": true
+  },
+  {
+   "id": "archive",
+   "name": "Issue archive",
+   "icon": "🗂️",
+   "description": "Readers browse past issues by topic.",
+   "screen": "archive"
+  },
+  {
+   "id": "paid",
+   "name": "Paid tier",
+   "icon": "💳",
+   "description": "Members-only posts with UPI subscription."
+  },
+  {
+   "id": "send",
+   "name": "Newsletter send",
+   "icon": "📤",
+   "description": "Send a post to all subscribers in one click."
+  },
+  {
+   "id": "comments",
+   "name": "Comments",
+   "icon": "💬",
+   "description": "Readers reply under each post."
+  },
+  {
+   "id": "stats",
+   "name": "Subscriber stats",
+   "icon": "📈",
+   "description": "Growth, opens and top posts."
+  },
+  {
+   "id": "rss",
+   "name": "RSS feed",
+   "icon": "📡",
+   "description": "Auto feed for readers' apps."
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Latest",
+   "icon": "✍️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "The Sunday Letter",
+     "subtitle": "Money & career, every week",
+     "avatar": "📬"
+    },
+    {
+     "days": 5,
+     "label": "Reading streak",
+     "type": "streak"
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Your email"
+     ],
+     "submit": "Subscribe free",
+     "feature": "subscribe"
+    },
+    {
+     "type": "hero",
+     "title": "Why SIPs beat FDs",
+     "subtitle": "8 min read · Priya Rao",
+     "cta": "Read now",
+     "emoji": "📈",
+     "feature": "posts"
+    },
+    {
+     "type": "cards",
+     "title": "Latest posts",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Why SIPs beat FDs",
+       "subtitle": "6 min",
+       "emoji": "📈",
+       "meta": "Free"
+      },
+      {
+       "title": "Salary talk scripts",
+       "subtitle": "5 min",
+       "emoji": "💼",
+       "meta": "Free"
+      },
+      {
+       "title": "Tax regime in one page",
+       "subtitle": "4 min",
+       "emoji": "🧾",
+       "meta": "Free"
+      },
+      {
+       "title": "Books of the year",
+       "subtitle": "7 min",
+       "emoji": "📚",
+       "meta": "Paid"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "More to read",
+     "items": [
+      {
+       "title": "How I read a balance sheet",
+       "subtitle": "12 Oct",
+       "emoji": "📊",
+       "meta": "Free"
+      },
+      {
+       "title": "Tax regime in one page",
+       "subtitle": "5 Oct",
+       "emoji": "🧾",
+       "meta": "Free"
+      },
+      {
+       "title": "Credit card traps",
+       "subtitle": "28 Sep",
+       "emoji": "💳",
+       "meta": "Free"
+      },
+      {
+       "title": "Rent or buy in Pune",
+       "subtitle": "21 Sep",
+       "emoji": "🏠",
+       "meta": "Paid"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Money",
+      "Career",
+      "Tax",
+      "Book notes",
+      "Investing"
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Join 3,420 readers · 48% open every week",
+     "emoji": "👥"
+    },
+    {
+     "type": "button",
+     "label": "Open Archive"
+    }
+   ]
+  },
+  {
+   "id": "post",
+   "name": "Read",
+   "icon": "📝",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Why SIPs beat FDs",
+     "subtitle": "8 min read · Priya Rao",
+     "avatar": "📝"
+    },
+    {
+     "prompt": "Summarise this issue in 2 lines",
+     "answer": "SIPs automate disciplined investing and use rupee-cost averaging, so you buy more units when markets dip. Over 10+ years they usually beat FD returns after tax, with more risk.",
+     "suggestions": [
+      {
+       "q": "Is an SIP risky?",
+       "a": "Equity SIPs can fall in the short term, but a long horizon of 7+ years smooths most of it out."
+      },
+      {
+       "q": "How much to start with?",
+       "a": "Start with ₹500 to ₹1,000 a month and raise it by 10% every year."
+      }
+     ],
+     "type": "ai"
+    },
+    {
+     "type": "list",
+     "title": "In this post",
+     "items": [
+      {
+       "title": "Intro",
+       "subtitle": "The inflation problem",
+       "emoji": "1️⃣",
+       "meta": "1 min"
+      },
+      {
+       "title": "Numbers",
+       "subtitle": "10-year view",
+       "emoji": "2️⃣",
+       "meta": "3 min"
+      },
+      {
+       "title": "Real example",
+       "subtitle": "₹5,000 a month",
+       "emoji": "3️⃣",
+       "meta": "2 min"
+      },
+      {
+       "title": "What to do next",
+       "subtitle": "Three steps",
+       "emoji": "4️⃣",
+       "meta": "2 min"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Finance",
+      "Beginners",
+      "Investing"
+     ]
+    },
+    {
+     "question": "Topic for next Sunday?",
+     "options": [
+      "Tax saving",
+      "Index funds",
+      "Gold vs FD"
+     ],
+     "votes": [
+      142,
+      198,
+      96
+     ],
+     "type": "poll"
+    },
+    {
+     "type": "cards",
+     "title": "Keep reading",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Tax regime in one page",
+       "subtitle": "4 min",
+       "emoji": "🧾"
+      },
+      {
+       "title": "Salary talk scripts",
+       "subtitle": "5 min",
+       "emoji": "💼"
+      },
+      {
+       "title": "Balance sheet basics",
+       "subtitle": "9 min",
+       "emoji": "📊"
+      }
+     ]
+    },
+    {
+     "type": "chat",
+     "messages": [
+      {
+       "from": "them",
+       "text": "Great read, sharing it"
+      },
+      {
+       "from": "me",
+       "text": "Thanks Rahul!"
+      },
+      {
+       "from": "them",
+       "text": "Can you cover ELSS next?"
+      }
+     ],
+     "feature": "comments"
+    },
+    {
+     "type": "banner",
+     "text": "Members: read the full model for ₹199/mo",
+     "emoji": "💳",
+     "feature": "paid"
+    },
+    {
+     "type": "button",
+     "label": "Browse Archive"
+    }
+   ]
+  },
+  {
+   "id": "archive",
+   "name": "Archive",
+   "icon": "🗂️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "All issues",
+     "subtitle": "86 posts · since 2022",
+     "avatar": "🗂️"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search posts"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Money",
+      "Career",
+      "Tax",
+      "Book notes",
+      "Investing"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Recent issues",
+     "items": [
+      {
+       "title": "#86 Tax regime in one page",
+       "subtitle": "Money",
+       "emoji": "📬",
+       "meta": "5 Oct"
+      },
+      {
+       "title": "#85 Negotiation scripts",
+       "subtitle": "Career",
+       "emoji": "📬",
+       "meta": "28 Sep"
+      },
+      {
+       "title": "#84 Books of the year",
+       "subtitle": "Notes",
+       "emoji": "📬",
+       "meta": "21 Sep"
+      },
+      {
+       "title": "#83 Credit card traps",
+       "subtitle": "Money",
+       "emoji": "📬",
+       "meta": "14 Sep"
+      },
+      {
+       "title": "#82 First job money rules",
+       "subtitle": "Career",
+       "emoji": "📬",
+       "meta": "7 Sep"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Popular",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Why SIPs beat FDs",
+       "subtitle": "12k reads",
+       "emoji": "🔥"
+      },
+      {
+       "title": "Salary talk scripts",
+       "subtitle": "9k reads",
+       "emoji": "🔥"
+      },
+      {
+       "title": "Emergency fund maths",
+       "subtitle": "8k reads",
+       "emoji": "🔥"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Paid members get 40 bonus issues",
+     "emoji": "💎",
+     "feature": "paid"
+    },
+    {
+     "type": "button",
+     "label": "Back to Latest"
+    }
+   ]
+  },
+  {
+   "id": "issues",
+   "name": "Issues",
+   "icon": "📤",
+   "role": "owner",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Write & send",
+     "subtitle": "Draft: Diwali money checklist",
+     "avatar": "📤"
+    },
+    {
+     "items": [
+      {
+       "label": "Subscribers",
+       "value": 3420,
+       "live": true
+      },
+      {
+       "label": "Open rate",
+       "value": 48,
+       "suffix": "%"
+      },
+      {
+       "label": "Paid members",
+       "value": 186,
+       "live": true
+      }
+     ],
+     "type": "counter"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Subscribers",
+       "value": "3,420"
+      },
+      {
+       "label": "Open rate",
+       "value": "48%"
+      },
+      {
+       "label": "Paid",
+       "value": "212"
+      },
+      {
+       "label": "Clicks",
+       "value": "19%"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Subscriber growth",
+     "kind": "line",
+     "values": [
+      2900,
+      3000,
+      3100,
+      3180,
+      3300,
+      3420,
+      3510,
+      3640
+     ],
+     "feature": "stats"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Issue",
+      "Sent",
+      "Opens",
+      "Clicks"
+     ],
+     "rows": [
+      [
+       "#86 Tax regime",
+       "5 Oct",
+       "51%",
+       "22%"
+      ],
+      [
+       "#85 Negotiation",
+       "28 Sep",
+       "47%",
+       "18%"
+      ],
+      [
+       "#84 Books",
+       "21 Sep",
+       "45%",
+       "16%"
+      ],
+      [
+       "#83 Credit cards",
+       "14 Sep",
+       "49%",
+       "21%"
+      ],
+      [
+       "#82 First job",
+       "7 Sep",
+       "46%",
+       "17%"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Drafts",
+     "items": [
+      {
+       "title": "Diwali money checklist",
+       "subtitle": "Scheduled Sunday 8 am",
+       "emoji": "📝",
+       "meta": "Draft"
+      },
+      {
+       "title": "Gold vs equity",
+       "subtitle": "Outline only",
+       "emoji": "📝",
+       "meta": "Idea"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Send to 3,420 readers",
+     "feature": "send"
+    }
+   ]
+  },
+  {
+   "id": "subs",
+   "name": "Subscribers",
+   "icon": "👥",
+   "role": "owner",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Subscribers",
+     "subtitle": "Last 30 days: +186",
+     "avatar": "👥"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Total",
+       "value": "3,420"
+      },
+      {
+       "label": "Free",
+       "value": "3,208"
+      },
+      {
+       "label": "Paid",
+       "value": "212"
+      },
+      {
+       "label": "Unsub",
+       "value": "14"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Email",
+      "Joined",
+      "Plan",
+      "Source"
+     ],
+     "rows": [
+      [
+       "rahul@mail.in",
+       "2 Nov",
+       "Free",
+       "Post"
+      ],
+      [
+       "sneha.k@mail.in",
+       "1 Nov",
+       "Paid",
+       "Archive"
+      ],
+      [
+       "amit@mail.in",
+       "30 Oct",
+       "Free",
+       "Twitter"
+      ],
+      [
+       "divya.r@mail.in",
+       "29 Oct",
+       "Paid",
+       "Referral"
+      ],
+      [
+       "imran@mail.in",
+       "28 Oct",
+       "Free",
+       "Search"
+      ]
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "New subscribers per week",
+     "kind": "bar",
+     "values": [
+      34,
+      41,
+      38,
+      52,
+      47,
+      61,
+      58
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Top referrers",
+     "items": [
+      {
+       "title": "Priya's LinkedIn",
+       "subtitle": "62 signups",
+       "emoji": "🔗",
+       "meta": "Top"
+      },
+      {
+       "title": "Money Mondays",
+       "subtitle": "41 signups",
+       "emoji": "🔗",
+       "meta": "2nd"
+      },
+      {
+       "title": "Reddit r/IndiaInvestments",
+       "subtitle": "28 signups",
+       "emoji": "🔗",
+       "meta": "3rd"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Export CSV"
+    }
+   ]
+  }
+ ]
+}

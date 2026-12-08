@@ -1,0 +1,811 @@
+{
+ "id": "gig-marketplace-app",
+ "name": "Gig Marketplace App",
+ "tagline": "Post tasks, get bids and pay safely by milestone",
+ "description": "Post tasks, receive bids and track milestone payments. A freelance marketplace for your niche or city. Clients post a task and budget, freelancers bid with a price and timeline, and money is held in escrow and released milestone by milestone. Clients hire, freelancers deliver and get paid, and admins resolve disputes and take commission.",
+ "category": "Jobs & hiring",
+ "platform": "mobile",
+ "icon": "🧑‍💻",
+ "tags": [
+  "freelance",
+  "gig marketplace",
+  "bids",
+  "milestone payments",
+  "escrow",
+  "tasks",
+  "hire freelancers",
+  "services"
+ ],
+ "keywords": [
+  "fiverr like",
+  "upwork like",
+  "post a task",
+  "freelancer app",
+  "bid on projects",
+  "escrow payment",
+  "milestone",
+  "logo design",
+  "content writer",
+  "video editor",
+  "local freelancers",
+  "dispute resolution",
+  "commission on gigs",
+  "hire developer",
+  "service marketplace"
+ ],
+ "inspiredBy": [
+  "Fiverr",
+  "Upwork"
+ ],
+ "idealFor": [
+  "Niche freelance marketplaces",
+  "Creative and design agencies",
+  "City service platforms",
+  "College freelancing clubs"
+ ],
+ "channels": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "pricing": {
+  "tier": "Mobile Pro",
+  "oneTime": 150000,
+  "monthly": 10000,
+  "yearOne": 270000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#16A34A",
+  "accent": "#1E293B",
+  "mode": "light",
+  "font": "jakarta",
+  "radius": 14
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay",
+  "Firebase Cloud Messaging"
+ ],
+ "roles": [
+  {
+   "id": "client",
+   "name": "Client",
+   "icon": "🧑‍💼",
+   "description": "Posts tasks, compares bids and releases payment"
+  },
+  {
+   "id": "freelancer",
+   "name": "Freelancer",
+   "icon": "🧑‍💻",
+   "description": "Finds tasks, bids and delivers work"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Handles disputes, commission and payouts",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "post-task",
+   "name": "Post a task",
+   "icon": "📝",
+   "description": "Describe the work, budget and deadline.",
+   "core": true
+  },
+  {
+   "id": "bids",
+   "name": "Bids & proposals",
+   "icon": "🏷️",
+   "description": "Freelancers quote a price and timeline.",
+   "core": true
+  },
+  {
+   "id": "milestones",
+   "name": "Milestone payments",
+   "icon": "🏁",
+   "description": "Pay in stages, released on approval.",
+   "screen": "project"
+  },
+  {
+   "id": "escrow",
+   "name": "UPI escrow",
+   "icon": "🔒",
+   "description": "Money is held safely until work is accepted."
+  },
+  {
+   "id": "chat",
+   "name": "In-project chat",
+   "icon": "💬",
+   "description": "Share files and updates inside each task."
+  },
+  {
+   "id": "find-work",
+   "name": "Find work",
+   "icon": "🔎",
+   "description": "Freelancers browse open tasks by skill.",
+   "screen": "find"
+  },
+  {
+   "id": "disputes",
+   "name": "Dispute & commission desk",
+   "icon": "⚖️",
+   "description": "Admins mediate disputes and track platform fees.",
+   "screen": "desk"
+  }
+ ],
+ "screens": [
+  {
+   "id": "tasks",
+   "name": "My tasks",
+   "icon": "📝",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Hi Tanvi",
+     "subtitle": "2 tasks open · 9 new bids",
+     "avatar": "🧑‍💼"
+    },
+    {
+     "type": "ai",
+     "prompt": "Help me write a task brief",
+     "answer": "Start with the outcome, deadline and budget: for example, a 5-page website for a bakery in 2 weeks under ₹25,000. Add reference links and say how you will release milestone payments.",
+     "suggestions": [
+      {
+       "q": "Fair budget?",
+       "a": "For a 5-page site, ₹15,000-₹30,000 is typical on this platform."
+      },
+      {
+       "q": "Add milestones",
+       "a": "Split into design 30%, build 50% and launch 20% for safer payments."
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Open",
+       "value": "2"
+      },
+      {
+       "label": "Bids",
+       "value": "9"
+      },
+      {
+       "label": "Spent",
+       "value": "₹14k"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Open",
+      "In progress",
+      "Completed"
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Logo for bakery brand",
+       "subtitle": "6 bids · Due 12 Dec",
+       "emoji": "🎨",
+       "meta": "₹4,000"
+      },
+      {
+       "title": "Shopify product photos",
+       "subtitle": "3 bids · Due 15 Dec",
+       "emoji": "📸",
+       "meta": "₹8,500"
+      },
+      {
+       "title": "Hindi voiceover, 2 min",
+       "subtitle": "4 bids · Due 18 Dec",
+       "emoji": "🎙️",
+       "meta": "₹2,500"
+      },
+      {
+       "title": "Instagram reel edit",
+       "subtitle": "8 bids · Due 20 Dec",
+       "emoji": "🎬",
+       "meta": "₹3,500"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Karan Designs",
+       "subtitle": "Logo · ★ 4.9",
+       "emoji": "🧑‍🎨"
+      },
+      {
+       "title": "Neha Studio",
+       "subtitle": "Branding · ★ 4.7",
+       "emoji": "👩‍🎨"
+      },
+      {
+       "title": "Arjun Edits",
+       "subtitle": "Video · ★ 4.8",
+       "emoji": "🎞️"
+      }
+     ],
+     "title": "Top freelancers"
+    },
+    {
+     "type": "banner",
+     "text": "Escrow keeps your money safe until approval",
+     "emoji": "🔒",
+     "feature": "escrow"
+    },
+    {
+     "type": "button",
+     "label": "Post a new task"
+    }
+   ]
+  },
+  {
+   "id": "bids",
+   "name": "Bids",
+   "icon": "🏷️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Logo for bakery brand",
+     "subtitle": "6 bids · compare"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Bids",
+       "value": "6"
+      },
+      {
+       "label": "Avg price",
+       "value": "₹3.5k"
+      },
+      {
+       "label": "Fastest",
+       "value": "2 days"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Karan Designs ★ 4.9",
+       "subtitle": "3 days · 58 jobs done",
+       "emoji": "🧑‍🎨",
+       "meta": "₹3,800"
+      },
+      {
+       "title": "Neha Studio ★ 4.7",
+       "subtitle": "5 days · 24 jobs",
+       "emoji": "👩‍🎨",
+       "meta": "₹3,200"
+      },
+      {
+       "title": "Rohit Arts ★ 4.6",
+       "subtitle": "4 days · 31 jobs done",
+       "emoji": "🎨",
+       "meta": "₹3,500"
+      },
+      {
+       "title": "Sana Creative ★ 4.8",
+       "subtitle": "2 days · 45 jobs",
+       "emoji": "✏️",
+       "meta": "₹4,200"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Lowest price",
+      "Top rated",
+      "Fastest"
+     ]
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Karan Designs",
+       "subtitle": "42 logos",
+       "emoji": "🧑‍🎨"
+      },
+      {
+       "title": "Neha Studio",
+       "subtitle": "18 logos",
+       "emoji": "👩‍🎨"
+      },
+      {
+       "title": "Rohit Arts",
+       "subtitle": "31 logos",
+       "emoji": "🎨"
+      }
+     ],
+     "title": "Portfolios"
+    },
+    {
+     "type": "banner",
+     "text": "Funds are held in escrow until you approve",
+     "emoji": "🔒",
+     "feature": "escrow"
+    },
+    {
+     "type": "button",
+     "label": "Hire Karan Designs"
+    }
+   ]
+  },
+  {
+   "id": "project",
+   "name": "Project",
+   "icon": "🏁",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Logo for bakery brand",
+     "subtitle": "With Karan Designs"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Budget",
+       "value": "₹3,800"
+      },
+      {
+       "label": "Paid",
+       "value": "₹1,200"
+      },
+      {
+       "label": "Due",
+       "value": "10 Dec"
+      }
+     ]
+    },
+    {
+     "type": "tracker",
+     "title": "Website project",
+     "steps": [
+      "Brief agreed",
+      "Design",
+      "Development",
+      "Review",
+      "Paid"
+     ],
+     "current": 2,
+     "eta": "Due in 5 days",
+     "mover": "💻"
+    },
+    {
+     "type": "progress",
+     "label": "Milestones · 1 of 3 paid",
+     "value": 33
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Concepts (3 options)",
+       "subtitle": "Paid ₹1,200 from escrow",
+       "emoji": "✅",
+       "meta": "Done"
+      },
+      {
+       "title": "Revisions",
+       "subtitle": "₹1,400 · Due 10 Dec",
+       "emoji": "⏳",
+       "meta": "Active"
+      },
+      {
+       "title": "Final files",
+       "subtitle": "₹1,200",
+       "emoji": "🔒",
+       "meta": "Locked"
+      },
+      {
+       "title": "Delivery",
+       "subtitle": "Source files and PDF",
+       "emoji": "📦",
+       "meta": "Soon"
+      }
+     ]
+    },
+    {
+     "type": "chat",
+     "messages": [
+      {
+       "from": "them",
+       "text": "Revised logo attached"
+      },
+      {
+       "from": "me",
+       "text": "Love v2, small colour change?"
+      }
+     ],
+     "feature": "chat"
+    },
+    {
+     "type": "banner",
+     "text": "Funds are held safely in escrow",
+     "emoji": "🔒",
+     "feature": "escrow"
+    },
+    {
+     "type": "button",
+     "label": "Back to My tasks"
+    }
+   ]
+  },
+  {
+   "id": "find",
+   "name": "Find work",
+   "icon": "🔎",
+   "role": "freelancer",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Open tasks for you",
+     "subtitle": "Design · Video · Writing"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Design",
+      "Video",
+      "Writing",
+      "Voice"
+     ]
+    },
+    {
+     "type": "search",
+     "placeholder": "Skills or keywords"
+    },
+    {
+     "type": "swipe",
+     "title": "Open tasks",
+     "items": [
+      {
+       "title": "Logo for cafe",
+       "subtitle": "Budget ₹4,000",
+       "emoji": "🎨",
+       "meta": "2 bids"
+      },
+      {
+       "title": "Hindi voiceover",
+       "subtitle": "Budget ₹6,500",
+       "emoji": "🎙️",
+       "meta": "5 bids"
+      },
+      {
+       "title": "Shopify store setup",
+       "subtitle": "Budget ₹18,000",
+       "emoji": "🛒",
+       "meta": "8 bids"
+      },
+      {
+       "title": "Reels editing",
+       "subtitle": "Budget ₹9,000",
+       "emoji": "🎬",
+       "meta": "3 bids"
+      }
+     ],
+     "left": "Skip",
+     "right": "Bid"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Reels editor for cafe",
+       "subtitle": "5 videos · 2 bids",
+       "emoji": "🎬",
+       "meta": "₹6,000"
+      },
+      {
+       "title": "Hindi blog writer",
+       "subtitle": "10 posts · 7 bids",
+       "emoji": "✍️",
+       "meta": "₹5,000"
+      },
+      {
+       "title": "Packaging label design",
+       "subtitle": "4 bids · Due 20 Dec",
+       "emoji": "📦",
+       "meta": "₹4,500"
+      },
+      {
+       "title": "Wedding invite video",
+       "subtitle": "3 bids · Due 22 Dec",
+       "emoji": "💌",
+       "meta": "₹7,500"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Menu card design",
+       "subtitle": "Café · Pune",
+       "emoji": "🍽️",
+       "meta": "₹3,000"
+      },
+      {
+       "title": "Logo animation",
+       "subtitle": "Startup · Delhi",
+       "emoji": "✨",
+       "meta": "₹5,500"
+      },
+      {
+       "title": "Product shoot",
+       "subtitle": "D2C · Surat",
+       "emoji": "📸",
+       "meta": "₹9,000"
+      }
+     ],
+     "title": "Recommended for you"
+    },
+    {
+     "type": "banner",
+     "text": "Bids with a short intro win 2x more jobs",
+     "emoji": "💡"
+    },
+    {
+     "type": "button",
+     "label": "Go to Earnings"
+    }
+   ]
+  },
+  {
+   "id": "earnings",
+   "name": "Earnings",
+   "icon": "💰",
+   "role": "freelancer",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Earnings",
+     "subtitle": "December",
+     "avatar": "💰"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Earned this month",
+       "value": 86400,
+       "prefix": "₹",
+       "live": true
+      },
+      {
+       "label": "Escrow held",
+       "value": 24000,
+       "prefix": "₹"
+      },
+      {
+       "label": "Active projects",
+       "value": 5
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "This month",
+       "value": "₹32k"
+      },
+      {
+       "label": "In escrow",
+       "value": "₹8.5k"
+      },
+      {
+       "label": "Rating",
+       "value": "4.9"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Monthly earnings (₹k)",
+     "kind": "bar",
+     "values": [
+      18,
+      22,
+      26,
+      24,
+      29,
+      32,
+      30,
+      35
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Logo for bakery",
+       "subtitle": "Released by Tanvi",
+       "emoji": "✅",
+       "meta": "₹1,200"
+      },
+      {
+       "title": "Reel edit",
+       "subtitle": "Released by Hema",
+       "emoji": "✅",
+       "meta": "₹3,500"
+      },
+      {
+       "title": "Menu design",
+       "subtitle": "In escrow",
+       "emoji": "🔒",
+       "meta": "₹2,800"
+      },
+      {
+       "title": "Banner set",
+       "subtitle": "Released by Ritesh",
+       "emoji": "✅",
+       "meta": "₹1,600"
+      }
+     ],
+     "title": "Recent payouts"
+    },
+    {
+     "type": "progress",
+     "label": "Top Rated badge: 82% there",
+     "value": 82
+    },
+    {
+     "type": "button",
+     "label": "Withdraw to UPI"
+    }
+   ]
+  },
+  {
+   "id": "desk",
+   "name": "Admin desk",
+   "icon": "⚖️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Marketplace admin",
+     "subtitle": "Today"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "GMV",
+       "value": "₹6.2L"
+      },
+      {
+       "label": "Fees (10%)",
+       "value": "₹62k"
+      },
+      {
+       "label": "Disputes",
+       "value": "4"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Project",
+      "Client",
+      "Amount",
+      "State"
+     ],
+     "rows": [
+      [
+       "Logo",
+       "Tanvi",
+       "₹3.8k",
+       "Escrow"
+      ],
+      [
+       "Website",
+       "Ritesh",
+       "₹22k",
+       "Dispute"
+      ],
+      [
+       "Videos",
+       "Hema",
+       "₹9k",
+       "Released"
+      ],
+      [
+       "Menu card",
+       "Hema",
+       "₹3k",
+       "Escrow"
+      ],
+      [
+       "Reel edit",
+       "Ritesh",
+       "₹3.5k",
+       "Released"
+      ],
+      [
+       "Voiceover",
+       "Tanvi",
+       "₹2.5k",
+       "Dispute"
+      ]
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "GMV per week (₹L)",
+     "kind": "bar",
+     "values": [
+      3.1,
+      3.8,
+      4.2,
+      4.9,
+      5.4,
+      5.8,
+      6.2,
+      6.8
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Website · Ritesh vs Aman",
+       "subtitle": "₹22k held",
+       "emoji": "⚖️",
+       "meta": "Review"
+      },
+      {
+       "title": "Logo · Tanvi vs Rohit",
+       "subtitle": "₹3.8k held",
+       "emoji": "⚖️",
+       "meta": "Review"
+      },
+      {
+       "title": "Video · Hema vs Imran",
+       "subtitle": "₹9k held",
+       "emoji": "⚖️",
+       "meta": "Review"
+      },
+      {
+       "title": "Voice · Sana vs Dev",
+       "subtitle": "₹2k held",
+       "emoji": "⚖️",
+       "meta": "Review"
+      }
+     ],
+     "title": "Dispute queue"
+    },
+    {
+     "type": "banner",
+     "text": "4 disputes have crossed the 48-hour limit",
+     "emoji": "⏰"
+    }
+   ]
+  }
+ ],
+ "highlight": "Swipe freelancers, milestone tracker and AI brief"
+}

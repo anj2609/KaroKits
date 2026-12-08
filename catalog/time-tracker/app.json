@@ -1,0 +1,760 @@
+{
+  "id": "time-tracker",
+  "name": "Time Tracker",
+  "tagline": "Start a timer on any project and export clean timesheets",
+  "description": "Track hours by project and export timesheets. Freelancers and small teams start a timer, tag it to a project, and send clients a timesheet; the admin checks hours, billable rates and approvals.",
+  "category": "Productivity",
+  "platform": "web",
+  "icon": "⏱️",
+  "tags": [
+    "time tracker",
+    "timesheet",
+    "hours",
+    "timer",
+    "billable hours",
+    "project time",
+    "freelancer",
+    "attendance hours"
+  ],
+  "keywords": [
+    "toggl alternative",
+    "clockify alternative",
+    "work hours",
+    "hourly billing",
+    "client timesheet",
+    "productivity tracker",
+    "team hours",
+    "project cost",
+    "overtime",
+    "manual time entry",
+    "weekly report",
+    "pause resume timer",
+    "agency hours",
+    "consultant billing"
+  ],
+  "inspiredBy": [
+    "Toggl",
+    "Clockify"
+  ],
+  "idealFor": [
+    "Freelancers and consultants",
+    "Software and design agencies",
+    "CA and law practices",
+    "Outsourcing teams"
+  ],
+  "channels": [
+    "Web",
+    "Android"
+  ],
+  "pricing": {
+    "tier": "Starter",
+    "oneTime": 25000,
+    "monthly": 5000,
+    "yearOne": 85000,
+    "trial": "2 days"
+  },
+  "theme": {
+    "primary": "#EA580C",
+    "accent": "#0F172A",
+    "mode": "light",
+    "font": "grotesk",
+    "radius": 6
+  },
+  "stack": [
+    "Next.js",
+    "Node.js",
+    "PostgreSQL"
+  ],
+  "roles": [
+    {
+      "id": "member",
+      "name": "Team Member",
+      "icon": "⏱️",
+      "description": "Runs timers, adds manual entries and submits weeks"
+    },
+    {
+      "id": "admin",
+      "name": "Admin",
+      "icon": "📋",
+      "description": "Sets rates, approves timesheets and exports reports"
+    }
+  ],
+  "features": [
+    {
+      "id": "timer",
+      "name": "One-click timer",
+      "icon": "▶️",
+      "description": "Start, pause and switch projects in a tap.",
+      "core": true
+    },
+    {
+      "id": "projects",
+      "name": "Projects & clients",
+      "icon": "📁",
+      "description": "Group time by client, project and task.",
+      "core": true
+    },
+    {
+      "id": "manual",
+      "name": "Manual entries",
+      "icon": "✍️",
+      "description": "Add or edit time you forgot to track."
+    },
+    {
+      "id": "billable",
+      "name": "Billable rates",
+      "icon": "💰",
+      "description": "Hourly rates per person or project in ₹.",
+      "screen": "rates"
+    },
+    {
+      "id": "timesheets",
+      "name": "Weekly timesheets",
+      "icon": "🗓️",
+      "description": "Submit a week for approval and export to CSV.",
+      "screen": "timesheet"
+    },
+    {
+      "id": "reports",
+      "name": "Time reports",
+      "icon": "📊",
+      "description": "Hours by project, person and billable status.",
+      "screen": "reports"
+    }
+  ],
+  "screens": [
+    {
+      "id": "timer",
+      "name": "Timer",
+      "icon": "⏱️",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Timer",
+          "subtitle": "Today · 5h 32m"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Today",
+              "value": "5h 32m"
+            },
+            {
+              "label": "Billable",
+              "value": "4h 50m"
+            },
+            {
+              "label": "Week",
+              "value": "35.5h"
+            },
+            {
+              "label": "Earning",
+              "value": "₹6,400"
+            }
+          ],
+          "feature": "timer"
+        },
+        {
+          "type": "timer",
+          "label": "Deep work: Client site",
+          "seconds": 1500,
+          "kind": "focus"
+        },
+        {
+          "type": "hero",
+          "title": "01:24:18",
+          "subtitle": "Client dashboard · Kriya Labs",
+          "cta": "Stop",
+          "emoji": "⏱️"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Kriya Labs",
+            "Zest Foods",
+            "Internal"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Today",
+          "items": [
+            {
+              "title": "UI review · Kriya",
+              "subtitle": "9:10 – 11:30",
+              "emoji": "🟠",
+              "meta": "2h 20m"
+            },
+            {
+              "title": "Sprint call · Zest",
+              "subtitle": "12:00 – 12:45",
+              "emoji": "🔵",
+              "meta": "45m"
+            },
+            {
+              "title": "Standup · Internal",
+              "subtitle": "2:00 – 2:15",
+              "emoji": "🟣",
+              "meta": "15m"
+            },
+            {
+              "title": "Dashboard · Kriya",
+              "subtitle": "2:30 – now",
+              "emoji": "🟠",
+              "meta": "1h 24m"
+            }
+          ],
+          "feature": "manual"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Project",
+            "Today",
+            "Week",
+            "Rate"
+          ],
+          "rows": [
+            [
+              "Kriya Labs",
+              "3h 40m",
+              "16.5h",
+              "₹1,200"
+            ],
+            [
+              "Zest Foods",
+              "45m",
+              "12.5h",
+              "₹1,000"
+            ],
+            [
+              "Internal",
+              "1h 07m",
+              "6.5h",
+              "—"
+            ],
+            [
+              "Nova Retail",
+              "0m",
+              "0h",
+              "₹900"
+            ],
+            [
+              "Ananya Studio",
+              "0m",
+              "0h",
+              "₹1,100"
+            ]
+          ],
+          "feature": "projects"
+        },
+        {
+          "type": "button",
+          "label": "View Week"
+        }
+      ]
+    },
+    {
+      "id": "week",
+      "name": "Week",
+      "icon": "📅",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "This week",
+          "subtitle": "23 – 29 Nov"
+        },
+        {
+          "type": "streak",
+          "days": 9,
+          "label": "Days hitting 6 billable hours"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Total",
+              "value": "35.5h"
+            },
+            {
+              "label": "Billable",
+              "value": "29h"
+            },
+            {
+              "label": "Target",
+              "value": "40h"
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "title": "Hours per day",
+          "kind": "bar",
+          "values": [
+            7.5,
+            8,
+            6.5,
+            8,
+            5.5,
+            0,
+            0
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Day",
+            "Hours",
+            "Billable",
+            "Notes"
+          ],
+          "rows": [
+            [
+              "Mon",
+              "7.5",
+              "6.5",
+              "Kriya UI"
+            ],
+            [
+              "Tue",
+              "8",
+              "7",
+              "Sprint call"
+            ],
+            [
+              "Wed",
+              "6.5",
+              "5",
+              "Internal"
+            ],
+            [
+              "Thu",
+              "8",
+              "6.5",
+              "Zest design"
+            ],
+            [
+              "Fri",
+              "5.5",
+              "4",
+              "Kriya dashboard"
+            ]
+          ],
+          "feature": "timer"
+        },
+        {
+          "type": "progress",
+          "label": "Weekly target",
+          "value": 89
+        },
+        {
+          "type": "list",
+          "title": "Top tasks",
+          "items": [
+            {
+              "title": "Client dashboard",
+              "subtitle": "Kriya Labs",
+              "emoji": "🟠",
+              "meta": "12h"
+            },
+            {
+              "title": "Sprint planning",
+              "subtitle": "Zest Foods",
+              "emoji": "🔵",
+              "meta": "6h"
+            },
+            {
+              "title": "App store assets",
+              "subtitle": "Nova Retail",
+              "emoji": "🟢",
+              "meta": "4.5h"
+            },
+            {
+              "title": "Team standups",
+              "subtitle": "Internal",
+              "emoji": "⚪",
+              "meta": "3h"
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "label": "Open Timesheet"
+        }
+      ]
+    },
+    {
+      "id": "timesheet",
+      "name": "Timesheet",
+      "icon": "🗓️",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Timesheet",
+          "subtitle": "Week 48 · Draft"
+        },
+        {
+          "type": "checklist",
+          "title": "Before you submit",
+          "items": [
+            "All days logged",
+            "Projects tagged",
+            "Notes added"
+          ],
+          "done": [
+            0
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Hours",
+              "value": "35.5"
+            },
+            {
+              "label": "Billable",
+              "value": "29"
+            },
+            {
+              "label": "Value",
+              "value": "₹33,400"
+            },
+            {
+              "label": "Status",
+              "value": "Draft"
+            }
+          ],
+          "feature": "timesheets"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Project",
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri"
+          ],
+          "rows": [
+            [
+              "Kriya Labs",
+              "4",
+              "3.5",
+              "3",
+              "3",
+              "3"
+            ],
+            [
+              "Zest Foods",
+              "2",
+              "3",
+              "1.5",
+              "3",
+              "3"
+            ],
+            [
+              "Internal",
+              "1.5",
+              "1.5",
+              "2",
+              "2",
+              "0"
+            ],
+            [
+              "Nova Retail",
+              "0",
+              "0",
+              "0",
+              "0",
+              "2.5"
+            ],
+            [
+              "Total",
+              "7.5",
+              "8",
+              "6.5",
+              "8",
+              "8.5"
+            ]
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Manager approves every Monday",
+          "emoji": "✅"
+        },
+        {
+          "type": "button",
+          "label": "Submit for approval"
+        },
+        {
+          "type": "button",
+          "label": "Export CSV"
+        }
+      ]
+    },
+    {
+      "id": "rates",
+      "name": "Rates",
+      "icon": "💰",
+      "role": "admin",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Billable rates",
+          "subtitle": "Per hour in ₹"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "People",
+              "value": "8"
+            },
+            {
+              "label": "Avg rate",
+              "value": "₹1,150"
+            },
+            {
+              "label": "Billable",
+              "value": "86%"
+            },
+            {
+              "label": "Projects",
+              "value": "5"
+            }
+          ],
+          "feature": "billable"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Person",
+            "Rate",
+            "Cost",
+            "Margin"
+          ],
+          "rows": [
+            [
+              "Aarav",
+              "₹1,200",
+              "₹650",
+              "46%"
+            ],
+            [
+              "Isha",
+              "₹1,500",
+              "₹800",
+              "47%"
+            ],
+            [
+              "Rohan",
+              "₹900",
+              "₹500",
+              "44%"
+            ],
+            [
+              "Meera",
+              "₹1,100",
+              "₹600",
+              "45%"
+            ],
+            [
+              "Zoya",
+              "₹1,300",
+              "₹700",
+              "46%"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Project rates",
+          "items": [
+            {
+              "title": "Kriya Labs",
+              "subtitle": "Fixed ₹1,200/hr",
+              "emoji": "💼",
+              "meta": "Edit"
+            },
+            {
+              "title": "Zest Foods",
+              "subtitle": "Per person rate",
+              "emoji": "🍽️",
+              "meta": "Edit"
+            },
+            {
+              "title": "Nova Retail",
+              "subtitle": "₹900/hr",
+              "emoji": "🛍️",
+              "meta": "Edit"
+            },
+            {
+              "title": "Internal",
+              "subtitle": "Not billable",
+              "emoji": "🏠",
+              "meta": "Edit"
+            }
+          ]
+        },
+        {
+          "type": "form",
+          "fields": [
+            "Project",
+            "Rate (₹/hr)"
+          ],
+          "submit": "Save rate"
+        }
+      ]
+    },
+    {
+      "id": "reports",
+      "name": "Reports",
+      "icon": "📊",
+      "role": "admin",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Team report",
+          "subtitle": "November"
+        },
+        {
+          "type": "counter",
+          "items": [
+            {
+              "label": "Hours this week",
+              "value": 312,
+              "suffix": " h",
+              "live": true
+            },
+            {
+              "label": "Billable",
+              "value": 84,
+              "suffix": "%"
+            },
+            {
+              "label": "Billed",
+              "value": 186000,
+              "prefix": "₹",
+              "live": true
+            }
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Hours",
+              "value": "412"
+            },
+            {
+              "label": "Billable",
+              "value": "86%"
+            },
+            {
+              "label": "Value",
+              "value": "₹4.2L"
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "title": "Hours by project",
+          "kind": "bar",
+          "values": [
+            164,
+            112,
+            86,
+            50,
+            38,
+            22,
+            14,
+            9
+          ],
+          "feature": "reports"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Project",
+            "Hours",
+            "Value",
+            "Share"
+          ],
+          "rows": [
+            [
+              "Kriya Labs",
+              "164",
+              "₹1.9L",
+              "44%"
+            ],
+            [
+              "Zest Foods",
+              "112",
+              "₹1.3L",
+              "30%"
+            ],
+            [
+              "Nova Retail",
+              "86",
+              "₹0.8L",
+              "19%"
+            ],
+            [
+              "Internal",
+              "50",
+              "—",
+              "7%"
+            ],
+            [
+              "Ananya Studio",
+              "0",
+              "₹0",
+              "0%"
+            ]
+          ],
+          "feature": "reports"
+        },
+        {
+          "type": "list",
+          "title": "People this month",
+          "items": [
+            {
+              "title": "Aarav",
+              "subtitle": "152 h · 91% billable",
+              "emoji": "🧑‍💻",
+              "meta": "₹1.8L"
+            },
+            {
+              "title": "Isha",
+              "subtitle": "148 h · 88% billable",
+              "emoji": "👩‍💻",
+              "meta": "₹2.0L"
+            },
+            {
+              "title": "Rohan",
+              "subtitle": "112 h · 80% billable",
+              "emoji": "🧑‍🎨",
+              "meta": "₹1.0L"
+            },
+            {
+              "title": "Meera",
+              "subtitle": "0 h · leave",
+              "emoji": "👩‍💼",
+              "meta": "₹0"
+            }
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Export a timesheet as CSV for payroll",
+          "emoji": "📥"
+        }
+      ]
+    }
+  ],
+  "highlight": "One-tap ring timer and a daily focus streak"
+}

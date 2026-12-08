@@ -1,0 +1,103 @@
+{
+  "id": "snackdash",
+  "name": "SnackDash",
+  "tagline": "Menus, ordering and live delivery tracking for food businesses",
+  "description": "Customers browse the menu, customise dishes and pay in a few taps, then watch their rider on a live map. Restaurants and cloud kitchens manage orders, offers and repeat customers from one place.",
+  "category": "Food & Drink",
+  "platform": "mobile",
+  "icon": "🍔",
+  "tags": ["food", "delivery", "restaurant", "ordering", "menu", "takeaway", "cart", "dishes"],
+  "keywords": ["cafe", "cloud kitchen", "tiffin", "dabba", "grocery", "bakery", "pizza", "biryani", "dhaba", "home chef", "meal subscription", "order online", "food truck", "catering", "sweet shop", "qsr"],
+  "idealFor": ["Restaurants & cafes", "Cloud kitchens", "Tiffin & meal services", "Bakeries and sweet shops"],
+  "complexity": "advanced",
+  "launchTime": "Launch in ~1 week",
+  "theme": { "primary": "#E23744", "accent": "#FFB020", "mode": "light", "font": "rounded", "radius": 22 },
+  "stack": ["React Native", "Node.js", "PostgreSQL", "Razorpay"],
+  "sample": true,
+  "features": [
+    { "id": "menu", "name": "Digital menu", "icon": "📋", "description": "Dishes, photos, prices and add-ons in one place.", "core": true, "screen": "menu" },
+    { "id": "checkout", "name": "Cart & checkout", "icon": "🛒", "description": "Pay by UPI, card or cash on delivery.", "core": true, "screen": "cart" },
+    { "id": "live-tracking", "name": "Live tracking", "icon": "🛵", "description": "Follow the rider on a map right to the door.", "screen": "track" },
+    { "id": "offers", "name": "Offers & coupons", "icon": "🏷️", "description": "Promo codes, combos and first-order discounts." },
+    { "id": "reviews", "name": "Ratings & reviews", "icon": "⭐", "description": "Customers rate dishes after every delivery." },
+    { "id": "meal-plans", "name": "Tiffin plans", "icon": "🍱", "description": "Weekly or monthly meal plans on auto-delivery." },
+    { "id": "reorder", "name": "1-tap reorder", "icon": "🔁", "description": "Repeat a past order in a single tap." }
+  ],
+  "screens": [
+    {
+      "id": "home",
+      "name": "Home",
+      "icon": "🏠",
+      "blocks": [
+        { "type": "header", "title": "Deliver to Home ▾", "subtitle": "HSR Layout, Bengaluru", "avatar": "🧑" },
+        { "type": "search", "placeholder": "Search dishes or restaurants" },
+        { "type": "hero", "feature": "offers", "title": "50% off your first order", "subtitle": "Code DASH50 · up to ₹100", "cta": "Order now", "emoji": "🎉" },
+        { "type": "chips", "items": ["Biryani", "Pizza", "Thali", "Dosa", "Desserts"] },
+        { "type": "cards", "title": "Popular near you", "layout": "row", "items": [
+          { "title": "Spice Route", "subtitle": "Biryani · 30 min", "emoji": "🍛", "meta": "★ 4.6" },
+          { "title": "Burger Bros", "subtitle": "Burgers · 25 min", "emoji": "🍔", "meta": "★ 4.4" },
+          { "title": "Dosa Corner", "subtitle": "South Indian · 20 min", "emoji": "🥞", "meta": "★ 4.7" }
+        ] },
+        { "type": "list", "title": "Order again", "feature": "reorder", "items": [
+          { "title": "Paneer butter masala", "subtitle": "Spice Route · last Friday", "emoji": "🧀", "meta": "₹280" },
+          { "title": "Masala dosa combo", "subtitle": "Dosa Corner · 2 weeks ago", "emoji": "🥞", "meta": "₹190" }
+        ] },
+        { "type": "cards", "title": "Tiffin plans", "layout": "row", "feature": "meal-plans", "items": [
+          { "title": "Veg thali plan", "subtitle": "Lunch · Mon–Sat", "emoji": "🍱", "meta": "₹2,400/mo" },
+          { "title": "Home-style dinner", "subtitle": "Dinner · 5 days a week", "emoji": "🍲", "meta": "₹1,900/mo" }
+        ] }
+      ]
+    },
+    {
+      "id": "menu",
+      "name": "Menu",
+      "icon": "📋",
+      "blocks": [
+        { "type": "header", "title": "Spice Route", "subtitle": "Biryani · North Indian · ★ 4.6", "avatar": "🍛" },
+        { "type": "chips", "items": ["Recommended", "Biryani", "Starters", "Breads", "Drinks"] },
+        { "type": "list", "title": "Recommended", "items": [
+          { "title": "Chicken dum biryani", "subtitle": "Serves 1 · Bestseller", "emoji": "🍗", "meta": "₹320" },
+          { "title": "Paneer tikka", "subtitle": "8 pcs · Spicy", "emoji": "🧀", "meta": "₹260" },
+          { "title": "Veg dum biryani", "subtitle": "Serves 1", "emoji": "🍚", "meta": "₹240" },
+          { "title": "Butter naan", "subtitle": "Fresh from the tandoor", "emoji": "🫓", "meta": "₹50" }
+        ] },
+        { "type": "banner", "feature": "offers", "text": "Free gulab jamun on orders above ₹499", "emoji": "🍮" },
+        { "type": "list", "title": "What people say", "feature": "reviews", "items": [
+          { "title": "Best biryani in HSR", "subtitle": "Sneha · 2 days ago", "emoji": "😋", "meta": "5★" },
+          { "title": "Generous portions", "subtitle": "Farhan · last week", "emoji": "👍", "meta": "4★" }
+        ] }
+      ]
+    },
+    {
+      "id": "cart",
+      "name": "Cart",
+      "icon": "🛒",
+      "blocks": [
+        { "type": "header", "title": "Your cart", "subtitle": "Spice Route · 2 items" },
+        { "type": "list", "items": [
+          { "title": "Chicken dum biryani", "subtitle": "Qty 1 · Extra raita", "emoji": "🍗", "meta": "₹320" },
+          { "title": "Paneer tikka", "subtitle": "Qty 1", "emoji": "🧀", "meta": "₹260" }
+        ] },
+        { "type": "banner", "feature": "offers", "text": "DASH50 applied · you saved ₹100", "emoji": "🏷️" },
+        { "type": "stats", "items": [ { "label": "Item total", "value": "₹580" }, { "label": "Savings", "value": "−₹100" }, { "label": "To pay", "value": "₹539" } ] },
+        { "type": "button", "label": "Pay ₹539 with UPI" }
+      ]
+    },
+    {
+      "id": "track",
+      "name": "Track",
+      "icon": "🛵",
+      "blocks": [
+        { "type": "header", "title": "On the way 🛵", "subtitle": "Arriving in 12 min" },
+        { "type": "map", "label": "Ravi is 1.8 km away" },
+        { "type": "progress", "label": "Out for delivery", "value": 75 },
+        { "type": "list", "items": [
+          { "title": "Order placed", "subtitle": "8:02 PM", "emoji": "✅", "meta": "Done" },
+          { "title": "Food ready", "subtitle": "8:18 PM", "emoji": "👨‍🍳", "meta": "Done" },
+          { "title": "Picked up by Ravi", "subtitle": "8:24 PM", "emoji": "🛵", "meta": "Now" }
+        ] },
+        { "type": "button", "label": "Call Ravi" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,754 @@
+{
+ "id": "studio-class-booking",
+ "name": "Studio Class Booking",
+ "tagline": "Class schedules, passes and online classes for yoga or dance studios",
+ "description": "Class schedules, passes and online classes for yoga or dance studios. Students browse the weekly timetable, book in-studio or online classes and buy class passes or unlimited plans by UPI. Studio owners publish schedules, assign teachers, send Zoom links and track pass usage.",
+ "category": "Health & fitness",
+ "platform": "mobile",
+ "icon": "🧘‍♀️",
+ "tags": [
+  "studio",
+  "yoga",
+  "dance",
+  "class schedule",
+  "class pass",
+  "online classes",
+  "timetable",
+  "teachers"
+ ],
+ "keywords": [
+  "yoga studio",
+  "zumba",
+  "bharatnatyam class",
+  "kathak",
+  "contemporary dance",
+  "pilates",
+  "aerial yoga",
+  "drop-in class",
+  "10 class pass",
+  "unlimited month",
+  "zoom class",
+  "teacher schedule",
+  "workshop",
+  "batch booking"
+ ],
+ "inspiredBy": [
+  "Mindbody",
+  "Cult.fit"
+ ],
+ "idealFor": [
+  "Yoga studios",
+  "Dance academies",
+  "Pilates and barre studios",
+  "Wellness centres with live classes"
+ ],
+ "channels": [
+  "Web",
+  "Android"
+ ],
+ "pricing": {
+  "tier": "Growth",
+  "oneTime": 50000,
+  "monthly": 7500,
+  "yearOne": 140000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#9333EA",
+  "accent": "#F9A8D4",
+  "mode": "light",
+  "font": "serif",
+  "radius": 20
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay",
+  "Zoom API",
+  "Firebase Cloud Messaging"
+ ],
+ "roles": [
+  {
+   "id": "student",
+   "name": "Student",
+   "icon": "🙋",
+   "description": "Books classes, buys passes and joins online"
+  },
+  {
+   "id": "studio-owner",
+   "name": "Studio Owner",
+   "icon": "🧘",
+   "description": "Publishes the timetable and tracks passes",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "timetable",
+   "name": "Class timetable",
+   "icon": "🗓️",
+   "description": "Weekly schedule by style, teacher and level.",
+   "core": true
+  },
+  {
+   "id": "passes",
+   "name": "Class passes",
+   "icon": "🎟️",
+   "description": "Drop-in, 10-class and unlimited passes with expiry.",
+   "core": true
+  },
+  {
+   "id": "online-classes",
+   "name": "Online classes",
+   "icon": "💻",
+   "description": "Join live over video with an auto-sent link.",
+   "screen": "online"
+  },
+  {
+   "id": "teachers",
+   "name": "Teacher profiles",
+   "icon": "🧑‍🏫",
+   "description": "Bios and next classes for each instructor."
+  },
+  {
+   "id": "waitlist",
+   "name": "Waitlist",
+   "icon": "⏳",
+   "description": "Auto-book from the waitlist when a spot opens."
+  },
+  {
+   "id": "workshops",
+   "name": "Workshops & events",
+   "icon": "🎉",
+   "description": "Special weekend workshops with separate tickets."
+  },
+  {
+   "id": "pass-tracking",
+   "name": "Pass usage",
+   "icon": "📊",
+   "description": "Owner sees credits used and passes expiring.",
+   "screen": "studio"
+  },
+  {
+   "id": "reminders",
+   "name": "Class reminders",
+   "icon": "🔔",
+   "description": "Reminder 2 hours before a booked class."
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Timetable",
+   "icon": "🗓️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Hi Ira",
+     "subtitle": "Prana Studio · Goa",
+     "avatar": "🙋"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search class or teacher"
+    },
+    {
+     "type": "carousel",
+     "items": [
+      {
+       "title": "Sunrise Vinyasa",
+       "subtitle": "Daily 6 AM, Ananya",
+       "emoji": "🌅",
+       "tag": "Live"
+      },
+      {
+       "title": "Bollywood Dance",
+       "subtitle": "Sat 5 PM workshop",
+       "emoji": "💃",
+       "tag": "₹499"
+      },
+      {
+       "title": "Aerial Yoga intro",
+       "subtitle": "Limited 8 seats",
+       "emoji": "🤸",
+       "tag": "New"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Today",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Today",
+     "items": [
+      {
+       "title": "Vinyasa Flow",
+       "subtitle": "7:00 am · Meera",
+       "emoji": "🧘",
+       "meta": "4 left"
+      },
+      {
+       "title": "Bollywood Dance",
+       "subtitle": "6:30 pm · Karan",
+       "emoji": "💃",
+       "meta": "Full"
+      },
+      {
+       "title": "Yin Yoga",
+       "subtitle": "8:00 pm · Meera",
+       "emoji": "🌙",
+       "meta": "7 left"
+      },
+      {
+       "emoji": "🔥",
+       "title": "Power Yoga",
+       "subtitle": "9:00 am · Ira",
+       "meta": "5 left"
+      },
+      {
+       "emoji": "🎶",
+       "title": "Hip-hop basics",
+       "subtitle": "7:30 pm · Karan",
+       "meta": "3 left"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Teachers",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Meera Shah",
+       "subtitle": "Vinyasa, Yin",
+       "emoji": "🧘‍♀️",
+       "meta": "4.9★"
+      },
+      {
+       "title": "Karan Dsouza",
+       "subtitle": "Bollywood, hip-hop",
+       "emoji": "🕺",
+       "meta": "4.8★"
+      },
+      {
+       "emoji": "🧘",
+       "title": "Ira Fernandes",
+       "subtitle": "Power, Ashtanga",
+       "meta": "4.8★"
+      }
+     ],
+     "feature": "teachers"
+    },
+    {
+     "type": "button",
+     "label": "Open Passes"
+    }
+   ]
+  },
+  {
+   "id": "passes",
+   "name": "Passes",
+   "icon": "🎟️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Passes",
+     "subtitle": "Credits: 6 left"
+    },
+    {
+     "type": "cards",
+     "layout": "grid",
+     "items": [
+      {
+       "title": "Drop-in",
+       "subtitle": "1 class",
+       "emoji": "1️⃣",
+       "meta": "₹500"
+      },
+      {
+       "title": "10-class pass",
+       "subtitle": "90 days",
+       "emoji": "🔟",
+       "meta": "₹3,800"
+      },
+      {
+       "title": "Unlimited",
+       "subtitle": "1 month",
+       "emoji": "♾️",
+       "meta": "₹4,500"
+      },
+      {
+       "emoji": "🎓",
+       "title": "Student 10",
+       "subtitle": "With ID · 60 days",
+       "meta": "₹3,000"
+      }
+     ]
+    },
+    {
+     "type": "qr",
+     "label": "Class pass",
+     "code": "KARO-STUDIO-7731",
+     "sub": "8 classes left, show at studio"
+    },
+    {
+     "type": "progress",
+     "label": "10-class pass: 4 used",
+     "value": 40
+    },
+    {
+     "type": "list",
+     "title": "Your passes",
+     "items": [
+      {
+       "emoji": "🎟️",
+       "title": "10-class pass",
+       "subtitle": "4 used · 6 left",
+       "meta": "Active"
+      },
+      {
+       "emoji": "♾️",
+       "title": "Unlimited month",
+       "subtitle": "Expired 30 Oct",
+       "meta": "Expired"
+      },
+      {
+       "emoji": "🎁",
+       "title": "Welcome class",
+       "subtitle": "Used 4 Sep",
+       "meta": "Used"
+      },
+      {
+       "emoji": "🧘",
+       "title": "Workshop credit",
+       "subtitle": "1 left",
+       "meta": "Active"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Weekend workshop: Aerial yoga, ₹1,200",
+     "emoji": "🎉",
+     "feature": "workshops"
+    },
+    {
+     "type": "cards",
+     "title": "Workshops",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "🪂",
+       "title": "Aerial yoga",
+       "subtitle": "Sat 14 Dec",
+       "meta": "₹1,200"
+      },
+      {
+       "emoji": "🧘",
+       "title": "Breathwork",
+       "subtitle": "Sun 15 Dec",
+       "meta": "₹800"
+      },
+      {
+       "emoji": "💃",
+       "title": "Salsa intro",
+       "subtitle": "Sat 21 Dec",
+       "meta": "₹900"
+      }
+     ],
+     "feature": "workshops"
+    },
+    {
+     "type": "button",
+     "label": "Go to Online classes"
+    }
+   ]
+  },
+  {
+   "id": "online",
+   "name": "Online",
+   "icon": "💻",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Online classes",
+     "subtitle": "Join from anywhere"
+    },
+    {
+     "type": "live",
+     "title": "Morning Vinyasa Flow",
+     "viewers": 86,
+     "emoji": "🧘",
+     "host": "Ananya Rao"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Live",
+      "Recordings",
+      "My classes"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Recordings",
+     "items": [
+      {
+       "title": "Morning mobility",
+       "subtitle": "35 min",
+       "emoji": "▶️",
+       "meta": "Replay"
+      },
+      {
+       "emoji": "▶️",
+       "title": "Hip-hop warm-up",
+       "subtitle": "20 min",
+       "meta": "Replay"
+      },
+      {
+       "emoji": "▶️",
+       "title": "Yin for sleep",
+       "subtitle": "40 min",
+       "meta": "Replay"
+      },
+      {
+       "emoji": "▶️",
+       "title": "Core and balance",
+       "subtitle": "25 min",
+       "meta": "Replay"
+      },
+      {
+       "emoji": "▶️",
+       "title": "Pranayama basics",
+       "subtitle": "15 min",
+       "meta": "Replay"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Live this week",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "💻",
+       "title": "Vinyasa · Tue 7am",
+       "subtitle": "Meera · 60 min",
+       "meta": "₹300"
+      },
+      {
+       "emoji": "💻",
+       "title": "Bollywood · Thu 7pm",
+       "subtitle": "Karan · 45 min",
+       "meta": "₹300"
+      },
+      {
+       "emoji": "💻",
+       "title": "Yin · Sat 8pm",
+       "subtitle": "Meera · 60 min",
+       "meta": "₹300"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Online classes use 1 credit, same as studio",
+     "emoji": "🎟️"
+    },
+    {
+     "type": "button",
+     "label": "Back to Timetable"
+    }
+   ]
+  },
+  {
+   "id": "studio",
+   "name": "Studio",
+   "icon": "📊",
+   "role": "studio-owner",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Studio dashboard",
+     "subtitle": "This week"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Bookings",
+       "value": "186"
+      },
+      {
+       "label": "Active passes",
+       "value": "74"
+      },
+      {
+       "label": "Expiring",
+       "value": "9"
+      },
+      {
+       "label": "Revenue",
+       "value": "₹82k"
+      }
+     ]
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Booked today",
+       "value": 52,
+       "live": true
+      },
+      {
+       "label": "Waitlist",
+       "value": 7
+      },
+      {
+       "label": "Passes sold",
+       "value": 24,
+       "live": true
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Bookings per day",
+     "kind": "bar",
+     "values": [
+      24,
+      28,
+      31,
+      26,
+      34,
+      38,
+      22
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Class",
+      "Teacher",
+      "Booked",
+      "Mode"
+     ],
+     "rows": [
+      [
+       "Vinyasa",
+       "Meera",
+       "16/18",
+       "Studio"
+      ],
+      [
+       "Bollywood",
+       "Karan",
+       "20/20",
+       "Studio"
+      ],
+      [
+       "Yin",
+       "Meera",
+       "9/30",
+       "Online"
+      ],
+      [
+       "Hip-hop",
+       "Karan",
+       "14/20",
+       "Studio"
+      ],
+      [
+       "Power Yoga",
+       "Ira",
+       "12/16",
+       "Studio"
+      ],
+      [
+       "Pranayama",
+       "Meera",
+       "22/50",
+       "Online"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Waitlist",
+     "items": [
+      {
+       "emoji": "⏳",
+       "title": "Bollywood Dance",
+       "subtitle": "6 waiting",
+       "meta": "Open"
+      },
+      {
+       "emoji": "⏳",
+       "title": "Vinyasa Flow",
+       "subtitle": "3 waiting",
+       "meta": "Open"
+      },
+      {
+       "emoji": "⏳",
+       "title": "Aerial workshop",
+       "subtitle": "9 waiting",
+       "meta": "Open"
+      },
+      {
+       "emoji": "⏳",
+       "title": "Power Yoga",
+       "subtitle": "2 waiting",
+       "meta": "Open"
+      }
+     ],
+     "feature": "waitlist"
+    },
+    {
+     "type": "button",
+     "label": "Add class"
+    }
+   ]
+  },
+  {
+   "id": "schedule",
+   "name": "Schedule",
+   "icon": "🗓️",
+   "role": "studio-owner",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Weekly schedule",
+     "subtitle": "Edit classes"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Classes/week",
+       "value": "28"
+      },
+      {
+       "label": "Seats",
+       "value": "420"
+      },
+      {
+       "label": "Fill rate",
+       "value": "76%"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Mon 7am Vinyasa",
+       "subtitle": "Meera · 18 seats",
+       "emoji": "🧘",
+       "meta": "Edit"
+      },
+      {
+       "title": "Tue 6:30pm Bollywood",
+       "subtitle": "Karan · 20 seats",
+       "emoji": "💃",
+       "meta": "Edit"
+      },
+      {
+       "title": "Wed 8pm Yin",
+       "subtitle": "Meera · online",
+       "emoji": "🌙",
+       "meta": "Edit"
+      },
+      {
+       "emoji": "🔥",
+       "title": "Thu 9am Power Yoga",
+       "subtitle": "Ira · 16 seats",
+       "meta": "Edit"
+      },
+      {
+       "emoji": "🎶",
+       "title": "Fri 7:30pm Hip-hop",
+       "subtitle": "Karan · 20 seats",
+       "meta": "Edit"
+      },
+      {
+       "emoji": "🧘",
+       "title": "Sat 8am Ashtanga",
+       "subtitle": "Ira · 14 seats",
+       "meta": "Edit"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Class",
+      "Day",
+      "Teacher",
+      "Seats"
+     ],
+     "rows": [
+      [
+       "Vinyasa",
+       "Mon 7am",
+       "Meera",
+       "18"
+      ],
+      [
+       "Bollywood",
+       "Tue 6:30pm",
+       "Karan",
+       "20"
+      ],
+      [
+       "Yin",
+       "Wed 8pm",
+       "Meera",
+       "30"
+      ],
+      [
+       "Power Yoga",
+       "Thu 9am",
+       "Ira",
+       "16"
+      ],
+      [
+       "Hip-hop",
+       "Fri 7:30pm",
+       "Karan",
+       "20"
+      ]
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Fill rate by day %",
+     "kind": "bar",
+     "values": [
+      72,
+      80,
+      68,
+      74,
+      85,
+      90,
+      60
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Add class"
+    }
+   ]
+  }
+ ],
+ "highlight": "Live online classes, workshop carousel, QR pass"
+}

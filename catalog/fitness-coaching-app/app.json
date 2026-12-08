@@ -1,0 +1,878 @@
+{
+ "id": "fitness-coaching-app",
+ "name": "Fitness Coaching App",
+ "tagline": "Workout plans, check-ins and progress photos for your clients",
+ "description": "Workout plans, check-ins and progress photos for clients. Online coaches assign workout plans, collect weekly check-ins with measurements and progress photos, and message clients on chat. Clients follow their plan, coaches manage a roster, and the admin handles the coaching business and payouts.",
+ "category": "Health & fitness",
+ "platform": "mobile",
+ "icon": "📋",
+ "tags": [
+  "fitness coaching",
+  "coach",
+  "client roster",
+  "check-ins",
+  "progress photos",
+  "workout plans",
+  "online coaching",
+  "1 to 1"
+ ],
+ "keywords": [
+  "online fitness coach",
+  "transformation coaching",
+  "weekly check in",
+  "client management",
+  "custom workout plan",
+  "form check video",
+  "coach app",
+  "body measurements",
+  "macro coaching",
+  "pt online",
+  "team of coaches",
+  "monthly coaching fee",
+  "diet and workout",
+  "before and after"
+ ],
+ "inspiredBy": [
+  "Trainerize",
+  "Fittr"
+ ],
+ "idealFor": [
+  "Online fitness coaches",
+  "Transformation coaching brands",
+  "Gym trainers going online",
+  "Coaching teams with multiple coaches"
+ ],
+ "channels": [
+  "Web",
+  "Android"
+ ],
+ "pricing": {
+  "tier": "Pro",
+  "oneTime": 100000,
+  "monthly": 10000,
+  "yearOne": 220000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#7C2D12",
+  "accent": "#F59E0B",
+  "mode": "light",
+  "font": "jakarta",
+  "radius": 12
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay",
+  "Firebase Cloud Messaging",
+  "Cloud Storage"
+ ],
+ "roles": [
+  {
+   "id": "client",
+   "name": "Client",
+   "icon": "🙋",
+   "description": "Follows the assigned plan and sends weekly check-ins"
+  },
+  {
+   "id": "coach",
+   "name": "Coach",
+   "icon": "🏆",
+   "description": "Builds plans and reviews check-ins and photos"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Manages coaches, clients and billing",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "assigned-plan",
+   "name": "Assigned workout plan",
+   "icon": "📋",
+   "description": "A coach-built weekly plan with sets, reps and videos.",
+   "core": true
+  },
+  {
+   "id": "weekly-checkin",
+   "name": "Weekly check-ins",
+   "icon": "✅",
+   "description": "Weight, measurements, energy and adherence every week.",
+   "core": true
+  },
+  {
+   "id": "progress-photos",
+   "name": "Progress photos",
+   "icon": "📸",
+   "description": "Front, side and back photos compared week by week.",
+   "screen": "progress"
+  },
+  {
+   "id": "coach-chat",
+   "name": "Coach chat",
+   "icon": "💬",
+   "description": "Message the coach for form checks and tweaks."
+  },
+  {
+   "id": "plan-builder",
+   "name": "Plan builder",
+   "icon": "🧩",
+   "description": "Coach duplicates and edits plans per client.",
+   "screen": "builder"
+  },
+  {
+   "id": "roster",
+   "name": "Client roster",
+   "icon": "👥",
+   "description": "Coach sees who is on track and who missed check-ins.",
+   "screen": "roster"
+  },
+  {
+   "id": "billing",
+   "name": "Coaching billing",
+   "icon": "💸",
+   "description": "Monthly coaching fees by UPI with auto-renewal."
+  },
+  {
+   "id": "coach-payouts",
+   "name": "Coach payouts",
+   "icon": "💰",
+   "description": "Admin splits revenue and pays coaches monthly.",
+   "screen": "admin"
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Plan",
+   "icon": "📋",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Week 6 · Hypertrophy",
+     "subtitle": "Coach Rohan",
+     "avatar": "🙋"
+    },
+    {
+     "type": "hero",
+     "title": "Today: Push day",
+     "subtitle": "6 exercises · 55 min",
+     "emoji": "🏋️",
+     "cta": "Start"
+    },
+    {
+     "type": "checklist",
+     "title": "Today's plan",
+     "items": [
+      "Warm-up, 10 min",
+      "Squats 4x10",
+      "Bench press 4x8",
+      "Rows 3x12",
+      "Walk 8,000 steps"
+     ],
+     "done": [
+      0
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "This week's plan",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "🏋️",
+       "title": "Mon · Push",
+       "subtitle": "55 min · Done",
+       "meta": "Done"
+      },
+      {
+       "emoji": "🏋️",
+       "title": "Wed · Pull",
+       "subtitle": "50 min · Done",
+       "meta": "Done"
+      },
+      {
+       "emoji": "🦵",
+       "title": "Fri · Legs",
+       "subtitle": "60 min",
+       "meta": "Fri"
+      },
+      {
+       "emoji": "🔥",
+       "title": "Sat · Cardio + abs",
+       "subtitle": "35 min",
+       "meta": "Sat"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "This week",
+     "items": [
+      {
+       "emoji": "✅",
+       "title": "Mon · Push",
+       "subtitle": "55 min",
+       "meta": "Done"
+      },
+      {
+       "emoji": "✅",
+       "title": "Wed · Pull",
+       "subtitle": "50 min",
+       "meta": "Done"
+      },
+      {
+       "emoji": "🦵",
+       "title": "Fri · Legs",
+       "subtitle": "60 min",
+       "meta": "Fri"
+      },
+      {
+       "emoji": "🔥",
+       "title": "Sat · Cardio",
+       "subtitle": "35 min",
+       "meta": "Sat"
+      }
+     ]
+    },
+    {
+     "type": "chat",
+     "messages": [
+      {
+       "from": "them",
+       "text": "Great week! Add 2.5 kg on rows."
+      },
+      {
+       "from": "me",
+       "text": "Will do, coach"
+      }
+     ],
+     "feature": "coach-chat"
+    },
+    {
+     "type": "progress",
+     "label": "Week 6 of 12 complete",
+     "value": 50
+    },
+    {
+     "type": "button",
+     "label": "Open Check-in"
+    }
+   ]
+  },
+  {
+   "id": "checkin",
+   "name": "Check-in",
+   "icon": "✅",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Weekly check-in",
+     "subtitle": "Week 6"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Last weight",
+       "value": "80.8 kg"
+      },
+      {
+       "label": "Streak",
+       "value": "5 wks"
+      },
+      {
+       "label": "Due",
+       "value": "Sun"
+      }
+     ]
+    },
+    {
+     "type": "record",
+     "label": "Record your weekly check-in",
+     "transcript": "This week I trained 4 times and hit my protein most days. Energy was good, but sleep was only about 6 hours. Weight is down 0.6 kg and my shoulder feels fine."
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Weight (kg)",
+      "Waist (cm)",
+      "Energy 1-5",
+      "Workouts completed"
+     ],
+     "submit": "Send to coach"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Add photos",
+      "Add note"
+     ],
+     "feature": "progress-photos"
+    },
+    {
+     "type": "list",
+     "title": "This week",
+     "items": [
+      {
+       "emoji": "🏋️",
+       "title": "Workouts done",
+       "subtitle": "3 of 4",
+       "meta": "3/4"
+      },
+      {
+       "emoji": "😴",
+       "title": "Sleep",
+       "subtitle": "7 hrs avg",
+       "meta": "7h"
+      },
+      {
+       "emoji": "💧",
+       "title": "Water",
+       "subtitle": "2.8 L avg",
+       "meta": "2.8L"
+      },
+      {
+       "emoji": "🍽️",
+       "title": "Meals on plan",
+       "subtitle": "18 of 21",
+       "meta": "86%"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Energy score",
+     "kind": "line",
+     "values": [
+      3,
+      3,
+      4,
+      3,
+      4,
+      4,
+      5,
+      4
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Go to Progress"
+    }
+   ]
+  },
+  {
+   "id": "progress",
+   "name": "Progress",
+   "icon": "📸",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Progress",
+     "subtitle": "Week 1 vs week 6"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Weight",
+       "value": "-4.1 kg"
+      },
+      {
+       "label": "Waist",
+       "value": "-5 cm"
+      },
+      {
+       "label": "Adherence",
+       "value": "92%"
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "label": "12-week transformation",
+     "before": "Week 1",
+     "after": "Week 12",
+     "beforeEmoji": "🧍",
+     "afterEmoji": "💪"
+    },
+    {
+     "type": "chart",
+     "title": "Weight (kg)",
+     "kind": "line",
+     "values": [
+      84,
+      83.1,
+      82.5,
+      81.7,
+      81.2,
+      79.9,
+      79.5,
+      79.1
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Strength gains",
+     "items": [
+      {
+       "emoji": "🏋️",
+       "title": "Bench press",
+       "subtitle": "60 kg x 8",
+       "meta": "+10 kg"
+      },
+      {
+       "emoji": "🦵",
+       "title": "Squat",
+       "subtitle": "80 kg x 8",
+       "meta": "+15 kg"
+      },
+      {
+       "emoji": "💪",
+       "title": "Deadlift",
+       "subtitle": "100 kg x 5",
+       "meta": "+20 kg"
+      },
+      {
+       "emoji": "🏋️",
+       "title": "Overhead press",
+       "subtitle": "35 kg x 8",
+       "meta": "+5 kg"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Progress photos",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "📸",
+       "title": "Week 1",
+       "subtitle": "Front",
+       "meta": "84 kg"
+      },
+      {
+       "emoji": "📸",
+       "title": "Week 3",
+       "subtitle": "Front",
+       "meta": "82.5 kg"
+      },
+      {
+       "emoji": "📸",
+       "title": "Week 6",
+       "subtitle": "Front",
+       "meta": "79.9 kg"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Goal: 76 kg · 4 kg to go",
+     "value": 50
+    },
+    {
+     "type": "button",
+     "label": "Compare photos"
+    }
+   ]
+  },
+  {
+   "id": "roster",
+   "name": "Roster",
+   "icon": "👥",
+   "role": "coach",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "My clients",
+     "subtitle": "18 active",
+     "avatar": "🏆"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Check-ins due",
+       "value": "6"
+      },
+      {
+       "label": "On track",
+       "value": "13"
+      },
+      {
+       "label": "Missed",
+       "value": "3"
+      }
+     ]
+    },
+    {
+     "type": "kanban",
+     "columns": [
+      {
+       "title": "Onboarding",
+       "cards": [
+        "Rhea, goal: fat loss"
+       ]
+      },
+      {
+       "title": "Active",
+       "cards": [
+        "Dev, Karan, Mitali"
+       ]
+      },
+      {
+       "title": "CheckinDue",
+       "cards": [
+        "Anil, Zoya"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Client",
+      "Week",
+      "Adherence",
+      "Check-in"
+     ],
+     "rows": [
+      [
+       "Aman",
+       "6",
+       "92%",
+       "Done"
+      ],
+      [
+       "Ritu",
+       "3",
+       "81%",
+       "Due"
+      ],
+      [
+       "Sahil",
+       "9",
+       "54%",
+       "Missed"
+      ],
+      [
+       "Meera",
+       "8",
+       "88%",
+       "Done"
+      ],
+      [
+       "Vikram",
+       "2",
+       "76%",
+       "Due"
+      ],
+      [
+       "Kabir",
+       "12",
+       "60%",
+       "Missed"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Messages",
+     "items": [
+      {
+       "emoji": "💬",
+       "title": "Ritu · Check-in",
+       "subtitle": "Sent 3 photos",
+       "meta": "New"
+      },
+      {
+       "emoji": "💬",
+       "title": "Sahil · Missed week",
+       "subtitle": "Needs nudge",
+       "meta": "Reply"
+      },
+      {
+       "emoji": "💬",
+       "title": "Aman · Row weight",
+       "subtitle": "Asked 2.5 kg more",
+       "meta": "Reply"
+      },
+      {
+       "emoji": "💬",
+       "title": "Meera · Knee pain",
+       "subtitle": "Skip squats?",
+       "meta": "Reply"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Client adherence %",
+     "kind": "bar",
+     "values": [
+      92,
+      81,
+      54,
+      88,
+      76,
+      60,
+      95,
+      70
+     ]
+    }
+   ]
+  },
+  {
+   "id": "builder",
+   "name": "Builder",
+   "icon": "🧩",
+   "role": "coach",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Plan builder",
+     "subtitle": "Hypertrophy · 4 days"
+    },
+    {
+     "type": "list",
+     "title": "Push day",
+     "items": [
+      {
+       "emoji": "🏋️",
+       "title": "Bench press",
+       "subtitle": "4 x 8",
+       "meta": "60 kg"
+      },
+      {
+       "emoji": "💪",
+       "title": "Incline DB press",
+       "subtitle": "3 x 10",
+       "meta": "22 kg"
+      },
+      {
+       "emoji": "🔻",
+       "title": "Triceps pushdown",
+       "subtitle": "3 x 12",
+       "meta": "25 kg"
+      },
+      {
+       "emoji": "🔻",
+       "title": "Dips",
+       "subtitle": "3 x 10",
+       "meta": "Body"
+      },
+      {
+       "emoji": "🏋️",
+       "title": "Lateral raise",
+       "subtitle": "3 x 15",
+       "meta": "8 kg"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Push",
+      "Pull",
+      "Legs",
+      "Cardio",
+      "Rest"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Templates",
+     "items": [
+      {
+       "emoji": "📋",
+       "title": "Hypertrophy 4-day",
+       "subtitle": "12 weeks",
+       "meta": "Use"
+      },
+      {
+       "emoji": "📋",
+       "title": "Fat loss 5-day",
+       "subtitle": "8 weeks",
+       "meta": "Use"
+      },
+      {
+       "emoji": "📋",
+       "title": "Beginner full body",
+       "subtitle": "6 weeks",
+       "meta": "Use"
+      },
+      {
+       "emoji": "📋",
+       "title": "Strength 3-day",
+       "subtitle": "10 weeks",
+       "meta": "Use"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Clients on this plan",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "🙋",
+       "title": "Aman",
+       "subtitle": "Week 6",
+       "meta": "92%"
+      },
+      {
+       "emoji": "🙋",
+       "title": "Meera",
+       "subtitle": "Week 8",
+       "meta": "88%"
+      },
+      {
+       "emoji": "🙋",
+       "title": "Kabir",
+       "subtitle": "Week 12",
+       "meta": "60%"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Assign to client"
+    }
+   ]
+  },
+  {
+   "id": "admin",
+   "name": "Business",
+   "icon": "🛠️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Coaching business",
+     "subtitle": "November"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Clients",
+       "value": "96"
+      },
+      {
+       "label": "Revenue",
+       "value": "₹5.8L"
+      },
+      {
+       "label": "Coaches",
+       "value": "6"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Revenue per month (₹L)",
+     "kind": "bar",
+     "values": [
+      3.2,
+      3.6,
+      3.9,
+      4.1,
+      4.4,
+      4.9,
+      5.2,
+      5.8
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Coach",
+      "Clients",
+      "Revenue",
+      "Payout"
+     ],
+     "rows": [
+      [
+       "Rohan",
+       "18",
+       "₹1.2L",
+       "₹84k"
+      ],
+      [
+       "Meghna",
+       "22",
+       "₹1.5L",
+       "₹1.05L"
+      ],
+      [
+       "Kabir",
+       "14",
+       "₹90k",
+       "₹63k"
+      ],
+      [
+       "Isha",
+       "12",
+       "₹78k",
+       "₹55k"
+      ],
+      [
+       "Tarun",
+       "16",
+       "₹1.0L",
+       "₹70k"
+      ],
+      [
+       "Ananya",
+       "14",
+       "₹88k",
+       "₹62k"
+      ]
+     ],
+     "feature": "billing"
+    },
+    {
+     "type": "list",
+     "title": "Billing",
+     "items": [
+      {
+       "emoji": "💸",
+       "title": "Aman Gupta",
+       "subtitle": "Monthly · UPI",
+       "meta": "₹6,000"
+      },
+      {
+       "emoji": "💸",
+       "title": "Ritu Sen",
+       "subtitle": "Quarterly · UPI",
+       "meta": "₹15,000"
+      },
+      {
+       "emoji": "⚠️",
+       "title": "Sahil Jain",
+       "subtitle": "Failed mandate",
+       "meta": "₹6,000"
+      },
+      {
+       "emoji": "💸",
+       "title": "Meera Iyer",
+       "subtitle": "Monthly · UPI",
+       "meta": "₹6,000"
+      }
+     ],
+     "feature": "billing"
+    },
+    {
+     "type": "button",
+     "label": "Run payouts"
+    }
+   ]
+  }
+ ],
+ "highlight": "Today's plan, voice check-in and progress slider"
+}

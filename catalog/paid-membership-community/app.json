@@ -1,0 +1,678 @@
+{
+ "id": "paid-membership-community",
+ "name": "Paid Membership Community",
+ "tagline": "Members-only posts, events and courses behind a UPI paywall",
+ "description": "Members-only posts and events behind a UPI paywall. Turn your audience into a paying community: free visitors see a preview, members pay by UPI for monthly or annual plans and unlock private posts, live events and replays. Members join and engage, creators publish and host, and admins track MRR, renewals and refunds.",
+ "category": "Community & social",
+ "platform": "mobile",
+ "icon": "💎",
+ "tags": [
+  "paid community",
+  "membership",
+  "paywall",
+  "subscription",
+  "members only",
+  "upi",
+  "creator community",
+  "premium group"
+ ],
+ "keywords": [
+  "circle alternative",
+  "skool like",
+  "monthly membership",
+  "annual plan",
+  "paid telegram group",
+  "premium content",
+  "exclusive community",
+  "coach community",
+  "trading community",
+  "fitness community",
+  "recurring payment",
+  "autopay",
+  "free preview",
+  "tiered plans",
+  "churn and renewals"
+ ],
+ "inspiredBy": [
+  "Circle",
+  "Skool"
+ ],
+ "idealFor": [
+  "Coaches and mentors",
+  "Creators selling memberships",
+  "Finance and trading educators",
+  "Fitness and wellness communities"
+ ],
+ "channels": [
+  "Web",
+  "Android"
+ ],
+ "pricing": {
+  "tier": "Pro",
+  "oneTime": 100000,
+  "monthly": 10000,
+  "yearOne": 220000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#9333EA",
+  "accent": "#F59E0B",
+  "mode": "dark",
+  "font": "jakarta",
+  "radius": 16
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay",
+  "Firebase Cloud Messaging"
+ ],
+ "roles": [
+  {
+   "id": "member",
+   "name": "Member",
+   "icon": "🙋",
+   "description": "Pays, reads members-only posts and joins events"
+  },
+  {
+   "id": "creator",
+   "name": "Creator",
+   "icon": "🎙️",
+   "description": "Publishes posts, runs events and answers questions"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Manages plans, MRR, renewals and refunds",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "paywall",
+   "name": "UPI paywall & plans",
+   "icon": "💳",
+   "description": "Monthly, quarterly and annual plans with autopay.",
+   "core": true
+  },
+  {
+   "id": "locked-posts",
+   "name": "Members-only posts",
+   "icon": "🔒",
+   "description": "Free users see previews; members unlock everything.",
+   "core": true
+  },
+  {
+   "id": "events",
+   "name": "Live events & replays",
+   "icon": "🎥",
+   "description": "Book live sessions and watch replays later.",
+   "screen": "events"
+  },
+  {
+   "id": "tiers",
+   "name": "Tiered access",
+   "icon": "🥇",
+   "description": "Silver and Gold tiers unlock different content."
+  },
+  {
+   "id": "comments",
+   "name": "Member discussions",
+   "icon": "💬",
+   "description": "Comment and ask questions under each post."
+  },
+  {
+   "id": "studio",
+   "name": "Creator studio",
+   "icon": "🎙️",
+   "description": "Publish posts, schedule events and see engagement.",
+   "screen": "studio"
+  },
+  {
+   "id": "revenue",
+   "name": "Revenue & renewals",
+   "icon": "📈",
+   "description": "MRR, churn, failed payments and refunds.",
+   "screen": "revenue"
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Community",
+   "icon": "💎",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Trader's Club",
+     "subtitle": "Gold member · renews 4 Jan",
+     "avatar": "💎"
+    },
+    {
+     "type": "live",
+     "title": "Live Q&A with your mentor",
+     "viewers": 312,
+     "emoji": "🎓",
+     "host": "Ritu Sharma"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "All",
+      "Gold",
+      "Silver",
+      "Free"
+     ]
+    },
+    {
+     "type": "countdown",
+     "label": "Next live session in",
+     "minutes": 180,
+     "sub": "Gold members get priority questions"
+    },
+    {
+     "type": "banner",
+     "text": "Live Q&A tonight 8 pm with Coach Ankit",
+     "emoji": "🎥",
+     "feature": "events"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Weekly market outlook",
+       "subtitle": "Ankit · 42 comments",
+       "emoji": "📈",
+       "meta": "Gold"
+      },
+      {
+       "title": "Risk management 101",
+       "subtitle": "Ankit · 18 comments",
+       "emoji": "🛡️",
+       "meta": "Silver"
+      },
+      {
+       "title": "Free: How to start",
+       "subtitle": "Open preview",
+       "emoji": "👀",
+       "meta": "Free"
+      },
+      {
+       "title": "Position sizing guide",
+       "subtitle": "Ankit · 31 comments",
+       "emoji": "📏",
+       "meta": "Gold"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Course progress: Options basics 40%",
+     "value": 40
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Coach Ankit",
+       "subtitle": "Options · 12 yrs",
+       "emoji": "🧑‍🏫"
+      },
+      {
+       "title": "Ritu Sethi",
+       "subtitle": "Risk · 9 yrs",
+       "emoji": "👩‍💼"
+      },
+      {
+       "title": "Manoj Pandey",
+       "subtitle": "Charts · 8 yrs",
+       "emoji": "📊"
+      }
+     ],
+     "title": "Mentors"
+    },
+    {
+     "type": "button",
+     "label": "Join Gold now"
+    }
+   ]
+  },
+  {
+   "id": "events",
+   "name": "Events",
+   "icon": "🎥",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Live & replays",
+     "subtitle": "Next: tonight 8 pm"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "This week",
+       "value": "3"
+      },
+      {
+       "label": "Attending",
+       "value": "214"
+      },
+      {
+       "label": "Replays",
+       "value": "24"
+      }
+     ]
+    },
+    {
+     "type": "player",
+     "title": "Replay: Pricing masterclass",
+     "subtitle": "Ritu Sharma · Gold only",
+     "emoji": "🎬",
+     "duration": "48:20",
+     "queue": [
+      {
+       "title": "Cold outreach teardown",
+       "subtitle": "32:10",
+       "emoji": "📞",
+       "meta": "Gold"
+      },
+      {
+       "title": "Hiring first sales rep",
+       "subtitle": "41:05",
+       "emoji": "🧑‍💼",
+       "meta": "Silver"
+      }
+     ]
+    },
+    {
+     "type": "calendar",
+     "title": "This week",
+     "slots": [
+      "Mon 8 pm",
+      "Wed 7 pm",
+      "Sat 11 am"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Replays",
+     "items": [
+      {
+       "title": "Options basics",
+       "subtitle": "1h 12m",
+       "emoji": "▶️",
+       "meta": "Watch"
+      },
+      {
+       "title": "Journalling trades",
+       "subtitle": "48m",
+       "emoji": "▶️",
+       "meta": "Watch"
+      },
+      {
+       "title": "Q&A: Nifty outlook",
+       "subtitle": "1h 5m",
+       "emoji": "▶️",
+       "meta": "Watch"
+      },
+      {
+       "title": "Swing trading setups",
+       "subtitle": "55m",
+       "emoji": "▶️",
+       "meta": "Watch"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Gold members get live Q&A access",
+     "emoji": "🥇"
+    },
+    {
+     "type": "button",
+     "label": "Back to Community"
+    }
+   ]
+  },
+  {
+   "id": "plans",
+   "name": "Join",
+   "icon": "💳",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Choose your plan",
+     "subtitle": "Cancel anytime"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Members",
+       "value": "1,284"
+      },
+      {
+       "label": "Rating",
+       "value": "4.8"
+      },
+      {
+       "label": "Renewal",
+       "value": "92%"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Monthly",
+      "Annual"
+     ]
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Silver",
+       "subtitle": "Posts + replays",
+       "emoji": "🥈",
+       "meta": "₹499/mo"
+      },
+      {
+       "title": "Gold",
+       "subtitle": "Live events + Q&A",
+       "emoji": "🥇",
+       "meta": "₹999/mo"
+      },
+      {
+       "title": "Annual Gold",
+       "subtitle": "2 months free",
+       "emoji": "💎",
+       "meta": "₹9,999"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Weekly outlook",
+       "subtitle": "Every Sunday",
+       "emoji": "📈",
+       "meta": "All"
+      },
+      {
+       "title": "Live Q&A",
+       "subtitle": "Twice a week",
+       "emoji": "🎥",
+       "meta": "Gold"
+      },
+      {
+       "title": "Trade journal",
+       "subtitle": "Template pack",
+       "emoji": "📓",
+       "meta": "Gold"
+      },
+      {
+       "title": "Private chat",
+       "subtitle": "Members only",
+       "emoji": "💬",
+       "meta": "All"
+      }
+     ],
+     "title": "What you get"
+    },
+    {
+     "type": "banner",
+     "text": "7-day money-back guarantee",
+     "emoji": "✅"
+    },
+    {
+     "type": "button",
+     "label": "Pay ₹999 by UPI autopay"
+    }
+   ]
+  },
+  {
+   "id": "studio",
+   "name": "Studio",
+   "icon": "🎙️",
+   "role": "creator",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Creator studio",
+     "subtitle": "Trader's Club"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Members",
+       "value": "1,284"
+      },
+      {
+       "label": "Posts",
+       "value": "96"
+      },
+      {
+       "label": "Avg reads",
+       "value": "71%"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Post title",
+      "Content",
+      "Visible to (Free / Silver / Gold)"
+     ],
+     "submit": "Publish post"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Weekly outlook",
+       "subtitle": "Sun 8 pm · Gold",
+       "emoji": "📈",
+       "meta": "Queued"
+      },
+      {
+       "title": "Risk checklist",
+       "subtitle": "Tue 7 am · Silver",
+       "emoji": "🛡️",
+       "meta": "Queued"
+      },
+      {
+       "title": "Q&A recap",
+       "subtitle": "Thu 9 pm · Free",
+       "emoji": "🎥",
+       "meta": "Draft"
+      },
+      {
+       "title": "Trade review",
+       "subtitle": "Sat 10 am · Gold",
+       "emoji": "📓",
+       "meta": "Queued"
+      }
+     ],
+     "title": "Scheduled posts"
+    },
+    {
+     "type": "chart",
+     "title": "Reads per post",
+     "kind": "bar",
+     "values": [
+      71,
+      64,
+      80,
+      58,
+      76,
+      83,
+      69,
+      90
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Posts with a poll get 2x more replies",
+     "emoji": "📊"
+    }
+   ]
+  },
+  {
+   "id": "revenue",
+   "name": "Revenue",
+   "icon": "📈",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Business dashboard",
+     "subtitle": "This month"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Active members",
+       "value": 1840,
+       "live": true
+      },
+      {
+       "label": "MRR",
+       "value": 486000,
+       "prefix": "₹",
+       "live": true
+      },
+      {
+       "label": "Failed payments",
+       "value": 22
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "MRR",
+       "value": "₹9.8L"
+      },
+      {
+       "label": "Churn",
+       "value": "3.1%"
+      },
+      {
+       "label": "Failed",
+       "value": "22"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "MRR (₹L)",
+     "kind": "line",
+     "values": [
+      6.2,
+      7.1,
+      7.8,
+      8.4,
+      9.1,
+      9.8,
+      10.4,
+      11
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Member",
+      "Plan",
+      "Renews",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Ritu S",
+       "Gold",
+       "4 Jan",
+       "Active"
+      ],
+      [
+       "Manoj P",
+       "Silver",
+       "9 Dec",
+       "Failed"
+      ],
+      [
+       "Ayesha K",
+       "Annual",
+       "Mar 27",
+       "Active"
+      ],
+      [
+       "Neha V",
+       "Gold",
+       "12 Dec",
+       "Active"
+      ],
+      [
+       "Faisal K",
+       "Silver",
+       "10 Dec",
+       "Active"
+      ],
+      [
+       "Divya R",
+       "Gold",
+       "9 Dec",
+       "Failed"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Manoj P",
+       "subtitle": "Silver · ₹499",
+       "emoji": "💳",
+       "meta": "Retry"
+      },
+      {
+       "title": "Divya R",
+       "subtitle": "Gold · ₹999",
+       "emoji": "💳",
+       "meta": "Retry"
+      },
+      {
+       "title": "Sandeep K",
+       "subtitle": "Gold · ₹999",
+       "emoji": "💳",
+       "meta": "Retry"
+      },
+      {
+       "title": "Pooja T",
+       "subtitle": "Silver · ₹499",
+       "emoji": "💳",
+       "meta": "Retry"
+      }
+     ],
+     "title": "Failed payments"
+    },
+    {
+     "type": "banner",
+     "text": "22 failed UPI autopays this month",
+     "emoji": "⚠️"
+    }
+   ]
+  }
+ ],
+ "highlight": "Live Q&A, member countdown and replay player"
+}

@@ -1,0 +1,906 @@
+{
+ "id": "fitness-trainer-marketplace",
+ "name": "Fitness Trainer Marketplace",
+ "tagline": "Find and book personal trainers and yoga teachers near you",
+ "description": "Book personal trainers and yoga instructors at home or online. A marketplace of independent trainers: clients search by goal and city, book a session at home or online, and pay by UPI. Trainers run their calendar and earnings from their own app, and admins verify trainers and take a commission.",
+ "category": "Health & fitness",
+ "platform": "mobile",
+ "icon": "🧘",
+ "tags": [
+  "trainer marketplace",
+  "personal trainer",
+  "yoga instructor",
+  "home sessions",
+  "online sessions",
+  "book trainer",
+  "fitness",
+  "commission"
+ ],
+ "keywords": [
+  "find a trainer",
+  "pt at home",
+  "yoga teacher home visit",
+  "zumba instructor",
+  "weight loss trainer",
+  "certified trainers",
+  "trainer near me",
+  "online yoga class",
+  "session booking",
+  "trainer profiles",
+  "1 on 1 training",
+  "physio trainer",
+  "fitness freelancers",
+  "trainer app"
+ ],
+ "inspiredBy": [
+  "Cult.fit",
+  "Fittr"
+ ],
+ "idealFor": [
+  "Fitness marketplaces",
+  "Apartment communities",
+  "Yoga collectives",
+  "City fitness startups"
+ ],
+ "channels": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "pricing": {
+  "tier": "Mobile Pro",
+  "oneTime": 150000,
+  "monthly": 10000,
+  "yearOne": 270000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#0D9488",
+  "accent": "#FACC15",
+  "mode": "light",
+  "font": "inter",
+  "radius": 12
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Google Maps",
+  "Razorpay",
+  "Agora"
+ ],
+ "roles": [
+  {
+   "id": "client",
+   "name": "Client",
+   "icon": "🙋",
+   "description": "Finds a trainer, books at home or online and pays"
+  },
+  {
+   "id": "trainer",
+   "name": "Trainer",
+   "icon": "🏃",
+   "description": "Lists skills, manages the calendar and earns per session"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Verifies trainers and sets commission",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "trainer-search",
+   "name": "Trainer search",
+   "icon": "🔍",
+   "description": "Filter by goal, city, language and price per session.",
+   "core": true
+  },
+  {
+   "id": "session-booking",
+   "name": "Session booking",
+   "icon": "🗓️",
+   "description": "Book a single session or a pack at the trainer’s free slots.",
+   "core": true
+  },
+  {
+   "id": "home-or-online",
+   "name": "Home or online",
+   "icon": "🏠",
+   "description": "Choose a home visit or a video session."
+  },
+  {
+   "id": "session-packs",
+   "name": "Session packs",
+   "icon": "📦",
+   "description": "Buy 10 sessions and save, with remaining count shown.",
+   "screen": "packs"
+  },
+  {
+   "id": "trainer-reviews",
+   "name": "Reviews",
+   "icon": "⭐",
+   "description": "Verified reviews from clients after a completed session."
+  },
+  {
+   "id": "availability",
+   "name": "Trainer calendar",
+   "icon": "🗓️",
+   "description": "Trainers set weekly availability and travel radius.",
+   "screen": "calendar"
+  },
+  {
+   "id": "verification",
+   "name": "Trainer verification",
+   "icon": "🛡️",
+   "description": "Certificates and ID checked before a profile goes live."
+  },
+  {
+   "id": "commission-payouts",
+   "name": "Commission & payouts",
+   "icon": "💰",
+   "description": "Platform cut and weekly trainer payouts.",
+   "screen": "admin"
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Find",
+   "icon": "🔍",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Find a trainer",
+     "subtitle": "Hyderabad · Gachibowli",
+     "avatar": "🙋"
+    },
+    {
+     "type": "search",
+     "placeholder": "Yoga, weight loss, strength..."
+    },
+    {
+     "type": "swipe",
+     "title": "Find your trainer",
+     "items": [
+      {
+       "title": "Rahul Verma",
+       "subtitle": "Strength and fat loss",
+       "emoji": "🏋️",
+       "meta": "₹800/session"
+      },
+      {
+       "title": "Ananya Iyer",
+       "subtitle": "Yoga and mobility",
+       "emoji": "🧘",
+       "meta": "₹600/session"
+      },
+      {
+       "title": "Imran Sheikh",
+       "subtitle": "Boxing and cardio",
+       "emoji": "🥊",
+       "meta": "₹900/session"
+      },
+      {
+       "title": "Sneha Patil",
+       "subtitle": "Postnatal fitness",
+       "emoji": "🤸",
+       "meta": "₹700/session"
+      }
+     ],
+     "left": "Skip",
+     "right": "Shortlist"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Yoga",
+      "Weight loss",
+      "Strength",
+      "Zumba",
+      "Rehab"
+     ]
+    },
+    {
+     "type": "hero",
+     "title": "First session at 50% off",
+     "subtitle": "New to FitFind? Try any trainer",
+     "cta": "Browse trainers",
+     "emoji": "🎁"
+    },
+    {
+     "type": "cards",
+     "title": "Top rated",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Anjali Rao",
+       "subtitle": "Yoga · Hatha",
+       "emoji": "🧘‍♀️",
+       "meta": "₹600"
+      },
+      {
+       "title": "Karthik S",
+       "subtitle": "Strength · CSCS",
+       "emoji": "🏋️",
+       "meta": "₹800"
+      },
+      {
+       "title": "Fatima Z",
+       "subtitle": "Zumba · Dance",
+       "emoji": "💃",
+       "meta": "₹500"
+      },
+      {
+       "emoji": "🧘",
+       "title": "Neha Kapoor",
+       "subtitle": "Pilates · Online",
+       "meta": "₹700"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Near you",
+     "items": [
+      {
+       "emoji": "🏋️",
+       "title": "Karthik S",
+       "subtitle": "1.2 km · Strength",
+       "meta": "4.9★"
+      },
+      {
+       "emoji": "🧘‍♀️",
+       "title": "Anjali Rao",
+       "subtitle": "2.4 km · Yoga",
+       "meta": "4.8★"
+      },
+      {
+       "emoji": "🥊",
+       "title": "Imran Q",
+       "subtitle": "3.1 km · Boxing",
+       "meta": "4.7★"
+      },
+      {
+       "emoji": "💃",
+       "title": "Fatima Z",
+       "subtitle": "3.6 km · Zumba",
+       "meta": "4.8★"
+      },
+      {
+       "emoji": "🩺",
+       "title": "Dr. Mehul",
+       "subtitle": "4.0 km · Rehab",
+       "meta": "4.9★"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Open Trainer"
+    }
+   ]
+  },
+  {
+   "id": "trainer",
+   "name": "Trainer",
+   "icon": "🧑‍🏫",
+   "blocks": [
+    {
+     "type": "profile",
+     "name": "Karthik S",
+     "subtitle": "Strength & fat loss · 7 yrs · ★ 4.9",
+     "emoji": "🏋️"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Clients",
+       "value": "86"
+      },
+      {
+       "label": "Sessions",
+       "value": "1,240"
+      },
+      {
+       "label": "Rating",
+       "value": "4.9"
+      }
+     ]
+    },
+    {
+     "type": "countdown",
+     "label": "Next session starts in",
+     "minutes": 45,
+     "sub": "Strength with Rahul, Koramangala"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "At home",
+      "Online"
+     ],
+     "feature": "home-or-online"
+    },
+    {
+     "type": "calendar",
+     "title": "Free slots",
+     "slots": [
+      "Mon 6am",
+      "Mon 7am",
+      "Tue 6pm",
+      "Wed 7am"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Specialities",
+     "items": [
+      {
+       "emoji": "🏋️",
+       "title": "Strength training",
+       "subtitle": "Barbell and dumbbell",
+       "meta": "7 yrs"
+      },
+      {
+       "emoji": "🔥",
+       "title": "Fat loss",
+       "subtitle": "Diet plus training",
+       "meta": "5 yrs"
+      },
+      {
+       "emoji": "🩹",
+       "title": "Injury recovery",
+       "subtitle": "Post-physio",
+       "meta": "3 yrs"
+      },
+      {
+       "emoji": "🥗",
+       "title": "Nutrition basics",
+       "subtitle": "Meal guidance",
+       "meta": "4 yrs"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Reviews",
+     "items": [
+      {
+       "title": "Lost 6 kg in 3 months",
+       "subtitle": "Vamsi R.",
+       "emoji": "⭐",
+       "meta": "5.0"
+      },
+      {
+       "emoji": "⭐",
+       "title": "Great form coaching",
+       "subtitle": "Divya M.",
+       "meta": "5.0"
+      },
+      {
+       "emoji": "⭐",
+       "title": "Always on time",
+       "subtitle": "Arjun P.",
+       "meta": "4.9"
+      },
+      {
+       "emoji": "⭐",
+       "title": "Motivating and patient",
+       "subtitle": "Sana K.",
+       "meta": "4.8"
+      }
+     ],
+     "feature": "trainer-reviews"
+    },
+    {
+     "type": "button",
+     "label": "Book session · ₹800"
+    }
+   ]
+  },
+  {
+   "id": "packs",
+   "name": "Packs",
+   "icon": "📦",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "My packs",
+     "subtitle": "2 active"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "10 session pack",
+       "subtitle": "Karthik S · 6 left",
+       "emoji": "🏋️",
+       "meta": "₹6,500"
+      },
+      {
+       "title": "Yoga monthly",
+       "subtitle": "Anjali R · 3 left",
+       "emoji": "🧘‍♀️",
+       "meta": "₹2,200"
+      },
+      {
+       "emoji": "🥊",
+       "title": "Boxing basics",
+       "subtitle": "Imran Q · 8 left",
+       "meta": "₹5,200"
+      },
+      {
+       "emoji": "💃",
+       "title": "Zumba 12",
+       "subtitle": "Fatima Z · 9 left",
+       "meta": "₹3,600"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Karthik pack: 4 of 10 used",
+     "value": 40
+    },
+    {
+     "type": "cards",
+     "title": "Buy a pack",
+     "layout": "grid",
+     "items": [
+      {
+       "emoji": "🏋️",
+       "title": "5 sessions",
+       "subtitle": "Save 5%",
+       "meta": "₹3,800"
+      },
+      {
+       "emoji": "🏋️",
+       "title": "10 sessions",
+       "subtitle": "Save 10%",
+       "meta": "₹7,200"
+      },
+      {
+       "emoji": "🏋️",
+       "title": "20 sessions",
+       "subtitle": "Save 15%",
+       "meta": "₹13,600"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Upcoming sessions",
+     "items": [
+      {
+       "emoji": "🏠",
+       "title": "Mon 6am · Karthik",
+       "subtitle": "Home · Gachibowli",
+       "meta": "Booked"
+      },
+      {
+       "emoji": "💻",
+       "title": "Wed 7am · Anjali",
+       "subtitle": "Online · Zoom",
+       "meta": "Booked"
+      },
+      {
+       "emoji": "🏠",
+       "title": "Fri 6am · Karthik",
+       "subtitle": "Home · Gachibowli",
+       "meta": "Booked"
+      },
+      {
+       "emoji": "🏠",
+       "title": "Sat 8am · Karthik",
+       "subtitle": "Home",
+       "meta": "Pending"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Packs valid for 90 days · pay by UPI",
+     "emoji": "💸"
+    },
+    {
+     "type": "button",
+     "label": "Buy another pack"
+    }
+   ]
+  },
+  {
+   "id": "calendar",
+   "name": "Calendar",
+   "icon": "🗓️",
+   "role": "trainer",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "This week",
+     "subtitle": "7 sessions booked",
+     "avatar": "🟢"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Booked",
+       "value": "7"
+      },
+      {
+       "label": "Open",
+       "value": "12"
+      },
+      {
+       "label": "Pending",
+       "value": "2"
+      }
+     ]
+    },
+    {
+     "type": "checklist",
+     "title": "Session prep",
+     "items": [
+      "Check client goals",
+      "Carry bands and mat",
+      "Confirm address on map",
+      "Log session after"
+     ],
+     "done": [
+      0
+     ]
+    },
+    {
+     "type": "calendar",
+     "title": "Open slots",
+     "slots": [
+      "Mon 6am",
+      "Tue 6pm",
+      "Thu 7am",
+      "Sat 8am"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Next session",
+     "items": [
+      {
+       "title": "Vamsi R.",
+       "subtitle": "Home · Gachibowli",
+       "emoji": "🏠",
+       "meta": "Mon 6am"
+      },
+      {
+       "title": "Neha K.",
+       "subtitle": "Online · Zoom link",
+       "emoji": "💻",
+       "meta": "Mon 6pm"
+      },
+      {
+       "emoji": "🏠",
+       "title": "Arjun P.",
+       "subtitle": "Home · Madhapur",
+       "meta": "Tue 7am"
+      },
+      {
+       "emoji": "💻",
+       "title": "Sana K.",
+       "subtitle": "Online · Meet link",
+       "meta": "Wed 6pm"
+      },
+      {
+       "emoji": "🏠",
+       "title": "Divya M.",
+       "subtitle": "Home · Kondapur",
+       "meta": "Thu 7am"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Requests",
+     "items": [
+      {
+       "emoji": "🔔",
+       "title": "Rohit V.",
+       "subtitle": "Mon 6am · Home",
+       "meta": "Accept"
+      },
+      {
+       "emoji": "🔔",
+       "title": "Priya D.",
+       "subtitle": "Tue 6pm · Online",
+       "meta": "Accept"
+      },
+      {
+       "emoji": "🔔",
+       "title": "Sneha B.",
+       "subtitle": "Thu 7am · Home",
+       "meta": "Accept"
+      },
+      {
+       "emoji": "🔔",
+       "title": "Ajay T.",
+       "subtitle": "Sat 8am · Home",
+       "meta": "Accept"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Go to Income"
+    }
+   ]
+  },
+  {
+   "id": "income",
+   "name": "Income",
+   "icon": "💰",
+   "role": "trainer",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Income",
+     "subtitle": "This month"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Earned",
+       "value": "₹38k"
+      },
+      {
+       "label": "Sessions",
+       "value": "52"
+      },
+      {
+       "label": "Rating",
+       "value": "4.9"
+      }
+     ]
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "This month",
+       "value": 48600,
+       "prefix": "₹"
+      },
+      {
+       "label": "Sessions done",
+       "value": 62,
+       "live": true
+      },
+      {
+       "label": "Rating",
+       "value": 4.9
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Weekly",
+     "kind": "bar",
+     "values": [
+      7200,
+      8800,
+      9100,
+      10400,
+      9600,
+      11200,
+      10800,
+      12400
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Recent payouts",
+     "items": [
+      {
+       "emoji": "💰",
+       "title": "Week 47",
+       "subtitle": "To UPI karthik@ybl",
+       "meta": "₹10,400"
+      },
+      {
+       "emoji": "💰",
+       "title": "Week 46",
+       "subtitle": "To UPI karthik@ybl",
+       "meta": "₹9,100"
+      },
+      {
+       "emoji": "💰",
+       "title": "Week 45",
+       "subtitle": "To UPI karthik@ybl",
+       "meta": "₹8,800"
+      },
+      {
+       "emoji": "📉",
+       "title": "Commission 15%",
+       "subtitle": "This month",
+       "meta": "-₹6,700"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Monthly goal ₹45k",
+     "value": 84
+    },
+    {
+     "type": "banner",
+     "text": "Add 3 more weekday slots to get more bookings",
+     "emoji": "💡"
+    },
+    {
+     "type": "button",
+     "label": "Back to Calendar"
+    }
+   ]
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Marketplace",
+     "subtitle": "Hyderabad"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Bookings",
+       "value": "640"
+      },
+      {
+       "label": "Trainers",
+       "value": "128"
+      },
+      {
+       "label": "Pending",
+       "value": "9"
+      },
+      {
+       "label": "GMV",
+       "value": "₹4.8L"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Bookings per day",
+     "kind": "bar",
+     "values": [
+      72,
+      81,
+      76,
+      90,
+      98,
+      112,
+      104,
+      96
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Trainer",
+      "Docs",
+      "Rating",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Karthik S",
+       "Verified",
+       "4.9",
+       "Live"
+      ],
+      [
+       "Anjali R",
+       "Verified",
+       "4.8",
+       "Live"
+      ],
+      [
+       "Rohan D",
+       "Review",
+       "-",
+       "Pending"
+      ],
+      [
+       "Imran Q",
+       "Verified",
+       "4.7",
+       "Live"
+      ],
+      [
+       "Neha K",
+       "Verified",
+       "4.8",
+       "Live"
+      ],
+      [
+       "Mehul S",
+       "Review",
+       "-",
+       "Pending"
+      ]
+     ],
+     "feature": "verification"
+    },
+    {
+     "type": "list",
+     "title": "Commission",
+     "items": [
+      {
+       "title": "Standard",
+       "subtitle": "15% per session",
+       "emoji": "💰",
+       "meta": "Edit"
+      },
+      {
+       "emoji": "🧘",
+       "title": "Yoga",
+       "subtitle": "12% per session",
+       "meta": "Edit"
+      },
+      {
+       "emoji": "🥊",
+       "title": "Combat sports",
+       "subtitle": "15% per session",
+       "meta": "Edit"
+      },
+      {
+       "emoji": "🩺",
+       "title": "Rehab",
+       "subtitle": "18% per session",
+       "meta": "Edit"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Verification queue",
+     "items": [
+      {
+       "emoji": "🪪",
+       "title": "Rohan Das",
+       "subtitle": "Certificate uploaded",
+       "meta": "Review"
+      },
+      {
+       "emoji": "🪪",
+       "title": "Mehul Shah",
+       "subtitle": "Physio licence",
+       "meta": "Review"
+      },
+      {
+       "emoji": "🪪",
+       "title": "Lavanya R.",
+       "subtitle": "ID pending",
+       "meta": "Pending"
+      },
+      {
+       "emoji": "🪪",
+       "title": "Tarun B.",
+       "subtitle": "Background check",
+       "meta": "Today"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "highlight": "Swipe to match with a trainer, then book"
+}

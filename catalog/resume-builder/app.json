@@ -1,0 +1,687 @@
+{
+ "id": "resume-builder",
+ "name": "Resume Builder",
+ "tagline": "Build a resume from templates and export it to PDF",
+ "highlight": "Live resume score, AI tips and before/after preview",
+ "description": "Pick a template, fill in your details with guided prompts and download an ATS-friendly PDF. A visitor builds and saves resumes; the owner adds templates, tracks downloads and runs paid upgrades.",
+ "category": "Websites & creators",
+ "platform": "web",
+ "icon": "📄",
+ "tags": [
+  "resume",
+  "cv",
+  "job seekers",
+  "templates",
+  "pdf export",
+  "fresher",
+  "ats",
+  "career"
+ ],
+ "keywords": [
+  "cv maker",
+  "biodata maker",
+  "job portal resume",
+  "fresher resume",
+  "resume for it jobs",
+  "bio data format",
+  "free resume templates",
+  "resume pdf",
+  "cover letter",
+  "job application",
+  "ats friendly cv",
+  "college students placement",
+  "resume score",
+  "marriage biodata"
+ ],
+ "inspiredBy": [
+  "Canva",
+  "Zety"
+ ],
+ "idealFor": [
+  "Placement cells and colleges",
+  "Career coaches",
+  "Job portals and consultancies",
+  "Skill training institutes"
+ ],
+ "channels": [
+  "Web"
+ ],
+ "pricing": {
+  "tier": "Starter",
+  "oneTime": 25000,
+  "monthly": 5000,
+  "yearOne": 85000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#0D9488",
+  "accent": "#6366F1",
+  "mode": "light",
+  "font": "inter",
+  "radius": 10
+ },
+ "stack": [
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay UPI",
+  "PDF generation"
+ ],
+ "roles": [
+  {
+   "id": "visitor",
+   "name": "Job seeker",
+   "icon": "📱",
+   "description": "Picks a template, fills details and downloads a PDF",
+   "platform": "mobile"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Manages templates, plans and downloads",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "builder",
+   "name": "Guided builder",
+   "icon": "🧩",
+   "description": "Step-by-step sections with sample lines.",
+   "core": true
+  },
+  {
+   "id": "templates",
+   "name": "Template gallery",
+   "icon": "🎨",
+   "description": "Clean, ATS-safe designs to switch between.",
+   "core": true
+  },
+  {
+   "id": "pdf",
+   "name": "PDF export",
+   "icon": "📥",
+   "description": "One-click A4 PDF with selectable text.",
+   "screen": "export"
+  },
+  {
+   "id": "score",
+   "name": "Resume score",
+   "icon": "💯",
+   "description": "Tips on missing keywords and weak lines."
+  },
+  {
+   "id": "cover",
+   "name": "Cover letter",
+   "icon": "✉️",
+   "description": "Generate a matching cover letter."
+  },
+  {
+   "id": "premium",
+   "name": "Paid templates",
+   "icon": "💎",
+   "description": "Unlock premium designs with UPI."
+  },
+  {
+   "id": "analytics",
+   "name": "Template stats",
+   "icon": "📊",
+   "description": "See top templates and downloads.",
+   "screen": "stats"
+  },
+  {
+   "id": "languages",
+   "name": "Hindi & regional",
+   "icon": "🌐",
+   "description": "Build resumes with Hindi and regional text."
+  }
+ ],
+ "screens": [
+  {
+   "id": "templates",
+   "name": "Templates",
+   "icon": "📄",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Choose a template",
+     "subtitle": "12 designs",
+     "avatar": "📄"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search templates"
+    },
+    {
+     "items": [
+      {
+       "title": "Classic",
+       "subtitle": "Clean, ATS friendly",
+       "emoji": "📄",
+       "tag": "Free"
+      },
+      {
+       "title": "Modern",
+       "subtitle": "Two-column layout",
+       "emoji": "🧾",
+       "tag": "Free"
+      },
+      {
+       "title": "Executive",
+       "subtitle": "For 8+ years",
+       "emoji": "💼",
+       "tag": "Premium"
+      }
+     ],
+     "type": "carousel"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Fresher",
+      "Experienced",
+      "Creative",
+      "Tech",
+      "Government"
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Popular",
+     "layout": "grid",
+     "items": [
+      {
+       "title": "Classic",
+       "subtitle": "ATS safe",
+       "emoji": "📄",
+       "meta": "Free"
+      },
+      {
+       "title": "Modern",
+       "subtitle": "Two column",
+       "emoji": "🗂️",
+       "meta": "Free"
+      },
+      {
+       "title": "Executive",
+       "subtitle": "Premium",
+       "emoji": "💎",
+       "meta": "₹149"
+      },
+      {
+       "title": "Creative",
+       "subtitle": "Colour accents",
+       "emoji": "🎨",
+       "meta": "₹99"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Made for you",
+     "items": [
+      {
+       "title": "Fresher one-pager",
+       "subtitle": "Campus placements",
+       "emoji": "🎓",
+       "meta": "Free"
+      },
+      {
+       "title": "Developer",
+       "subtitle": "Projects first",
+       "emoji": "💻",
+       "meta": "Free"
+      },
+      {
+       "title": "Sales manager",
+       "subtitle": "Targets focused",
+       "emoji": "📈",
+       "meta": "₹99"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Unlock all designs for ₹299",
+     "emoji": "💎",
+     "feature": "premium"
+    },
+    {
+     "type": "button",
+     "label": "Open Build"
+    }
+   ]
+  },
+  {
+   "id": "builder",
+   "name": "Build",
+   "icon": "🧩",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Your details",
+     "subtitle": "Step 2 of 5",
+     "avatar": "🧩"
+    },
+    {
+     "type": "progress",
+     "label": "Resume 40% complete",
+     "value": 40
+    },
+    {
+     "prompt": "Improve my summary line",
+     "answer": "Try: 'Frontend developer with 3 years of React experience, who cut page load time by 40% at a Bengaluru fintech.' Lead with numbers and one clear skill.",
+     "suggestions": [
+      {
+       "q": "Add a skills line",
+       "a": "React, TypeScript, REST APIs, Git, Figma handoff."
+      },
+      {
+       "q": "Fresher version",
+       "a": "Final-year CS student with two shipped projects and a 9.1 CGPA."
+      }
+     ],
+     "feature": "score",
+     "type": "ai"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Details",
+      "Education",
+      "Experience",
+      "Skills",
+      "Review"
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Full name",
+      "Email",
+      "Phone",
+      "City",
+      "Career summary"
+     ],
+     "submit": "Save & next"
+    },
+    {
+     "type": "list",
+     "title": "Suggestions",
+     "items": [
+      {
+       "title": "Add a project",
+       "subtitle": "Stand out",
+       "emoji": "💡",
+       "meta": "+8 pts"
+      },
+      {
+       "title": "Add LinkedIn",
+       "subtitle": "Recruiters check it",
+       "emoji": "💡",
+       "meta": "+4 pts"
+      },
+      {
+       "title": "Quantify results",
+       "subtitle": "Use numbers",
+       "emoji": "💡",
+       "meta": "+6 pts"
+      }
+     ],
+     "feature": "score"
+    },
+    {
+     "type": "banner",
+     "text": "Add a project to stand out",
+     "emoji": "💡"
+    },
+    {
+     "type": "button",
+     "label": "Preview Export"
+    }
+   ]
+  },
+  {
+   "id": "export",
+   "name": "Export",
+   "icon": "📥",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Your resume is ready",
+     "subtitle": "Priya_Sharma_Resume.pdf",
+     "avatar": "📥"
+    },
+    {
+     "label": "Your resume score",
+     "before": "Before: 54/100",
+     "after": "After: 86/100",
+     "beforeEmoji": "📉",
+     "afterEmoji": "📈",
+     "type": "compare"
+    },
+    {
+     "type": "profile",
+     "name": "Priya Sharma",
+     "subtitle": "Frontend Developer · Pune",
+     "emoji": "👩‍💻"
+    },
+    {
+     "type": "progress",
+     "label": "Resume score: 78 of 100",
+     "value": 78,
+     "feature": "score"
+    },
+    {
+     "type": "list",
+     "title": "Improve your score",
+     "items": [
+      {
+       "title": "Contact details",
+       "subtitle": "Complete",
+       "emoji": "✅",
+       "meta": "10/10"
+      },
+      {
+       "title": "Skills section",
+       "subtitle": "8 skills",
+       "emoji": "✅",
+       "meta": "15/15"
+      },
+      {
+       "title": "Work impact",
+       "subtitle": "Add numbers",
+       "emoji": "⚠️",
+       "meta": "12/20"
+      },
+      {
+       "title": "Summary length",
+       "subtitle": "Too long",
+       "emoji": "⚠️",
+       "meta": "8/10"
+      }
+     ],
+     "feature": "score"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Classic",
+      "Modern",
+      "Executive",
+      "Creative"
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Download PDF"
+    },
+    {
+     "type": "button",
+     "label": "Write cover letter",
+     "feature": "cover"
+    }
+   ]
+  },
+  {
+   "id": "stats",
+   "name": "Templates",
+   "icon": "📊",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Template performance",
+     "subtitle": "Last 30 days",
+     "avatar": "📊"
+    },
+    {
+     "items": [
+      {
+       "label": "Resumes today",
+       "value": 842,
+       "live": true
+      },
+      {
+       "label": "PDF downloads",
+       "value": 611,
+       "live": true
+      },
+      {
+       "label": "Premium sales",
+       "value": 38
+      }
+     ],
+     "type": "counter"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Downloads",
+       "value": "8,420"
+      },
+      {
+       "label": "Paid",
+       "value": "312"
+      },
+      {
+       "label": "Revenue",
+       "value": "₹46k"
+      },
+      {
+       "label": "Rating",
+       "value": "4.7"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Downloads per week",
+     "kind": "line",
+     "values": [
+      220,
+      310,
+      280,
+      450,
+      520,
+      610,
+      580,
+      690
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Template",
+      "Uses",
+      "Rating",
+      "Revenue"
+     ],
+     "rows": [
+      [
+       "Classic",
+       "3,120",
+       "4.7",
+       "Free"
+      ],
+      [
+       "Modern",
+       "2,480",
+       "4.6",
+       "Free"
+      ],
+      [
+       "Executive",
+       "980",
+       "4.8",
+       "₹14.6k"
+      ],
+      [
+       "Creative",
+       "720",
+       "4.5",
+       "₹7.1k"
+      ],
+      [
+       "Developer",
+       "540",
+       "4.7",
+       "Free"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Top cities",
+     "items": [
+      {
+       "title": "Bengaluru",
+       "subtitle": "1,420 downloads",
+       "emoji": "📍",
+       "meta": "17%"
+      },
+      {
+       "title": "Pune",
+       "subtitle": "1,060 downloads",
+       "emoji": "📍",
+       "meta": "13%"
+      },
+      {
+       "title": "Hyderabad",
+       "subtitle": "880 downloads",
+       "emoji": "📍",
+       "meta": "10%"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Export report"
+    }
+   ]
+  },
+  {
+   "id": "manage",
+   "name": "Manage",
+   "icon": "🛠️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Templates & plans",
+     "subtitle": "12 templates",
+     "avatar": "🛠️"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Live",
+       "value": "10"
+      },
+      {
+       "label": "Drafts",
+       "value": "2"
+      },
+      {
+       "label": "Premium",
+       "value": "4"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Templates",
+     "items": [
+      {
+       "title": "Classic",
+       "subtitle": "Published",
+       "emoji": "📄",
+       "meta": "Free"
+      },
+      {
+       "title": "Executive",
+       "subtitle": "Published",
+       "emoji": "💎",
+       "meta": "₹149"
+      },
+      {
+       "title": "Creative",
+       "subtitle": "Draft",
+       "emoji": "🎨",
+       "meta": "Draft"
+      },
+      {
+       "title": "Modern",
+       "subtitle": "Published",
+       "emoji": "🗂️",
+       "meta": "Free"
+      },
+      {
+       "title": "Developer",
+       "subtitle": "Published",
+       "emoji": "💻",
+       "meta": "Free"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Plan",
+      "Price",
+      "Users",
+      "Renewal"
+     ],
+     "rows": [
+      [
+       "Free",
+       "₹0",
+       "7,800",
+       "-"
+      ],
+      [
+       "Premium",
+       "₹299",
+       "312",
+       "Yearly"
+      ],
+      [
+       "Pro",
+       "₹599",
+       "58",
+       "Yearly"
+      ],
+      [
+       "Campus",
+       "₹49",
+       "1,200",
+       "One-time"
+      ],
+      [
+       "Team",
+       "₹1,999",
+       "12",
+       "Yearly"
+      ]
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Template name",
+      "Price (₹)",
+      "Preview image"
+     ],
+     "submit": "Save template"
+    },
+    {
+     "type": "button",
+     "label": "Upload new template"
+    }
+   ]
+  }
+ ]
+}

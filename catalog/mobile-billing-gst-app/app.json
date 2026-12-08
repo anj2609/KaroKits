@@ -1,0 +1,725 @@
+{
+  "id": "mobile-billing-gst-app",
+  "name": "Mobile Billing & GST App",
+  "tagline": "Make GST bills, track stock and share invoices from your phone",
+  "description": "Billing, inventory and GST invoices on an Android phone. Built for a shop owner who bills at the counter or on the move: the Owner sees sales, stock and GST returns, while Staff create bills and take payments on their own login.",
+  "category": "Business operations",
+  "platform": "mobile",
+  "icon": "🧾",
+  "tags": [
+    "mobile billing",
+    "gst invoice",
+    "pos",
+    "phone billing",
+    "inventory",
+    "shop",
+    "counter billing",
+    "bill book"
+  ],
+  "keywords": [
+    "gst bill app",
+    "kirana billing",
+    "dukaan billing",
+    "bluetooth printer",
+    "thermal receipt",
+    "whatsapp invoice",
+    "hsn code",
+    "gstr 1",
+    "retail billing",
+    "bill from phone",
+    "stock and sales",
+    "upi qr on bill",
+    "small shop",
+    "mobile shop"
+  ],
+  "inspiredBy": [
+    "Vyapar",
+    "Khatabook"
+  ],
+  "idealFor": [
+    "Kirana and general stores",
+    "Mobile and electronics shops",
+    "Hardware and paint dealers",
+    "Traders billing on the go"
+  ],
+  "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+  ],
+  "pricing": {
+    "tier": "Mobile Lite",
+    "oneTime": 100000,
+    "monthly": 7500,
+    "yearOne": 190000,
+    "trial": "2 days"
+  },
+  "theme": {
+    "primary": "#2563EB",
+    "accent": "#F97316",
+    "mode": "light",
+    "font": "jakarta",
+    "radius": 12
+  },
+  "stack": [
+    "Flutter",
+    "Node.js",
+    "PostgreSQL",
+    "Razorpay",
+    "Firebase Cloud Messaging"
+  ],
+  "roles": [
+    {
+      "id": "owner",
+      "name": "Owner",
+      "icon": "🏪",
+      "description": "Sees sales, stock, GST summary and staff bills"
+    },
+    {
+      "id": "staff",
+      "name": "Staff",
+      "icon": "🧑‍💼",
+      "description": "Creates bills at the counter and collects payment"
+    }
+  ],
+  "features": [
+    {
+      "id": "quick-bill",
+      "name": "Quick GST bill",
+      "icon": "⚡",
+      "description": "Pick items, auto-apply GST and print or share.",
+      "core": true
+    },
+    {
+      "id": "stock",
+      "name": "Stock tracking",
+      "icon": "📦",
+      "description": "Stock drops automatically with every bill.",
+      "core": true
+    },
+    {
+      "id": "gst-reports",
+      "name": "GST summary",
+      "icon": "📊",
+      "description": "Monthly GSTR-1 style summary ready for your CA.",
+      "screen": "reports"
+    },
+    {
+      "id": "whatsapp-share",
+      "name": "WhatsApp invoice",
+      "icon": "💬",
+      "description": "Send the bill PDF to the customer in one tap."
+    },
+    {
+      "id": "printer",
+      "name": "Bluetooth printing",
+      "icon": "🖨️",
+      "description": "Print thermal receipts from the phone."
+    },
+    {
+      "id": "staff-bills",
+      "name": "Staff billing login",
+      "icon": "🔐",
+      "description": "Staff bill under their own login with limited access.",
+      "screen": "counter"
+    }
+  ],
+  "screens": [
+    {
+      "id": "home",
+      "name": "Home",
+      "icon": "🏪",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Sharma General Store",
+          "subtitle": "Today · 1 Dec",
+          "avatar": "🏪"
+        },
+        {
+          "type": "search",
+          "placeholder": "Search bills, items or customers"
+        },
+        {
+          "type": "counter",
+          "items": [
+            {
+              "label": "Today's sales",
+              "value": 48250,
+              "prefix": "₹",
+              "live": true
+            },
+            {
+              "label": "Bills made",
+              "value": 36,
+              "live": true
+            },
+            {
+              "label": "GST collected",
+              "value": 7360,
+              "prefix": "₹"
+            }
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Sales",
+              "value": "₹18,420"
+            },
+            {
+              "label": "Bills",
+              "value": "46"
+            },
+            {
+              "label": "Due",
+              "value": "₹6,300"
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "title": "Sales this week",
+          "kind": "bar",
+          "values": [
+            12400,
+            15800,
+            14200,
+            18420,
+            16100,
+            21000,
+            9800
+          ]
+        },
+        {
+          "type": "cards",
+          "title": "Quick actions",
+          "layout": "grid",
+          "items": [
+            {
+              "title": "New bill",
+              "subtitle": "Walk-in or party",
+              "emoji": "🧾",
+              "meta": "Start"
+            },
+            {
+              "title": "Add stock",
+              "subtitle": "Scan barcode",
+              "emoji": "📦",
+              "meta": "Scan"
+            },
+            {
+              "title": "Collect dues",
+              "subtitle": "₹6,300 pending",
+              "emoji": "💰",
+              "meta": "6 parties"
+            },
+            {
+              "title": "GST report",
+              "subtitle": "November filing",
+              "emoji": "📊",
+              "meta": "Open"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Low stock",
+          "items": [
+            {
+              "title": "Aashirvaad Atta 5kg",
+              "subtitle": "4 left",
+              "emoji": "🌾",
+              "meta": "Reorder"
+            },
+            {
+              "title": "Surf Excel 1kg",
+              "subtitle": "3 left",
+              "emoji": "🧴",
+              "meta": "Reorder"
+            },
+            {
+              "title": "India Gate Rice 5kg",
+              "subtitle": "5 left",
+              "emoji": "🍚",
+              "meta": "Reorder"
+            },
+            {
+              "title": "Amul Butter 500g",
+              "subtitle": "2 left",
+              "emoji": "🧈",
+              "meta": "Reorder"
+            }
+          ],
+          "feature": "stock"
+        },
+        {
+          "type": "banner",
+          "text": "GSTR-1 for November is due on 11 Dec",
+          "emoji": "🗓️",
+          "feature": "gst-reports"
+        },
+        {
+          "type": "button",
+          "label": "Create New bill"
+        }
+      ]
+    },
+    {
+      "id": "new-bill",
+      "name": "New bill",
+      "icon": "⚡",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "New bill #1047",
+          "subtitle": "Customer: Walk-in"
+        },
+        {
+          "type": "search",
+          "placeholder": "Scan or search item"
+        },
+        {
+          "type": "qr",
+          "label": "UPI pay & invoice",
+          "code": "upi://pay?pa=shop@upi&am=1180",
+          "sub": "Customer scans to pay ₹1,180"
+        },
+        {
+          "type": "list",
+          "title": "Items",
+          "items": [
+            {
+              "title": "Tata Salt 1kg",
+              "subtitle": "2 × ₹28 · 5% GST",
+              "emoji": "🧂",
+              "meta": "₹56"
+            },
+            {
+              "title": "Amul Butter 500g",
+              "subtitle": "1 × ₹285 · 12% GST",
+              "emoji": "🧈",
+              "meta": "₹285"
+            },
+            {
+              "title": "Maggi 12 pack",
+              "subtitle": "1 × ₹168 · 12% GST",
+              "emoji": "🍜",
+              "meta": "₹168"
+            },
+            {
+              "title": "Amul Taza 1L",
+              "subtitle": "2 × ₹54 · 5% GST",
+              "emoji": "🥛",
+              "meta": "₹108"
+            }
+          ]
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Walk-in",
+            "Anita Devi",
+            "Raj Traders",
+            "+ Party"
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Total ₹509 · GST ₹43 included",
+          "emoji": "🧾",
+          "feature": "quick-bill"
+        },
+        {
+          "type": "list",
+          "title": "Payment mode",
+          "items": [
+            {
+              "title": "UPI",
+              "subtitle": "GPay, PhonePe, Paytm",
+              "emoji": "💸",
+              "meta": "₹509"
+            },
+            {
+              "title": "Cash",
+              "subtitle": "Collect at counter",
+              "emoji": "💵",
+              "meta": "₹509"
+            },
+            {
+              "title": "Credit",
+              "subtitle": "Add to Khata",
+              "emoji": "📒",
+              "meta": "₹509"
+            },
+            {
+              "title": "Card",
+              "subtitle": "POS machine",
+              "emoji": "🏦",
+              "meta": "₹509"
+            }
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Bill will be shared on WhatsApp",
+          "emoji": "💬",
+          "feature": "whatsapp-share"
+        },
+        {
+          "type": "button",
+          "label": "Collect via UPI"
+        }
+      ]
+    },
+    {
+      "id": "items",
+      "name": "Stock",
+      "icon": "📦",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Stock",
+          "subtitle": "312 items · ₹2.4L value"
+        },
+        {
+          "type": "checklist",
+          "title": "Stock count today",
+          "items": [
+            "Rice 25 kg",
+            "Toor dal 10 kg",
+            "Sunflower oil 15 L",
+            "Sugar 50 kg"
+          ],
+          "done": [
+            0
+          ]
+        },
+        {
+          "type": "search",
+          "placeholder": "Search item or barcode"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "All",
+            "Low stock",
+            "Expiring"
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Items",
+              "value": "312"
+            },
+            {
+              "label": "Value",
+              "value": "₹2.4L"
+            },
+            {
+              "label": "Low",
+              "value": "14"
+            },
+            {
+              "label": "Expiring",
+              "value": "6"
+            }
+          ],
+          "feature": "stock"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Item",
+            "Qty",
+            "Price"
+          ],
+          "rows": [
+            [
+              "Tata Salt 1kg",
+              "86",
+              "₹28"
+            ],
+            [
+              "Surf Excel 1kg",
+              "3",
+              "₹215"
+            ],
+            [
+              "Parle-G 800g",
+              "54",
+              "₹72"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Needs attention",
+          "items": [
+            {
+              "title": "Surf Excel 1kg",
+              "subtitle": "3 left · reorder at 10",
+              "emoji": "🧴",
+              "meta": "Low"
+            },
+            {
+              "title": "Amul Taza 1L",
+              "subtitle": "Expires 4 Dec",
+              "emoji": "🥛",
+              "meta": "6 days"
+            },
+            {
+              "title": "Britannia Good Day",
+              "subtitle": "Expires 9 Dec",
+              "emoji": "🍪",
+              "meta": "11 days"
+            },
+            {
+              "title": "India Gate Rice 5kg",
+              "subtitle": "5 left · reorder at 8",
+              "emoji": "🍚",
+              "meta": "Low"
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "label": "Create New bill"
+        }
+      ]
+    },
+    {
+      "id": "reports",
+      "name": "GST",
+      "icon": "📊",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "GST summary",
+          "subtitle": "November 2026"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Taxable",
+              "value": "₹4.2L"
+            },
+            {
+              "label": "GST out",
+              "value": "₹31k"
+            },
+            {
+              "label": "GST in",
+              "value": "₹22k"
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "title": "Taxable sales by day",
+          "kind": "bar",
+          "values": [
+            11200,
+            14800,
+            13100,
+            17400,
+            15600,
+            20100,
+            9200,
+            12800,
+            16400,
+            18900
+          ],
+          "feature": "gst-reports"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Rate",
+            "Taxable",
+            "Tax"
+          ],
+          "rows": [
+            [
+              "5%",
+              "₹1.1L",
+              "₹5.5k"
+            ],
+            [
+              "12%",
+              "₹2.0L",
+              "₹24k"
+            ],
+            [
+              "18%",
+              "₹1.1L",
+              "₹20k"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Pending returns",
+          "items": [
+            {
+              "title": "GSTR-1 · Nov",
+              "subtitle": "Due 11 Dec",
+              "emoji": "📄",
+              "meta": "₹31k"
+            },
+            {
+              "title": "GSTR-3B · Nov",
+              "subtitle": "Due 20 Dec",
+              "emoji": "📄",
+              "meta": "₹9k"
+            },
+            {
+              "title": "GSTR-1 · Oct",
+              "subtitle": "Filed 9 Nov",
+              "emoji": "✅",
+              "meta": "Filed"
+            },
+            {
+              "title": "GSTR-3B · Oct",
+              "subtitle": "Filed 18 Nov",
+              "emoji": "✅",
+              "meta": "Filed"
+            }
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Invoices are exported in the format your CA needs",
+          "emoji": "📤"
+        },
+        {
+          "type": "button",
+          "label": "Share with CA"
+        }
+      ]
+    },
+    {
+      "id": "counter",
+      "name": "Counter",
+      "icon": "🧑‍💼",
+      "role": "staff",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Counter · Rohit",
+          "subtitle": "Shift 10 am – 8 pm",
+          "avatar": "🧑‍💼"
+        },
+        {
+          "type": "tracker",
+          "steps": [
+            "Items added",
+            "Bill created",
+            "Printed",
+            "Shared on WhatsApp",
+            "Paid"
+          ],
+          "current": 2,
+          "title": "Current bill",
+          "mover": "🧾"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "My bills",
+              "value": "23"
+            },
+            {
+              "label": "Cash",
+              "value": "₹6,100"
+            },
+            {
+              "label": "UPI",
+              "value": "₹8,350"
+            }
+          ]
+        },
+        {
+          "type": "chips",
+          "items": [
+            "All",
+            "UPI",
+            "Cash",
+            "Credit"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Recent bills",
+          "items": [
+            {
+              "title": "#1046 · Walk-in",
+              "subtitle": "UPI · 4:12 pm",
+              "emoji": "✅",
+              "meta": "₹340"
+            },
+            {
+              "title": "#1045 · Anita Devi",
+              "subtitle": "Cash · 3:55 pm",
+              "emoji": "✅",
+              "meta": "₹920"
+            },
+            {
+              "title": "#1044 · Walk-in",
+              "subtitle": "UPI · 3:20 pm",
+              "emoji": "✅",
+              "meta": "₹215"
+            },
+            {
+              "title": "#1043 · Raj Traders",
+              "subtitle": "Credit · 2:48 pm",
+              "emoji": "⏳",
+              "meta": "₹1,860"
+            },
+            {
+              "title": "#1042 · Walk-in",
+              "subtitle": "Cash · 2:10 pm",
+              "emoji": "✅",
+              "meta": "₹130"
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "title": "My bills by hour",
+          "kind": "bar",
+          "values": [
+            2,
+            3,
+            5,
+            4,
+            2,
+            3,
+            4,
+            5,
+            6,
+            3
+          ],
+          "feature": "staff-bills"
+        },
+        {
+          "type": "banner",
+          "text": "Printer connected · 58mm Bluetooth",
+          "emoji": "🖨️",
+          "feature": "printer"
+        },
+        {
+          "type": "button",
+          "label": "Start new bill",
+          "feature": "staff-bills"
+        }
+      ]
+    }
+  ],
+  "highlight": "Bill in 10 seconds, share invoice on WhatsApp"
+}

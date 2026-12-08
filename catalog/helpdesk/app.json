@@ -1,0 +1,852 @@
+{
+  "id": "helpdesk",
+  "name": "Helpdesk",
+  "tagline": "Turn email and WhatsApp messages into tickets with SLAs",
+  "description": "Tickets from email and WhatsApp, SLAs and canned replies. Support agents work a single queue with response timers, customers raise and track tickets, and admins set SLA rules, teams and reports.",
+  "category": "Productivity",
+  "platform": "web",
+  "icon": "🎧",
+  "tags": [
+    "helpdesk",
+    "tickets",
+    "support",
+    "sla",
+    "canned replies",
+    "email tickets",
+    "whatsapp support",
+    "agent queue"
+  ],
+  "keywords": [
+    "customer support software",
+    "zendesk alternative",
+    "freshdesk alternative",
+    "ticketing system",
+    "support inbox",
+    "response time",
+    "escalation",
+    "customer care",
+    "complaint management",
+    "service desk",
+    "csat",
+    "assign tickets",
+    "it support desk",
+    "first response time"
+  ],
+  "inspiredBy": [
+    "Zendesk",
+    "Freshdesk"
+  ],
+  "idealFor": [
+    "Software and SaaS companies",
+    "Consumer brands with support teams",
+    "IT service providers",
+    "Telecom and ISP resellers"
+  ],
+  "channels": [
+    "Web"
+  ],
+  "pricing": {
+    "tier": "Pro",
+    "oneTime": 100000,
+    "monthly": 10000,
+    "yearOne": 220000,
+    "trial": "2 days"
+  },
+  "theme": {
+    "primary": "#0369A1",
+    "accent": "#F43F5E",
+    "mode": "light",
+    "font": "inter",
+    "radius": 8
+  },
+  "stack": [
+    "Next.js",
+    "Node.js",
+    "PostgreSQL",
+    "Redis",
+    "WhatsApp Cloud API"
+  ],
+  "roles": [
+    {
+      "id": "agent",
+      "name": "Agent",
+      "icon": "🎧",
+      "description": "Works the ticket queue and replies from one inbox"
+    },
+    {
+      "id": "customer",
+      "name": "Customer",
+      "icon": "🙋",
+      "description": "Raises tickets and tracks status"
+    },
+    {
+      "id": "admin",
+      "name": "Admin",
+      "icon": "🛠️",
+      "description": "Sets SLAs, canned replies, teams and reports"
+    }
+  ],
+  "features": [
+    {
+      "id": "queue",
+      "name": "Unified ticket queue",
+      "icon": "📥",
+      "description": "Email and WhatsApp messages land as tickets.",
+      "core": true
+    },
+    {
+      "id": "replies",
+      "name": "Ticket conversation",
+      "icon": "💬",
+      "description": "Reply, add internal notes and change status.",
+      "core": true
+    },
+    {
+      "id": "sla",
+      "name": "SLA timers",
+      "icon": "⏱️",
+      "description": "First-response and resolution timers per priority."
+    },
+    {
+      "id": "canned",
+      "name": "Canned replies",
+      "icon": "⚡",
+      "description": "Saved answers inserted with a shortcut."
+    },
+    {
+      "id": "reports",
+      "name": "Support reports",
+      "icon": "📊",
+      "description": "Volume, response time and CSAT by agent.",
+      "screen": "reports"
+    },
+    {
+      "id": "portal",
+      "name": "Customer portal",
+      "icon": "🌐",
+      "description": "Customers raise and follow tickets online.",
+      "screen": "portal"
+    }
+  ],
+  "screens": [
+    {
+      "id": "queue",
+      "name": "Queue",
+      "icon": "📥",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "My queue",
+          "subtitle": "12 open · 3 breaching SLA"
+        },
+        {
+          "type": "kanban",
+          "columns": [
+            {
+              "title": "Open",
+              "cards": [
+                "#2041 Refund delay",
+                "#2043 Login issue"
+              ]
+            },
+            {
+              "title": "Pending",
+              "cards": [
+                "#2038 Invoice copy"
+              ]
+            },
+            {
+              "title": "Resolved",
+              "cards": [
+                "#2031 Address change"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Open",
+              "value": "12"
+            },
+            {
+              "label": "Breaching SLA",
+              "value": "3"
+            },
+            {
+              "label": "Avg reply",
+              "value": "42 min"
+            },
+            {
+              "label": "Solved today",
+              "value": "19"
+            }
+          ],
+          "feature": "queue"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Open",
+            "Pending",
+            "On hold",
+            "Solved"
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Ticket",
+            "Customer",
+            "SLA",
+            "Via"
+          ],
+          "rows": [
+            [
+              "#4821 Refund delay",
+              "Anita R",
+              "12 min",
+              "Email"
+            ],
+            [
+              "#4820 Login issue",
+              "Vikas P",
+              "1h 5m",
+              "WhatsApp"
+            ],
+            [
+              "#4817 Invoice copy",
+              "Zenith Ltd",
+              "3h",
+              "Email"
+            ],
+            [
+              "#4815 COD not shown",
+              "Pooja S",
+              "3h 40m",
+              "WhatsApp"
+            ],
+            [
+              "#4812 Wrong size sent",
+              "Rahul M",
+              "5h",
+              "Email"
+            ],
+            [
+              "#4809 GST bill edit",
+              "Deccan Foods",
+              "7h",
+              "Email"
+            ]
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "2 tickets will breach SLA in 15 min",
+          "emoji": "⏱️",
+          "feature": "sla"
+        },
+        {
+          "type": "list",
+          "title": "Unassigned",
+          "items": [
+            {
+              "title": "#4823 Delivery query",
+              "subtitle": "Meera T · Email",
+              "emoji": "📩",
+              "meta": "New"
+            },
+            {
+              "title": "#4822 Warranty claim",
+              "subtitle": "Sandeep K · WhatsApp",
+              "emoji": "💬",
+              "meta": "New"
+            },
+            {
+              "title": "#4819 Bulk order price",
+              "subtitle": "Patil Traders · Email",
+              "emoji": "📩",
+              "meta": "New"
+            },
+            {
+              "title": "#4816 Cancel order",
+              "subtitle": "Nisha V · WhatsApp",
+              "emoji": "💬",
+              "meta": "New"
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "label": "Open Ticket"
+        }
+      ]
+    },
+    {
+      "id": "ticket",
+      "name": "Ticket",
+      "icon": "💬",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "#4821 Refund delay",
+          "subtitle": "Anita R · High · Email"
+        },
+        {
+          "type": "countdown",
+          "label": "SLA breach in",
+          "minutes": 95,
+          "sub": "First reply due by 4:15 pm"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Priority",
+              "value": "High"
+            },
+            {
+              "label": "SLA left",
+              "value": "12 min"
+            },
+            {
+              "label": "Replies",
+              "value": "3"
+            },
+            {
+              "label": "Customer since",
+              "value": "2023"
+            }
+          ],
+          "feature": "sla"
+        },
+        {
+          "type": "chat",
+          "messages": [
+            {
+              "from": "them",
+              "text": "My refund of ₹1,499 is not credited yet"
+            },
+            {
+              "from": "me",
+              "text": "Checking with payments, one moment"
+            },
+            {
+              "from": "them",
+              "text": "Order 55821, paid via UPI"
+            }
+          ]
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Refund status",
+            "Apology",
+            "Need order ID"
+          ],
+          "feature": "canned"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Order",
+            "Date",
+            "Amount",
+            "Status"
+          ],
+          "rows": [
+            [
+              "55821",
+              "24 Nov",
+              "₹1,499",
+              "Refund due"
+            ],
+            [
+              "55102",
+              "2 Nov",
+              "₹2,350",
+              "Delivered"
+            ],
+            [
+              "54810",
+              "18 Oct",
+              "₹799",
+              "Delivered"
+            ],
+            [
+              "54233",
+              "30 Sep",
+              "₹1,120",
+              "Returned"
+            ],
+            [
+              "53977",
+              "12 Sep",
+              "₹640",
+              "Delivered"
+            ]
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Customer has paid via UPI · ref 4128 7761",
+          "emoji": "💸"
+        },
+        {
+          "type": "button",
+          "label": "Send reply and set Pending"
+        }
+      ]
+    },
+    {
+      "id": "portal",
+      "name": "My tickets",
+      "icon": "🌐",
+      "role": "customer",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "My tickets",
+          "subtitle": "Zenith Traders"
+        },
+        {
+          "type": "tracker",
+          "steps": [
+            "Received",
+            "Assigned",
+            "In progress",
+            "Resolved"
+          ],
+          "current": 1,
+          "title": "Ticket #2041",
+          "eta": "Reply within 2 hrs",
+          "mover": "🎧"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Open",
+              "value": "1"
+            },
+            {
+              "label": "Solved",
+              "value": "7"
+            },
+            {
+              "label": "Avg reply",
+              "value": "42 min"
+            },
+            {
+              "label": "Rating",
+              "value": "4.5"
+            }
+          ]
+        },
+        {
+          "type": "form",
+          "fields": [
+            "Subject",
+            "Describe the issue",
+            "Attach screenshot"
+          ],
+          "submit": "Raise ticket"
+        },
+        {
+          "type": "list",
+          "title": "Recent",
+          "items": [
+            {
+              "title": "Invoice copy needed",
+              "subtitle": "Solved by Neha",
+              "emoji": "✅",
+              "meta": "2d"
+            },
+            {
+              "title": "Refund delay",
+              "subtitle": "In progress",
+              "emoji": "🕐",
+              "meta": "Today"
+            },
+            {
+              "title": "Change delivery address",
+              "subtitle": "Solved by Imran",
+              "emoji": "✅",
+              "meta": "1w"
+            },
+            {
+              "title": "Wrong item received",
+              "subtitle": "Replaced",
+              "emoji": "✅",
+              "meta": "3w"
+            },
+            {
+              "title": "GST bill correction",
+              "subtitle": "Solved",
+              "emoji": "✅",
+              "meta": "6w"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Ticket",
+            "Subject",
+            "Status",
+            "Updated"
+          ],
+          "rows": [
+            [
+              "#4821",
+              "Refund delay",
+              "In progress",
+              "Today"
+            ],
+            [
+              "#4702",
+              "Invoice copy needed",
+              "Solved",
+              "2d ago"
+            ],
+            [
+              "#4655",
+              "Change delivery address",
+              "Solved",
+              "1 wk"
+            ],
+            [
+              "#4590",
+              "Wrong item received",
+              "Solved",
+              "3 wk"
+            ],
+            [
+              "#4488",
+              "GST bill correction",
+              "Solved",
+              "6 wk"
+            ]
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Reply on WhatsApp or email and we keep the thread",
+          "emoji": "💬"
+        },
+        {
+          "type": "list",
+          "title": "Helpful articles",
+          "items": [
+            {
+              "title": "Track your order",
+              "subtitle": "2 min read",
+              "emoji": "📦",
+              "meta": "Read"
+            },
+            {
+              "title": "How refunds work",
+              "subtitle": "3 min read",
+              "emoji": "💸",
+              "meta": "Read"
+            },
+            {
+              "title": "Download GST invoice",
+              "subtitle": "1 min read",
+              "emoji": "🧾",
+              "meta": "Read"
+            },
+            {
+              "title": "Return a product",
+              "subtitle": "2 min read",
+              "emoji": "🔁",
+              "meta": "Read"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config",
+      "name": "Settings",
+      "icon": "🛠️",
+      "role": "admin",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "SLA & automation",
+          "subtitle": "Business hours 9–7 IST"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Policies",
+              "value": "4"
+            },
+            {
+              "label": "Canned replies",
+              "value": "18"
+            },
+            {
+              "label": "Automations",
+              "value": "6"
+            },
+            {
+              "label": "Agents",
+              "value": "7"
+            }
+          ],
+          "feature": "canned"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Priority",
+            "First reply",
+            "Resolve"
+          ],
+          "rows": [
+            [
+              "Urgent",
+              "15 min",
+              "4 h"
+            ],
+            [
+              "High",
+              "1 h",
+              "8 h"
+            ],
+            [
+              "Normal",
+              "4 h",
+              "24 h"
+            ],
+            [
+              "Low",
+              "8 h",
+              "48 h"
+            ],
+            [
+              "Enquiry",
+              "12 h",
+              "72 h"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Channels",
+          "items": [
+            {
+              "title": "support@brand.in",
+              "subtitle": "Connected",
+              "emoji": "✉️",
+              "meta": "On"
+            },
+            {
+              "title": "WhatsApp +91 98xxx",
+              "subtitle": "Connected",
+              "emoji": "💬",
+              "meta": "On"
+            },
+            {
+              "title": "SMS +91 97xxx",
+              "subtitle": "Backup",
+              "emoji": "📱",
+              "meta": "Off"
+            },
+            {
+              "title": "Help centre form",
+              "subtitle": "brand.in/help",
+              "emoji": "🌐",
+              "meta": "On"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Canned replies",
+          "items": [
+            {
+              "title": "Refund status",
+              "subtitle": "Shared 128 times",
+              "emoji": "💬",
+              "meta": "Edit"
+            },
+            {
+              "title": "Apology and ETA",
+              "subtitle": "Shared 96 times",
+              "emoji": "🙏",
+              "meta": "Edit"
+            },
+            {
+              "title": "Need order ID",
+              "subtitle": "Shared 211 times",
+              "emoji": "🔎",
+              "meta": "Edit"
+            },
+            {
+              "title": "Closing thanks",
+              "subtitle": "Shared 340 times",
+              "emoji": "✅",
+              "meta": "Edit"
+            }
+          ],
+          "feature": "canned"
+        },
+        {
+          "type": "banner",
+          "text": "Tickets auto-escalate when SLA is breached",
+          "emoji": "⏱️",
+          "feature": "sla"
+        },
+        {
+          "type": "button",
+          "label": "Open Reports"
+        }
+      ]
+    },
+    {
+      "id": "reports",
+      "name": "Reports",
+      "icon": "📊",
+      "role": "admin",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Support report",
+          "subtitle": "Last 30 days"
+        },
+        {
+          "type": "counter",
+          "items": [
+            {
+              "label": "Tickets today",
+              "value": 142,
+              "live": true
+            },
+            {
+              "label": "Resolved",
+              "value": 118,
+              "live": true
+            },
+            {
+              "label": "Avg reply",
+              "value": 14,
+              "suffix": " min"
+            }
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Tickets",
+              "value": "1,284"
+            },
+            {
+              "label": "Avg reply",
+              "value": "42 min"
+            },
+            {
+              "label": "CSAT",
+              "value": "4.5"
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "title": "Tickets per day",
+          "kind": "line",
+          "values": [
+            38,
+            44,
+            40,
+            52,
+            47,
+            31,
+            28,
+            45,
+            49,
+            41
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Agent",
+            "Solved",
+            "CSAT",
+            "Avg reply"
+          ],
+          "rows": [
+            [
+              "Neha",
+              "212",
+              "4.7",
+              "31 min"
+            ],
+            [
+              "Imran",
+              "188",
+              "4.5",
+              "44 min"
+            ],
+            [
+              "Pooja",
+              "176",
+              "4.6",
+              "38 min"
+            ],
+            [
+              "Vikram",
+              "141",
+              "4.3",
+              "52 min"
+            ],
+            [
+              "Sana",
+              "132",
+              "4.8",
+              "35 min"
+            ]
+          ]
+        },
+        {
+          "type": "cards",
+          "title": "Top issues",
+          "layout": "row",
+          "items": [
+            {
+              "title": "Refund delay",
+              "subtitle": "212 tickets",
+              "emoji": "💸",
+              "meta": "17%"
+            },
+            {
+              "title": "Delivery status",
+              "subtitle": "188 tickets",
+              "emoji": "📦",
+              "meta": "15%"
+            },
+            {
+              "title": "Login help",
+              "subtitle": "141 tickets",
+              "emoji": "🔑",
+              "meta": "11%"
+            }
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "First-reply SLA met on 94% of tickets",
+          "emoji": "✅",
+          "feature": "sla"
+        }
+      ]
+    }
+  ],
+  "highlight": "Ticket kanban with SLA countdown"
+}

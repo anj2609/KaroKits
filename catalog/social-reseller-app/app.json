@@ -1,0 +1,795 @@
+{
+ "id": "social-reseller-app",
+ "name": "Social Reseller App",
+ "tagline": "Share products on WhatsApp, add your margin, get paid",
+ "description": "Resellers share products to WhatsApp, add their margin and track payouts. Resellers pick supplier products, set their own margin and share to WhatsApp groups; the supplier ships directly. Suppliers upload stock and the admin settles payouts.",
+ "category": "Commerce",
+ "platform": "mobile",
+ "icon": "📲",
+ "tags": [
+  "reseller",
+  "resell",
+  "whatsapp share",
+  "margin",
+  "supplier",
+  "payouts",
+  "work from home",
+  "catalogue sharing"
+ ],
+ "keywords": [
+  "reselling app",
+  "earn from home",
+  "ghar baithe kamai",
+  "whatsapp catalogue",
+  "dropshipping",
+  "dropship india",
+  "reseller marketplace",
+  "add my margin",
+  "cod orders",
+  "supplier panel",
+  "homemaker business",
+  "commission earning",
+  "wholesale to reseller",
+  "share and earn"
+ ],
+ "inspiredBy": [
+  "Meesho"
+ ],
+ "idealFor": [
+  "Wholesalers who want a reseller network",
+  "Women entrepreneurs selling from home",
+  "Saree and fashion suppliers",
+  "Gift and home-decor sellers"
+ ],
+ "channels": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "pricing": {
+  "tier": "Mobile Pro",
+  "oneTime": 150000,
+  "monthly": 10000,
+  "yearOne": 270000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#C026D3",
+  "accent": "#FDE047",
+  "mode": "light",
+  "font": "rounded",
+  "radius": 18
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay",
+  "Firebase Cloud Messaging",
+  "WhatsApp share intents"
+ ],
+ "roles": [
+  {
+   "id": "reseller",
+   "name": "Reseller",
+   "icon": "📲",
+   "description": "Shares catalogues, adds margin and tracks earnings"
+  },
+  {
+   "id": "supplier",
+   "name": "Supplier",
+   "icon": "🏭",
+   "description": "Lists products and ships reseller orders",
+   "platform": "web"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Approves suppliers and runs payouts",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "catalogue",
+   "name": "Supplier catalogue",
+   "icon": "📦",
+   "description": "Browse wholesale products across categories.",
+   "core": true
+  },
+  {
+   "id": "margin",
+   "name": "Margin pricing",
+   "icon": "🧮",
+   "description": "Resellers add their own margin on top of the base price.",
+   "core": true
+  },
+  {
+   "id": "share",
+   "name": "One-tap WhatsApp share",
+   "icon": "📤",
+   "description": "Images, price and description go to groups."
+  },
+  {
+   "id": "payouts",
+   "name": "Earnings & payouts",
+   "icon": "💰",
+   "description": "Margin is paid to the reseller's UPI after delivery.",
+   "screen": "earnings"
+  },
+  {
+   "id": "cod",
+   "name": "Cash-on-delivery orders",
+   "icon": "💵",
+   "description": "Reseller's customer pays at the door."
+  },
+  {
+   "id": "returns",
+   "name": "Return tracking",
+   "icon": "↩️",
+   "description": "Track returns so the margin is adjusted."
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Catalogue",
+   "icon": "📦",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Hi Sunita",
+     "subtitle": "Your shop: Sunita Fashions",
+     "avatar": "📲"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search sarees, kurtis, toys"
+    },
+    {
+     "type": "stories",
+     "items": [
+      {
+       "title": "Trending",
+       "emoji": "🔥"
+      },
+      {
+       "title": "Kurtis",
+       "emoji": "👗"
+      },
+      {
+       "title": "Home",
+       "emoji": "🏠"
+      },
+      {
+       "title": "Kids",
+       "emoji": "🧸"
+      },
+      {
+       "title": "Jewellery",
+       "emoji": "💍"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Sarees",
+      "Kurtis",
+      "Kids",
+      "Home",
+      "Jewellery"
+     ]
+    },
+    {
+     "type": "countdown",
+     "label": "Diwali margin boost ends",
+     "minutes": 600,
+     "sub": "+₹50 extra on every sale"
+    },
+    {
+     "type": "cards",
+     "layout": "grid",
+     "items": [
+      {
+       "title": "Banarasi Saree",
+       "subtitle": "Base ₹620",
+       "emoji": "🥻",
+       "meta": "+₹180"
+      },
+      {
+       "title": "Rayon Kurti",
+       "subtitle": "Base ₹290",
+       "emoji": "👚",
+       "meta": "+₹110"
+      },
+      {
+       "title": "Oxidised Jhumka",
+       "subtitle": "Base ₹90",
+       "emoji": "💍",
+       "meta": "+₹60"
+      },
+      {
+       "title": "Cotton Bedsheet",
+       "subtitle": "Base ₹340",
+       "emoji": "🛏️",
+       "meta": "+₹120"
+      }
+     ],
+     "title": "Hot this week"
+    },
+    {
+     "type": "list",
+     "title": "Trending in your group",
+     "items": [
+      {
+       "title": "Anarkali Kurti",
+       "subtitle": "Base ₹410 · Surat",
+       "emoji": "👗",
+       "meta": "+₹140"
+      },
+      {
+       "title": "Kids Frock",
+       "subtitle": "Base ₹220 · Delhi",
+       "emoji": "👧",
+       "meta": "+₹90"
+      },
+      {
+       "title": "Steel Lunchbox",
+       "subtitle": "Base ₹180 · Pune",
+       "emoji": "🍱",
+       "meta": "+₹70"
+      },
+      {
+       "title": "Silk Saree",
+       "subtitle": "Base ₹880 · Kanchi",
+       "emoji": "🥻",
+       "meta": "+₹260"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Free shipping on all orders above ₹299",
+     "emoji": "🚚"
+    },
+    {
+     "type": "button",
+     "label": "Open Add margin"
+    }
+   ]
+  },
+  {
+   "id": "product",
+   "name": "Add margin",
+   "icon": "🧮",
+   "blocks": [
+    {
+     "type": "hero",
+     "title": "Banarasi Saree",
+     "subtitle": "Base ₹620 · Ships in 2 days",
+     "cta": "Share now",
+     "emoji": "🥻"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Base",
+       "value": "₹620"
+      },
+      {
+       "label": "Your margin",
+       "value": "₹180"
+      },
+      {
+       "label": "Customer pays",
+       "value": "₹800"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Your margin ₹",
+      "Customer price"
+     ],
+     "submit": "Save price",
+     "feature": "margin"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Saree Lovers group",
+       "subtitle": "1,240 members",
+       "emoji": "💬",
+       "meta": "Send"
+      },
+      {
+       "title": "Family circle",
+       "subtitle": "86 members",
+       "emoji": "💬",
+       "meta": "Send"
+      },
+      {
+       "title": "Sunita's customers",
+       "subtitle": "212 contacts",
+       "emoji": "👥",
+       "meta": "Send"
+      },
+      {
+       "title": "Status update",
+       "subtitle": "Post to WhatsApp",
+       "emoji": "📲",
+       "meta": "Post"
+      }
+     ],
+     "title": "Share to",
+     "feature": "share"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "WhatsApp",
+      "Facebook",
+      "Instagram",
+      "Copy link"
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Customers can pay cash on delivery",
+     "emoji": "💵",
+     "feature": "cod"
+    },
+    {
+     "type": "list",
+     "title": "Customer reviews",
+     "items": [
+      {
+       "title": "Rekha P.",
+       "subtitle": "Lovely zari work",
+       "emoji": "⭐",
+       "meta": "4.8"
+      },
+      {
+       "title": "Lata M.",
+       "subtitle": "Fast delivery",
+       "emoji": "⭐",
+       "meta": "4.6"
+      },
+      {
+       "title": "Meena R.",
+       "subtitle": "Colour matches",
+       "emoji": "⭐",
+       "meta": "5.0"
+      },
+      {
+       "title": "Kavita B.",
+       "subtitle": "Value for money",
+       "emoji": "⭐",
+       "meta": "4.5"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Share now and see Earnings"
+    }
+   ]
+  },
+  {
+   "id": "earnings",
+   "name": "Earnings",
+   "icon": "💰",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Earnings",
+     "subtitle": "This month"
+    },
+    {
+     "type": "streak",
+     "days": 4,
+     "label": "Daily share streak"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Earned",
+       "value": "₹18.4k"
+      },
+      {
+       "label": "Orders",
+       "value": "92"
+      },
+      {
+       "label": "Pending",
+       "value": "₹3.2k"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Weekly margin",
+     "kind": "bar",
+     "values": [
+      2100,
+      3500,
+      2800,
+      4200,
+      3900,
+      4600,
+      5100,
+      4800
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Next payout on Friday",
+     "value": 60
+    },
+    {
+     "type": "list",
+     "title": "Recent orders",
+     "items": [
+      {
+       "title": "Banarasi Saree",
+       "subtitle": "Delivered · Jaipur",
+       "emoji": "✅",
+       "meta": "+₹180"
+      },
+      {
+       "title": "Rayon Kurti",
+       "subtitle": "In transit · Patna",
+       "emoji": "🚚",
+       "meta": "+₹110"
+      },
+      {
+       "title": "Jhumka Set",
+       "subtitle": "Return window",
+       "emoji": "⏳",
+       "meta": "+₹60"
+      },
+      {
+       "title": "Cotton Bedsheet",
+       "subtitle": "Delivered · Kota",
+       "emoji": "✅",
+       "meta": "+₹120"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "2 returns pending: margin held till review",
+     "emoji": "↩️"
+    },
+    {
+     "type": "button",
+     "label": "Withdraw to UPI or open Catalogue"
+    }
+   ]
+  },
+  {
+   "id": "stock",
+   "name": "Stock",
+   "icon": "🏭",
+   "role": "supplier",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Supplier panel",
+     "subtitle": "Surat Textiles"
+    },
+    {
+     "type": "kanban",
+     "columns": [
+      {
+       "title": "New orders",
+       "cards": [
+        "Kurti set x6 · Surat",
+        "Bedsheet x4 · Jaipur"
+       ]
+      },
+      {
+       "title": "Packed",
+       "cards": [
+        "Saree x3 · Indore"
+       ]
+      },
+      {
+       "title": "Handed to courier",
+       "cards": [
+        "Toys x10 · Pune"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Products",
+       "value": "180"
+      },
+      {
+       "label": "To ship",
+       "value": "23"
+      },
+      {
+       "label": "Returns",
+       "value": "4"
+      },
+      {
+       "label": "Rating",
+       "value": "4.7"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "All",
+      "To ship",
+      "Low stock",
+      "Returns"
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "#R881 Banarasi Saree",
+       "subtitle": "Jaipur · COD",
+       "emoji": "📦",
+       "meta": "Ship"
+      },
+      {
+       "title": "#R882 Rayon Kurti",
+       "subtitle": "Patna · Paid",
+       "emoji": "📦",
+       "meta": "Ship"
+      },
+      {
+       "title": "#R883 Anarkali Kurti",
+       "subtitle": "Lucknow · COD",
+       "emoji": "📦",
+       "meta": "Ship"
+      },
+      {
+       "title": "#R884 Kids Frock",
+       "subtitle": "Indore · Paid",
+       "emoji": "📦",
+       "meta": "Ship"
+      },
+      {
+       "title": "#R885 Silk Saree",
+       "subtitle": "Chennai · Paid",
+       "emoji": "📦",
+       "meta": "Ship"
+      }
+     ],
+     "title": "Orders to ship"
+    },
+    {
+     "type": "list",
+     "title": "Low stock",
+     "items": [
+      {
+       "title": "Rayon Kurti M",
+       "subtitle": "4 left",
+       "emoji": "⚠️",
+       "meta": "Restock"
+      },
+      {
+       "title": "Banarasi Saree",
+       "subtitle": "7 left",
+       "emoji": "⚠️",
+       "meta": "Restock"
+      },
+      {
+       "title": "Cotton Bedsheet",
+       "subtitle": "9 left",
+       "emoji": "⚠️",
+       "meta": "Restock"
+      },
+      {
+       "title": "Kids Frock",
+       "subtitle": "6 left",
+       "emoji": "⚠️",
+       "meta": "Restock"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Product",
+      "Stock",
+      "Sold",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Banarasi Saree",
+       "7",
+       "132",
+       "Low"
+      ],
+      [
+       "Rayon Kurti",
+       "24",
+       "310",
+       "OK"
+      ],
+      [
+       "Anarkali Kurti",
+       "41",
+       "98",
+       "OK"
+      ],
+      [
+       "Cotton Bedsheet",
+       "9",
+       "76",
+       "Low"
+      ],
+      [
+       "Kids Frock",
+       "6",
+       "54",
+       "Low"
+      ]
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Upload product"
+    }
+   ]
+  },
+  {
+   "id": "control",
+   "name": "Control room",
+   "icon": "🛠️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Network overview"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Resellers active",
+       "value": 3420,
+       "live": true
+      },
+      {
+       "label": "Orders today",
+       "value": 918,
+       "live": true
+      },
+      {
+       "label": "Payouts due",
+       "value": 184000,
+       "prefix": "₹"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Resellers",
+       "value": "8,420"
+      },
+      {
+       "label": "Suppliers",
+       "value": "64"
+      },
+      {
+       "label": "Payouts due",
+       "value": "₹4.2L"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Orders this month",
+     "kind": "line",
+     "values": [
+      400,
+      520,
+      610,
+      580,
+      720,
+      810,
+      760,
+      890
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Reseller",
+      "Orders",
+      "Payout",
+      "City"
+     ],
+     "rows": [
+      [
+       "Sunita",
+       "92",
+       "₹18.4k",
+       "Jaipur"
+      ],
+      [
+       "Meena",
+       "71",
+       "₹12.9k",
+       "Patna"
+      ],
+      [
+       "Farida",
+       "66",
+       "₹11.2k",
+       "Lucknow"
+      ],
+      [
+       "Kavita",
+       "58",
+       "₹9.8k",
+       "Indore"
+      ],
+      [
+       "Rukmini",
+       "49",
+       "₹8.1k",
+       "Nagpur"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Pending approvals",
+     "items": [
+      {
+       "title": "Supplier: Surat Weaves",
+       "subtitle": "KYC submitted",
+       "emoji": "🏭",
+       "meta": "Review"
+      },
+      {
+       "title": "Return #R771",
+       "subtitle": "Wrong size",
+       "emoji": "↩️",
+       "meta": "Approve"
+      },
+      {
+       "title": "Return #R774",
+       "subtitle": "Damaged piece",
+       "emoji": "↩️",
+       "meta": "Approve"
+      },
+      {
+       "title": "Payout #P910",
+       "subtitle": "₹12.9k to Meena",
+       "emoji": "💰",
+       "meta": "Release"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Run Friday payouts"
+    }
+   ]
+  }
+ ],
+ "highlight": "Share catalogues to WhatsApp and watch margins tick"
+}

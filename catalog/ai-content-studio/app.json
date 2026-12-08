@@ -1,0 +1,763 @@
+{
+ "id": "ai-content-studio",
+ "name": "AI Content Studio",
+ "tagline": "Captions, reel scripts and posts written in your brand's voice",
+ "highlight": "Brand-voice captions and reel scripts, with a voice brief",
+ "description": "Captions, reel scripts and posts in your brand voice. Marketers pick a goal and get Instagram captions, reel scripts and festive post ideas in English, Hindi or Hinglish, and plan them on a content calendar. The admin sets the brand voice and watches the monthly AI usage cap.",
+ "category": "AI",
+ "platform": "web",
+ "icon": "✍️",
+ "tags": [
+  "ai content",
+  "captions",
+  "reel scripts",
+  "brand voice",
+  "social media",
+  "content calendar",
+  "hinglish",
+  "copywriting"
+ ],
+ "keywords": [
+  "instagram caption generator",
+  "reel script writer",
+  "social media manager tool",
+  "ai copywriter",
+  "hashtag ideas",
+  "festival post ideas",
+  "content calendar",
+  "marketing agency tool",
+  "hindi captions",
+  "d2c brand content",
+  "linkedin posts ai",
+  "whatsapp status ideas",
+  "brand tone",
+  "blog to reels",
+  "content for dukaan"
+ ],
+ "inspiredBy": [
+  "Jasper",
+  "Copy.ai"
+ ],
+ "idealFor": [
+  "Social media agencies",
+  "D2C and local brands",
+  "Freelance content creators",
+  "Restaurants and salons posting daily"
+ ],
+ "channels": [
+  "Web"
+ ],
+ "pricing": {
+  "tier": "AI",
+  "oneTime": 75000,
+  "monthly": 10000,
+  "yearOne": 195000,
+  "trial": "1 day"
+ },
+ "theme": {
+  "primary": "#C026D3",
+  "accent": "#FB7185",
+  "mode": "light",
+  "font": "jakarta",
+  "radius": 14
+ },
+ "stack": [
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Claude API",
+  "Razorpay"
+ ],
+ "roles": [
+  {
+   "id": "marketer",
+   "name": "Marketer",
+   "icon": "📣",
+   "description": "Generates captions, scripts and posts and plans the calendar"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Sets the brand voice and watches the monthly AI usage cap"
+  }
+ ],
+ "features": [
+  {
+   "id": "captions",
+   "name": "Caption generator",
+   "icon": "💬",
+   "description": "Five caption options for any photo or offer.",
+   "core": true
+  },
+  {
+   "id": "voice",
+   "name": "Brand voice",
+   "icon": "🎨",
+   "description": "Tone, words to use and words to avoid, learned from your posts.",
+   "core": true
+  },
+  {
+   "id": "scripts",
+   "name": "Reel script writer",
+   "icon": "🎬",
+   "description": "Hook, scenes and call to action for 30-second reels.",
+   "screen": "scripts"
+  },
+  {
+   "id": "calendar",
+   "name": "Content calendar",
+   "icon": "🗓️",
+   "description": "Drag drafts onto days and export the plan.",
+   "screen": "calendar"
+  },
+  {
+   "id": "languages",
+   "name": "English, Hindi & Hinglish",
+   "icon": "🌐",
+   "description": "Same idea in the language your audience uses."
+  },
+  {
+   "id": "festive",
+   "name": "Festival post ideas",
+   "icon": "🪔",
+   "description": "Diwali, Eid, Holi and sale-season prompts."
+  },
+  {
+   "id": "hashtags",
+   "name": "Hashtags & best time",
+   "icon": "#️⃣",
+   "description": "Hashtag sets and posting time suggestions."
+  },
+  {
+   "id": "usage",
+   "name": "Usage cap & seats",
+   "icon": "📊",
+   "description": "Monthly AI cap, team seats and overage alerts.",
+   "screen": "usage"
+  }
+ ],
+ "screens": [
+  {
+   "id": "write",
+   "name": "Write",
+   "icon": "✍️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "New caption",
+     "subtitle": "Brand: Chai & Co. · Friendly",
+     "avatar": "📣"
+    },
+    {
+     "type": "ai",
+     "prompt": "Caption for our Diwali sale poster",
+     "answer": "Roshni ho ghar ghar mein, savings ho har daam mein. Diwali sale ab live, flat 30% off on everything. Shop now and light up your festival! 🪔 #DiwaliSale",
+     "suggestions": [
+      {
+       "q": "Make it shorter",
+       "a": "Diwali sale is live! Flat 30% off, today only. 🪔"
+      },
+      {
+       "q": "Add a CTA",
+       "a": "Tap the link in bio and grab your Diwali deal before midnight."
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Generated",
+       "value": "980"
+      },
+      {
+       "label": "Saved",
+       "value": "312"
+      },
+      {
+       "label": "Voice match",
+       "value": "92%"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "What is the post about?",
+      "Goal (sales, awareness)",
+      "Language"
+     ],
+     "submit": "Generate captions"
+    },
+    {
+     "type": "list",
+     "title": "Options",
+     "items": [
+      {
+       "title": "Monsoon + masala chai = bliss",
+       "subtitle": "Playful · 18 words",
+       "emoji": "☕",
+       "meta": "Copy"
+      },
+      {
+       "title": "Barish ho, chai ho, aur hum",
+       "subtitle": "Hinglish · 12 words",
+       "emoji": "☕",
+       "meta": "Copy"
+      },
+      {
+       "emoji": "☕",
+       "title": "Chai first, everything later",
+       "subtitle": "Witty · 8 words"
+      },
+      {
+       "emoji": "☕",
+       "title": "Aapki chai, hamari pasand",
+       "subtitle": "Hinglish · 10 words"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Credits: 1,540 of 2,500 used",
+     "value": 62
+    },
+    {
+     "type": "cards",
+     "title": "Festive templates",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "🪔",
+       "title": "Diwali offer",
+       "subtitle": "Sale caption",
+       "meta": "Use"
+      },
+      {
+       "emoji": "🎄",
+       "title": "Christmas cafe",
+       "subtitle": "Event caption",
+       "meta": "Use"
+      },
+      {
+       "emoji": "🏏",
+       "title": "Match day",
+       "subtitle": "Combo caption",
+       "meta": "Use"
+      }
+     ],
+     "feature": "festive"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "#chailovers",
+      "#monsoonvibes",
+      "#pune"
+     ],
+     "feature": "hashtags"
+    },
+    {
+     "type": "button",
+     "label": "Plan in Calendar"
+    }
+   ]
+  },
+  {
+   "id": "scripts",
+   "name": "Reel scripts",
+   "icon": "🎬",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Reel script",
+     "subtitle": "30 sec · Product launch"
+    },
+    {
+     "type": "record",
+     "label": "Dictate your reel idea",
+     "transcript": "Reel ka idea hai ki hum dikhayein kaise hamari chai ek minute mein banti hai, shuru mein steam, phir pehla ghoont aur end mein offer."
+    },
+    {
+     "type": "chips",
+     "items": [
+      "15 sec",
+      "30 sec",
+      "60 sec"
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Scenes",
+       "value": "4"
+      },
+      {
+       "label": "Length",
+       "value": "30 s"
+      },
+      {
+       "label": "Hook score",
+       "value": "8.6"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Scenes",
+     "items": [
+      {
+       "title": "Hook (0-3s)",
+       "subtitle": "Pour chai in slow motion",
+       "emoji": "🎣",
+       "meta": "3s"
+      },
+      {
+       "title": "Middle (3-22s)",
+       "subtitle": "Show 3 flavours, price tag",
+       "emoji": "🎞️",
+       "meta": "19s"
+      },
+      {
+       "title": "CTA (22-30s)",
+       "subtitle": "Order on WhatsApp today",
+       "emoji": "👉",
+       "meta": "8s"
+      },
+      {
+       "emoji": "🏁",
+       "title": "End card (30s)",
+       "subtitle": "Logo + offer code",
+       "meta": "2s"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Voiceover: Hindi, upbeat",
+     "emoji": "🎙️"
+    },
+    {
+     "type": "button",
+     "label": "Regenerate hook"
+    },
+    {
+     "type": "cards",
+     "title": "Reel ideas",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "🎬",
+       "title": "Behind the chai stall",
+       "subtitle": "Trending format",
+       "meta": "Idea"
+      },
+      {
+       "emoji": "🎬",
+       "title": "3 ways to drink masala chai",
+       "subtitle": "Educational",
+       "meta": "Idea"
+      },
+      {
+       "emoji": "🎬",
+       "title": "Customer reactions",
+       "subtitle": "UGC style",
+       "meta": "Idea"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Add to Calendar"
+    }
+   ]
+  },
+  {
+   "id": "calendar",
+   "name": "Calendar",
+   "icon": "🗓️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "December plan",
+     "subtitle": "14 posts scheduled"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Scheduled",
+       "value": "14"
+      },
+      {
+       "label": "Posted",
+       "value": "9"
+      },
+      {
+       "label": "Drafts",
+       "value": "3"
+      }
+     ]
+    },
+    {
+     "type": "checklist",
+     "title": "This week's posts",
+     "items": [
+      "Mon: Diwali teaser reel",
+      "Wed: Product carousel",
+      "Fri: Customer story",
+      "Sun: Festive greeting"
+     ],
+     "done": [
+      0
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Reel",
+      "Poster",
+      "Story",
+      "Carousel"
+     ]
+    },
+    {
+     "type": "calendar",
+     "title": "This week",
+     "slots": [
+      "Mon · Reel",
+      "Wed · Poster",
+      "Fri · Story",
+      "Sat · Reel"
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Reach per post (k)",
+     "kind": "bar",
+     "values": [
+      4.2,
+      6.8,
+      3.1,
+      9.4,
+      5.5,
+      7.2,
+      6.1,
+      10.3
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Festive ideas",
+     "items": [
+      {
+       "title": "Christmas cafe offer",
+       "subtitle": "Sat 25 Dec",
+       "emoji": "🎄",
+       "meta": "Draft"
+      },
+      {
+       "title": "New Year countdown",
+       "subtitle": "31 Dec",
+       "emoji": "🎆",
+       "meta": "Idea"
+      },
+      {
+       "emoji": "🏏",
+       "title": "Match day combo",
+       "subtitle": "Sun · Story",
+       "meta": "Idea"
+      },
+      {
+       "emoji": "🛍️",
+       "title": "Weekend 2-for-1",
+       "subtitle": "Sat · Poster",
+       "meta": "Draft"
+      }
+     ],
+     "feature": "festive"
+    },
+    {
+     "type": "cards",
+     "title": "Top posts",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "🎬",
+       "title": "Monsoon chai reel",
+       "subtitle": "18k reach",
+       "meta": "Reel"
+      },
+      {
+       "emoji": "🖼️",
+       "title": "Masala chai poster",
+       "subtitle": "9k reach",
+       "meta": "Poster"
+      },
+      {
+       "emoji": "📸",
+       "title": "Barista story",
+       "subtitle": "6k reach",
+       "meta": "Story"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Write a caption"
+    }
+   ]
+  },
+  {
+   "id": "voice",
+   "name": "Brand voice",
+   "icon": "🎨",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Brand voice",
+     "subtitle": "Chai & Co."
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Voice match",
+       "value": "92%"
+      },
+      {
+       "label": "Posts analysed",
+       "value": "208"
+      },
+      {
+       "label": "Words banned",
+       "value": "6"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Tone words",
+      "Always say",
+      "Never say"
+     ],
+     "submit": "Save voice"
+    },
+    {
+     "type": "list",
+     "title": "Learned from",
+     "items": [
+      {
+       "title": "Instagram posts",
+       "subtitle": "120 analysed",
+       "emoji": "📷",
+       "meta": "Synced"
+      },
+      {
+       "title": "Website copy",
+       "subtitle": "14 pages",
+       "emoji": "🌐",
+       "meta": "Synced"
+      },
+      {
+       "emoji": "🧾",
+       "title": "Past brochures",
+       "subtitle": "6 files",
+       "meta": "Synced"
+      },
+      {
+       "emoji": "💬",
+       "title": "Customer replies",
+       "subtitle": "88 analysed",
+       "meta": "Synced"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Post",
+      "Tone",
+      "Match",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Monsoon chai reel",
+       "Playful",
+       "95%",
+       "Live"
+      ],
+      [
+       "Diwali offer",
+       "Warm",
+       "91%",
+       "Live"
+      ],
+      [
+       "New cafe menu",
+       "Friendly",
+       "89%",
+       "Draft"
+      ],
+      [
+       "Weekend combo",
+       "Playful",
+       "93%",
+       "Live"
+      ],
+      [
+       "Hiring poster",
+       "Formal",
+       "74%",
+       "Review"
+      ]
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Voice match on last 10 posts: 92%",
+     "emoji": "✅"
+    }
+   ]
+  },
+  {
+   "id": "usage",
+   "name": "Usage",
+   "icon": "📊",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "AI usage",
+     "subtitle": "December"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Posts written",
+       "value": 1840,
+       "live": true
+      },
+      {
+       "label": "Words generated",
+       "value": 96400,
+       "live": true
+      },
+      {
+       "label": "Cap used",
+       "value": 71,
+       "suffix": "%"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Monthly cap: 1,540 of 2,500 generations",
+     "value": 62
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Captions",
+       "value": "980"
+      },
+      {
+       "label": "Scripts",
+       "value": "310"
+      },
+      {
+       "label": "Seats",
+       "value": "6 of 10"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Generations per day",
+     "kind": "bar",
+     "values": [
+      40,
+      55,
+      62,
+      70,
+      85,
+      60,
+      48
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "User",
+      "Generations",
+      "Brand"
+     ],
+     "rows": [
+      [
+       "Neha",
+       "620",
+       "Chai & Co."
+      ],
+      [
+       "Arjun",
+       "410",
+       "Fit Hub"
+      ],
+      [
+       "Priya",
+       "280",
+       "Chai & Co."
+      ],
+      [
+       "Kabir",
+       "190",
+       "Fit Hub"
+      ],
+      [
+       "Anjali",
+       "140",
+       "Glow Salon"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Plan limits",
+     "items": [
+      {
+       "emoji": "🧾",
+       "title": "Captions per month",
+       "subtitle": "1,500",
+       "meta": "Edit"
+      },
+      {
+       "emoji": "🎬",
+       "title": "Scripts per month",
+       "subtitle": "700",
+       "meta": "Edit"
+      },
+      {
+       "emoji": "👥",
+       "title": "Seats",
+       "subtitle": "10",
+       "meta": "Edit"
+      },
+      {
+       "emoji": "🔔",
+       "title": "Alert at 80% of cap",
+       "subtitle": "Email",
+       "meta": "On"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,738 @@
+{
+ "id": "grocery-store-app",
+ "name": "Grocery Store App",
+ "tagline": "Your kirana or supermarket online, with delivery slots",
+ "description": "Catalogue and delivery slots for one kirana or supermarket. One store's full catalogue with weight options, repeat-order lists and delivery slots. The shopkeeper uses the web admin to update prices and stock; there is no multi-store or rider tracking.",
+ "category": "Commerce",
+ "platform": "mobile",
+ "icon": "🛒",
+ "tags": [
+  "grocery",
+  "kirana",
+  "supermarket",
+  "catalogue",
+  "delivery slots",
+  "staples",
+  "monthly list",
+  "store"
+ ],
+ "keywords": [
+  "kirana app",
+  "general store",
+  "provision store",
+  "ration order",
+  "monthly grocery list",
+  "sabzi mandi",
+  "atta dal rice",
+  "home delivery shop",
+  "dukaan app",
+  "weekly slot",
+  "pick up at store",
+  "supermarket online",
+  "loose items",
+  "price update"
+ ],
+ "inspiredBy": [
+  "JioMart",
+  "BigBasket"
+ ],
+ "idealFor": [
+  "Kirana stores",
+  "Local supermarkets",
+  "Fruit and vegetable shops",
+  "Sweet and dry-fruit stores"
+ ],
+ "channels": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "pricing": {
+  "tier": "Mobile Lite",
+  "oneTime": 100000,
+  "monthly": 7500,
+  "yearOne": 190000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#16A34A",
+  "accent": "#FDE047",
+  "mode": "light",
+  "font": "inter",
+  "radius": 12
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay",
+  "Firebase Cloud Messaging"
+ ],
+ "roles": [
+  {
+   "id": "customer",
+   "name": "Customer",
+   "icon": "🙋",
+   "description": "Orders staples, repeats lists and picks a slot"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Updates prices and stock, packs orders",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "catalogue",
+   "name": "Store catalogue",
+   "icon": "🥬",
+   "description": "Category-wise items with weight and brand options.",
+   "core": true
+  },
+  {
+   "id": "checkout",
+   "name": "Cart & UPI checkout",
+   "icon": "🛒",
+   "description": "Pay online or on delivery.",
+   "core": true
+  },
+  {
+   "id": "slots",
+   "name": "Delivery slots",
+   "icon": "🗓️",
+   "description": "Morning, afternoon or evening slots.",
+   "screen": "slots"
+  },
+  {
+   "id": "lists",
+   "name": "Monthly list reorder",
+   "icon": "📋",
+   "description": "Save the ration list and reorder in one tap."
+  },
+  {
+   "id": "pickup",
+   "name": "Store pickup",
+   "icon": "🏪",
+   "description": "Order ahead and collect at the counter."
+  },
+  {
+   "id": "stock",
+   "name": "Out-of-stock alerts",
+   "icon": "📉",
+   "description": "Owner sees low items and customers see substitutes."
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Shop",
+   "icon": "🛒",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Namaste, Lakshmi",
+     "subtitle": "Gupta General Store, Indore",
+     "avatar": "🙋"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search atta, dal, oil"
+    },
+    {
+     "type": "countdown",
+     "label": "Fruit sale ends in",
+     "minutes": 180,
+     "sub": "Flat 15% on all fruit"
+    },
+    {
+     "type": "carousel",
+     "items": [
+      {
+       "title": "Fresh vegetables",
+       "subtitle": "Straight from the mandi",
+       "emoji": "🥬",
+       "tag": "FRESH"
+      },
+      {
+       "title": "Atta & dal combo",
+       "subtitle": "Save ₹120",
+       "emoji": "🌾",
+       "tag": "COMBO"
+      },
+      {
+       "title": "Dairy morning pack",
+       "subtitle": "Milk, curd, butter",
+       "emoji": "🥛",
+       "tag": "DAILY"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Atta & rice",
+      "Dal",
+      "Oil",
+      "Masala",
+      "Snacks"
+     ]
+    },
+    {
+     "type": "cards",
+     "layout": "grid",
+     "items": [
+      {
+       "title": "Toor Dal 1kg",
+       "subtitle": "Loose",
+       "emoji": "🫘",
+       "meta": "₹148"
+      },
+      {
+       "title": "Fortune Oil 1L",
+       "subtitle": "Sunflower",
+       "emoji": "🛢️",
+       "meta": "₹138"
+      },
+      {
+       "title": "Tata Salt 1kg",
+       "subtitle": "Iodised",
+       "emoji": "🧂",
+       "meta": "₹28"
+      },
+      {
+       "title": "Sugar 1kg",
+       "subtitle": "Loose",
+       "emoji": "🍬",
+       "meta": "₹44"
+      }
+     ],
+     "title": "Daily needs"
+    },
+    {
+     "type": "cards",
+     "title": "Fresh today",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Tomato 1kg",
+       "subtitle": "Local",
+       "emoji": "🍅",
+       "meta": "₹32"
+      },
+      {
+       "title": "Onion 1kg",
+       "subtitle": "Nashik",
+       "emoji": "🧅",
+       "meta": "₹38"
+      },
+      {
+       "title": "Paneer 200g",
+       "subtitle": "Fresh",
+       "emoji": "🧀",
+       "meta": "₹85"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Monthly ration",
+       "subtitle": "34 items",
+       "emoji": "📋",
+       "meta": "₹4,820"
+      },
+      {
+       "title": "Weekly sabzi",
+       "subtitle": "9 items",
+       "emoji": "🥦",
+       "meta": "₹560"
+      },
+      {
+       "title": "Festival pooja",
+       "subtitle": "12 items",
+       "emoji": "🪔",
+       "meta": "₹720"
+      },
+      {
+       "title": "Kids tiffin",
+       "subtitle": "7 items",
+       "emoji": "🍱",
+       "meta": "₹310"
+      }
+     ],
+     "title": "My lists",
+     "feature": "lists"
+    },
+    {
+     "type": "button",
+     "label": "View Cart"
+    }
+   ]
+  },
+  {
+   "id": "cart",
+   "name": "Cart",
+   "icon": "🧺",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Your cart",
+     "subtitle": "8 items"
+    },
+    {
+     "type": "checklist",
+     "title": "Weekly shopping list",
+     "items": [
+      "Toor dal 1kg",
+      "Basmati rice 5kg",
+      "Sunflower oil 1L",
+      "Onion 3kg",
+      "Tea 500g"
+     ],
+     "done": [
+      0,
+      3
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Toor Dal 1kg",
+       "subtitle": "x2",
+       "emoji": "🫘",
+       "meta": "₹296"
+      },
+      {
+       "title": "Fortune Oil 1L",
+       "subtitle": "x1",
+       "emoji": "🛢️",
+       "meta": "₹138"
+      },
+      {
+       "title": "Sugar 5kg",
+       "subtitle": "x1",
+       "emoji": "🍬",
+       "meta": "₹210"
+      },
+      {
+       "title": "Basmati Rice 5kg",
+       "subtitle": "x1",
+       "emoji": "🍚",
+       "meta": "₹520"
+      },
+      {
+       "title": "Tea 500g",
+       "subtitle": "x1",
+       "emoji": "🍵",
+       "meta": "₹210"
+      },
+      {
+       "title": "Tata Salt 1kg",
+       "subtitle": "x2",
+       "emoji": "🧂",
+       "meta": "₹56"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Home delivery",
+      "Store pickup"
+     ],
+     "feature": "pickup"
+    },
+    {
+     "type": "list",
+     "title": "Bill",
+     "items": [
+      {
+       "title": "Item total",
+       "subtitle": "8 items",
+       "emoji": "🧾",
+       "meta": "₹1,430"
+      },
+      {
+       "title": "Delivery",
+       "subtitle": "Free above ₹500",
+       "emoji": "🛵",
+       "meta": "₹0"
+      },
+      {
+       "title": "Savings",
+       "subtitle": "Coupon KIRANA10",
+       "emoji": "🏷️",
+       "meta": "-₹143"
+      },
+      {
+       "title": "Bag",
+       "subtitle": "Reusable",
+       "emoji": "🛍️",
+       "meta": "₹10"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Free delivery unlocked on this order",
+     "emoji": "🎉"
+    },
+    {
+     "type": "button",
+     "label": "Pay ₹644 and pick Slots"
+    }
+   ]
+  },
+  {
+   "id": "slots",
+   "name": "Slots",
+   "icon": "🗓️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Pick a slot"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Today",
+      "Tomorrow",
+      "Sat",
+      "Sun"
+     ]
+    },
+    {
+     "type": "calendar",
+     "title": "Tomorrow",
+     "slots": [
+      "8 to 10 am",
+      "12 to 2 pm",
+      "5 to 7 pm"
+     ]
+    },
+    {
+     "type": "calendar",
+     "title": "Saturday",
+     "slots": [
+      "8 to 10 am",
+      "12 to 2 pm",
+      "5 to 7 pm"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Delivery options",
+     "items": [
+      {
+       "title": "Home delivery",
+       "subtitle": "Within 3 km",
+       "emoji": "🛵",
+       "meta": "Free"
+      },
+      {
+       "title": "Store pickup",
+       "subtitle": "Counter 2",
+       "emoji": "🏬",
+       "meta": "Free"
+      },
+      {
+       "title": "Express",
+       "subtitle": "Within 45 min",
+       "emoji": "⚡",
+       "meta": "₹30"
+      },
+      {
+       "title": "Gate drop",
+       "subtitle": "Security desk",
+       "emoji": "🚪",
+       "meta": "Free"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Free delivery above ₹500",
+     "emoji": "🛵"
+    },
+    {
+     "type": "button",
+     "label": "Confirm slot and back to Shop"
+    }
+   ]
+  },
+  {
+   "id": "shop",
+   "name": "Store",
+   "icon": "🛠️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Shop dashboard",
+     "subtitle": "Today"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Orders today",
+       "value": 164,
+       "live": true
+      },
+      {
+       "label": "Sales",
+       "value": 58200,
+       "prefix": "₹",
+       "live": true
+      },
+      {
+       "label": "Low stock items",
+       "value": 12
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Orders",
+       "value": "38"
+      },
+      {
+       "label": "Sales",
+       "value": "₹21k"
+      },
+      {
+       "label": "Low stock",
+       "value": "7"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Sales this week",
+     "kind": "bar",
+     "values": [
+      14,
+      18,
+      16,
+      21,
+      24,
+      29,
+      21
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Item",
+      "Stock",
+      "Price",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Toor Dal",
+       "12 kg",
+       "₹148",
+       "Low"
+      ],
+      [
+       "Sugar",
+       "40 kg",
+       "₹42",
+       "OK"
+      ],
+      [
+       "Fortune Oil",
+       "18",
+       "₹138",
+       "OK"
+      ],
+      [
+       "Atta 5kg",
+       "30",
+       "₹265",
+       "OK"
+      ],
+      [
+       "Surf Excel",
+       "9",
+       "₹120",
+       "Low"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "#G204 · Slot 12 to 2",
+       "subtitle": "7 items",
+       "emoji": "📦",
+       "meta": "Pack"
+      },
+      {
+       "title": "#G205 · Slot 5 to 7",
+       "subtitle": "11 items",
+       "emoji": "📦",
+       "meta": "Pack"
+      },
+      {
+       "title": "#G206 · Slot 8 to 10",
+       "subtitle": "5 items",
+       "emoji": "📦",
+       "meta": "Pack"
+      },
+      {
+       "title": "#G207 · Pickup",
+       "subtitle": "9 items",
+       "emoji": "🏬",
+       "meta": "Pack"
+      }
+     ],
+     "title": "Packing"
+    },
+    {
+     "type": "banner",
+     "text": "7 items are below reorder level",
+     "emoji": "⚠️"
+    }
+   ]
+  },
+  {
+   "id": "prices",
+   "name": "Prices",
+   "icon": "🏷️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Price & stock",
+     "subtitle": "Tap to edit"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Items",
+       "value": "420"
+      },
+      {
+       "label": "Low stock",
+       "value": "7"
+      },
+      {
+       "label": "Updated",
+       "value": "Today"
+      }
+     ]
+    },
+    {
+     "type": "search",
+     "placeholder": "Search item"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "All",
+      "Low stock",
+      "Offers",
+      "New"
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Aashirvaad Atta 5kg",
+       "subtitle": "Stock 30",
+       "emoji": "🌾",
+       "meta": "₹265"
+      },
+      {
+       "title": "Fortune Oil 1L",
+       "subtitle": "Stock 18",
+       "emoji": "🛢️",
+       "meta": "₹138"
+      },
+      {
+       "title": "Surf Excel 1kg",
+       "subtitle": "Stock 9",
+       "emoji": "🧼",
+       "meta": "₹120"
+      },
+      {
+       "title": "Basmati Rice 5kg",
+       "subtitle": "Stock 22",
+       "emoji": "🍚",
+       "meta": "₹520"
+      },
+      {
+       "title": "Tata Tea 500g",
+       "subtitle": "Stock 15",
+       "emoji": "🍵",
+       "meta": "₹210"
+      },
+      {
+       "title": "Toor Dal 1kg",
+       "subtitle": "Stock 12",
+       "emoji": "🫘",
+       "meta": "₹148"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Item",
+      "Stock",
+      "Price",
+      "Margin"
+     ],
+     "rows": [
+      [
+       "Aashirvaad Atta 5kg",
+       "30",
+       "₹265",
+       "8%"
+      ],
+      [
+       "Fortune Oil 1L",
+       "18",
+       "₹138",
+       "6%"
+      ],
+      [
+       "Surf Excel 1kg",
+       "9",
+       "₹120",
+       "12%"
+      ],
+      [
+       "Toor Dal 1kg",
+       "12",
+       "₹148",
+       "9%"
+      ],
+      [
+       "Tata Salt 1kg",
+       "60",
+       "₹28",
+       "10%"
+      ]
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Add item"
+    }
+   ]
+  }
+ ],
+ "highlight": "Weekly list, fresh-deal carousel and slot countdown"
+}

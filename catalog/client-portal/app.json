@@ -1,0 +1,745 @@
+{
+  "id": "client-portal",
+  "name": "Client Portal",
+  "tagline": "One login where clients see files, invoices and project progress",
+  "description": "Share files, invoices and project updates with clients. A consultancy or agency gives each client a private space; clients approve work, pay invoices and message the team, while the team posts updates in one place.",
+  "category": "Productivity",
+  "platform": "web",
+  "icon": "🏢",
+  "tags": [
+    "client portal",
+    "project updates",
+    "share invoices",
+    "client login",
+    "approvals",
+    "file sharing",
+    "agency",
+    "consultancy"
+  ],
+  "keywords": [
+    "client dashboard",
+    "customer portal",
+    "honeybook alternative",
+    "project status for clients",
+    "approve designs",
+    "pay invoice online",
+    "milestones",
+    "deliverables",
+    "client messages",
+    "ca firm portal",
+    "document request",
+    "agency reporting",
+    "freelancer client area",
+    "white label portal"
+  ],
+  "inspiredBy": [
+    "HoneyBook",
+    "Copilot"
+  ],
+  "idealFor": [
+    "Marketing and design agencies",
+    "CA and consulting firms",
+    "Interior designers",
+    "Freelance developers"
+  ],
+  "channels": [
+    "Web"
+  ],
+  "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+  },
+  "theme": {
+    "primary": "#1D4ED8",
+    "accent": "#10B981",
+    "mode": "light",
+    "font": "serif",
+    "radius": 10
+  },
+  "stack": [
+    "Next.js",
+    "Node.js",
+    "PostgreSQL",
+    "Razorpay",
+    "S3-compatible storage"
+  ],
+  "roles": [
+    {
+      "id": "client",
+      "name": "Client",
+      "icon": "🧑‍💼",
+      "description": "Sees progress, approves work, pays invoices and chats"
+    },
+    {
+      "id": "team",
+      "name": "Team",
+      "icon": "🛠️",
+      "description": "Posts updates, uploads files and raises invoices"
+    }
+  ],
+  "features": [
+    {
+      "id": "updates",
+      "name": "Project updates",
+      "icon": "📣",
+      "description": "Milestones and weekly updates in a timeline.",
+      "core": true
+    },
+    {
+      "id": "files",
+      "name": "Shared files",
+      "icon": "📁",
+      "description": "Deliverables and documents per client.",
+      "core": true
+    },
+    {
+      "id": "invoices",
+      "name": "Invoices & UPI pay",
+      "icon": "💳",
+      "description": "Clients view and pay invoices online.",
+      "screen": "invoices"
+    },
+    {
+      "id": "approvals",
+      "name": "Work approvals",
+      "icon": "👍",
+      "description": "Clients approve or request changes on deliverables."
+    },
+    {
+      "id": "messages",
+      "name": "Client messages",
+      "icon": "💬",
+      "description": "Project chat that stays with the project.",
+      "screen": "messages"
+    },
+    {
+      "id": "manage",
+      "name": "Client management",
+      "icon": "🗂️",
+      "description": "Team sees all clients, projects and dues.",
+      "screen": "clients"
+    }
+  ],
+  "screens": [
+    {
+      "id": "overview",
+      "name": "Project",
+      "icon": "🏢",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Welcome, Ritesh",
+          "subtitle": "Kapoor Furnishings · Website"
+        },
+        {
+          "type": "tracker",
+          "steps": [
+            "Kickoff",
+            "Design",
+            "Development",
+            "Review",
+            "Launch"
+          ],
+          "current": 2,
+          "title": "Website revamp",
+          "eta": "Launch 18 Dec",
+          "mover": "🏗️"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Progress",
+              "value": "68%"
+            },
+            {
+              "label": "Milestones",
+              "value": "3 of 5"
+            },
+            {
+              "label": "Due",
+              "value": "₹60k"
+            },
+            {
+              "label": "To approve",
+              "value": "1"
+            }
+          ],
+          "feature": "updates"
+        },
+        {
+          "type": "progress",
+          "label": "Project progress",
+          "value": 68
+        },
+        {
+          "type": "list",
+          "title": "Latest updates",
+          "items": [
+            {
+              "title": "Product pages live",
+              "subtitle": "Review the staging link",
+              "emoji": "🚀",
+              "meta": "Today"
+            },
+            {
+              "title": "Logo options shared",
+              "subtitle": "Awaiting approval",
+              "emoji": "🎨",
+              "meta": "2 d"
+            },
+            {
+              "title": "Checkout tested",
+              "subtitle": "UPI and COD working",
+              "emoji": "🛒",
+              "meta": "4 d"
+            },
+            {
+              "title": "Kickoff call notes",
+              "subtitle": "Added to files",
+              "emoji": "📝",
+              "meta": "1 wk"
+            }
+          ],
+          "feature": "updates"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Milestone",
+            "Due",
+            "Amount",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Kickoff and brief",
+              "10 Oct",
+              "₹60,000",
+              "Paid"
+            ],
+            [
+              "Design approval",
+              "5 Nov",
+              "₹60,000",
+              "Paid"
+            ],
+            [
+              "Build and staging",
+              "10 Dec",
+              "₹60,000",
+              "Due"
+            ],
+            [
+              "Content upload",
+              "20 Dec",
+              "₹30,000",
+              "Next"
+            ],
+            [
+              "Go live",
+              "31 Dec",
+              "₹30,000",
+              "Next"
+            ]
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Your team: Priya (lead) and Aakash (developer)",
+          "emoji": "👥"
+        },
+        {
+          "type": "button",
+          "label": "Review in Files",
+          "feature": "approvals"
+        }
+      ]
+    },
+    {
+      "id": "files",
+      "name": "Files",
+      "icon": "📁",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Files",
+          "subtitle": "14 documents"
+        },
+        {
+          "type": "checklist",
+          "title": "Approvals pending",
+          "items": [
+            "Logo v3",
+            "Homepage mockup",
+            "Brand colours"
+          ],
+          "done": [
+            0
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Files",
+              "value": "14"
+            },
+            {
+              "label": "New",
+              "value": "3"
+            },
+            {
+              "label": "Needs sign-off",
+              "value": "1"
+            },
+            {
+              "label": "Storage",
+              "value": "412 MB"
+            }
+          ],
+          "feature": "files"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "File",
+            "Type",
+            "Size",
+            "Added"
+          ],
+          "rows": [
+            [
+              "Homepage_v3.pdf",
+              "Design",
+              "2.1 MB",
+              "Today"
+            ],
+            [
+              "Scope_of_work.pdf",
+              "Contract",
+              "180 KB",
+              "12 Nov"
+            ],
+            [
+              "Brand_guide.zip",
+              "Brand",
+              "48 MB",
+              "5 Nov"
+            ],
+            [
+              "Sitemap.xlsx",
+              "Plan",
+              "92 KB",
+              "28 Oct"
+            ],
+            [
+              "Product_photos.zip",
+              "Content",
+              "210 MB",
+              "20 Oct"
+            ]
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Homepage_v3 needs your approval by Friday",
+          "emoji": "✍️",
+          "feature": "approvals"
+        },
+        {
+          "type": "list",
+          "title": "Needs you",
+          "items": [
+            {
+              "title": "Approve Homepage_v3",
+              "subtitle": "Design sign-off",
+              "emoji": "✍️",
+              "meta": "Fri"
+            },
+            {
+              "title": "Send product photos",
+              "subtitle": "12 items missing",
+              "emoji": "📸",
+              "meta": "Mon"
+            },
+            {
+              "title": "Share GST number",
+              "subtitle": "For invoices",
+              "emoji": "📝",
+              "meta": "Soon"
+            },
+            {
+              "title": "Share domain login",
+              "subtitle": "For go-live",
+              "emoji": "🔑",
+              "meta": "Dec"
+            }
+          ],
+          "feature": "approvals"
+        },
+        {
+          "type": "button",
+          "label": "Upload a file"
+        }
+      ]
+    },
+    {
+      "id": "invoices",
+      "name": "Invoices",
+      "icon": "💳",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Invoices",
+          "subtitle": "₹60,000 due"
+        },
+        {
+          "type": "qr",
+          "label": "Pay invoice INV-0142",
+          "code": "upi://pay?pa=studio@upi&am=45000",
+          "sub": "Scan to pay ₹45,000"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Paid",
+              "value": "₹1.2L"
+            },
+            {
+              "label": "Due",
+              "value": "₹60k"
+            },
+            {
+              "label": "Next",
+              "value": "15 Dec"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Invoices",
+          "items": [
+            {
+              "title": "INV-0042 · Milestone 2",
+              "subtitle": "Due 10 Dec",
+              "emoji": "🔴",
+              "meta": "₹60,000"
+            },
+            {
+              "title": "INV-0039 · Milestone 1",
+              "subtitle": "Paid via UPI",
+              "emoji": "✅",
+              "meta": "₹60,000"
+            },
+            {
+              "title": "INV-0036 · Hosting",
+              "subtitle": "Paid via UPI",
+              "emoji": "✅",
+              "meta": "₹18,000"
+            },
+            {
+              "title": "INV-0033 · Advance",
+              "subtitle": "Paid via NEFT",
+              "emoji": "✅",
+              "meta": "₹40,000"
+            }
+          ],
+          "feature": "invoices"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Invoice",
+            "For",
+            "Date",
+            "Status"
+          ],
+          "rows": [
+            [
+              "INV-0042",
+              "Milestone 2",
+              "10 Dec",
+              "Due"
+            ],
+            [
+              "INV-0039",
+              "Milestone 1",
+              "10 Oct",
+              "Paid"
+            ],
+            [
+              "INV-0036",
+              "Domain and hosting",
+              "2 Oct",
+              "Paid"
+            ],
+            [
+              "INV-0033",
+              "Advance",
+              "20 Sep",
+              "Paid"
+            ],
+            [
+              "INV-0030",
+              "Discovery",
+              "5 Sep",
+              "Paid"
+            ]
+          ],
+          "feature": "invoices"
+        },
+        {
+          "type": "banner",
+          "text": "Pay by UPI, card or net banking · GST invoice emailed",
+          "emoji": "💸"
+        },
+        {
+          "type": "button",
+          "label": "Pay ₹60,000 with UPI"
+        }
+      ]
+    },
+    {
+      "id": "messages",
+      "name": "Messages",
+      "icon": "💬",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Messages",
+          "subtitle": "Team: Priya, Aakash"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Unread",
+              "value": "1"
+            },
+            {
+              "label": "Threads",
+              "value": "4"
+            },
+            {
+              "label": "Avg reply",
+              "value": "2 hrs"
+            },
+            {
+              "label": "Team",
+              "value": "2"
+            }
+          ],
+          "feature": "messages"
+        },
+        {
+          "type": "chat",
+          "messages": [
+            {
+              "from": "them",
+              "text": "New product page is on staging"
+            },
+            {
+              "from": "me",
+              "text": "Looks great, small change on the price font"
+            },
+            {
+              "from": "them",
+              "text": "Done, please check again"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Thread",
+            "With",
+            "Last message",
+            "When"
+          ],
+          "rows": [
+            [
+              "Product pages",
+              "Priya",
+              "Done, please check again",
+              "Today"
+            ],
+            [
+              "Logo options",
+              "Aakash",
+              "Which one do you prefer?",
+              "2 d"
+            ],
+            [
+              "Invoice query",
+              "Accounts",
+              "GST number needed",
+              "4 d"
+            ],
+            [
+              "Content plan",
+              "Priya",
+              "Shared the sheet",
+              "1 wk"
+            ],
+            [
+              "Kickoff",
+              "Priya",
+              "Notes added",
+              "1 wk"
+            ]
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Replies come on WhatsApp too",
+          "emoji": "💬"
+        },
+        {
+          "type": "button",
+          "label": "View Invoices"
+        }
+      ]
+    },
+    {
+      "id": "clients",
+      "name": "Clients",
+      "icon": "🗂️",
+      "role": "team",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "All clients",
+          "subtitle": "11 active projects"
+        },
+        {
+          "type": "kanban",
+          "columns": [
+            {
+              "title": "Onboarding",
+              "cards": [
+                "Sharma Textiles"
+              ]
+            },
+            {
+              "title": "Active",
+              "cards": [
+                "Verma Clinic",
+                "Nair Foods"
+              ]
+            },
+            {
+              "title": "Completed",
+              "cards": [
+                "Iyer Cafe"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Active",
+              "value": "11"
+            },
+            {
+              "label": "Unpaid",
+              "value": "₹1.9L"
+            },
+            {
+              "label": "To approve",
+              "value": "4"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Client",
+            "Project",
+            "Due",
+            "Stage"
+          ],
+          "rows": [
+            [
+              "Kapoor Furnishings",
+              "Website",
+              "₹60k",
+              "Build"
+            ],
+            [
+              "Nair Dental",
+              "Branding",
+              "₹0",
+              "Review"
+            ],
+            [
+              "Zoya Cafe",
+              "App design",
+              "₹35k",
+              "Design"
+            ],
+            [
+              "Mehta Foods",
+              "Catalogue",
+              "₹18k",
+              "Kickoff"
+            ],
+            [
+              "Iyer Clinic",
+              "Booking site",
+              "₹45k",
+              "Build"
+            ]
+          ],
+          "feature": "manage"
+        },
+        {
+          "type": "list",
+          "title": "Needs attention",
+          "items": [
+            {
+              "title": "Kapoor Furnishings",
+              "subtitle": "Design sign-off pending",
+              "emoji": "✍️",
+              "meta": "2 d"
+            },
+            {
+              "title": "Zoya Cafe",
+              "subtitle": "₹35k unpaid",
+              "emoji": "💸",
+              "meta": "5 d"
+            },
+            {
+              "title": "Nair Dental",
+              "subtitle": "Waiting on logo files",
+              "emoji": "📁",
+              "meta": "1 wk"
+            },
+            {
+              "title": "Mehta Foods",
+              "subtitle": "No reply to last update",
+              "emoji": "⏳",
+              "meta": "9 d"
+            }
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "4 approvals are waiting on clients",
+          "emoji": "✍️"
+        },
+        {
+          "type": "button",
+          "label": "Open Project"
+        }
+      ]
+    }
+  ],
+  "highlight": "Project tracker clients can check any time"
+}

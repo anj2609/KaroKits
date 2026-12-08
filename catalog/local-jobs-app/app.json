@@ -1,0 +1,724 @@
+{
+ "id": "local-jobs-app",
+ "name": "Local Jobs App",
+ "tagline": "Local job listings with one-tap call or WhatsApp apply",
+ "description": "Local job listings with call or WhatsApp apply, for blue- and grey-collar roles. A job app for blue- and grey-collar hiring: delivery, drivers, sales, security, helpers and shop staff, searched by area. Candidates build a short profile and call or WhatsApp employers directly; employers post openings in minutes; admins verify employers and manage listings.",
+ "category": "Jobs & hiring",
+ "platform": "mobile",
+ "icon": "👷",
+ "tags": [
+  "local jobs",
+  "blue collar",
+  "job app",
+  "call to apply",
+  "whatsapp apply",
+  "vacancy",
+  "hiring",
+  "walk-in"
+ ],
+ "keywords": [
+  "naukri near me",
+  "driver jobs",
+  "delivery boy jobs",
+  "security guard job",
+  "helper job",
+  "sales executive",
+  "shop staff",
+  "kaam chahiye",
+  "naukri",
+  "walk in interview",
+  "part time job",
+  "fresher jobs",
+  "factory jobs",
+  "staffing agency",
+  "10th pass job"
+ ],
+ "inspiredBy": [
+  "Apna",
+  "WorkIndia"
+ ],
+ "idealFor": [
+  "Staffing agencies",
+  "City job portals",
+  "Placement consultants",
+  "Industrial area associations"
+ ],
+ "channels": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "pricing": {
+  "tier": "Mobile Lite",
+  "oneTime": 100000,
+  "monthly": 7500,
+  "yearOne": 190000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#2563EB",
+  "accent": "#F97316",
+  "mode": "light",
+  "font": "jakarta",
+  "radius": 14
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Firebase Cloud Messaging",
+  "WhatsApp Cloud API"
+ ],
+ "roles": [
+  {
+   "id": "candidate",
+   "name": "Candidate",
+   "icon": "🙋",
+   "description": "Searches nearby jobs and applies by call or chat"
+  },
+  {
+   "id": "employer",
+   "name": "Employer",
+   "icon": "🏪",
+   "description": "Posts openings and contacts applicants"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Verifies employers and moderates listings",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "nearby-jobs",
+   "name": "Jobs near me",
+   "icon": "📍",
+   "description": "Listings sorted by distance, role and salary.",
+   "core": true
+  },
+  {
+   "id": "quick-apply",
+   "name": "Call or WhatsApp apply",
+   "icon": "📞",
+   "description": "One tap to call the employer or send your profile.",
+   "core": true
+  },
+  {
+   "id": "profile",
+   "name": "Quick profile",
+   "icon": "🪪",
+   "description": "Skills, experience, city and expected salary in 2 minutes.",
+   "screen": "profile"
+  },
+  {
+   "id": "alerts",
+   "name": "Job alerts",
+   "icon": "🔔",
+   "description": "Get notified when a matching job is posted nearby."
+  },
+  {
+   "id": "post-job",
+   "name": "Post a job",
+   "icon": "📝",
+   "description": "Employers publish a vacancy in under a minute.",
+   "screen": "post"
+  },
+  {
+   "id": "verified",
+   "name": "Verified employers",
+   "icon": "✅",
+   "description": "Admin-checked badge builds trust with candidates."
+  },
+  {
+   "id": "paid-listings",
+   "name": "Paid listings",
+   "icon": "💸",
+   "description": "Employers pay by UPI to feature or extend a job.",
+   "screen": "employers"
+  }
+ ],
+ "screens": [
+  {
+   "id": "jobs",
+   "name": "Jobs",
+   "icon": "💼",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Hi Sunil, 48 jobs near you",
+     "subtitle": "Pimpri, Pune",
+     "avatar": "🙋"
+    },
+    {
+     "type": "search",
+     "placeholder": "Driver, delivery, sales..."
+    },
+    {
+     "type": "swipe",
+     "title": "Jobs near you",
+     "items": [
+      {
+       "title": "Delivery executive",
+       "subtitle": "Pune · ₹18,000/mo",
+       "emoji": "🛵",
+       "meta": "Full time"
+      },
+      {
+       "title": "Showroom helper",
+       "subtitle": "Nashik · ₹14,500/mo",
+       "emoji": "🏪",
+       "meta": "Day shift"
+      },
+      {
+       "title": "Warehouse packer",
+       "subtitle": "Bhiwandi · ₹16,000/mo",
+       "emoji": "📦",
+       "meta": "Night shift"
+      },
+      {
+       "title": "Security guard",
+       "subtitle": "Thane · ₹15,500/mo",
+       "emoji": "💂",
+       "meta": "12 hrs"
+      },
+      {
+       "title": "Tailor",
+       "subtitle": "Surat · ₹20,000/mo",
+       "emoji": "🧵",
+       "meta": "Full time"
+      }
+     ],
+     "left": "Skip",
+     "right": "Apply"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Delivery",
+      "Driver",
+      "Sales",
+      "Security",
+      "Helper"
+     ]
+    },
+    {
+     "type": "carousel",
+     "items": [
+      {
+       "title": "Walk-in drive Saturday",
+       "subtitle": "Pune · 200 openings",
+       "emoji": "🚶",
+       "tag": "Hot"
+      },
+      {
+       "title": "Drivers wanted",
+       "subtitle": "₹22,000 + incentives",
+       "emoji": "🚚",
+       "tag": "New"
+      },
+      {
+       "title": "Housekeeping staff",
+       "subtitle": "Hotels in Goa",
+       "emoji": "🧹",
+       "tag": "Urgent"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Delivery Partner",
+       "subtitle": "Quick Mart · 2 km · Full time",
+       "emoji": "🛵",
+       "meta": "₹18k"
+      },
+      {
+       "title": "Sales Executive",
+       "subtitle": "Shree Furniture · 4 km",
+       "emoji": "🛋️",
+       "meta": "₹22k"
+      },
+      {
+       "title": "Security Guard",
+       "subtitle": "Metro Mall · Night shift",
+       "emoji": "💂",
+       "meta": "₹16k"
+      },
+      {
+       "title": "Warehouse Packer",
+       "subtitle": "Om Logistics · 6 km",
+       "emoji": "📦",
+       "meta": "₹15k"
+      },
+      {
+       "title": "Cook",
+       "subtitle": "Annapurna Mess · 3 km",
+       "emoji": "🍳",
+       "meta": "₹20k"
+      },
+      {
+       "title": "Electrician Helper",
+       "subtitle": "Bright Works · 5 km",
+       "emoji": "🔧",
+       "meta": "₹17k"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Add your resume to get 3x more calls",
+     "emoji": "📝"
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Quick Mart",
+       "subtitle": "12 openings",
+       "emoji": "🛒"
+      },
+      {
+       "title": "Metro Mall",
+       "subtitle": "8 openings",
+       "emoji": "🏬"
+      },
+      {
+       "title": "Om Logistics",
+       "subtitle": "20 openings",
+       "emoji": "🚚"
+      }
+     ],
+     "title": "Hiring now"
+    },
+    {
+     "type": "button",
+     "label": "View Job details"
+    }
+   ]
+  },
+  {
+   "id": "detail",
+   "name": "Job",
+   "icon": "📄",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Delivery Partner",
+     "subtitle": "Quick Mart · Pimpri"
+    },
+    {
+     "type": "countdown",
+     "label": "Your interview starts in",
+     "minutes": 1380,
+     "sub": "Tomorrow 11 am · Hadapsar"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Joining",
+       "subtitle": "Immediate",
+       "emoji": "⚡",
+       "meta": "Now"
+      },
+      {
+       "title": "Shift",
+       "subtitle": "9 am to 6 pm · 6 days",
+       "emoji": "🕘",
+       "meta": "Day"
+      },
+      {
+       "title": "Perks",
+       "subtitle": "PF, bike petrol, insurance",
+       "emoji": "🎁",
+       "meta": "Yes"
+      },
+      {
+       "title": "Location",
+       "subtitle": "Pimpri Chinchwad, Pune",
+       "emoji": "📍",
+       "meta": "2 km"
+      }
+     ],
+     "title": "Job highlights"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Salary",
+       "value": "₹18k"
+      },
+      {
+       "label": "Openings",
+       "value": "6"
+      },
+      {
+       "label": "Hours",
+       "value": "9"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Verified employer",
+     "emoji": "✅",
+     "feature": "verified"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "📞 Call",
+      "💬 WhatsApp",
+      "Save"
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Needs bike",
+      "12th pass",
+      "Hindi",
+      "Marathi"
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Interview tomorrow 11 am at the store",
+     "emoji": "📅"
+    },
+    {
+     "type": "button",
+     "label": "Apply now by call"
+    }
+   ]
+  },
+  {
+   "id": "profile",
+   "name": "Profile",
+   "icon": "🪪",
+   "blocks": [
+    {
+     "type": "profile",
+     "name": "Sunil Yadav",
+     "subtitle": "Driver · 4 yrs · Pune",
+     "emoji": "🧑"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Applied",
+       "value": "12"
+      },
+      {
+       "label": "Calls",
+       "value": "7"
+      },
+      {
+       "label": "Saved",
+       "value": "5"
+      }
+     ]
+    },
+    {
+     "type": "checklist",
+     "title": "Documents for joining",
+     "items": [
+      "Aadhaar card",
+      "PAN card",
+      "Bank passbook",
+      "Passport photo",
+      "Last salary slip"
+     ],
+     "done": [
+      0,
+      1
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Profile 70% complete",
+     "value": 70
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Skills",
+      "Experience",
+      "Expected salary",
+      "Languages"
+     ],
+     "submit": "Save profile"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Driver · 4 yrs",
+       "subtitle": "Light motor vehicle",
+       "emoji": "🚗",
+       "meta": "Pune"
+      },
+      {
+       "title": "Delivery · 1 yr",
+       "subtitle": "Bike with licence",
+       "emoji": "🛵",
+       "meta": "Pune"
+      },
+      {
+       "title": "Licence",
+       "subtitle": "Verified",
+       "emoji": "🪪",
+       "meta": "Done"
+      },
+      {
+       "title": "Languages",
+       "subtitle": "Hindi, Marathi, English",
+       "emoji": "🗣️",
+       "meta": "3"
+      }
+     ],
+     "title": "Resume highlights"
+    },
+    {
+     "type": "banner",
+     "text": "Verify your phone to get employer calls",
+     "emoji": "📱"
+    },
+    {
+     "type": "button",
+     "label": "Browse Jobs"
+    }
+   ]
+  },
+  {
+   "id": "post",
+   "name": "Post job",
+   "icon": "📝",
+   "role": "employer",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Post a job",
+     "subtitle": "Quick Mart"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Live jobs",
+       "value": "4"
+      },
+      {
+       "label": "Calls",
+       "value": "23"
+      },
+      {
+       "label": "Hired",
+       "value": "7"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Job title",
+      "Salary range",
+      "Location",
+      "Phone / WhatsApp"
+     ],
+     "submit": "Publish job"
+    },
+    {
+     "type": "list",
+     "title": "Your openings",
+     "items": [
+      {
+       "title": "Delivery Partner",
+       "subtitle": "32 views · 9 calls",
+       "emoji": "🛵",
+       "meta": "Live"
+      },
+      {
+       "title": "Store Helper",
+       "subtitle": "18 views · 4 calls",
+       "emoji": "📦",
+       "meta": "Live"
+      },
+      {
+       "title": "Security Guard",
+       "subtitle": "40 views · 6 calls",
+       "emoji": "💂",
+       "meta": "Live"
+      },
+      {
+       "title": "Cashier",
+       "subtitle": "12 views · 1 call",
+       "emoji": "🧾",
+       "meta": "Review"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Feature a job for ₹299 to reach 3x people",
+     "emoji": "⭐",
+     "feature": "paid-listings"
+    }
+   ]
+  },
+  {
+   "id": "employers",
+   "name": "Admin",
+   "icon": "🛠️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Marketplace admin",
+     "subtitle": "Pune"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Jobs live",
+       "value": 1280,
+       "live": true
+      },
+      {
+       "label": "Applications today",
+       "value": 6420,
+       "live": true
+      },
+      {
+       "label": "Employers",
+       "value": 312
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Live jobs",
+       "value": "2,140"
+      },
+      {
+       "label": "Candidates",
+       "value": "38k"
+      },
+      {
+       "label": "Pending",
+       "value": "17"
+      },
+      {
+       "label": "Revenue",
+       "value": "₹3.1L"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Employer",
+      "Jobs",
+      "Plan",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Quick Mart",
+       "6",
+       "Featured",
+       "Verified"
+      ],
+      [
+       "Shree Furniture",
+       "3",
+       "Free",
+       "Verified"
+      ],
+      [
+       "Om Logistics",
+       "8",
+       "Paid",
+       "Pending"
+      ],
+      [
+       "Annapurna Mess",
+       "2",
+       "Free",
+       "Verified"
+      ],
+      [
+       "Bright Works",
+       "4",
+       "Paid",
+       "Verified"
+      ],
+      [
+       "Metro Mall",
+       "9",
+       "Featured",
+       "Verified"
+      ]
+     ],
+     "feature": "verified"
+    },
+    {
+     "type": "chart",
+     "title": "Listing revenue (₹k)",
+     "kind": "bar",
+     "values": [
+      12,
+      18,
+      15,
+      22,
+      28,
+      31,
+      29,
+      36
+     ],
+     "feature": "paid-listings"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Work from home ₹50k",
+       "subtitle": "Suspected scam",
+       "emoji": "🚩",
+       "meta": "Review"
+      },
+      {
+       "title": "Advance fee job",
+       "subtitle": "Reported 4 times",
+       "emoji": "⚠️",
+       "meta": "Remove"
+      },
+      {
+       "title": "Duplicate post",
+       "subtitle": "Quick Mart",
+       "emoji": "📋",
+       "meta": "Merge"
+      },
+      {
+       "title": "Fake salary claim",
+       "subtitle": "Raj Traders",
+       "emoji": "❌",
+       "meta": "Review"
+      }
+     ],
+     "title": "Flagged listings"
+    }
+   ]
+  }
+ ],
+ "highlight": "Swipe local jobs nearby, apply with one tap"
+}

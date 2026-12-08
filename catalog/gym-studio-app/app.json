@@ -1,0 +1,704 @@
+{
+ "id": "gym-studio-app",
+ "name": "Gym & Studio App",
+ "tagline": "Class booking, memberships and QR check-in for your gym or studio",
+ "description": "Class booking, memberships and QR check-in for a gym or studio. Members book classes, buy and renew memberships and check in with a QR code at the door. Front-desk staff scan members in, manage class capacity and see who is expiring.",
+ "category": "Health & fitness",
+ "platform": "mobile",
+ "icon": "💪",
+ "tags": [
+  "gym app",
+  "studio",
+  "class booking",
+  "membership",
+  "qr check-in",
+  "member app",
+  "fitness classes",
+  "front desk"
+ ],
+ "keywords": [
+  "gym members app",
+  "crossfit box",
+  "zumba classes",
+  "spin class",
+  "pilates studio",
+  "boutique fitness",
+  "check in qr",
+  "class schedule",
+  "waitlist",
+  "freeze membership",
+  "personal training sessions",
+  "gym renewals",
+  "batch timings",
+  "fitness centre"
+ ],
+ "inspiredBy": [
+  "Cult.fit",
+  "Mindbody"
+ ],
+ "idealFor": [
+  "Neighbourhood gyms",
+  "CrossFit boxes",
+  "Pilates and spin studios",
+  "Multi-branch fitness clubs"
+ ],
+ "channels": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "pricing": {
+  "tier": "Mobile Lite",
+  "oneTime": 100000,
+  "monthly": 7500,
+  "yearOne": 190000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#F97316",
+  "accent": "#111827",
+  "mode": "dark",
+  "font": "grotesk",
+  "radius": 12
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay",
+  "Firebase Cloud Messaging",
+  "QR Scanner"
+ ],
+ "roles": [
+  {
+   "id": "member",
+   "name": "Member",
+   "icon": "🙋",
+   "description": "Books classes, checks in by QR and renews"
+  },
+  {
+   "id": "staff",
+   "name": "Staff",
+   "icon": "🧑‍💼",
+   "description": "Scans members in and manages class lists"
+  }
+ ],
+ "features": [
+  {
+   "id": "class-booking",
+   "name": "Class booking",
+   "icon": "📅",
+   "description": "Reserve a spot in the daily class schedule.",
+   "core": true
+  },
+  {
+   "id": "memberships",
+   "name": "Memberships",
+   "icon": "🎟️",
+   "description": "Monthly, quarterly and class packs bought in the app.",
+   "core": true
+  },
+  {
+   "id": "qr-checkin",
+   "name": "QR check-in",
+   "icon": "📲",
+   "description": "Show the pass at the door; staff scan it in a second.",
+   "screen": "scan"
+  },
+  {
+   "id": "waitlist",
+   "name": "Class waitlist",
+   "icon": "⏳",
+   "description": "Join a full class and auto-join when someone cancels."
+  },
+  {
+   "id": "renewals",
+   "name": "Renewal reminders",
+   "icon": "🔔",
+   "description": "Expiry alerts and one-tap UPI renewal."
+  },
+  {
+   "id": "trainer-sessions",
+   "name": "Trainer sessions",
+   "icon": "🏋️",
+   "description": "Book add-on personal training slots."
+  },
+  {
+   "id": "attendance",
+   "name": "Attendance log",
+   "icon": "📊",
+   "description": "Members see visits per week and staff see peak hours.",
+   "screen": "floor"
+  },
+  {
+   "id": "freeze",
+   "name": "Pause membership",
+   "icon": "⏸️",
+   "description": "Freeze for travel or injury with a date range."
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Classes",
+   "icon": "📅",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Hi Dev",
+     "subtitle": "Strength Club · Whitefield",
+     "avatar": "🙋"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search classes or coaches"
+    },
+    {
+     "type": "countdown",
+     "label": "Yoga Flow starts in",
+     "minutes": 35,
+     "sub": "Studio 2, Indiranagar"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Today",
+      "Tomorrow",
+      "Fri",
+      "Sat"
+     ]
+    },
+    {
+     "type": "seats",
+     "title": "Pick your mat",
+     "rows": 5,
+     "cols": 6,
+     "taken": [
+      2,
+      3,
+      7,
+      11,
+      14,
+      19,
+      24
+     ],
+     "price": 0,
+     "unit": "spot"
+    },
+    {
+     "type": "list",
+     "title": "Today’s classes",
+     "items": [
+      {
+       "title": "HIIT 45",
+       "subtitle": "6:30 am · Coach Rishi",
+       "emoji": "🔥",
+       "meta": "3 left"
+      },
+      {
+       "title": "Spin",
+       "subtitle": "7:30 am · Coach Aditi",
+       "emoji": "🚴",
+       "meta": "Full"
+      },
+      {
+       "title": "Strength",
+       "subtitle": "6:00 pm · Coach Rishi",
+       "emoji": "🏋️",
+       "meta": "8 left"
+      },
+      {
+       "emoji": "🧘",
+       "title": "Yoga flow",
+       "subtitle": "8:00 pm · Coach Meera",
+       "meta": "5 left"
+      },
+      {
+       "emoji": "🥊",
+       "title": "Boxing",
+       "subtitle": "9:00 am · Coach Imran",
+       "meta": "2 left"
+      },
+      {
+       "emoji": "💃",
+       "title": "Zumba",
+       "subtitle": "7:00 pm · Coach Sana",
+       "meta": "6 left"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Coaches",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "🏋️",
+       "title": "Rishi Menon",
+       "subtitle": "Strength · HIIT",
+       "meta": "4.9★"
+      },
+      {
+       "emoji": "🚴",
+       "title": "Aditi Rao",
+       "subtitle": "Spin · Cardio",
+       "meta": "4.8★"
+      },
+      {
+       "emoji": "🧘",
+       "title": "Meera Iyer",
+       "subtitle": "Yoga · Mobility",
+       "meta": "4.9★"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "This week: 3 of 4 classes booked",
+     "value": 75
+    },
+    {
+     "type": "button",
+     "label": "Open My pass"
+    }
+   ]
+  },
+  {
+   "id": "pass",
+   "name": "My pass",
+   "icon": "🎟️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Quarterly Unlimited",
+     "subtitle": "Valid till 28 Feb"
+    },
+    {
+     "type": "qr",
+     "label": "Member pass",
+     "code": "KARO-GYM-48213",
+     "sub": "Show at the front desk"
+    },
+    {
+     "type": "progress",
+     "label": "64 of 90 days used",
+     "value": 71
+    },
+    {
+     "type": "list",
+     "title": "Membership",
+     "items": [
+      {
+       "emoji": "🎟️",
+       "title": "Quarterly Unlimited",
+       "subtitle": "Started 1 Dec",
+       "meta": "Active"
+      },
+      {
+       "emoji": "🏋️",
+       "title": "Personal training",
+       "subtitle": "3 sessions left",
+       "meta": "3 left"
+      },
+      {
+       "emoji": "❄️",
+       "title": "Freeze days",
+       "subtitle": "14 available",
+       "meta": "14"
+      },
+      {
+       "emoji": "🧾",
+       "title": "Last payment",
+       "subtitle": "UPI · 1 Dec",
+       "meta": "₹6,999"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Renew or upgrade",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "📅",
+       "title": "Monthly",
+       "subtitle": "Unlimited classes",
+       "meta": "₹2,499"
+      },
+      {
+       "emoji": "🗓️",
+       "title": "Quarterly",
+       "subtitle": "Save 7%",
+       "meta": "₹6,999"
+      },
+      {
+       "emoji": "🏆",
+       "title": "Annual",
+       "subtitle": "Save 20%",
+       "meta": "₹23,999"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Renew before 28 Feb to keep your rate",
+     "emoji": "🔁",
+     "feature": "renewals"
+    },
+    {
+     "type": "button",
+     "label": "Renew for ₹6,999",
+     "feature": "renewals"
+    }
+   ]
+  },
+  {
+   "id": "visits",
+   "name": "Visits",
+   "icon": "📊",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "My visits",
+     "subtitle": "This month"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Visits",
+       "value": "14"
+      },
+      {
+       "label": "Streak",
+       "value": "4"
+      },
+      {
+       "label": "Classes",
+       "value": "9"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Visits per week",
+     "kind": "bar",
+     "values": [
+      3,
+      4,
+      3,
+      4,
+      5,
+      4,
+      3,
+      4
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Recent visits",
+     "items": [
+      {
+       "emoji": "🔥",
+       "title": "HIIT 45",
+       "subtitle": "Today 6:30 am",
+       "meta": "Done"
+      },
+      {
+       "emoji": "🏋️",
+       "title": "Strength",
+       "subtitle": "Sun 6:00 pm",
+       "meta": "Done"
+      },
+      {
+       "emoji": "🚴",
+       "title": "Spin",
+       "subtitle": "Fri 7:30 am",
+       "meta": "Done"
+      },
+      {
+       "emoji": "🧘",
+       "title": "Yoga flow",
+       "subtitle": "Wed 8:00 pm",
+       "meta": "Done"
+      },
+      {
+       "emoji": "🥊",
+       "title": "Boxing",
+       "subtitle": "Mon 9:00 am",
+       "meta": "Missed"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Pause",
+     "items": [
+      {
+       "emoji": "⏸️",
+       "title": "Freeze membership",
+       "subtitle": "Up to 14 days",
+       "meta": "Set"
+      },
+      {
+       "emoji": "🧑‍🏫",
+       "title": "Book a trainer",
+       "subtitle": "1-to-1 session",
+       "meta": "₹800"
+      },
+      {
+       "emoji": "🎂",
+       "title": "Bring a friend",
+       "subtitle": "Free guest pass",
+       "meta": "2 left"
+      },
+      {
+       "emoji": "🧾",
+       "title": "Download invoice",
+       "subtitle": "Quarterly plan",
+       "meta": "PDF"
+      }
+     ],
+     "feature": "freeze"
+    },
+    {
+     "type": "progress",
+     "label": "Monthly goal: 14 of 16 visits",
+     "value": 88
+    },
+    {
+     "type": "button",
+     "label": "Back to Classes"
+    }
+   ]
+  },
+  {
+   "id": "scan",
+   "name": "Scan",
+   "icon": "📲",
+   "role": "staff",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Front desk",
+     "subtitle": "Strength Club"
+    },
+    {
+     "type": "hero",
+     "title": "Scan member QR",
+     "subtitle": "Ready · camera on",
+     "emoji": "📷",
+     "cta": "Scan"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Check-ins",
+       "value": "74"
+      },
+      {
+       "label": "Expired",
+       "value": "3"
+      },
+      {
+       "label": "Guests",
+       "value": "5"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Last check-ins",
+     "items": [
+      {
+       "title": "Dev Malhotra",
+       "subtitle": "Quarterly · valid",
+       "emoji": "✅",
+       "meta": "6:12am"
+      },
+      {
+       "title": "Isha Rao",
+       "subtitle": "Expired 2 days ago",
+       "emoji": "⚠️",
+       "meta": "6:15am"
+      },
+      {
+       "emoji": "✅",
+       "title": "Rohit Shah",
+       "subtitle": "Annual · valid",
+       "meta": "6:20am"
+      },
+      {
+       "emoji": "✅",
+       "title": "Meera Iyer",
+       "subtitle": "Monthly · valid",
+       "meta": "6:24am"
+      },
+      {
+       "emoji": "⚠️",
+       "title": "Karan Bedi",
+       "subtitle": "Expires tomorrow",
+       "meta": "6:31am"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Manual entry",
+      "Guest pass",
+      "Freeze check"
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Open Floor"
+    }
+   ]
+  },
+  {
+   "id": "floor",
+   "name": "Floor",
+   "icon": "📊",
+   "role": "staff",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Today",
+     "subtitle": "6 classes · 118 booked"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Check-ins",
+       "value": "74"
+      },
+      {
+       "label": "Expiring",
+       "value": "12"
+      },
+      {
+       "label": "Waitlist",
+       "value": "5"
+      }
+     ]
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Inside now",
+       "value": 42,
+       "live": true
+      },
+      {
+       "label": "Check-ins today",
+       "value": 186,
+       "live": true
+      },
+      {
+       "label": "Renewals due",
+       "value": 14
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Check-ins per hour",
+     "kind": "bar",
+     "values": [
+      8,
+      22,
+      14,
+      6,
+      4,
+      5,
+      18,
+      24,
+      12
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Class",
+      "Booked",
+      "Cap",
+      "Coach"
+     ],
+     "rows": [
+      [
+       "HIIT 45",
+       "18",
+       "20",
+       "Rishi"
+      ],
+      [
+       "Spin",
+       "16",
+       "16",
+       "Aditi"
+      ],
+      [
+       "Strength",
+       "12",
+       "20",
+       "Rishi"
+      ],
+      [
+       "Yoga flow",
+       "14",
+       "16",
+       "Meera"
+      ],
+      [
+       "Boxing",
+       "10",
+       "12",
+       "Imran"
+      ],
+      [
+       "Zumba",
+       "15",
+       "20",
+       "Sana"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Renewals due",
+     "items": [
+      {
+       "emoji": "⏳",
+       "title": "Isha Rao",
+       "subtitle": "Expired 2 days ago",
+       "meta": "₹2,499"
+      },
+      {
+       "emoji": "⏳",
+       "title": "Karan Bedi",
+       "subtitle": "Tomorrow",
+       "meta": "₹6,999"
+      },
+      {
+       "emoji": "⏳",
+       "title": "Nitin Joshi",
+       "subtitle": "In 3 days",
+       "meta": "₹2,499"
+      },
+      {
+       "emoji": "⏳",
+       "title": "Sunita R.",
+       "subtitle": "In 5 days",
+       "meta": "₹23,999"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "highlight": "Pick your mat, class countdown, QR gate check-in"
+}

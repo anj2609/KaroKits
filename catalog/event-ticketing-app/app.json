@@ -1,0 +1,802 @@
+{
+ "id": "event-ticketing-app",
+ "name": "Event Ticketing App",
+ "tagline": "Sell event tickets with seat maps, QR passes and gate scanning",
+ "highlight": "Pick seats on a live map, get a QR ticket, scan at the gate",
+ "description": "Event listings, seat selection, tickets and QR entry. Organisers publish shows and set ticket tiers, attendees pick seats and pay by UPI, and gate staff scan QR passes on a phone to let people in.",
+ "category": "Media & events",
+ "platform": "mobile",
+ "icon": "🎟️",
+ "tags": [
+  "event tickets",
+  "seat selection",
+  "qr entry",
+  "concerts",
+  "shows",
+  "booking",
+  "organiser",
+  "scanner"
+ ],
+ "keywords": [
+  "ticket booking app",
+  "concert tickets",
+  "standup show tickets",
+  "garba pass",
+  "dandiya night",
+  "college fest tickets",
+  "seat map",
+  "gate scanner",
+  "entry pass",
+  "comedy show",
+  "theatre booking",
+  "event organiser app",
+  "sold out",
+  "tickets on upi",
+  "box office"
+ ],
+ "inspiredBy": [
+  "BookMyShow",
+  "District"
+ ],
+ "idealFor": [
+  "Concert and comedy promoters",
+  "Theatre and auditorium owners",
+  "College fest committees",
+  "Garba and festival organisers"
+ ],
+ "channels": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "pricing": {
+  "tier": "Mobile Pro",
+  "oneTime": 150000,
+  "monthly": 10000,
+  "yearOne": 270000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#DB2777",
+  "accent": "#F97316",
+  "mode": "light",
+  "font": "grotesk",
+  "radius": 14
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay",
+  "QR check-in",
+  "Firebase Cloud Messaging"
+ ],
+ "roles": [
+  {
+   "id": "attendee",
+   "name": "Attendee",
+   "icon": "🙋",
+   "description": "Browses events, picks seats and shows a QR ticket at the gate"
+  },
+  {
+   "id": "organiser",
+   "name": "Organiser",
+   "icon": "🎤",
+   "description": "Creates events, sets ticket tiers and tracks sales",
+   "platform": "web"
+  },
+  {
+   "id": "scanner",
+   "name": "Scanner",
+   "icon": "📷",
+   "description": "Scans QR tickets at the gate and flags duplicates"
+  }
+ ],
+ "features": [
+  {
+   "id": "listings",
+   "name": "Event listings",
+   "icon": "📅",
+   "description": "City-wise events with date, venue and price.",
+   "core": true
+  },
+  {
+   "id": "tickets",
+   "name": "QR tickets",
+   "icon": "🎟️",
+   "description": "Every booking gets a unique QR pass.",
+   "core": true
+  },
+  {
+   "id": "seats",
+   "name": "Seat selection",
+   "icon": "💺",
+   "description": "Pick exact seats from a live seat map.",
+   "screen": "seats"
+  },
+  {
+   "id": "coupons",
+   "name": "Promo codes",
+   "icon": "🏷️",
+   "description": "Early-bird and group discount codes."
+  },
+  {
+   "id": "transfer",
+   "name": "Share & transfer tickets",
+   "icon": "🔁",
+   "description": "Send a ticket to a friend on WhatsApp."
+  },
+  {
+   "id": "sales",
+   "name": "Sales dashboard",
+   "icon": "📈",
+   "description": "Organiser sees tiers sold and revenue live.",
+   "screen": "sales"
+  },
+  {
+   "id": "scan",
+   "name": "Gate scanning",
+   "icon": "📷",
+   "description": "Scanners validate entry and block reused QR codes.",
+   "screen": "gate"
+  },
+  {
+   "id": "reminders",
+   "name": "Event reminders",
+   "icon": "🔔",
+   "description": "Reminder the evening before and 2 hours prior."
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Events",
+   "icon": "📅",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Events in Pune",
+     "subtitle": "This weekend",
+     "avatar": "📍"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search shows, artists, venues"
+    },
+    {
+     "type": "countdown",
+     "label": "Arijit Live · Mumbai",
+     "minutes": 1440,
+     "sub": "Gates open 6 PM · NSCI Dome"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Music",
+      "Comedy",
+      "Theatre",
+      "Fests"
+     ]
+    },
+    {
+     "type": "hero",
+     "title": "Sunburn Arena · Pune",
+     "subtitle": "Dec 20 · Early bird 25% off",
+     "cta": "Book now",
+     "emoji": "🎧"
+    },
+    {
+     "type": "cards",
+     "title": "Happening soon",
+     "items": [
+      {
+       "title": "Indie Nights Live",
+       "subtitle": "Sat 7 pm · Balewadi",
+       "emoji": "🎸",
+       "meta": "₹799"
+      },
+      {
+       "title": "Standup Saturday",
+       "subtitle": "Sat 9 pm · Koregaon",
+       "emoji": "🎤",
+       "meta": "₹499"
+      },
+      {
+       "title": "Navratri Garba",
+       "subtitle": "Fri 8 pm · Hinjewadi",
+       "emoji": "🪘",
+       "meta": "₹350"
+      },
+      {
+       "emoji": "🎻",
+       "title": "Classical Evening",
+       "subtitle": "Sun 6 pm · Shaniwar Wada",
+       "meta": "₹600"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "This weekend near you",
+     "items": [
+      {
+       "emoji": "🎸",
+       "title": "Indie Nights Live",
+       "subtitle": "Sat 7 pm · Balewadi",
+       "meta": "₹799"
+      },
+      {
+       "emoji": "🎤",
+       "title": "Standup Saturday",
+       "subtitle": "Sat 9 pm · Koregaon",
+       "meta": "₹499"
+      },
+      {
+       "emoji": "🪘",
+       "title": "Navratri Garba",
+       "subtitle": "Fri 8 pm · Hinjewadi",
+       "meta": "₹350"
+      },
+      {
+       "emoji": "🎭",
+       "title": "Natak: Ghashiram",
+       "subtitle": "Sun 5 pm · Tilak Smarak",
+       "meta": "₹300"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Get 10% off on your first booking",
+     "emoji": "🎟️",
+     "feature": "coupons"
+    },
+    {
+     "type": "button",
+     "label": "Go to My tickets"
+    }
+   ]
+  },
+  {
+   "id": "seats",
+   "name": "Seats",
+   "icon": "💺",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Indie Nights Live",
+     "subtitle": "Sat 7 pm · Row selection"
+    },
+    {
+     "type": "seats",
+     "title": "Choose your seats · Lower stand",
+     "rows": 7,
+     "cols": 9,
+     "taken": [
+      2,
+      3,
+      10,
+      11,
+      12,
+      20,
+      21,
+      30,
+      31,
+      32,
+      40,
+      41,
+      50
+     ],
+     "price": 1800,
+     "unit": "seat"
+    },
+    {
+     "type": "list",
+     "title": "Tickets",
+     "items": [
+      {
+       "title": "Gold · Row C-F",
+       "subtitle": "Seats left: 24",
+       "emoji": "🥇",
+       "meta": "₹1,499"
+      },
+      {
+       "title": "Silver · Row G-L",
+       "subtitle": "Seats left: 80",
+       "emoji": "🥈",
+       "meta": "₹999"
+      },
+      {
+       "title": "General standing",
+       "subtitle": "Seats left: 210",
+       "emoji": "🧍",
+       "meta": "₹799"
+      },
+      {
+       "emoji": "👑",
+       "title": "VIP Lounge · Row A-B",
+       "subtitle": "Seats left: 12",
+       "meta": "₹2,499"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "2 seats picked: D7, D8",
+     "emoji": "💺",
+     "feature": "seats"
+    },
+    {
+     "type": "progress",
+     "label": "Gold is selling fast: 85% sold",
+     "value": 85
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Promo code"
+     ],
+     "submit": "Apply",
+     "feature": "coupons"
+    },
+    {
+     "type": "button",
+     "label": "Pay ₹2,998 · view My tickets"
+    }
+   ]
+  },
+  {
+   "id": "mytickets",
+   "name": "My tickets",
+   "icon": "🎟️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "My tickets",
+     "subtitle": "2 upcoming"
+    },
+    {
+     "type": "profile",
+     "name": "Indie Nights Live",
+     "subtitle": "Sat 7 pm · Gold D7, D8",
+     "emoji": "🎫"
+    },
+    {
+     "type": "qr",
+     "label": "Entry pass · Gate 3",
+     "code": "KARO-EVT-884213",
+     "sub": "Row C · Seats 14, 15 · Arijit Live"
+    },
+    {
+     "type": "list",
+     "title": "Upcoming",
+     "items": [
+      {
+       "emoji": "🎸",
+       "title": "Indie Nights Live",
+       "subtitle": "Sat 7 pm · Gold D7, D8",
+       "meta": "₹2,998"
+      },
+      {
+       "emoji": "🎤",
+       "title": "Standup Saturday",
+       "subtitle": "Sat 9 pm · Silver G4",
+       "meta": "₹499"
+      },
+      {
+       "emoji": "🪘",
+       "title": "Navratri Garba",
+       "subtitle": "Fri 8 pm · General",
+       "meta": "₹350"
+      },
+      {
+       "emoji": "🎻",
+       "title": "Classical Evening",
+       "subtitle": "Sun 6 pm · Row B3",
+       "meta": "₹600"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Show this QR at Gate 2",
+     "emoji": "📱"
+    },
+    {
+     "type": "progress",
+     "label": "Gates open in 2h 10m",
+     "value": 35
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Send to friend",
+      "Add to calendar",
+      "Directions"
+     ],
+     "feature": "transfer"
+    },
+    {
+     "type": "cards",
+     "title": "Past events",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "🎭",
+       "title": "Natak: Ghashiram",
+       "subtitle": "Attended · 12 Nov",
+       "meta": "★ 4.6"
+      },
+      {
+       "emoji": "🎵",
+       "title": "Arijit Live",
+       "subtitle": "Attended · 2 Oct",
+       "meta": "★ 4.9"
+      },
+      {
+       "emoji": "🎤",
+       "title": "Open Mic Night",
+       "subtitle": "Attended · 18 Sep",
+       "meta": "★ 4.2"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Browse Events"
+    }
+   ]
+  },
+  {
+   "id": "sales",
+   "name": "Sales",
+   "icon": "📈",
+   "role": "organiser",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Indie Nights Live",
+     "subtitle": "Organiser · 2 days left"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Tickets sold",
+       "value": 8420,
+       "live": true
+      },
+      {
+       "label": "Revenue",
+       "value": 1516000,
+       "prefix": "₹",
+       "live": true
+      },
+      {
+       "label": "Checked in",
+       "value": 3120,
+       "live": true
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Sold",
+       "value": "812"
+      },
+      {
+       "label": "Revenue",
+       "value": "₹7.1L"
+      },
+      {
+       "label": "Left",
+       "value": "188"
+      },
+      {
+       "label": "Conv",
+       "value": "4.2%"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Tickets sold per day",
+     "kind": "bar",
+     "values": [
+      40,
+      65,
+      90,
+      120,
+      150,
+      210,
+      137
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Tier",
+      "Sold",
+      "Price"
+     ],
+     "rows": [
+      [
+       "Gold",
+       "176",
+       "₹1,499"
+      ],
+      [
+       "Silver",
+       "420",
+       "₹999"
+      ],
+      [
+       "General",
+       "216",
+       "₹799"
+      ],
+      [
+       "VIP",
+       "28",
+       "₹2,499"
+      ],
+      [
+       "Early bird",
+       "160",
+       "₹699"
+      ],
+      [
+       "Group pack",
+       "44",
+       "₹3,999"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Recent orders",
+     "items": [
+      {
+       "emoji": "🧾",
+       "title": "Aditi S · Gold x2",
+       "subtitle": "2 min ago",
+       "meta": "₹2,998"
+      },
+      {
+       "emoji": "🧾",
+       "title": "Rohan P · Silver x4",
+       "subtitle": "9 min ago",
+       "meta": "₹3,996"
+      },
+      {
+       "emoji": "🧾",
+       "title": "Neha K · General x1",
+       "subtitle": "21 min ago",
+       "meta": "₹799"
+      },
+      {
+       "emoji": "🧾",
+       "title": "Karthik R · VIP x2",
+       "subtitle": "35 min ago",
+       "meta": "₹4,998"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Create new event"
+    }
+   ]
+  },
+  {
+   "id": "coupons",
+   "name": "Promo codes",
+   "icon": "🏷️",
+   "role": "organiser",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Promo codes",
+     "subtitle": "3 active"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Active",
+       "value": "5"
+      },
+      {
+       "label": "Redeemed",
+       "value": "335"
+      },
+      {
+       "label": "Discounts",
+       "value": "₹58k"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "EARLYBIRD",
+       "subtitle": "20% off · till 5 Dec",
+       "emoji": "🏷️",
+       "meta": "142 used"
+      },
+      {
+       "title": "GROUP5",
+       "subtitle": "₹200 off 5+ seats",
+       "emoji": "👥",
+       "meta": "38 used"
+      },
+      {
+       "emoji": "🎓",
+       "title": "STUDENT15",
+       "subtitle": "15% off with ID",
+       "meta": "64 used"
+      },
+      {
+       "emoji": "🎁",
+       "title": "DIWALI100",
+       "subtitle": "₹100 off any ticket",
+       "meta": "91 used"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Code",
+      "Discount",
+      "Used",
+      "Status"
+     ],
+     "rows": [
+      [
+       "EARLYBIRD",
+       "20%",
+       "142",
+       "Active"
+      ],
+      [
+       "GROUP5",
+       "₹200",
+       "38",
+       "Active"
+      ],
+      [
+       "STUDENT15",
+       "15%",
+       "64",
+       "Active"
+      ],
+      [
+       "DIWALI100",
+       "₹100",
+       "91",
+       "Active"
+      ],
+      [
+       "NEWYEAR",
+       "10%",
+       "0",
+       "Scheduled"
+      ]
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Redemptions per day",
+     "kind": "bar",
+     "values": [
+      8,
+      14,
+      22,
+      31,
+      45,
+      52,
+      38,
+      40
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Code",
+      "Discount",
+      "Valid till"
+     ],
+     "submit": "Create code"
+    }
+   ]
+  },
+  {
+   "id": "gate",
+   "name": "Gate scan",
+   "icon": "📷",
+   "role": "scanner",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Gate 2 · Indie Nights",
+     "subtitle": "Scanner: Imran"
+    },
+    {
+     "type": "qr",
+     "label": "Scanner pass · Gate 3",
+     "code": "SCAN-GATE3-0612",
+     "sub": "Staff · Ravi Kulkarni"
+    },
+    {
+     "type": "banner",
+     "text": "Valid · Gold D7 · Aditi S",
+     "emoji": "✅"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Entered",
+       "value": "412"
+      },
+      {
+       "label": "Pending",
+       "value": "400"
+      },
+      {
+       "label": "Rejected",
+       "value": "3"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Entry: 412 of 812 checked in",
+     "value": 51
+    },
+    {
+     "type": "list",
+     "title": "Last scans",
+     "items": [
+      {
+       "title": "Silver G12 · Rohan P",
+       "subtitle": "7:42 pm",
+       "emoji": "✅",
+       "meta": "OK"
+      },
+      {
+       "title": "Gold C4 · Neha K",
+       "subtitle": "7:41 pm",
+       "emoji": "🚫",
+       "meta": "Used"
+      },
+      {
+       "emoji": "✅",
+       "title": "Gold F2 · Sana M",
+       "subtitle": "7:40 pm",
+       "meta": "OK"
+      },
+      {
+       "emoji": "⚠️",
+       "title": "General · Dev T",
+       "subtitle": "7:39 pm",
+       "meta": "Retry"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Manual entry",
+      "Flash on",
+      "Switch gate"
+     ]
+    }
+   ]
+  }
+ ]
+}

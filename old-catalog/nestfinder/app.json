@@ -1,0 +1,90 @@
+{
+  "id": "nestfinder",
+  "name": "NestFinder",
+  "tagline": "Property listings to rent or buy, with site-visit booking",
+  "description": "Home-seekers filter flats by budget, locality and BHK, shortlist favourites and book a site visit straight from the listing. Brokers and builders post listings, chat with leads and track every enquiry.",
+  "category": "Real Estate",
+  "platform": "mobile",
+  "icon": "🏡",
+  "tags": ["real estate", "property", "rent", "buy", "listings", "flats", "homes", "broker"],
+  "keywords": ["apartment", "bhk", "pg", "rental", "landlord", "tenant", "builder", "plot", "villa", "commercial space", "office space", "housing", "realtor", "site visit", "co-living", "property dealer"],
+  "idealFor": ["Real estate brokers", "Builders & developers", "PG & co-living operators"],
+  "complexity": "standard",
+  "launchTime": "Launch in ~4 days",
+  "theme": { "primary": "#1E3A8A", "accent": "#D4A24C", "mode": "light", "font": "serif", "radius": 6 },
+  "stack": ["Flutter", "Supabase", "Google Maps"],
+  "sample": true,
+  "features": [
+    { "id": "listings", "name": "Property listings", "icon": "🏘️", "description": "Photos, price, BHK, amenities and floor plans.", "core": true, "screen": "listing" },
+    { "id": "filters", "name": "Smart filters", "icon": "🎚️", "description": "Filter by budget, locality, BHK and furnishing.", "core": true },
+    { "id": "map-search", "name": "Map search", "icon": "🗺️", "description": "Browse homes on a map, locality by locality.", "screen": "map" },
+    { "id": "site-visits", "name": "Site visit booking", "icon": "📅", "description": "Pick a slot to see the home in person." },
+    { "id": "owner-chat", "name": "Chat with owner", "icon": "💬", "description": "Message owners and brokers without sharing numbers.", "screen": "chat" },
+    { "id": "emi-calculator", "name": "EMI calculator", "icon": "🧮", "description": "Estimate the monthly EMI for any listing." },
+    { "id": "shortlist", "name": "Shortlist", "icon": "❤️", "description": "Save homes and compare them side by side." }
+  ],
+  "screens": [
+    {
+      "id": "home",
+      "name": "Explore",
+      "icon": "🏠",
+      "blocks": [
+        { "type": "header", "title": "Find your nest", "subtitle": "Pune · Buy & rent", "avatar": "🧑‍💼" },
+        { "type": "search", "placeholder": "Locality, project or landmark" },
+        { "type": "chips", "items": ["Rent", "Buy", "PG", "Plots", "Commercial"] },
+        { "type": "cards", "title": "New in Kharadi & Baner", "layout": "row", "items": [
+          { "title": "2 BHK, Baner", "subtitle": "Semi-furnished · 1,050 sqft", "emoji": "🏢", "meta": "₹28k/mo" },
+          { "title": "3 BHK, Kharadi", "subtitle": "Ready to move · 1,460 sqft", "emoji": "🏙️", "meta": "₹1.15 Cr" },
+          { "title": "1 RK, Aundh", "subtitle": "Furnished · 420 sqft", "emoji": "🏠", "meta": "₹14k/mo" }
+        ] },
+        { "type": "list", "title": "Your shortlist", "feature": "shortlist", "items": [
+          { "title": "Villa, Wakad", "subtitle": "4 BHK · Private garden", "emoji": "🏡", "meta": "₹2.4 Cr" },
+          { "title": "2 BHK, Hinjewadi", "subtitle": "Near IT park · Gym", "emoji": "🏢", "meta": "₹24k/mo" }
+        ] }
+      ]
+    },
+    {
+      "id": "listing",
+      "name": "Listing",
+      "icon": "🏙️",
+      "blocks": [
+        { "type": "header", "title": "3 BHK in Kharadi", "subtitle": "Riverview Towers · 12th floor" },
+        { "type": "hero", "title": "₹1.15 Cr", "subtitle": "₹7,900/sqft · Ready to move", "emoji": "🏙️" },
+        { "type": "chips", "items": ["3 BHK", "1,460 sqft", "East facing", "2 parking"] },
+        { "type": "stats", "feature": "emi-calculator", "items": [ { "label": "EMI", "value": "₹80k/mo" }, { "label": "Rate", "value": "8.5%" }, { "label": "Tenure", "value": "20 yrs" } ] },
+        { "type": "calendar", "title": "Site visit · Sat 14 Dec", "feature": "site-visits", "slots": ["10:00", "11:30", "14:00", "16:30"] },
+        { "type": "button", "label": "Contact owner" }
+      ]
+    },
+    {
+      "id": "map",
+      "name": "Map",
+      "icon": "🗺️",
+      "blocks": [
+        { "type": "header", "title": "Map view", "subtitle": "128 homes in this area" },
+        { "type": "map", "label": "Kharadi · Viman Nagar, Pune" },
+        { "type": "chips", "items": ["Under ₹50L", "₹50L–1 Cr", "₹1 Cr+"] },
+        { "type": "list", "items": [
+          { "title": "2 BHK, Viman Nagar", "subtitle": "0.8 km · Near the mall", "emoji": "🏢", "meta": "₹78L" },
+          { "title": "3 BHK, Kharadi", "subtitle": "1.4 km · Near IT park", "emoji": "🏙️", "meta": "₹1.15 Cr" },
+          { "title": "Studio, Kalyani Nagar", "subtitle": "2.1 km · Furnished", "emoji": "🏠", "meta": "₹18k/mo" }
+        ] }
+      ]
+    },
+    {
+      "id": "chat",
+      "name": "Chat",
+      "icon": "💬",
+      "blocks": [
+        { "type": "header", "title": "Rahul Deshmukh", "subtitle": "Owner · 3 BHK, Kharadi", "avatar": "👨" },
+        { "type": "chat", "messages": [
+          { "from": "me", "text": "Hi, is the flat still available?" },
+          { "from": "them", "text": "Yes! The society allows pets too 🙂" },
+          { "from": "me", "text": "Can I visit this Saturday?" },
+          { "from": "them", "text": "Sure, 11:30 works. I'll share the location." }
+        ] },
+        { "type": "button", "label": "Schedule visit" }
+      ]
+    }
+  ]
+}

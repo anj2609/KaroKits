@@ -1,0 +1,804 @@
+{
+ "id": "event-ticketing",
+ "name": "Event Ticketing",
+ "tagline": "Event pages, ticket sales and QR check-in for workshops and meetups",
+ "highlight": "Event page with live countdown, seat picker and QR check-in",
+ "description": "Event pages, tickets, QR check-in and attendee lists. Organisers launch a shareable event page in minutes and track registrations, and attendees book with UPI and keep a QR ticket on their phone. Built for workshops, meetups and small shows rather than big seated venues.",
+ "category": "Media & events",
+ "platform": "mobile",
+ "icon": "🎫",
+ "tags": [
+  "event page",
+  "tickets",
+  "qr check-in",
+  "attendee list",
+  "workshop",
+  "meetup",
+  "registration",
+  "organiser"
+ ],
+ "keywords": [
+  "event registration",
+  "workshop booking",
+  "seminar tickets",
+  "free rsvp",
+  "paid webinar",
+  "college event",
+  "yoga retreat tickets",
+  "startup meetup",
+  "ticket link whatsapp",
+  "guest list",
+  "check in app",
+  "event website",
+  "early bird",
+  "conference registration",
+  "tickets on upi"
+ ],
+ "inspiredBy": [
+  "BookMyShow",
+  "Townscript"
+ ],
+ "idealFor": [
+  "Workshop and training organisers",
+  "Community meetup hosts",
+  "Colleges and clubs",
+  "Small comedy and music promoters"
+ ],
+ "channels": [
+  "Web",
+  "Android"
+ ],
+ "pricing": {
+  "tier": "Growth",
+  "oneTime": 50000,
+  "monthly": 7500,
+  "yearOne": 140000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#EA580C",
+  "accent": "#2563EB",
+  "mode": "light",
+  "font": "jakarta",
+  "radius": 12
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay",
+  "WhatsApp alerts"
+ ],
+ "roles": [
+  {
+   "id": "attendee",
+   "name": "Attendee",
+   "icon": "🙋",
+   "description": "Opens an event page, books tickets and shows a QR at entry"
+  },
+  {
+   "id": "organiser",
+   "name": "Organiser",
+   "icon": "🎤",
+   "description": "Creates events, sells tickets, checks people in and exports lists",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "pages",
+   "name": "Shareable event pages",
+   "icon": "🔗",
+   "description": "Banner, agenda, venue and ticket types on one page.",
+   "core": true
+  },
+  {
+   "id": "tickets",
+   "name": "Tickets & QR passes",
+   "icon": "🎟️",
+   "description": "Free and paid tickets with a QR on every booking.",
+   "core": true
+  },
+  {
+   "id": "upi",
+   "name": "UPI payments",
+   "icon": "💸",
+   "description": "Pay by UPI with instant confirmation."
+  },
+  {
+   "id": "agenda",
+   "name": "Agenda & speakers",
+   "icon": "🗓️",
+   "description": "Sessions and speaker profiles on the event page."
+  },
+  {
+   "id": "checkin",
+   "name": "QR check-in",
+   "icon": "📷",
+   "description": "Scan attendees in at the door from a phone.",
+   "screen": "checkin"
+  },
+  {
+   "id": "attendees",
+   "name": "Attendee list & export",
+   "icon": "👥",
+   "description": "Search, filter and export to Excel.",
+   "screen": "attendees"
+  },
+  {
+   "id": "whatsapp",
+   "name": "WhatsApp reminders",
+   "icon": "💬",
+   "description": "Automatic ticket and reminder messages."
+  },
+  {
+   "id": "waitlist",
+   "name": "Waitlist",
+   "icon": "⏳",
+   "description": "Collect names once tickets sell out."
+  }
+ ],
+ "screens": [
+  {
+   "id": "event",
+   "name": "Event",
+   "icon": "🔗",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Event details",
+     "subtitle": "Startup Pune Meetup #14",
+     "avatar": "🚀"
+    },
+    {
+     "type": "hero",
+     "title": "Startup Pune Meetup #14",
+     "subtitle": "Sat 14 Dec · 5 pm · Baner",
+     "cta": "Book ticket",
+     "emoji": "🚀"
+    },
+    {
+     "type": "countdown",
+     "label": "Startup Meetup Pune",
+     "minutes": 2880,
+     "sub": "Sat 6 PM · Baner Hub"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "About",
+      "Agenda",
+      "Speakers",
+      "Venue"
+     ]
+    },
+    {
+     "type": "map",
+     "label": "Cowork Hub, Baner · 1.2 km away"
+    },
+    {
+     "type": "list",
+     "title": "Tickets",
+     "items": [
+      {
+       "title": "Early bird",
+       "subtitle": "Till 7 Dec",
+       "emoji": "🎟️",
+       "meta": "₹299"
+      },
+      {
+       "title": "Regular",
+       "subtitle": "Includes snacks",
+       "emoji": "🎟️",
+       "meta": "₹499"
+      },
+      {
+       "title": "Student",
+       "subtitle": "ID needed",
+       "emoji": "🎓",
+       "meta": "₹149"
+      },
+      {
+       "emoji": "👥",
+       "title": "Group of 5",
+       "subtitle": "Save 20%",
+       "meta": "₹1,199"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Agenda",
+     "items": [
+      {
+       "title": "Funding in 2025",
+       "subtitle": "5:15 pm · Neha Joshi",
+       "emoji": "🎤",
+       "meta": "30 min"
+      },
+      {
+       "title": "Hiring first 10",
+       "subtitle": "6:00 pm · Arun Rao",
+       "emoji": "🎤",
+       "meta": "30 min"
+      },
+      {
+       "emoji": "🎤",
+       "title": "Scaling sales",
+       "subtitle": "6:45 pm · Kiran Joshi",
+       "meta": "30 min"
+      },
+      {
+       "emoji": "☕",
+       "title": "Networking tea",
+       "subtitle": "7:15 pm · Foyer",
+       "meta": "45 min"
+      }
+     ],
+     "feature": "agenda"
+    },
+    {
+     "type": "cards",
+     "title": "Speakers",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "🎤",
+       "title": "Neha Joshi",
+       "subtitle": "Founder, FinStack",
+       "meta": "Keynote"
+      },
+      {
+       "emoji": "🎤",
+       "title": "Arun Rao",
+       "subtitle": "CHRO, Zipline",
+       "meta": "Panel"
+      },
+      {
+       "emoji": "🎤",
+       "title": "Mira Shah",
+       "subtitle": "Angel investor",
+       "meta": "Fireside"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Continue to Book"
+    }
+   ]
+  },
+  {
+   "id": "book",
+   "name": "Book",
+   "icon": "💸",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Your booking",
+     "subtitle": "2 x Regular"
+    },
+    {
+     "type": "seats",
+     "title": "Pick your seats · Hall A",
+     "rows": 6,
+     "cols": 8,
+     "taken": [
+      1,
+      2,
+      9,
+      10,
+      17,
+      18,
+      25,
+      33
+     ],
+     "price": 499,
+     "unit": "seat"
+    },
+    {
+     "type": "list",
+     "title": "Order summary",
+     "items": [
+      {
+       "emoji": "🎟️",
+       "title": "2 x Regular",
+       "subtitle": "₹499 each",
+       "meta": "₹998"
+      },
+      {
+       "emoji": "🧾",
+       "title": "Convenience fee",
+       "subtitle": "Waived",
+       "meta": "₹0"
+      },
+      {
+       "emoji": "🏷️",
+       "title": "Promo STARTUP",
+       "subtitle": "Not applied",
+       "meta": "-"
+      },
+      {
+       "emoji": "💳",
+       "title": "Total payable",
+       "subtitle": "Incl. GST",
+       "meta": "₹998"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Seats held for you: 9 min 45 s left",
+     "value": 80
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Name",
+      "Phone",
+      "Email"
+     ],
+     "submit": "Pay ₹998 by UPI",
+     "feature": "upi"
+    },
+    {
+     "type": "banner",
+     "text": "Ticket sent to WhatsApp after payment",
+     "emoji": "💬",
+     "feature": "whatsapp"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "UPI",
+      "Card",
+      "Netbanking"
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Go to My ticket"
+    }
+   ]
+  },
+  {
+   "id": "ticket",
+   "name": "My ticket",
+   "icon": "🎟️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Your ticket",
+     "subtitle": "Confirmed · Booking #SP14-0218",
+     "avatar": "✅"
+    },
+    {
+     "type": "profile",
+     "name": "Startup Pune Meetup #14",
+     "subtitle": "2 x Regular · Aditi Sharma",
+     "emoji": "🎫"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Tickets",
+       "value": "2"
+      },
+      {
+       "label": "Type",
+       "value": "Regular"
+      },
+      {
+       "label": "Gate",
+       "value": "Main"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Show this QR at the door",
+     "emoji": "📱"
+    },
+    {
+     "type": "list",
+     "title": "Event details",
+     "items": [
+      {
+       "emoji": "📅",
+       "title": "Saturday, 14 Dec",
+       "subtitle": "5:00 pm onwards",
+       "meta": "Date"
+      },
+      {
+       "emoji": "📍",
+       "title": "Cowork Hub, Baner",
+       "subtitle": "Pune 411045",
+       "meta": "Venue"
+      },
+      {
+       "emoji": "🚪",
+       "title": "Gate opens",
+       "subtitle": "4:30 pm",
+       "meta": "Entry"
+      },
+      {
+       "emoji": "🍽️",
+       "title": "Snacks included",
+       "subtitle": "Veg and Jain options",
+       "meta": "Free"
+      }
+     ]
+    },
+    {
+     "type": "qr",
+     "label": "Entry pass",
+     "code": "EVT-PUNE-77412",
+     "sub": "Seat B4 · Startup Meetup Pune"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Add to calendar",
+      "Directions",
+      "Share"
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Back to Event"
+    }
+   ]
+  },
+  {
+   "id": "dashboard",
+   "name": "Dashboard",
+   "icon": "📊",
+   "role": "organiser",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Startup Pune Meetup #14",
+     "subtitle": "Organiser · 6 days left"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Tickets sold",
+       "value": 284,
+       "live": true
+      },
+      {
+       "label": "Revenue",
+       "value": 141716,
+       "prefix": "₹",
+       "live": true
+      },
+      {
+       "label": "Checked in",
+       "value": 96,
+       "live": true
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Registered",
+       "value": "214"
+      },
+      {
+       "label": "Revenue",
+       "value": "₹78k"
+      },
+      {
+       "label": "Seats left",
+       "value": "36"
+      },
+      {
+       "label": "Check-ins",
+       "value": "0"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Registrations per day",
+     "kind": "bar",
+     "values": [
+      12,
+      18,
+      25,
+      40,
+      33,
+      52,
+      34
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Ticket",
+      "Price",
+      "Sold",
+      "Revenue"
+     ],
+     "rows": [
+      [
+       "Early bird",
+       "₹299",
+       "80",
+       "₹23.9k"
+      ],
+      [
+       "Regular",
+       "₹499",
+       "96",
+       "₹47.9k"
+      ],
+      [
+       "Student",
+       "₹149",
+       "38",
+       "₹5.7k"
+      ],
+      [
+       "Group of 5",
+       "₹1,199",
+       "12",
+       "₹14.4k"
+      ],
+      [
+       "Sponsor pass",
+       "₹4,999",
+       "3",
+       "₹15k"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Recent registrations",
+     "items": [
+      {
+       "emoji": "🧾",
+       "title": "Aditi Sharma · Regular x2",
+       "subtitle": "2 min ago",
+       "meta": "₹998"
+      },
+      {
+       "emoji": "🧾",
+       "title": "Rohan Patil · Early bird",
+       "subtitle": "10 min ago",
+       "meta": "₹299"
+      },
+      {
+       "emoji": "🧾",
+       "title": "Sneha Kulkarni · Student",
+       "subtitle": "25 min ago",
+       "meta": "₹149"
+      },
+      {
+       "emoji": "🧾",
+       "title": "Varun Desai · Group of 5",
+       "subtitle": "1 hr ago",
+       "meta": "₹1,199"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Create new event"
+    }
+   ]
+  },
+  {
+   "id": "attendees",
+   "name": "Attendees",
+   "icon": "👥",
+   "role": "organiser",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Attendees",
+     "subtitle": "214 registered",
+     "avatar": "📋"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search attendee"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Paid",
+       "value": "198"
+      },
+      {
+       "label": "Pending",
+       "value": "16"
+      },
+      {
+       "label": "Waitlist",
+       "value": "24"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "All",
+      "Paid",
+      "Pending",
+      "Checked in"
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Name",
+      "Ticket",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Aditi Sharma",
+       "Regular",
+       "Paid"
+      ],
+      [
+       "Rohan Patil",
+       "Early bird",
+       "Paid"
+      ],
+      [
+       "Sneha Kulkarni",
+       "Student",
+       "Pending"
+      ],
+      [
+       "Varun Desai",
+       "Group of 5",
+       "Paid"
+      ],
+      [
+       "Isha Bhatt",
+       "Regular",
+       "Paid"
+      ],
+      [
+       "Kunal Mehta",
+       "Early bird",
+       "Paid"
+      ]
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Export to Excel"
+    },
+    {
+     "type": "list",
+     "title": "Waitlist",
+     "items": [
+      {
+       "emoji": "⏳",
+       "title": "Pooja Iyer",
+       "subtitle": "Joined 2 hr ago",
+       "meta": "#1"
+      },
+      {
+       "emoji": "⏳",
+       "title": "Sagar More",
+       "subtitle": "Joined 3 hr ago",
+       "meta": "#2"
+      },
+      {
+       "emoji": "⏳",
+       "title": "Tara Menon",
+       "subtitle": "Joined 5 hr ago",
+       "meta": "#3"
+      },
+      {
+       "emoji": "⏳",
+       "title": "Anil Kulkarni",
+       "subtitle": "Joined yest.",
+       "meta": "#4"
+      }
+     ],
+     "feature": "waitlist"
+    }
+   ]
+  },
+  {
+   "id": "checkin",
+   "name": "Check-in",
+   "icon": "📷",
+   "role": "organiser",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Door check-in",
+     "subtitle": "Scanner mode"
+    },
+    {
+     "type": "qr",
+     "label": "Check-in scanner",
+     "code": "SCAN-PUNE-CHK",
+     "sub": "Desk 1 · Scan attendee QR"
+    },
+    {
+     "type": "progress",
+     "label": "142 of 214 checked in",
+     "value": 66
+    },
+    {
+     "type": "banner",
+     "text": "Welcome, Aditi Sharma · Regular x2",
+     "emoji": "✅"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "In",
+       "value": "142"
+      },
+      {
+       "label": "Expected",
+       "value": "214"
+      },
+      {
+       "label": "Left",
+       "value": "72"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Attendee",
+      "Ticket",
+      "Time",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Aditi Sharma",
+       "Regular x2",
+       "5:02 pm",
+       "In"
+      ],
+      [
+       "Rohan Patil",
+       "Early bird",
+       "5:04 pm",
+       "In"
+      ],
+      [
+       "Sneha Kulkarni",
+       "Student",
+       "5:06 pm",
+       "In"
+      ],
+      [
+       "Varun Desai",
+       "Group of 5",
+       "5:09 pm",
+       "In"
+      ],
+      [
+       "Isha Bhatt",
+       "Regular",
+       "5:11 pm",
+       "Retry"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

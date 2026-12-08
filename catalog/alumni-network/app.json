@@ -1,0 +1,793 @@
+{
+ "id": "alumni-network",
+ "name": "Alumni Network",
+ "tagline": "Member directory, jobs, events and mentorship for alumni",
+ "description": "Member directory, jobs board, events and mentorship. A web portal for a school, college or institute alumni body with a searchable directory, a jobs board, event registrations and a mentor-matching programme. Alumni update profiles and give back; the alumni office runs events and donations; admins manage verification and reports.",
+ "category": "Community & social",
+ "platform": "web",
+ "icon": "🎓",
+ "tags": [
+  "alumni",
+  "directory",
+  "mentorship",
+  "jobs board",
+  "reunion",
+  "college",
+  "batch",
+  "networking"
+ ],
+ "keywords": [
+  "alumni portal",
+  "old students association",
+  "college alumni",
+  "school alumni",
+  "batch of 2010",
+  "alumni meet",
+  "mentor mentee",
+  "referral jobs",
+  "give back",
+  "alumni donation",
+  "iit alumni",
+  "iim network",
+  "batchmates",
+  "homecoming",
+  "alumni office"
+ ],
+ "inspiredBy": [
+  "Almabase",
+  "LinkedIn"
+ ],
+ "idealFor": [
+  "Colleges and universities",
+  "Schools with active old-student groups",
+  "Management institutes",
+  "Coaching institutes"
+ ],
+ "channels": [
+  "Web"
+ ],
+ "pricing": {
+  "tier": "Pro",
+  "oneTime": 100000,
+  "monthly": 10000,
+  "yearOne": 220000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#1D4ED8",
+  "accent": "#EAB308",
+  "mode": "light",
+  "font": "serif",
+  "radius": 8
+ },
+ "stack": [
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay"
+ ],
+ "roles": [
+  {
+   "id": "alumnus",
+   "name": "Alumnus",
+   "icon": "🎓",
+   "description": "Finds batchmates, jobs, events and mentors"
+  },
+  {
+   "id": "coordinator",
+   "name": "Alumni Office",
+   "icon": "🏛️",
+   "description": "Runs events, mentorship and fundraising"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Verifies alumni and manages the portal"
+  }
+ ],
+ "features": [
+  {
+   "id": "directory",
+   "name": "Alumni directory",
+   "icon": "📇",
+   "description": "Search by batch, city, company and skill.",
+   "core": true
+  },
+  {
+   "id": "profile",
+   "name": "Verified profiles",
+   "icon": "✅",
+   "description": "Roll-number-checked profiles with work history.",
+   "core": true
+  },
+  {
+   "id": "jobs",
+   "name": "Referral jobs board",
+   "icon": "💼",
+   "description": "Alumni post openings and refer fellow alumni.",
+   "screen": "jobs"
+  },
+  {
+   "id": "events",
+   "name": "Events & reunions",
+   "icon": "🎉",
+   "description": "Registrations, tickets and batch reunions.",
+   "screen": "events"
+  },
+  {
+   "id": "mentorship",
+   "name": "Mentorship matching",
+   "icon": "🧭",
+   "description": "Mentors and mentees matched by goals and field."
+  },
+  {
+   "id": "giving",
+   "name": "Giving & donations",
+   "icon": "🎁",
+   "description": "Fundraising campaigns with receipts."
+  },
+  {
+   "id": "office",
+   "name": "Alumni office console",
+   "icon": "🏛️",
+   "description": "Campaigns, event attendance and mentor programme stats.",
+   "screen": "office"
+  }
+ ],
+ "screens": [
+  {
+   "id": "directory",
+   "name": "Directory",
+   "icon": "📇",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "NIT Alumni Network",
+     "subtitle": "22,480 alumni in 41 countries"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Alumni",
+       "value": "22,480"
+      },
+      {
+       "label": "Countries",
+       "value": "41"
+      },
+      {
+       "label": "Mentors",
+       "value": "612"
+      }
+     ]
+    },
+    {
+     "type": "swipe",
+     "title": "Mentors open to chat",
+     "items": [
+      {
+       "title": "Meera Reddy",
+       "subtitle": "Batch 2009 · Product at Google",
+       "emoji": "👩‍💼",
+       "meta": "Mentor"
+      },
+      {
+       "title": "Arjun Nair",
+       "subtitle": "Batch 2012 · Founder, AgriTech",
+       "emoji": "🧑‍💻",
+       "meta": "Mentor"
+      },
+      {
+       "title": "Sana Sheikh",
+       "subtitle": "Batch 2006 · Doctor, AIIMS",
+       "emoji": "👩‍⚕️",
+       "meta": "Mentor"
+      },
+      {
+       "title": "Karan Malhotra",
+       "subtitle": "Batch 2010 · Bank VP",
+       "emoji": "🧑‍💼",
+       "meta": "Mentor"
+      }
+     ],
+     "left": "Later",
+     "right": "Connect"
+    },
+    {
+     "type": "search",
+     "placeholder": "Name, company, city or batch"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Batch 2005",
+      "Bengaluru",
+      "Product",
+      "Founders",
+      "Open to mentor"
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Name",
+      "Batch",
+      "Company",
+      "City"
+     ],
+     "rows": [
+      [
+       "Anjali Menon",
+       "2008",
+       "Infosys",
+       "Bengaluru"
+      ],
+      [
+       "Rohit Bansal",
+       "2012",
+       "Zoho",
+       "Chennai"
+      ],
+      [
+       "Sana Khan",
+       "2015",
+       "Deloitte",
+       "Mumbai"
+      ],
+      [
+       "Karan Shah",
+       "2010",
+       "Google",
+       "Hyderabad"
+      ],
+      [
+       "Meera Iyer",
+       "2013",
+       "TCS",
+       "Pune"
+      ],
+      [
+       "Vivek Rao",
+       "2006",
+       "L&T",
+       "Mumbai"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Pooja Singh",
+       "subtitle": "Batch 2019 · Noida",
+       "emoji": "🎓",
+       "meta": "New"
+      },
+      {
+       "title": "Amit Desai",
+       "subtitle": "Batch 2001 · Dubai",
+       "emoji": "🎓",
+       "meta": "New"
+      },
+      {
+       "title": "Farah Ali",
+       "subtitle": "Batch 2017 · Delhi",
+       "emoji": "🎓",
+       "meta": "New"
+      },
+      {
+       "title": "Sudhir K",
+       "subtitle": "Batch 1998 · Surat",
+       "emoji": "🎓",
+       "meta": "New"
+      }
+     ],
+     "title": "Recently joined"
+    },
+    {
+     "type": "button",
+     "label": "View Jobs"
+    }
+   ]
+  },
+  {
+   "id": "jobs",
+   "name": "Jobs",
+   "icon": "💼",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Alumni jobs",
+     "subtitle": "126 open · 38 with referral"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Open",
+       "value": "126"
+      },
+      {
+       "label": "Referral",
+       "value": "38"
+      },
+      {
+       "label": "New today",
+       "value": "9"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "All",
+      "Referral",
+      "Remote",
+      "Fresher"
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Role",
+      "Company",
+      "Posted by",
+      "Batch"
+     ],
+     "rows": [
+      [
+       "Backend Engineer",
+       "Zoho",
+       "Rohit B",
+       "2012"
+      ],
+      [
+       "Analyst",
+       "Deloitte",
+       "Sana K",
+       "2015"
+      ],
+      [
+       "Product Manager",
+       "Razorpay",
+       "Vikram J",
+       "2010"
+      ],
+      [
+       "Data Analyst",
+       "Fractal",
+       "Meera I",
+       "2013"
+      ],
+      [
+       "DevOps Lead",
+       "Wipro",
+       "Karan S",
+       "2010"
+      ],
+      [
+       "Civil Engineer",
+       "L&T",
+       "Vivek R",
+       "2006"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Backend Engineer",
+       "subtitle": "Rohit B · Zoho",
+       "emoji": "⭐",
+       "meta": "Referral"
+      },
+      {
+       "title": "Analyst",
+       "subtitle": "Sana K · Deloitte",
+       "emoji": "⭐",
+       "meta": "Referral"
+      },
+      {
+       "title": "Product Manager",
+       "subtitle": "Vikram J · Razorpay",
+       "emoji": "⭐",
+       "meta": "Referral"
+      },
+      {
+       "title": "Data Scientist",
+       "subtitle": "Meera I · TCS",
+       "emoji": "⭐",
+       "meta": "Referral"
+      }
+     ],
+     "title": "Referred by alumni"
+    },
+    {
+     "type": "button",
+     "label": "Request referral"
+    }
+   ]
+  },
+  {
+   "id": "events",
+   "name": "Events",
+   "icon": "🎉",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Events",
+     "subtitle": "Next: Homecoming 2027"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Upcoming",
+       "value": "6"
+      },
+      {
+       "label": "RSVPs",
+       "value": "1,240"
+      },
+      {
+       "label": "Chapters",
+       "value": "18"
+      }
+     ]
+    },
+    {
+     "type": "seats",
+     "title": "Reunion dinner tables",
+     "rows": 6,
+     "cols": 8,
+     "taken": [
+      3,
+      4,
+      12,
+      13,
+      14,
+      20,
+      27,
+      33,
+      40
+     ],
+     "price": 1500,
+     "unit": "seat"
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Homecoming 2027",
+       "subtitle": "15 Feb · Campus",
+       "emoji": "🏛️",
+       "meta": "480 going"
+      },
+      {
+       "title": "Bengaluru Meetup",
+       "subtitle": "22 Dec",
+       "emoji": "🍻",
+       "meta": "92 going"
+      },
+      {
+       "title": "Pune Chapter Dinner",
+       "subtitle": "10 Jan",
+       "emoji": "🍽️",
+       "meta": "64 going"
+      }
+     ]
+    },
+    {
+     "type": "countdown",
+     "label": "Reunion registration closes in",
+     "minutes": 1440,
+     "sub": "Early bird ₹1,200 till then"
+    },
+    {
+     "type": "calendar",
+     "title": "Register for slot",
+     "slots": [
+      "Day 1",
+      "Day 2",
+      "Gala dinner"
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Become a mentor: 214 students are waiting",
+     "emoji": "🧭",
+     "feature": "mentorship"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Chapter",
+      "City",
+      "Date",
+      "RSVPs"
+     ],
+     "rows": [
+      [
+       "Bengaluru",
+       "Meetup",
+       "22 Dec",
+       "92"
+      ],
+      [
+       "Pune",
+       "Dinner",
+       "10 Jan",
+       "64"
+      ],
+      [
+       "Delhi",
+       "Reunion",
+       "18 Jan",
+       "120"
+      ],
+      [
+       "Mumbai",
+       "Mixer",
+       "25 Jan",
+       "88"
+      ],
+      [
+       "Dubai",
+       "Gala",
+       "1 Feb",
+       "45"
+      ]
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Back to Directory"
+    }
+   ]
+  },
+  {
+   "id": "office",
+   "name": "Alumni office",
+   "icon": "🏛️",
+   "role": "coordinator",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Alumni office",
+     "subtitle": "Fiscal year 2026-27"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Alumni giving",
+       "value": 8420000,
+       "prefix": "₹",
+       "live": true
+      },
+      {
+       "label": "Members",
+       "value": 12840,
+       "live": true
+      },
+      {
+       "label": "Mentor matches",
+       "value": 186
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Raised",
+       "value": "₹42L"
+      },
+      {
+       "label": "Mentor pairs",
+       "value": "186"
+      },
+      {
+       "label": "Event RSVPs",
+       "value": "1,240"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Library fund goal ₹50L",
+     "value": 84,
+     "feature": "giving"
+    },
+    {
+     "type": "chart",
+     "title": "Donations by month (₹L)",
+     "kind": "bar",
+     "values": [
+      3,
+      5,
+      4,
+      8,
+      9,
+      13,
+      11,
+      15
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Donor",
+      "Batch",
+      "Amount",
+      "Date"
+     ],
+     "rows": [
+      [
+       "Karan Shah",
+       "2010",
+       "₹1.5L",
+       "3 Dec"
+      ],
+      [
+       "Meera Iyer",
+       "2013",
+       "₹25k",
+       "2 Dec"
+      ],
+      [
+       "Vivek Rao",
+       "2006",
+       "₹5L",
+       "28 Nov"
+      ],
+      [
+       "Farah Ali",
+       "2017",
+       "₹10k",
+       "26 Nov"
+      ],
+      [
+       "Sudhir K",
+       "1998",
+       "₹2L",
+       "20 Nov"
+      ]
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Library fund is 84% funded: ₹8L to go",
+     "emoji": "📚",
+     "feature": "giving"
+    }
+   ]
+  },
+  {
+   "id": "verify",
+   "name": "Verification",
+   "icon": "✅",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Admin",
+     "subtitle": "Portal management"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Pending",
+       "value": "54"
+      },
+      {
+       "label": "Reports",
+       "value": "3"
+      },
+      {
+       "label": "Active/mo",
+       "value": "6.1k"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Name",
+      "Roll no",
+      "Batch",
+      "Action"
+     ],
+     "rows": [
+      [
+       "Divya N",
+       "CS2014-082",
+       "2014",
+       "Approve"
+      ],
+      [
+       "Imran A",
+       "ME2009-117",
+       "2009",
+       "Approve"
+      ],
+      [
+       "Farah Ali",
+       "EC2017-044",
+       "2017",
+       "Approve"
+      ],
+      [
+       "Sudhir K",
+       "CE1998-012",
+       "1998",
+       "Approve"
+      ],
+      [
+       "Pooja S",
+       "CS2019-210",
+       "2019",
+       "Approve"
+      ]
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Registrations per month",
+     "kind": "bar",
+     "values": [
+      120,
+      180,
+      150,
+      240,
+      310,
+      280,
+      350,
+      420
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Duplicate profile",
+       "subtitle": "Reported 3 times",
+       "emoji": "🚩",
+       "meta": "Review"
+      },
+      {
+       "title": "Fake employer",
+       "subtitle": "Job post flagged",
+       "emoji": "⚠️",
+       "meta": "Review"
+      },
+      {
+       "title": "Spam message",
+       "subtitle": "Alumni DM",
+       "emoji": "📨",
+       "meta": "Remove"
+      },
+      {
+       "title": "Wrong batch",
+       "subtitle": "Imran A",
+       "emoji": "🎓",
+       "meta": "Fix"
+      }
+     ],
+     "title": "Reported profiles"
+    },
+    {
+     "type": "banner",
+     "text": "54 members are waiting for verification",
+     "emoji": "⏳"
+    }
+   ]
+  }
+ ],
+ "highlight": "Pick reunion dinner seats, mentor swipe, live giving"
+}

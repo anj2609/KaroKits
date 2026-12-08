@@ -1,0 +1,724 @@
+{
+ "id": "referral-affiliate-program",
+ "name": "Referral & Affiliate Program",
+ "tagline": "Referral links, tracked conversions and a clean payout ledger",
+ "description": "Referral links, conversion tracking and a payout ledger. Run a referral or affiliate programme for your product or service: partners get a unique link and code, you see clicks to signups to paid, and commission is calculated and paid out. Partners see earnings; you approve and settle payouts.",
+ "category": "Commerce",
+ "platform": "web",
+ "icon": "🤝",
+ "tags": [
+  "referral",
+  "affiliate",
+  "tracking links",
+  "commission",
+  "payout ledger",
+  "partners",
+  "conversions",
+  "coupon code"
+ ],
+ "keywords": [
+  "refer and earn",
+  "affiliate marketing",
+  "influencer codes",
+  "partner program",
+  "unique link",
+  "signup tracking",
+  "commission rate",
+  "payout request",
+  "leaderboard",
+  "promo code",
+  "ambassador",
+  "campus ambassador",
+  "channel partner",
+  "cookie tracking"
+ ],
+ "inspiredBy": [
+  "ReferralCandy",
+  "Rewardful"
+ ],
+ "idealFor": [
+  "SaaS and edtech founders",
+  "Coaching institutes with student ambassadors",
+  "D2C brands working with influencers",
+  "Service businesses paying referral fees"
+ ],
+ "channels": [
+  "Web"
+ ],
+ "pricing": {
+  "tier": "Growth",
+  "oneTime": 50000,
+  "monthly": 7500,
+  "yearOne": 140000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#7C3AED",
+  "accent": "#34D399",
+  "mode": "light",
+  "font": "inter",
+  "radius": 12
+ },
+ "stack": [
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay"
+ ],
+ "roles": [
+  {
+   "id": "partner",
+   "name": "Partner",
+   "icon": "🤝",
+   "description": "Shares a link, tracks signups and requests payouts"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Sets commission, approves conversions and pays"
+  }
+ ],
+ "features": [
+  {
+   "id": "links",
+   "name": "Unique links & codes",
+   "icon": "🔗",
+   "description": "Every partner gets a tracked link and promo code.",
+   "core": true
+  },
+  {
+   "id": "tracking",
+   "name": "Conversion tracking",
+   "icon": "📈",
+   "description": "Clicks, signups and paid customers in one funnel.",
+   "core": true
+  },
+  {
+   "id": "ledger",
+   "name": "Payout ledger",
+   "icon": "💰",
+   "description": "Pending, approved and paid commissions.",
+   "screen": "payouts"
+  },
+  {
+   "id": "tiers",
+   "name": "Commission tiers",
+   "icon": "🏆",
+   "description": "Higher % after 10 and 25 paid referrals."
+  },
+  {
+   "id": "leaderboard",
+   "name": "Leaderboard & contests",
+   "icon": "🥇",
+   "description": "Monthly top referrers win a bonus."
+  },
+  {
+   "id": "approve",
+   "name": "Fraud checks & approvals",
+   "icon": "🛡️",
+   "description": "Review self-referrals before paying.",
+   "screen": "review"
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Overview",
+   "icon": "📈",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Hi Karan",
+     "subtitle": "Partner · Silver tier"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Clicks today",
+       "value": 482,
+       "live": true
+      },
+      {
+       "label": "Signups",
+       "value": 36,
+       "live": true
+      },
+      {
+       "label": "Earned",
+       "value": 12450,
+       "prefix": "₹"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Clicks",
+       "value": "1,240"
+      },
+      {
+       "label": "Signups",
+       "value": "186"
+      },
+      {
+       "label": "Paid",
+       "value": "42"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Signups this month",
+     "kind": "line",
+     "values": [
+      4,
+      9,
+      6,
+      14,
+      18,
+      12,
+      22,
+      19,
+      26,
+      24
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "8 paid referrals to Gold (15%)",
+     "value": 68,
+     "feature": "tiers"
+    },
+    {
+     "type": "list",
+     "title": "Top referrers",
+     "items": [
+      {
+       "title": "Neha S.",
+       "subtitle": "58 paid",
+       "emoji": "🥇",
+       "meta": "₹29k"
+      },
+      {
+       "title": "Karan M.",
+       "subtitle": "42 paid",
+       "emoji": "🥈",
+       "meta": "₹21k"
+      },
+      {
+       "title": "Ritu J.",
+       "subtitle": "37 paid",
+       "emoji": "🥉",
+       "meta": "₹18k"
+      },
+      {
+       "title": "Amit P.",
+       "subtitle": "29 paid",
+       "emoji": "🏅",
+       "meta": "₹14k"
+      }
+     ],
+     "feature": "leaderboard"
+    },
+    {
+     "type": "list",
+     "title": "Recent signups",
+     "items": [
+      {
+       "title": "Pooja L.",
+       "subtitle": "Via karo.in/r/karan10",
+       "emoji": "👤",
+       "meta": "Paid"
+      },
+      {
+       "title": "Sanjay K.",
+       "subtitle": "Via WhatsApp",
+       "emoji": "👤",
+       "meta": "Trial"
+      },
+      {
+       "title": "Divya T.",
+       "subtitle": "Via Instagram",
+       "emoji": "👤",
+       "meta": "Paid"
+      },
+      {
+       "title": "Ritu M.",
+       "subtitle": "Via WhatsApp",
+       "emoji": "👤",
+       "meta": "Paid"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Silver tier earns 10%, Gold earns 15%",
+     "emoji": "🏆"
+    },
+    {
+     "type": "button",
+     "label": "Open My link"
+    }
+   ]
+  },
+  {
+   "id": "link",
+   "name": "My link",
+   "icon": "🔗",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Share and earn"
+    },
+    {
+     "type": "qr",
+     "label": "Your referral link",
+     "code": "KARO-REF-ANITA24",
+     "sub": "Share or print this QR code"
+    },
+    {
+     "type": "banner",
+     "text": "karo.in/r/karan10",
+     "emoji": "🔗"
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Campaign name"
+     ],
+     "submit": "Create new link"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Copy",
+      "WhatsApp",
+      "Email"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "My links",
+     "items": [
+      {
+       "title": "karo.in/r/karan10",
+       "subtitle": "Main link",
+       "emoji": "🔗",
+       "meta": "312 clicks"
+      },
+      {
+       "title": "karo.in/r/karan-ig",
+       "subtitle": "Instagram",
+       "emoji": "📸",
+       "meta": "188 clicks"
+      },
+      {
+       "title": "karo.in/r/karan-wa",
+       "subtitle": "WhatsApp",
+       "emoji": "💬",
+       "meta": "540 clicks"
+      },
+      {
+       "title": "karo.in/r/karan-yt",
+       "subtitle": "YouTube",
+       "emoji": "▶️",
+       "meta": "96 clicks"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Neha S.",
+       "subtitle": "58 paid",
+       "emoji": "🥇",
+       "meta": "₹29k"
+      },
+      {
+       "title": "Karan M.",
+       "subtitle": "42 paid",
+       "emoji": "🥈",
+       "meta": "₹21k"
+      },
+      {
+       "title": "Ritu J.",
+       "subtitle": "37 paid",
+       "emoji": "🥉",
+       "meta": "₹18k"
+      },
+      {
+       "title": "Amit P.",
+       "subtitle": "29 paid",
+       "emoji": "🏅",
+       "meta": "₹14k"
+      }
+     ],
+     "title": "Leaderboard",
+     "feature": "leaderboard"
+    },
+    {
+     "type": "button",
+     "label": "Track earnings in Payouts"
+    }
+   ]
+  },
+  {
+   "id": "payouts",
+   "name": "Payouts",
+   "icon": "💰",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Payouts"
+    },
+    {
+     "type": "tracker",
+     "steps": [
+      "Requested",
+      "Verified",
+      "Processing",
+      "Paid"
+     ],
+     "current": 1,
+     "eta": "2 days",
+     "mover": "💸",
+     "title": "Payout of ₹12,450"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Pending",
+       "value": "₹4,800"
+      },
+      {
+       "label": "Approved",
+       "value": "₹7,200"
+      },
+      {
+       "label": "Paid",
+       "value": "₹21,000"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Earnings per month",
+     "kind": "bar",
+     "values": [
+      2100,
+      3400,
+      4200,
+      3800,
+      5100,
+      6400,
+      7200
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Nov payout",
+       "subtitle": "UPI",
+       "emoji": "✅",
+       "meta": "₹6,400"
+      },
+      {
+       "title": "Oct payout",
+       "subtitle": "UPI",
+       "emoji": "✅",
+       "meta": "₹5,100"
+      },
+      {
+       "title": "Sep payout",
+       "subtitle": "UPI",
+       "emoji": "✅",
+       "meta": "₹4,800"
+      },
+      {
+       "title": "Aug payout",
+       "subtitle": "UPI",
+       "emoji": "✅",
+       "meta": "₹3,900"
+      },
+      {
+       "title": "Jul payout",
+       "subtitle": "UPI",
+       "emoji": "✅",
+       "meta": "₹3,400"
+      }
+     ],
+     "title": "History"
+    },
+    {
+     "type": "banner",
+     "text": "Payouts are sent on the 5th of every month",
+     "emoji": "🗓️"
+    },
+    {
+     "type": "button",
+     "label": "Request payout and go to Overview"
+    }
+   ]
+  },
+  {
+   "id": "review",
+   "name": "Review",
+   "icon": "🛡️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Pending conversions",
+     "subtitle": "36"
+    },
+    {
+     "type": "kanban",
+     "columns": [
+      {
+       "title": "Pending",
+       "cards": [
+        "Rohan Mehta · blog",
+        "Sneha Iyer · YouTube"
+       ]
+      },
+      {
+       "title": "Approved",
+       "cards": [
+        "Aman Gupta · Instagram"
+       ]
+      },
+      {
+       "title": "Rejected",
+       "cards": [
+        "Spam Deals Ltd"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Pending",
+       "value": "36"
+      },
+      {
+       "label": "Clean",
+       "value": "28"
+      },
+      {
+       "label": "Flagged",
+       "value": "8"
+      },
+      {
+       "label": "Value",
+       "value": "₹17.9k"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Partner",
+      "Customer",
+      "Amount"
+     ],
+     "rows": [
+      [
+       "Karan M.",
+       "Ritu J.",
+       "₹499"
+      ],
+      [
+       "Neha S.",
+       "Amit P.",
+       "₹499"
+      ],
+      [
+       "Ritu M.",
+       "Amit P.",
+       "₹499"
+      ],
+      [
+       "Karan M.",
+       "Divya T.",
+       "₹999"
+      ],
+      [
+       "Pooja L.",
+       "Sanjay K.",
+       "₹499"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Same device as partner",
+       "subtitle": "2 conversions",
+       "emoji": "⚠️",
+       "meta": "Check"
+      },
+      {
+       "title": "Self referral",
+       "subtitle": "3 conversions",
+       "emoji": "⚠️",
+       "meta": "Check"
+      },
+      {
+       "title": "Duplicate phone",
+       "subtitle": "2 conversions",
+       "emoji": "⚠️",
+       "meta": "Check"
+      },
+      {
+       "title": "Refund within 7 days",
+       "subtitle": "4 conversions",
+       "emoji": "↩️",
+       "meta": "Hold"
+      }
+     ],
+     "title": "Flags",
+     "feature": "approve"
+    },
+    {
+     "type": "banner",
+     "text": "Conversions older than 30 days are auto-approved",
+     "emoji": "⏱️"
+    },
+    {
+     "type": "button",
+     "label": "Approve all clean"
+    }
+   ]
+  },
+  {
+   "id": "admin",
+   "name": "Programme",
+   "icon": "📊",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Programme overview"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Partners",
+       "value": "214"
+      },
+      {
+       "label": "Revenue",
+       "value": "₹6.2L"
+      },
+      {
+       "label": "Commission",
+       "value": "₹62k"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Revenue by week",
+     "kind": "bar",
+     "values": [
+      80,
+      110,
+      140,
+      190,
+      170,
+      210,
+      240,
+      260
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Partner",
+      "Tier",
+      "Paid",
+      "Earned"
+     ],
+     "rows": [
+      [
+       "Neha S.",
+       "Gold",
+       "58",
+       "₹29k"
+      ],
+      [
+       "Karan M.",
+       "Silver",
+       "42",
+       "₹21k"
+      ],
+      [
+       "Ritu J.",
+       "Silver",
+       "37",
+       "₹18k"
+      ],
+      [
+       "Amit P.",
+       "Silver",
+       "29",
+       "₹14k"
+      ],
+      [
+       "Divya T.",
+       "Bronze",
+       "18",
+       "₹9k"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Base commission",
+       "subtitle": "10% of first month",
+       "emoji": "⚙️",
+       "meta": "Edit"
+      },
+      {
+       "title": "Cookie window",
+       "subtitle": "30 days",
+       "emoji": "⏱️",
+       "meta": "Edit"
+      },
+      {
+       "title": "Min payout",
+       "subtitle": "Per request",
+       "emoji": "💸",
+       "meta": "₹1,000"
+      },
+      {
+       "title": "Gold tier bonus",
+       "subtitle": "15% share",
+       "emoji": "🥇",
+       "meta": "Edit"
+      }
+     ],
+     "title": "Rules"
+    },
+    {
+     "type": "banner",
+     "text": "Next payout run: 5 Dec · ₹62k",
+     "emoji": "💸"
+    }
+   ]
+  }
+ ],
+ "highlight": "Live earnings ticker and your own referral QR"
+}

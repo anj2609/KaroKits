@@ -1,0 +1,803 @@
+{
+  "id": "inventory-manager",
+  "name": "Inventory Manager",
+  "tagline": "Track stock in and out with barcodes and low-stock alerts",
+  "description": "Stock in and out, barcode scanning and low-stock alerts. A shop or warehouse manager records purchases and sales across locations; storekeepers scan items on an Android phone and the manager sees valuation and reorder lists.",
+  "category": "Business operations",
+  "platform": "web",
+  "icon": "📦",
+  "tags": [
+    "inventory",
+    "stock",
+    "barcode",
+    "low stock",
+    "warehouse",
+    "stock in out",
+    "reorder",
+    "godown"
+  ],
+  "keywords": [
+    "stock management",
+    "zoho inventory alternative",
+    "sku",
+    "batch and expiry",
+    "stock transfer",
+    "purchase entry",
+    "godown stock",
+    "stock valuation",
+    "reorder level",
+    "barcode scanner app",
+    "multi location",
+    "dead stock",
+    "shop stock register",
+    "stock audit"
+  ],
+  "inspiredBy": [
+    "Zoho Inventory",
+    "Vyapar"
+  ],
+  "idealFor": [
+    "Retail and kirana stores",
+    "Distributors with a godown",
+    "Pharmacies and medical stores",
+    "Small factories with raw material"
+  ],
+  "channels": [
+    "Web",
+    "Android"
+  ],
+  "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+  },
+  "theme": {
+    "primary": "#0D9488",
+    "accent": "#F97316",
+    "mode": "light",
+    "font": "grotesk",
+    "radius": 10
+  },
+  "stack": [
+    "Next.js",
+    "Node.js",
+    "PostgreSQL",
+    "Flutter"
+  ],
+  "roles": [
+    {
+      "id": "manager",
+      "name": "Manager",
+      "icon": "📋",
+      "description": "Sees stock value, reorder list and movement reports"
+    },
+    {
+      "id": "storekeeper",
+      "name": "Storekeeper",
+      "icon": "📦",
+      "description": "Scans items to receive, issue and count stock",
+      "platform": "mobile"
+    }
+  ],
+  "features": [
+    {
+      "id": "stock-log",
+      "name": "Stock in & out",
+      "icon": "🔄",
+      "description": "Every receipt and issue updates live quantity.",
+      "core": true
+    },
+    {
+      "id": "items",
+      "name": "Item master",
+      "icon": "🏷️",
+      "description": "SKU, unit, price, supplier and reorder level.",
+      "core": true
+    },
+    {
+      "id": "barcode",
+      "name": "Barcode scanning",
+      "icon": "📷",
+      "description": "Scan with the phone camera to add or issue stock.",
+      "screen": "scan"
+    },
+    {
+      "id": "alerts",
+      "name": "Low-stock alerts",
+      "icon": "🔔",
+      "description": "Alerts and a reorder list when stock falls low."
+    },
+    {
+      "id": "locations",
+      "name": "Multiple locations",
+      "icon": "📍",
+      "description": "Shop, godown and transfers between them."
+    },
+    {
+      "id": "valuation",
+      "name": "Stock valuation",
+      "icon": "💰",
+      "description": "Value by item, category and location.",
+      "screen": "valuation"
+    }
+  ],
+  "screens": [
+    {
+      "id": "overview",
+      "name": "Overview",
+      "icon": "📦",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Stock overview",
+          "subtitle": "Main Godown · Surat"
+        },
+        {
+          "type": "counter",
+          "items": [
+            {
+              "label": "Items in stock",
+              "value": 18420,
+              "live": true
+            },
+            {
+              "label": "Stock value",
+              "value": 1280000,
+              "prefix": "₹"
+            },
+            {
+              "label": "Low stock",
+              "value": 12
+            }
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Items",
+              "value": "1,284"
+            },
+            {
+              "label": "Value",
+              "value": "₹18.6L"
+            },
+            {
+              "label": "Low stock",
+              "value": "23"
+            },
+            {
+              "label": "Out",
+              "value": "6"
+            }
+          ],
+          "feature": "items"
+        },
+        {
+          "type": "chart",
+          "title": "Stock movement (units)",
+          "kind": "line",
+          "values": [
+            120,
+            150,
+            110,
+            180,
+            160,
+            140,
+            190,
+            170,
+            200,
+            185
+          ],
+          "feature": "stock-log"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Item",
+            "Qty",
+            "Min",
+            "Location"
+          ],
+          "rows": [
+            [
+              "Cotton thread 40s",
+              "8 cones",
+              "20",
+              "Godown"
+            ],
+            [
+              "Zip 6 inch",
+              "45 pcs",
+              "100",
+              "Godown"
+            ],
+            [
+              "Polyester fabric",
+              "240 m",
+              "150",
+              "Shop"
+            ],
+            [
+              "Buttons 14L",
+              "1,200",
+              "800",
+              "Shop"
+            ],
+            [
+              "Lining cloth",
+              "32 m",
+              "60",
+              "Showroom"
+            ],
+            [
+              "Elastic 1 inch",
+              "18 rolls",
+              "30",
+              "Godown"
+            ]
+          ],
+          "feature": "alerts"
+        },
+        {
+          "type": "list",
+          "title": "Low stock",
+          "items": [
+            {
+              "title": "Cotton thread 40s",
+              "subtitle": "8 cones · min 20",
+              "emoji": "🧵",
+              "meta": "Reorder"
+            },
+            {
+              "title": "Zip 6 inch",
+              "subtitle": "45 pcs · min 100",
+              "emoji": "🔗",
+              "meta": "Reorder"
+            },
+            {
+              "title": "Elastic 1 inch",
+              "subtitle": "18 rolls · min 30",
+              "emoji": "🧶",
+              "meta": "Reorder"
+            },
+            {
+              "title": "Lining cloth",
+              "subtitle": "32 m · min 60",
+              "emoji": "📏",
+              "meta": "Reorder"
+            }
+          ],
+          "feature": "alerts"
+        },
+        {
+          "type": "banner",
+          "text": "Purchase order PO-91 for ₹62,000 is due tomorrow",
+          "emoji": "📦"
+        },
+        {
+          "type": "button",
+          "label": "Open Items"
+        }
+      ]
+    },
+    {
+      "id": "items",
+      "name": "Items",
+      "icon": "🏷️",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Items",
+          "subtitle": "1,284 SKUs"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "SKUs",
+              "value": "1,284"
+            },
+            {
+              "label": "Low",
+              "value": "23"
+            },
+            {
+              "label": "Expiring",
+              "value": "0"
+            },
+            {
+              "label": "Locations",
+              "value": "3"
+            }
+          ],
+          "feature": "items"
+        },
+        {
+          "type": "search",
+          "placeholder": "Search item or scan"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "All",
+            "Low",
+            "Out of stock",
+            "Expiring"
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Item",
+            "Qty",
+            "Location",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Cotton thread 40s",
+              "8",
+              "Godown",
+              "₹1,120"
+            ],
+            [
+              "Polyester fabric",
+              "240 m",
+              "Shop",
+              "₹48,000"
+            ],
+            [
+              "Zip 6 inch",
+              "45",
+              "Godown",
+              "₹675"
+            ],
+            [
+              "Buttons 14L",
+              "1,200",
+              "Shop",
+              "₹3,600"
+            ],
+            [
+              "Lining cloth",
+              "32 m",
+              "Showroom",
+              "₹2,560"
+            ],
+            [
+              "Denim 12oz",
+              "310 m",
+              "Godown",
+              "₹93,000"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Recently added",
+          "items": [
+            {
+              "title": "Silk thread · red",
+              "subtitle": "120 cones · barcode set",
+              "emoji": "🧵",
+              "meta": "New"
+            },
+            {
+              "title": "Denim 12oz",
+              "subtitle": "310 m · Godown",
+              "emoji": "👖",
+              "meta": "New"
+            },
+            {
+              "title": "Safety pins",
+              "subtitle": "60 packs · Shop",
+              "emoji": "🧷",
+              "meta": "New"
+            },
+            {
+              "title": "Needles set",
+              "subtitle": "40 pcs · Shop",
+              "emoji": "🪡",
+              "meta": "New"
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "label": "View Movements"
+        }
+      ]
+    },
+    {
+      "id": "movement",
+      "name": "Movements",
+      "icon": "🔄",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Stock movements",
+          "subtitle": "Today"
+        },
+        {
+          "type": "kanban",
+          "columns": [
+            {
+              "title": "Incoming",
+              "cards": [
+                "PO-118 Steel rods",
+                "PO-121 Paint"
+              ]
+            },
+            {
+              "title": "Checking",
+              "cards": [
+                "GRN-044 Cement"
+              ]
+            },
+            {
+              "title": "Stocked",
+              "cards": [
+                "GRN-041 Bolts"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "In today",
+              "value": "+620"
+            },
+            {
+              "label": "Out today",
+              "value": "-188"
+            },
+            {
+              "label": "Transfers",
+              "value": "2"
+            },
+            {
+              "label": "Net",
+              "value": "+432"
+            }
+          ],
+          "feature": "stock-log"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Godown",
+            "Shop",
+            "Showroom"
+          ],
+          "feature": "locations"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Type",
+            "Item",
+            "Qty",
+            "Ref"
+          ],
+          "rows": [
+            [
+              "IN",
+              "Cotton thread 40s",
+              "+500",
+              "PO-88"
+            ],
+            [
+              "OUT",
+              "Polyester fabric",
+              "-120",
+              "INV-231"
+            ],
+            [
+              "MOVE",
+              "Zip 6 inch",
+              "50",
+              "Godown→Shop"
+            ],
+            [
+              "OUT",
+              "Buttons 14L",
+              "-200",
+              "INV-232"
+            ],
+            [
+              "IN",
+              "Denim 12oz",
+              "+120",
+              "PO-89"
+            ],
+            [
+              "OUT",
+              "Lining cloth",
+              "-18",
+              "INV-233"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Log",
+          "items": [
+            {
+              "title": "IN · Purchase PO-88",
+              "subtitle": "Ravi Textiles",
+              "emoji": "⬇️",
+              "meta": "+500"
+            },
+            {
+              "title": "OUT · Sale INV-231",
+              "subtitle": "Shree Agencies",
+              "emoji": "⬆️",
+              "meta": "-120"
+            },
+            {
+              "title": "Transfer",
+              "subtitle": "Godown to Shop",
+              "emoji": "🔁",
+              "meta": "50"
+            },
+            {
+              "title": "OUT · Sale INV-232",
+              "subtitle": "Om Hardware",
+              "emoji": "⬆️",
+              "meta": "-200"
+            }
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Every change is logged with user and time",
+          "emoji": "🧾",
+          "feature": "stock-log"
+        },
+        {
+          "type": "button",
+          "label": "Check Valuation"
+        }
+      ]
+    },
+    {
+      "id": "valuation",
+      "name": "Valuation",
+      "icon": "💰",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Stock valuation",
+          "subtitle": "As of 1 Dec"
+        },
+        {
+          "type": "countdown",
+          "label": "Month-end stock count",
+          "minutes": 1200,
+          "sub": "Freeze entries at 6 pm"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Total value",
+              "value": "₹18.6L"
+            },
+            {
+              "label": "Fabric",
+              "value": "₹6.2L"
+            },
+            {
+              "label": "Thread",
+              "value": "₹4.8L"
+            },
+            {
+              "label": "Dead stock",
+              "value": "₹0.6L"
+            }
+          ],
+          "feature": "valuation"
+        },
+        {
+          "type": "chart",
+          "title": "Value by category (₹L)",
+          "kind": "bar",
+          "values": [
+            6.2,
+            4.8,
+            3.9,
+            2.1,
+            1.6,
+            1.1,
+            0.8
+          ],
+          "feature": "valuation"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Category",
+            "Qty",
+            "Value",
+            "Share"
+          ],
+          "rows": [
+            [
+              "Fabric",
+              "4,200 m",
+              "₹6.2L",
+              "33%"
+            ],
+            [
+              "Thread",
+              "620",
+              "₹4.8L",
+              "26%"
+            ],
+            [
+              "Trims",
+              "8,400",
+              "₹3.9L",
+              "21%"
+            ],
+            [
+              "Denim",
+              "1,100 m",
+              "₹2.1L",
+              "11%"
+            ],
+            [
+              "Accessories",
+              "2,300",
+              "₹1.6L",
+              "9%"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Slow movers",
+          "items": [
+            {
+              "title": "Velvet 9 oz",
+              "subtitle": "No sale in 120 days",
+              "emoji": "🐌",
+              "meta": "₹48k"
+            },
+            {
+              "title": "Brocade border",
+              "subtitle": "No sale in 90 days",
+              "emoji": "🐌",
+              "meta": "₹32k"
+            },
+            {
+              "title": "Old zip stock",
+              "subtitle": "No sale in 100 days",
+              "emoji": "🐌",
+              "meta": "₹14k"
+            },
+            {
+              "title": "Wool blend",
+              "subtitle": "No sale in 85 days",
+              "emoji": "🐌",
+              "meta": "₹21k"
+            }
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Valued at weighted average cost",
+          "emoji": "🧮"
+        }
+      ]
+    },
+    {
+      "id": "scan",
+      "name": "Scan",
+      "icon": "📷",
+      "role": "storekeeper",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Scan to update",
+          "subtitle": "Storekeeper · Dilip"
+        },
+        {
+          "type": "checklist",
+          "title": "Stock-take: Aisle 3",
+          "items": [
+            "Scan rack A",
+            "Scan rack B",
+            "Scan rack C",
+            "Submit count"
+          ],
+          "done": [
+            0
+          ]
+        },
+        {
+          "type": "hero",
+          "title": "Point at a barcode",
+          "subtitle": "Scan an item to add or issue",
+          "cta": "Open camera",
+          "emoji": "📷"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Receive",
+            "Issue",
+            "Count"
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Scanned",
+              "value": "14"
+            },
+            {
+              "label": "Received",
+              "value": "+620"
+            },
+            {
+              "label": "Issued",
+              "value": "-188"
+            },
+            {
+              "label": "Counts",
+              "value": "3"
+            }
+          ],
+          "feature": "barcode"
+        },
+        {
+          "type": "list",
+          "title": "Scanned today",
+          "items": [
+            {
+              "title": "Cotton thread 40s",
+              "subtitle": "Received · 50",
+              "emoji": "✅",
+              "meta": "+50"
+            },
+            {
+              "title": "Zip 6 inch",
+              "subtitle": "Issued · 20",
+              "emoji": "✅",
+              "meta": "-20"
+            },
+            {
+              "title": "Buttons 14L",
+              "subtitle": "Received · 400",
+              "emoji": "✅",
+              "meta": "+400"
+            },
+            {
+              "title": "Denim 12oz",
+              "subtitle": "Counted · 310 m",
+              "emoji": "✅",
+              "meta": "OK"
+            }
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Camera works offline and syncs later",
+          "emoji": "📶"
+        },
+        {
+          "type": "button",
+          "label": "Open camera and scan"
+        }
+      ]
+    }
+  ],
+  "highlight": "Scan barcodes and watch stock levels live"
+}

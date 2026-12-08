@@ -1,0 +1,96 @@
+{
+  "id": "salesboard",
+  "name": "SalesBoard",
+  "tagline": "CRM, deal pipeline and sales dashboard for small businesses",
+  "description": "Track every lead from first call to closed deal, with follow-ups that never slip through the cracks. Owners see revenue, pipeline value and each rep's numbers on one live dashboard.",
+  "category": "Business & Analytics",
+  "platform": "web",
+  "icon": "📊",
+  "tags": ["crm", "sales", "leads", "pipeline", "dashboard", "analytics", "deals", "revenue"],
+  "keywords": ["customer management", "b2b sales", "distributor", "wholesale", "sales team", "follow ups", "quotation", "invoice", "sales targets", "field sales", "kpi", "reports", "small business", "lead tracking", "zoho", "tally"],
+  "idealFor": ["Small B2B businesses", "Distributors & wholesalers", "Sales teams of 2–50"],
+  "complexity": "standard",
+  "launchTime": "Launch in ~5 days",
+  "theme": { "primary": "#F43F5E", "accent": "#38BDF8", "mode": "dark", "font": "mono", "radius": 6 },
+  "stack": ["React", "Node.js", "PostgreSQL", "Chart.js"],
+  "sample": true,
+  "features": [
+    { "id": "leads", "name": "Leads & contacts", "icon": "👥", "description": "Every lead, company and conversation in one place.", "core": true, "screen": "leads" },
+    { "id": "pipeline", "name": "Deal pipeline", "icon": "🧭", "description": "Stages, deal values and expected close dates.", "core": true, "screen": "pipeline" },
+    { "id": "follow-ups", "name": "Follow-up reminders", "icon": "⏰", "description": "Never miss a callback, demo or renewal." },
+    { "id": "quotes", "name": "Quotes & invoices", "icon": "🧾", "description": "Send GST-ready quotes and track when they're opened." },
+    { "id": "targets", "name": "Team targets", "icon": "🎯", "description": "Monthly targets and a leaderboard for every rep.", "screen": "team" },
+    { "id": "reports", "name": "Revenue reports", "icon": "📈", "description": "Monthly revenue, win rate and forecasts." },
+    { "id": "whatsapp", "name": "WhatsApp follow-ups", "icon": "💬", "description": "Send quotes and reminders on WhatsApp in one click." }
+  ],
+  "screens": [
+    {
+      "id": "home",
+      "name": "Dashboard",
+      "icon": "🏠",
+      "blocks": [
+        { "type": "header", "title": "Sales dashboard", "subtitle": "December · Week 2", "avatar": "🧑‍💼" },
+        { "type": "stats", "items": [ { "label": "Revenue", "value": "₹18.4L" }, { "label": "Pipeline", "value": "₹62L" }, { "label": "Win rate", "value": "31%" }, { "label": "New leads", "value": "74" } ] },
+        { "type": "chart", "title": "Monthly revenue (₹L)", "kind": "line", "feature": "reports", "values": [9.2, 10.8, 11.5, 10.1, 12.9, 13.6, 14.2, 15.8, 14.9, 16.7, 17.3, 18.4] },
+        { "type": "list", "title": "Follow-ups today", "feature": "follow-ups", "items": [
+          { "title": "Call Mehta Traders", "subtitle": "Quote sent 3 days ago", "emoji": "📞", "meta": "11:00" },
+          { "title": "Renewal · Sri Sai Foods", "subtitle": "AMC expires 15 Dec", "emoji": "🔁", "meta": "₹1.2L" },
+          { "title": "Demo · Kavya Textiles", "subtitle": "Video call · 4 PM", "emoji": "💻", "meta": "New" }
+        ] }
+      ]
+    },
+    {
+      "id": "pipeline",
+      "name": "Pipeline",
+      "icon": "🧭",
+      "blocks": [
+        { "type": "header", "title": "Deal pipeline", "subtitle": "38 open deals · ₹62L" },
+        { "type": "chips", "items": ["New 12", "Qualified 9", "Proposal 8", "Negotiation 6", "Won 3"] },
+        { "type": "table", "columns": ["Deal", "Value", "Stage", "Close"], "rows": [
+          ["Mehta Traders", "₹4.8L", "Proposal", "20 Dec"],
+          ["Sri Sai Foods", "₹1.2L", "Negotiation", "15 Dec"],
+          ["Kavya Textiles", "₹7.5L", "Qualified", "Jan"],
+          ["Northwind Pharma", "₹12L", "Proposal", "Jan"]
+        ] },
+        { "type": "chart", "title": "Deals won per week", "kind": "bar", "values": [2, 3, 1, 4, 3, 5, 4, 6] },
+        { "type": "list", "title": "Recent quotes", "feature": "quotes", "items": [
+          { "title": "Q-1042 · Mehta Traders", "subtitle": "Sent 9 Dec · GST incl.", "emoji": "🧾", "meta": "₹4.8L" },
+          { "title": "Q-1039 · Sri Sai Foods", "subtitle": "Opened twice", "emoji": "👀", "meta": "₹1.2L" }
+        ] }
+      ]
+    },
+    {
+      "id": "leads",
+      "name": "Leads",
+      "icon": "👥",
+      "blocks": [
+        { "type": "header", "title": "Leads", "subtitle": "214 contacts · 18 this week" },
+        { "type": "search", "placeholder": "Search name, company or city" },
+        { "type": "banner", "feature": "whatsapp", "text": "Send quotes on WhatsApp in one click", "emoji": "💬" },
+        { "type": "table", "columns": ["Lead", "Company", "Source", "Status"], "rows": [
+          ["Anil Mehta", "Mehta Traders", "Referral", "Hot"],
+          ["Sunita Rao", "Sri Sai Foods", "IndiaMART", "Warm"],
+          ["Kavya Shah", "Kavya Textiles", "Website", "New"],
+          ["Imran Sheikh", "Northwind Pharma", "Trade show", "Warm"]
+        ] },
+        { "type": "button", "label": "+ Add lead" }
+      ]
+    },
+    {
+      "id": "team",
+      "name": "Team",
+      "icon": "🎯",
+      "blocks": [
+        { "type": "header", "title": "Team targets", "subtitle": "December · 4 reps" },
+        { "type": "progress", "label": "Team target · ₹18.4L of ₹25L", "value": 74 },
+        { "type": "table", "columns": ["Rep", "Won", "Revenue", "Target"], "rows": [
+          ["Neha", "9", "₹6.2L", "88%"],
+          ["Arjun", "7", "₹5.1L", "73%"],
+          ["Faizan", "6", "₹4.3L", "62%"],
+          ["Pooja", "4", "₹2.8L", "47%"]
+        ] },
+        { "type": "chart", "title": "Calls logged per day", "kind": "bar", "values": [46, 52, 38, 61, 57, 49, 64] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "id": "equity-calc",
+  "name": "Equity Calc",
+  "tagline": "Net profit, tax and target prices for Indian equity trades",
+  "description": "Enter a trade once and compare target returns side by side. It works out brokerage, STT, GST, exit load and capital gains tax, then tells you the exact price to sell or buy at to hit your goal.",
+  "category": "Finance",
+  "platform": "mobile",
+  "icon": "📈",
+  "tags": ["stocks", "trading", "investing", "profit", "tax", "calculator", "returns", "portfolio"],
+  "keywords": ["equity", "shares", "nse", "bse", "brokerage", "capital gains", "stcg", "ltcg", "cagr", "xirr", "target price", "excel", "finance", "wealth", "trader", "investor"],
+  "idealFor": ["Retail investors", "Stock brokers & advisors", "Finance educators", "Any calculator-style app"],
+  "complexity": "advanced",
+  "launchTime": "Launch in ~2 days",
+  "theme": { "primary": "#1F3864", "accent": "#2EB67D", "mode": "light", "font": "inter", "radius": 14 },
+  "stack": ["Flutter", "Dart", "Yahoo Finance API"],
+  "source": "../equity_calc",
+  "demo": { "webBuild": "../equity_calc/build/web" },
+  "features": [
+    { "id": "scenarios", "name": "Scenarios", "icon": "🧮", "description": "Compare several target returns for one trade.", "core": true },
+    { "id": "charges", "name": "Auto charges", "icon": "🧾", "description": "STT, stamp duty, exchange, SEBI, DP and GST from editable rates.", "core": true },
+    { "id": "targets", "name": "Target prices", "icon": "🎯", "description": "Sell and buy prices for any yearly target, simple or CAGR.", "screen": "targets" },
+    { "id": "live-prices", "name": "Live prices", "icon": "⚡", "description": "Search NSE/BSE symbols and fetch the latest price." },
+    { "id": "combine", "name": "Combine shares", "icon": "🧺", "description": "Overall profit across trades with loss set-off and XIRR.", "screen": "combined" },
+    { "id": "excel-export", "name": "Excel export", "icon": "📊", "description": "Download an .xlsx in the original sheet layout." }
+  ],
+  "screens": [
+    {
+      "id": "home",
+      "name": "Trade",
+      "icon": "🧮",
+      "blocks": [
+        { "type": "header", "title": "TCS · 50 shares", "subtitle": "Bought ₹3,420 · Held 14 months" },
+        { "type": "search", "placeholder": "Search NSE / BSE symbol", "feature": "live-prices" },
+        { "type": "stats", "items": [ { "label": "Net profit", "value": "₹18.4k" }, { "label": "Per year", "value": "9.2%" }, { "label": "Tax", "value": "LTCG" } ] },
+        { "type": "list", "title": "Scenarios", "items": [
+          { "title": "Target 10% a year", "subtitle": "Sell at ₹3,982", "emoji": "🟢", "meta": "+₹21.6k" },
+          { "title": "Target 25% a year", "subtitle": "Sell at ₹4,510", "emoji": "🟡", "meta": "+₹46.9k" },
+          { "title": "Target 50% a year", "subtitle": "Sell at ₹5,391", "emoji": "🔴", "meta": "+₹88.2k" }
+        ] },
+        { "type": "button", "label": "Export to Excel", "feature": "excel-export" }
+      ]
+    },
+    {
+      "id": "targets",
+      "name": "Targets",
+      "icon": "🎯",
+      "blocks": [
+        { "type": "header", "title": "Quick check", "subtitle": "What price earns my target?" },
+        { "type": "form", "fields": ["Target return % per year", "Holding period (months)"], "submit": "Solve price" },
+        { "type": "cards", "layout": "grid", "items": [
+          { "title": "Sell at", "subtitle": "Simple basis", "emoji": "📤", "meta": "₹4,105" },
+          { "title": "Sell at", "subtitle": "CAGR basis", "emoji": "📈", "meta": "₹4,088" },
+          { "title": "Buy below", "subtitle": "Dip target", "emoji": "📥", "meta": "₹3,120" },
+          { "title": "Max buy", "subtitle": "Still earns 15%", "emoji": "🛡️", "meta": "₹3,560" }
+        ] }
+      ]
+    },
+    {
+      "id": "combined",
+      "name": "Combined",
+      "icon": "🧺",
+      "blocks": [
+        { "type": "header", "title": "All shares", "subtitle": "4 trades · FY 2025-26" },
+        { "type": "stats", "items": [ { "label": "Net profit", "value": "₹62.1k" }, { "label": "XIRR", "value": "17.4%" }, { "label": "Tax saved", "value": "₹4.8k" } ] },
+        { "type": "chart", "title": "Profit by trade", "kind": "bar", "values": [18, 26, -7, 25] },
+        { "type": "banner", "text": "₹7k short-term loss set off against gains", "emoji": "⚖️" }
+      ]
+    },
+    {
+      "id": "saved",
+      "name": "Saved",
+      "icon": "💾",
+      "blocks": [
+        { "type": "header", "title": "Saved trades" },
+        { "type": "list", "items": [
+          { "title": "TCS", "subtitle": "50 @ ₹3,420", "emoji": "💼", "meta": "+9.2%" },
+          { "title": "HDFC Bank", "subtitle": "120 @ ₹1,540", "emoji": "🏦", "meta": "+14.1%" },
+          { "title": "Infosys", "subtitle": "80 @ ₹1,860", "emoji": "💻", "meta": "-3.4%" }
+        ] }
+      ]
+    }
+  ]
+}

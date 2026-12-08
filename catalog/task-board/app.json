@@ -1,0 +1,832 @@
+{
+  "id": "task-board",
+  "name": "Task Board",
+  "tagline": "Kanban boards with assignees, due dates and checklists",
+  "description": "Kanban boards with assignees, due dates and checklists. A small team lead sets up boards for client work or in-house projects; members move cards across columns while the admin manages boards and people.",
+  "category": "Productivity",
+  "platform": "web",
+  "icon": "🗂️",
+  "tags": [
+    "kanban",
+    "task board",
+    "project tasks",
+    "to do",
+    "checklist",
+    "assignee",
+    "due date",
+    "team tasks"
+  ],
+  "keywords": [
+    "trello alternative",
+    "card board",
+    "sprint board",
+    "agency tasks",
+    "work tracker",
+    "task manager",
+    "project board",
+    "drag and drop",
+    "team todo",
+    "daily work",
+    "content calendar board",
+    "work allocation",
+    "small team",
+    "office tasks"
+  ],
+  "inspiredBy": [
+    "Trello",
+    "Asana"
+  ],
+  "idealFor": [
+    "Digital and design agencies",
+    "Small office teams",
+    "Freelancer groups",
+    "Shop and factory supervisors"
+  ],
+  "channels": [
+    "Web"
+  ],
+  "pricing": {
+    "tier": "Starter",
+    "oneTime": 25000,
+    "monthly": 5000,
+    "yearOne": 85000,
+    "trial": "2 days"
+  },
+  "theme": {
+    "primary": "#4F46E5",
+    "accent": "#F59E0B",
+    "mode": "light",
+    "font": "inter",
+    "radius": 8
+  },
+  "stack": [
+    "Next.js",
+    "Node.js",
+    "PostgreSQL"
+  ],
+  "roles": [
+    {
+      "id": "member",
+      "name": "Member",
+      "icon": "🧑‍💻",
+      "description": "Moves cards, ticks checklists and sees own work"
+    },
+    {
+      "id": "admin",
+      "name": "Admin",
+      "icon": "🛠️",
+      "description": "Creates boards, invites people and sets permissions"
+    }
+  ],
+  "features": [
+    {
+      "id": "boards",
+      "name": "Kanban boards",
+      "icon": "🗂️",
+      "description": "To do, doing and done columns with drag and drop.",
+      "core": true
+    },
+    {
+      "id": "assignees",
+      "name": "Assignees",
+      "icon": "👤",
+      "description": "Every card has an owner and watchers.",
+      "core": true
+    },
+    {
+      "id": "checklists",
+      "name": "Checklists",
+      "icon": "☑️",
+      "description": "Break a card into steps and track completion."
+    },
+    {
+      "id": "due-dates",
+      "name": "Due dates & reminders",
+      "icon": "⏰",
+      "description": "Overdue cards turn red and ping the owner."
+    },
+    {
+      "id": "my-week",
+      "name": "My week view",
+      "icon": "📅",
+      "description": "All your cards laid out by due date.",
+      "screen": "week"
+    },
+    {
+      "id": "workload",
+      "name": "Team workload",
+      "icon": "📊",
+      "description": "See who has too many open cards.",
+      "screen": "workload"
+    }
+  ],
+  "screens": [
+    {
+      "id": "board",
+      "name": "Board",
+      "icon": "🗂️",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Website Revamp",
+          "subtitle": "Mehta & Co · 14 cards"
+        },
+        {
+          "type": "kanban",
+          "columns": [
+            {
+              "title": "To do",
+              "cards": [
+                "Landing page copy",
+                "Fix login bug"
+              ]
+            },
+            {
+              "title": "Doing",
+              "cards": [
+                "Invoice export",
+                "Mobile menu"
+              ]
+            },
+            {
+              "title": "Review",
+              "cards": [
+                "Pricing page"
+              ]
+            },
+            {
+              "title": "Done",
+              "cards": [
+                "Logo update"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Open cards",
+              "value": "14"
+            },
+            {
+              "label": "Due this week",
+              "value": "6"
+            },
+            {
+              "label": "Overdue",
+              "value": "1"
+            },
+            {
+              "label": "Done",
+              "value": "3"
+            }
+          ]
+        },
+        {
+          "type": "chips",
+          "items": [
+            "To do · 5",
+            "Doing · 4",
+            "Review · 2",
+            "Done · 3"
+          ]
+        },
+        {
+          "type": "cards",
+          "title": "Doing",
+          "layout": "row",
+          "items": [
+            {
+              "title": "Design home page",
+              "subtitle": "Neha · due Fri",
+              "emoji": "🎨",
+              "meta": "High"
+            },
+            {
+              "title": "Write service copy",
+              "subtitle": "Arjun · due Sat",
+              "emoji": "✍️",
+              "meta": "Med"
+            },
+            {
+              "title": "Set up Razorpay",
+              "subtitle": "Kabir · due Mon",
+              "emoji": "💳",
+              "meta": "High"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Card",
+            "Owner",
+            "Due",
+            "Stage"
+          ],
+          "rows": [
+            [
+              "Design home page",
+              "Neha",
+              "Fri 6 Dec",
+              "Doing"
+            ],
+            [
+              "Write service copy",
+              "Arjun",
+              "Sat 7 Dec",
+              "Doing"
+            ],
+            [
+              "Set up Razorpay",
+              "Kabir",
+              "Mon 9 Dec",
+              "Doing"
+            ],
+            [
+              "SEO audit",
+              "Isha",
+              "Tue 10 Dec",
+              "Review"
+            ],
+            [
+              "Logo kit",
+              "Neha",
+              "Thu 5 Dec",
+              "Review"
+            ],
+            [
+              "Domain setup",
+              "Kabir",
+              "Wed 4 Dec",
+              "To do"
+            ]
+          ],
+          "feature": "due-dates"
+        },
+        {
+          "type": "progress",
+          "label": "Sprint progress",
+          "value": 42,
+          "feature": "checklists"
+        },
+        {
+          "type": "banner",
+          "text": "Next: open the Card to see the checklist",
+          "emoji": "📋",
+          "feature": "checklists"
+        }
+      ]
+    },
+    {
+      "id": "card",
+      "name": "Card",
+      "icon": "📝",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Design home page",
+          "subtitle": "Doing · Assigned to Neha"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Checklist",
+              "value": "3/5"
+            },
+            {
+              "label": "Days left",
+              "value": "4"
+            },
+            {
+              "label": "Comments",
+              "value": "6"
+            },
+            {
+              "label": "Files",
+              "value": "3"
+            }
+          ],
+          "feature": "checklists"
+        },
+        {
+          "type": "checklist",
+          "title": "Card checklist",
+          "items": [
+            "Write spec",
+            "Design review",
+            "Build",
+            "QA on staging",
+            "Release notes"
+          ],
+          "done": [
+            0,
+            1
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Checklist · 3 of 5",
+          "items": [
+            {
+              "title": "Hero section",
+              "subtitle": "Neha · 2 Dec",
+              "emoji": "✅",
+              "meta": "Done"
+            },
+            {
+              "title": "Services grid",
+              "subtitle": "Neha · 3 Dec",
+              "emoji": "✅",
+              "meta": "Done"
+            },
+            {
+              "title": "Testimonials",
+              "subtitle": "Arjun · 3 Dec",
+              "emoji": "✅",
+              "meta": "Done"
+            },
+            {
+              "title": "Footer links",
+              "subtitle": "Neha · 5 Dec",
+              "emoji": "⬜",
+              "meta": "To do"
+            },
+            {
+              "title": "Mobile check",
+              "subtitle": "Kabir · 6 Dec",
+              "emoji": "⬜",
+              "meta": "To do"
+            }
+          ],
+          "feature": "checklists"
+        },
+        {
+          "type": "banner",
+          "text": "Due Friday 6 Dec · 4 days left",
+          "emoji": "⏰",
+          "feature": "due-dates"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Member",
+            "Role",
+            "Time spent",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Neha Kapoor",
+              "Owner",
+              "6h 30m",
+              "Active"
+            ],
+            [
+              "Arjun Rao",
+              "Reviewer",
+              "1h 10m",
+              "Active"
+            ],
+            [
+              "Kabir Shah",
+              "Helper",
+              "45m",
+              "Idle"
+            ],
+            [
+              "Isha Menon",
+              "Viewer",
+              "0m",
+              "Idle"
+            ],
+            [
+              "Mehta & Co",
+              "Client",
+              "30m",
+              "Active"
+            ]
+          ],
+          "feature": "assignees"
+        },
+        {
+          "type": "chat",
+          "messages": [
+            {
+              "from": "them",
+              "text": "Logo files uploaded in drive"
+            },
+            {
+              "from": "me",
+              "text": "Thanks, using them now"
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "label": "Open My week"
+        }
+      ]
+    },
+    {
+      "id": "week",
+      "name": "My week",
+      "icon": "📅",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "My week",
+          "subtitle": "6 cards due"
+        },
+        {
+          "type": "countdown",
+          "label": "Sprint ends",
+          "minutes": 1440,
+          "sub": "Friday 6 pm release"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Due this week",
+              "value": "6"
+            },
+            {
+              "label": "Done",
+              "value": "4"
+            },
+            {
+              "label": "Overdue",
+              "value": "1"
+            },
+            {
+              "label": "Hours",
+              "value": "22h"
+            }
+          ]
+        },
+        {
+          "type": "calendar",
+          "title": "This week",
+          "slots": [
+            "Mon · 2",
+            "Tue · 1",
+            "Wed · 0",
+            "Thu · 1",
+            "Fri · 2"
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Card",
+            "Board",
+            "Due",
+            "Priority"
+          ],
+          "rows": [
+            [
+              "Design home page",
+              "Website Revamp",
+              "Fri 6 Dec",
+              "High"
+            ],
+            [
+              "Update price sheet",
+              "Accounts",
+              "Mon 9 Dec",
+              "Low"
+            ],
+            [
+              "Reel for Diwali sale",
+              "Social Media",
+              "Thu 5 Dec",
+              "High"
+            ],
+            [
+              "GST filing prep",
+              "Accounts",
+              "Sat 7 Dec",
+              "Med"
+            ],
+            [
+              "Client call notes",
+              "Website Revamp",
+              "Wed 4 Dec",
+              "Med"
+            ]
+          ],
+          "feature": "my-week"
+        },
+        {
+          "type": "list",
+          "title": "Due soon",
+          "items": [
+            {
+              "title": "Design home page",
+              "subtitle": "Fri 6 Dec",
+              "emoji": "🎨",
+              "meta": "High"
+            },
+            {
+              "title": "Reel for Diwali sale",
+              "subtitle": "Thu 5 Dec",
+              "emoji": "🎬",
+              "meta": "High"
+            },
+            {
+              "title": "GST filing prep",
+              "subtitle": "Sat 7 Dec",
+              "emoji": "🧾",
+              "meta": "Med"
+            },
+            {
+              "title": "Update price sheet",
+              "subtitle": "Mon 9 Dec",
+              "emoji": "💰",
+              "meta": "Low"
+            }
+          ],
+          "feature": "due-dates"
+        },
+        {
+          "type": "banner",
+          "text": "1 card is overdue: Domain setup",
+          "emoji": "⏰",
+          "feature": "due-dates"
+        },
+        {
+          "type": "button",
+          "label": "Back to Board"
+        }
+      ]
+    },
+    {
+      "id": "workspace",
+      "name": "Workspace",
+      "icon": "🛠️",
+      "role": "admin",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Workspace",
+          "subtitle": "4 boards · 9 members"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Boards",
+              "value": "4"
+            },
+            {
+              "label": "Members",
+              "value": "9"
+            },
+            {
+              "label": "Open cards",
+              "value": "44"
+            },
+            {
+              "label": "Storage",
+              "value": "1.2 GB"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Board",
+            "Cards",
+            "Members",
+            "Updated"
+          ],
+          "rows": [
+            [
+              "Website Revamp",
+              "14",
+              "5",
+              "Today"
+            ],
+            [
+              "Social Media",
+              "22",
+              "4",
+              "Today"
+            ],
+            [
+              "Accounts",
+              "8",
+              "2",
+              "Yesterday"
+            ],
+            [
+              "Hiring",
+              "11",
+              "3",
+              "2 days"
+            ],
+            [
+              "Client Onboarding",
+              "9",
+              "4",
+              "3 days"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Members",
+          "items": [
+            {
+              "title": "Neha Kapoor",
+              "subtitle": "Designer · Admin",
+              "emoji": "🧑‍💻",
+              "meta": "Admin"
+            },
+            {
+              "title": "Arjun Rao",
+              "subtitle": "Content · Member",
+              "emoji": "🧑‍💼",
+              "meta": "Member"
+            },
+            {
+              "title": "Kabir Shah",
+              "subtitle": "Developer · Member",
+              "emoji": "🧑‍🔧",
+              "meta": "Member"
+            },
+            {
+              "title": "Isha Menon",
+              "subtitle": "SEO · Member",
+              "emoji": "👩‍💼",
+              "meta": "Member"
+            }
+          ]
+        },
+        {
+          "type": "form",
+          "fields": [
+            "Invite email",
+            "Role"
+          ],
+          "submit": "Send invite"
+        },
+        {
+          "type": "button",
+          "label": "Open Workload"
+        }
+      ]
+    },
+    {
+      "id": "workload",
+      "name": "Workload",
+      "icon": "📊",
+      "role": "admin",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Team workload",
+          "subtitle": "Open cards per person"
+        },
+        {
+          "type": "counter",
+          "items": [
+            {
+              "label": "Open tasks",
+              "value": 57,
+              "live": true
+            },
+            {
+              "label": "Done this week",
+              "value": 31,
+              "live": true
+            },
+            {
+              "label": "Overdue",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "People",
+              "value": "9"
+            },
+            {
+              "label": "Open cards",
+              "value": "33"
+            },
+            {
+              "label": "Overdue",
+              "value": "4"
+            },
+            {
+              "label": "Avg per head",
+              "value": "3.7"
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "title": "Open cards per person",
+          "kind": "bar",
+          "values": [
+            8,
+            5,
+            11,
+            3,
+            6,
+            4,
+            7,
+            2,
+            5
+          ],
+          "feature": "workload"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Person",
+            "Open",
+            "Overdue",
+            "Load"
+          ],
+          "rows": [
+            [
+              "Neha",
+              "8",
+              "1",
+              "High"
+            ],
+            [
+              "Arjun",
+              "5",
+              "0",
+              "OK"
+            ],
+            [
+              "Kabir",
+              "11",
+              "3",
+              "Over"
+            ],
+            [
+              "Isha",
+              "3",
+              "0",
+              "Low"
+            ],
+            [
+              "Rahul",
+              "6",
+              "0",
+              "OK"
+            ]
+          ],
+          "feature": "workload"
+        },
+        {
+          "type": "list",
+          "title": "Suggested moves",
+          "items": [
+            {
+              "title": "Kabir to Isha",
+              "subtitle": "Move 'SEO fixes'",
+              "emoji": "➡️",
+              "meta": "Apply"
+            },
+            {
+              "title": "Neha to Rahul",
+              "subtitle": "Move 'Banner set'",
+              "emoji": "➡️",
+              "meta": "Apply"
+            },
+            {
+              "title": "Kabir to Arjun",
+              "subtitle": "Move 'Copy review'",
+              "emoji": "➡️",
+              "meta": "Apply"
+            },
+            {
+              "title": "Rebalance all",
+              "subtitle": "Evens out 4 cards",
+              "emoji": "⚖️",
+              "meta": "Auto"
+            }
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Kabir has 3 overdue cards",
+          "emoji": "⚠️"
+        }
+      ]
+    }
+  ],
+  "highlight": "Drag-style kanban board with live columns"
+}

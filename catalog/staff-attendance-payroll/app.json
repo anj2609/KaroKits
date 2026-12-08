@@ -1,0 +1,691 @@
+{
+  "id": "staff-attendance-payroll",
+  "name": "Staff Attendance & Payroll",
+  "tagline": "Mark attendance, record advances and issue salary slips each month",
+  "description": "Attendance, advances and salary slips for small teams. A shop or factory owner marks daily attendance and overtime, tracks advances and generates salary slips; employees see their own attendance and payslips.",
+  "category": "Business operations",
+  "platform": "mobile",
+  "icon": "🗓️",
+  "tags": [
+    "attendance",
+    "payroll",
+    "salary slip",
+    "advance",
+    "staff",
+    "overtime",
+    "leave",
+    "small team"
+  ],
+  "keywords": [
+    "pagarbook alternative",
+    "salarybox alternative",
+    "staff salary",
+    "daily wage",
+    "half day",
+    "late mark",
+    "shop employees",
+    "factory workers",
+    "salary advance",
+    "pf esi",
+    "monthly payslip",
+    "attendance register",
+    "hisab of staff",
+    "pay day"
+  ],
+  "inspiredBy": [
+    "PagarBook",
+    "SalaryBox"
+  ],
+  "idealFor": [
+    "Shops and showrooms",
+    "Small factories and workshops",
+    "Clinics and salons",
+    "Restaurants and cafes"
+  ],
+  "channels": [
+    "Web",
+    "Android"
+  ],
+  "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+  },
+  "theme": {
+    "primary": "#7C2D12",
+    "accent": "#F59E0B",
+    "mode": "light",
+    "font": "jakarta",
+    "radius": 12
+  },
+  "stack": [
+    "Flutter",
+    "Node.js",
+    "PostgreSQL",
+    "Firebase Cloud Messaging"
+  ],
+  "roles": [
+    {
+      "id": "owner",
+      "name": "Owner",
+      "icon": "💼",
+      "description": "Marks attendance, gives advances and runs payroll"
+    },
+    {
+      "id": "employee",
+      "name": "Employee",
+      "icon": "🧑‍🔧",
+      "description": "Checks attendance, leave balance and salary slips"
+    }
+  ],
+  "features": [
+    {
+      "id": "attendance",
+      "name": "Daily attendance",
+      "icon": "✅",
+      "description": "Present, absent, half-day and overtime in one tap.",
+      "core": true
+    },
+    {
+      "id": "salary",
+      "name": "Salary calculation",
+      "icon": "🧮",
+      "description": "Monthly or daily wage salary computed automatically.",
+      "core": true
+    },
+    {
+      "id": "advances",
+      "name": "Advances & deductions",
+      "icon": "💸",
+      "description": "Track salary advances and recover them monthly.",
+      "screen": "advances"
+    },
+    {
+      "id": "payslips",
+      "name": "Salary slips",
+      "icon": "🧾",
+      "description": "PDF payslips shared on WhatsApp.",
+      "screen": "payslips"
+    },
+    {
+      "id": "leave",
+      "name": "Leave requests",
+      "icon": "🏖️",
+      "description": "Staff request leave and owners approve."
+    },
+    {
+      "id": "selfie",
+      "name": "Selfie check-in",
+      "icon": "🤳",
+      "description": "Staff punch in with a selfie from the shop."
+    }
+  ],
+  "screens": [
+    {
+      "id": "today",
+      "name": "Today",
+      "icon": "✅",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Attendance",
+          "subtitle": "Tuesday, 1 Dec",
+          "avatar": "🗓️"
+        },
+        {
+          "type": "qr",
+          "label": "Staff check-in",
+          "code": "ATT-SHOP-0412",
+          "sub": "Scan at the counter to mark in"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Present",
+              "value": "11"
+            },
+            {
+              "label": "Absent",
+              "value": "1"
+            },
+            {
+              "label": "Half day",
+              "value": "2"
+            }
+          ]
+        },
+        {
+          "type": "chips",
+          "items": [
+            "All 14",
+            "Present 11",
+            "Half day 2",
+            "Absent 1"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Staff",
+          "items": [
+            {
+              "title": "Ramesh · Salesman",
+              "subtitle": "Present · 9:05",
+              "emoji": "✅",
+              "meta": "P"
+            },
+            {
+              "title": "Sunita · Cashier",
+              "subtitle": "Half day · 9:30",
+              "emoji": "🌓",
+              "meta": "HD"
+            },
+            {
+              "title": "Aslam · Helper",
+              "subtitle": "Absent · informed",
+              "emoji": "❌",
+              "meta": "A"
+            },
+            {
+              "title": "Pooja · Packing",
+              "subtitle": "Present · 9:00",
+              "emoji": "✅",
+              "meta": "P"
+            },
+            {
+              "title": "Imran · Delivery",
+              "subtitle": "Present · 8:55",
+              "emoji": "✅",
+              "meta": "P"
+            }
+          ],
+          "feature": "attendance"
+        },
+        {
+          "type": "banner",
+          "text": "Selfie punch-in with location is on",
+          "emoji": "🤳",
+          "feature": "selfie"
+        },
+        {
+          "type": "calendar",
+          "title": "This month",
+          "slots": [
+            "Mon ✓",
+            "Tue ✓",
+            "Wed ✓",
+            "Thu ½",
+            "Fri ✓",
+            "Sat ✓"
+          ],
+          "feature": "attendance"
+        },
+        {
+          "type": "button",
+          "label": "Open Salary"
+        }
+      ]
+    },
+    {
+      "id": "salary",
+      "name": "Salary",
+      "icon": "🧮",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "November salary",
+          "subtitle": "14 staff · ₹2,48,000"
+        },
+        {
+          "type": "countdown",
+          "label": "Payday in",
+          "minutes": 1440,
+          "sub": "Salaries release on the 1st"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Staff",
+              "value": "14"
+            },
+            {
+              "label": "Gross",
+              "value": "₹2.48L"
+            },
+            {
+              "label": "Advances",
+              "value": "₹32k"
+            },
+            {
+              "label": "Net",
+              "value": "₹2.16L"
+            }
+          ],
+          "feature": "salary"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Staff",
+            "Days",
+            "Net",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Ramesh",
+              "26",
+              "₹18,000",
+              "Paid"
+            ],
+            [
+              "Pooja",
+              "25",
+              "₹12,500",
+              "Paid"
+            ],
+            [
+              "Sunita",
+              "24",
+              "₹14,500",
+              "Due"
+            ],
+            [
+              "Aslam",
+              "22",
+              "₹10,200",
+              "Due"
+            ],
+            [
+              "Imran",
+              "26",
+              "₹13,800",
+              "Due"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Pay status",
+          "items": [
+            {
+              "title": "Ramesh Kumar",
+              "subtitle": "26 days present",
+              "emoji": "✅",
+              "meta": "₹18,000"
+            },
+            {
+              "title": "Pooja Shinde",
+              "subtitle": "25 days present",
+              "emoji": "✅",
+              "meta": "₹12,500"
+            },
+            {
+              "title": "Sunita Patil",
+              "subtitle": "24 days · ₹2k advance",
+              "emoji": "⏳",
+              "meta": "₹14,500"
+            },
+            {
+              "title": "Aslam Ali",
+              "subtitle": "22 days · ₹5k advance",
+              "emoji": "⏳",
+              "meta": "₹10,200"
+            },
+            {
+              "title": "Imran Khan",
+              "subtitle": "26 days present",
+              "emoji": "⏳",
+              "meta": "₹13,800"
+            }
+          ],
+          "feature": "salary"
+        },
+        {
+          "type": "progress",
+          "label": "Salary paid",
+          "value": 35
+        },
+        {
+          "type": "chart",
+          "title": "Salary by month (₹L)",
+          "kind": "bar",
+          "values": [
+            2.1,
+            2.2,
+            2.2,
+            2.3,
+            2.4,
+            2.4,
+            2.5,
+            2.48
+          ],
+          "feature": "salary"
+        },
+        {
+          "type": "button",
+          "label": "Mark paid"
+        }
+      ]
+    },
+    {
+      "id": "advances",
+      "name": "Advances",
+      "icon": "💸",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Advances",
+          "subtitle": "₹32,000 outstanding"
+        },
+        {
+          "type": "checklist",
+          "title": "Advance approval",
+          "items": [
+            "Check last advance",
+            "Confirm reason",
+            "Set deduction",
+            "Approve"
+          ],
+          "done": [
+            0
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Outstanding",
+              "value": "₹32k"
+            },
+            {
+              "label": "Staff",
+              "value": "5"
+            },
+            {
+              "label": "Recovered",
+              "value": "₹9k"
+            },
+            {
+              "label": "This month",
+              "value": "₹7k"
+            }
+          ],
+          "feature": "advances"
+        },
+        {
+          "type": "list",
+          "title": "Open",
+          "items": [
+            {
+              "title": "Aslam · Medical",
+              "subtitle": "Given 12 Nov",
+              "emoji": "💊",
+              "meta": "₹5,000"
+            },
+            {
+              "title": "Ramesh · Festival",
+              "subtitle": "EMI ₹2,000/mo",
+              "emoji": "🎉",
+              "meta": "₹10,000"
+            },
+            {
+              "title": "Pooja · Rent",
+              "subtitle": "Given 3 Nov",
+              "emoji": "🏠",
+              "meta": "₹8,000"
+            },
+            {
+              "title": "Imran · School fees",
+              "subtitle": "EMI ₹1,000/mo",
+              "emoji": "🎓",
+              "meta": "₹6,000"
+            },
+            {
+              "title": "Sunita · Bike repair",
+              "subtitle": "Given 25 Nov",
+              "emoji": "🛵",
+              "meta": "₹3,000"
+            }
+          ],
+          "feature": "advances"
+        },
+        {
+          "type": "form",
+          "fields": [
+            "Staff",
+            "Amount (₹)",
+            "Recover from"
+          ],
+          "submit": "Give advance"
+        },
+        {
+          "type": "chart",
+          "title": "Advances given (₹k)",
+          "kind": "line",
+          "values": [
+            4,
+            6,
+            3,
+            8,
+            5,
+            7,
+            10,
+            7
+          ],
+          "feature": "advances"
+        },
+        {
+          "type": "banner",
+          "text": "Advances are cut automatically from salary",
+          "emoji": "✂️"
+        },
+        {
+          "type": "button",
+          "label": "See Payslips"
+        }
+      ]
+    },
+    {
+      "id": "payslips",
+      "name": "Payslips",
+      "icon": "🧾",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Salary slips",
+          "subtitle": "November 2026"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Ready",
+              "value": "14"
+            },
+            {
+              "label": "Shared",
+              "value": "9"
+            },
+            {
+              "label": "Pending",
+              "value": "5"
+            },
+            {
+              "label": "Total",
+              "value": "₹2.48L"
+            }
+          ],
+          "feature": "payslips"
+        },
+        {
+          "type": "list",
+          "title": "Ready",
+          "items": [
+            {
+              "title": "Ramesh Kumar",
+              "subtitle": "Gross ₹19,500",
+              "emoji": "🧾",
+              "meta": "Share"
+            },
+            {
+              "title": "Sunita Patil",
+              "subtitle": "Gross ₹15,000",
+              "emoji": "🧾",
+              "meta": "Share"
+            },
+            {
+              "title": "Pooja Shinde",
+              "subtitle": "Gross ₹13,000",
+              "emoji": "🧾",
+              "meta": "Share"
+            },
+            {
+              "title": "Aslam Ali",
+              "subtitle": "Gross ₹10,800",
+              "emoji": "🧾",
+              "meta": "Share"
+            },
+            {
+              "title": "Imran Khan",
+              "subtitle": "Gross ₹14,300",
+              "emoji": "🧾",
+              "meta": "Share"
+            }
+          ],
+          "feature": "payslips"
+        },
+        {
+          "type": "cards",
+          "title": "Slip includes",
+          "layout": "row",
+          "items": [
+            {
+              "title": "Days worked",
+              "subtitle": "Present, leave, half",
+              "emoji": "📅",
+              "meta": "26"
+            },
+            {
+              "title": "Earnings",
+              "subtitle": "Basic, OT, bonus",
+              "emoji": "💰",
+              "meta": "₹19.5k"
+            },
+            {
+              "title": "Deductions",
+              "subtitle": "Advance, PF",
+              "emoji": "✂️",
+              "meta": "₹1.5k"
+            }
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "PDF slips go on WhatsApp with the staff name",
+          "emoji": "💬"
+        },
+        {
+          "type": "button",
+          "label": "Send all on WhatsApp"
+        }
+      ]
+    },
+    {
+      "id": "me",
+      "name": "My day",
+      "icon": "🧑‍🔧",
+      "role": "employee",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Hi Ramesh",
+          "subtitle": "Salesman · Mehta Garments"
+        },
+        {
+          "type": "streak",
+          "days": 12,
+          "label": "Days on time"
+        },
+        {
+          "type": "hero",
+          "title": "Punch in",
+          "subtitle": "Today 9:05 am · on time",
+          "cta": "Punch out",
+          "emoji": "🤳"
+        },
+        {
+          "type": "progress",
+          "label": "Leave left: 8 of 12 days",
+          "value": 67
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Present",
+              "value": "24"
+            },
+            {
+              "label": "Leave left",
+              "value": "8"
+            },
+            {
+              "label": "Late",
+              "value": "1"
+            },
+            {
+              "label": "Salary",
+              "value": "₹18,000"
+            }
+          ],
+          "feature": "attendance"
+        },
+        {
+          "type": "list",
+          "title": "My payslips",
+          "items": [
+            {
+              "title": "November 2026",
+              "subtitle": "Net ₹18,000",
+              "emoji": "🧾",
+              "meta": "Due"
+            },
+            {
+              "title": "October 2026",
+              "subtitle": "Net ₹18,000",
+              "emoji": "🧾",
+              "meta": "View"
+            },
+            {
+              "title": "September 2026",
+              "subtitle": "Net ₹17,500",
+              "emoji": "🧾",
+              "meta": "View"
+            },
+            {
+              "title": "August 2026",
+              "subtitle": "Net ₹18,000",
+              "emoji": "🧾",
+              "meta": "View"
+            }
+          ],
+          "feature": "payslips"
+        },
+        {
+          "type": "banner",
+          "text": "Advance ₹10,000 · ₹2,000 cut each month",
+          "emoji": "💸"
+        },
+        {
+          "type": "button",
+          "label": "Apply for leave"
+        }
+      ]
+    }
+  ],
+  "highlight": "Selfie check-in and payday countdown"
+}

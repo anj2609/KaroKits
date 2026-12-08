@@ -1,0 +1,744 @@
+{
+ "id": "cloud-kitchen-direct-ordering",
+ "name": "Cloud Kitchen Direct Ordering",
+ "tagline": "Your own ordering app for your cloud kitchen, with no commission",
+ "description": "Your own ordering app, so you avoid aggregator commissions. For delivery-only kitchens that want to stop paying aggregators: customers order direct from your brands, pay by UPI and track the rider, with repeat-customer offers and WhatsApp updates. The kitchen runs prep and handover; the admin sees margin saved compared with aggregators.",
+ "category": "Food & hospitality",
+ "platform": "mobile",
+ "icon": "🥡",
+ "tags": [
+  "cloud kitchen",
+  "direct ordering",
+  "no commission",
+  "delivery only",
+  "multi brand kitchen",
+  "repeat customers",
+  "own app",
+  "margin"
+ ],
+ "keywords": [
+  "ghost kitchen",
+  "dark kitchen",
+  "virtual brand",
+  "aggregator commission",
+  "own delivery app",
+  "direct orders",
+  "aggregator fees",
+  "repeat orders",
+  "combo meals",
+  "whatsapp order updates",
+  "kitchen prep time",
+  "delivery radius",
+  "subscription meals",
+  "brand menu"
+ ],
+ "inspiredBy": [
+  "Swiggy",
+  "Zomato"
+ ],
+ "idealFor": [
+  "Cloud kitchens with 1 to 5 brands",
+  "Home chefs scaling up",
+  "Restaurants tired of 25-30% commission",
+  "Bakeries and dessert brands that deliver"
+ ],
+ "channels": [
+  "Web",
+  "Android"
+ ],
+ "pricing": {
+  "tier": "Pro",
+  "oneTime": 100000,
+  "monthly": 10000,
+  "yearOne": 220000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#F43F5E",
+  "accent": "#FDE68A",
+  "mode": "light",
+  "font": "jakarta",
+  "radius": 16
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay",
+  "Firebase Cloud Messaging",
+  "Google Maps",
+  "WhatsApp Cloud API"
+ ],
+ "roles": [
+  {
+   "id": "customer",
+   "name": "Customer",
+   "icon": "🙋",
+   "description": "Orders direct from the kitchen's brands"
+  },
+  {
+   "id": "kitchen",
+   "name": "Kitchen",
+   "icon": "👩‍🍳",
+   "description": "Preps orders and hands over to riders"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Manages brands, offers, riders and savings",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "brands",
+   "name": "Multi-brand menus",
+   "icon": "🍱",
+   "description": "Several kitchen brands in one app.",
+   "core": true
+  },
+  {
+   "id": "checkout",
+   "name": "UPI checkout",
+   "icon": "💳",
+   "description": "Pay by UPI or card, with delivery by radius.",
+   "core": true
+  },
+  {
+   "id": "tracking",
+   "name": "Rider tracking",
+   "icon": "🛰️",
+   "description": "Map and ETA after the rider picks up.",
+   "screen": "track"
+  },
+  {
+   "id": "repeat",
+   "name": "Repeat-order rewards",
+   "icon": "🔁",
+   "description": "Free dessert on every 5th order."
+  },
+  {
+   "id": "whatsapp",
+   "name": "WhatsApp order updates",
+   "icon": "💬",
+   "description": "Status messages with no app open."
+  },
+  {
+   "id": "prep",
+   "name": "Kitchen prep board",
+   "icon": "👩‍🍳",
+   "description": "Orders in prep order, with the rider ETA.",
+   "screen": "prep"
+  },
+  {
+   "id": "savings",
+   "name": "Commission saved report",
+   "icon": "💰",
+   "description": "Compare direct orders with aggregator fees."
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Menu",
+   "icon": "🥡",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Hello, Isha",
+     "subtitle": "Delivering from Whitefield kitchen",
+     "avatar": "🙋"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search biryani, bowls, desserts"
+    },
+    {
+     "type": "countdown",
+     "label": "Free delivery ends in",
+     "minutes": 120,
+     "sub": "No aggregator fees on direct orders"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Biryani Box",
+      "Healthy Bowls",
+      "Sweet Tooth"
+     ]
+    },
+    {
+     "type": "carousel",
+     "items": [
+      {
+       "title": "Biryani Box · ₹249",
+       "subtitle": "Direct order price",
+       "emoji": "🍛",
+       "tag": "SAVE 20%"
+      },
+      {
+       "title": "Healthy bowls",
+       "subtitle": "Low-cal, high protein",
+       "emoji": "🥗",
+       "tag": "NEW"
+      },
+      {
+       "title": "Late-night bites",
+       "subtitle": "Open till 2 AM",
+       "emoji": "🌙",
+       "tag": "LATE"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Hyderabadi Biryani",
+       "subtitle": "Serves 1",
+       "emoji": "🍚",
+       "meta": "₹249"
+      },
+      {
+       "title": "Quinoa Salad Bowl",
+       "subtitle": "Healthy",
+       "emoji": "🥗",
+       "meta": "₹219"
+      },
+      {
+       "title": "Choco Lava Cake",
+       "subtitle": "2 pcs",
+       "emoji": "🍰",
+       "meta": "₹129"
+      },
+      {
+       "title": "Chicken 65 Bowl",
+       "subtitle": "Spicy",
+       "emoji": "🍗",
+       "meta": "₹239"
+      }
+     ],
+     "title": "Bestsellers"
+    },
+    {
+     "type": "list",
+     "title": "Order again",
+     "items": [
+      {
+       "title": "Hyderabadi Biryani",
+       "subtitle": "Serves 1",
+       "emoji": "🍚",
+       "meta": "₹249"
+      },
+      {
+       "title": "Quinoa Salad Bowl",
+       "subtitle": "Healthy",
+       "emoji": "🥗",
+       "meta": "₹219"
+      },
+      {
+       "title": "Gulab Jamun",
+       "subtitle": "2 pcs",
+       "emoji": "🍮",
+       "meta": "₹89"
+      },
+      {
+       "title": "Raita",
+       "subtitle": "Plain",
+       "emoji": "🥣",
+       "meta": "₹30"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Every 5th order gets a free dessert",
+     "emoji": "🔁",
+     "feature": "repeat"
+    },
+    {
+     "type": "button",
+     "label": "View Cart"
+    }
+   ]
+  },
+  {
+   "id": "cart",
+   "name": "Cart",
+   "icon": "🛒",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Cart",
+     "subtitle": "Biryani Box"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Hyderabadi Biryani",
+       "subtitle": "x2",
+       "emoji": "🍚",
+       "meta": "₹498"
+      },
+      {
+       "title": "Raita",
+       "subtitle": "x2",
+       "emoji": "🥣",
+       "meta": "₹60"
+      },
+      {
+       "title": "Delivery 3.2 km",
+       "emoji": "🛵",
+       "meta": "₹35"
+      },
+      {
+       "title": "Choco Lava Cake",
+       "subtitle": "x1",
+       "emoji": "🍰",
+       "meta": "₹129"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Order 2 more for a free dessert",
+     "value": 60,
+     "feature": "repeat"
+    },
+    {
+     "type": "list",
+     "title": "Bill",
+     "items": [
+      {
+       "title": "Item total",
+       "subtitle": "7 items",
+       "emoji": "🧾",
+       "meta": "₹687"
+      },
+      {
+       "title": "Packaging",
+       "subtitle": "Eco box",
+       "emoji": "📦",
+       "meta": "₹20"
+      },
+      {
+       "title": "Direct order saving",
+       "subtitle": "No platform fee",
+       "emoji": "💰",
+       "meta": "-₹75"
+      },
+      {
+       "title": "Coupon DIRECT10",
+       "subtitle": "Applied",
+       "emoji": "🏷️",
+       "meta": "-₹60"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "UPI",
+      "Card",
+      "Cash"
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Delivery in 35 to 40 minutes",
+     "emoji": "🛵"
+    },
+    {
+     "type": "button",
+     "label": "Pay ₹593 by UPI and Track"
+    }
+   ]
+  },
+  {
+   "id": "track",
+   "name": "Track",
+   "icon": "🛰️",
+   "blocks": [
+    {
+     "type": "map",
+     "label": "Rider is 9 min away"
+    },
+    {
+     "type": "tracker",
+     "steps": [
+      "Confirmed",
+      "Preparing",
+      "Packed",
+      "Out for delivery",
+      "Delivered"
+     ],
+     "current": 1,
+     "eta": "28 min",
+     "mover": "🛵",
+     "title": "Order #CK3392"
+    },
+    {
+     "type": "profile",
+     "name": "Order #K4102",
+     "subtitle": "Packed 12:42 pm",
+     "emoji": "📦"
+    },
+    {
+     "type": "banner",
+     "text": "Updates also sent on WhatsApp",
+     "emoji": "💬",
+     "feature": "whatsapp"
+    },
+    {
+     "type": "list",
+     "title": "Order #K4102",
+     "items": [
+      {
+       "title": "Order accepted",
+       "subtitle": "12:15 pm",
+       "emoji": "✅",
+       "meta": "Done"
+      },
+      {
+       "title": "Being cooked",
+       "subtitle": "12:20 pm",
+       "emoji": "👩‍🍳",
+       "meta": "Done"
+      },
+      {
+       "title": "Picked up",
+       "subtitle": "12:44 pm",
+       "emoji": "🛵",
+       "meta": "Done"
+      },
+      {
+       "title": "Arriving",
+       "subtitle": "12:58 pm",
+       "emoji": "📍",
+       "meta": "9 min"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Your items",
+     "items": [
+      {
+       "title": "Hyderabadi Biryani",
+       "subtitle": "x2",
+       "emoji": "🍚",
+       "meta": "₹498"
+      },
+      {
+       "title": "Raita",
+       "subtitle": "x2",
+       "emoji": "🥣",
+       "meta": "₹60"
+      },
+      {
+       "title": "Choco Lava Cake",
+       "subtitle": "x1",
+       "emoji": "🍰",
+       "meta": "₹129"
+      },
+      {
+       "title": "Packaging",
+       "subtitle": "Eco box",
+       "emoji": "📦",
+       "meta": "₹20"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Call rider",
+      "Help"
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Back to Menu"
+    }
+   ]
+  },
+  {
+   "id": "prep",
+   "name": "Prep",
+   "icon": "👩‍🍳",
+   "role": "kitchen",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Kitchen board",
+     "subtitle": "Whitefield",
+     "avatar": "👩‍🍳"
+    },
+    {
+     "type": "timer",
+     "label": "Biryani dum timer",
+     "seconds": 900,
+     "kind": "cook"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "New",
+      "Cooking",
+      "Packed"
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "#K4102 · Biryani x2",
+       "subtitle": "5 min left",
+       "emoji": "🍚",
+       "meta": "Ready"
+      },
+      {
+       "title": "#K4103 · Bowl x1",
+       "subtitle": "8 min left",
+       "emoji": "🥗",
+       "meta": "Ready"
+      },
+      {
+       "title": "#K4104 · Salad Bowl x2",
+       "subtitle": "10 min left",
+       "emoji": "🥗",
+       "meta": "Start"
+      },
+      {
+       "title": "#K4105 · Biryani x3",
+       "subtitle": "12 min left",
+       "emoji": "🍚",
+       "meta": "Start"
+      },
+      {
+       "title": "#K4106 · Cake x2",
+       "subtitle": "4 min left",
+       "emoji": "🍰",
+       "meta": "Start"
+      }
+     ],
+     "title": "In prep"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "#K4102 · Biryani x2",
+       "subtitle": "5 min left",
+       "emoji": "🍚",
+       "meta": "Ready"
+      },
+      {
+       "title": "#K4103 · Bowl x1",
+       "subtitle": "8 min left",
+       "emoji": "🥗",
+       "meta": "Ready"
+      },
+      {
+       "title": "#K4104 · Salad Bowl x2",
+       "subtitle": "10 min left",
+       "emoji": "🥗",
+       "meta": "Start"
+      },
+      {
+       "title": "#K4105 · Biryani x3",
+       "subtitle": "12 min left",
+       "emoji": "🍚",
+       "meta": "Start"
+      }
+     ],
+     "title": "In prep"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Avg prep",
+       "value": "14 min"
+      },
+      {
+       "label": "Waiting",
+       "value": "3"
+      },
+      {
+       "label": "Ready",
+       "value": "4"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Orders per hour",
+     "kind": "bar",
+     "values": [
+      4,
+      8,
+      14,
+      20,
+      16,
+      10,
+      18,
+      24
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Biryani rice stock is low",
+     "emoji": "⚠️"
+    }
+   ]
+  },
+  {
+   "id": "dash",
+   "name": "Savings",
+   "icon": "💰",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Business view",
+     "subtitle": "This month"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Orders today",
+       "value": 231,
+       "live": true
+      },
+      {
+       "label": "Commission saved",
+       "value": 18400,
+       "prefix": "₹",
+       "live": true
+      },
+      {
+       "label": "Repeat customers",
+       "value": 64,
+       "suffix": "%"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Direct orders",
+       "value": "1,420"
+      },
+      {
+       "label": "Revenue",
+       "value": "₹4.1L"
+      },
+      {
+       "label": "Repeat",
+       "value": "38%"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Direct orders per week",
+     "kind": "bar",
+     "values": [
+      40,
+      55,
+      62,
+      70,
+      85,
+      92,
+      110,
+      124
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Item",
+      "Orders",
+      "Revenue",
+      "Margin"
+     ],
+     "rows": [
+      [
+       "Hyderabadi Biryani",
+       "412",
+       "₹1.0L",
+       "41%"
+      ],
+      [
+       "Quinoa Salad Bowl",
+       "288",
+       "₹63k",
+       "38%"
+      ],
+      [
+       "Choco Lava Cake",
+       "240",
+       "₹31k",
+       "52%"
+      ],
+      [
+       "Chicken 65 Bowl",
+       "196",
+       "₹47k",
+       "40%"
+      ],
+      [
+       "Raita",
+       "340",
+       "₹10k",
+       "65%"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "vs 25% fee",
+       "subtitle": "Estimated",
+       "emoji": "💰",
+       "meta": "₹1.02L"
+      },
+      {
+       "title": "Marketing",
+       "subtitle": "SMS + WhatsApp",
+       "emoji": "📣",
+       "meta": "₹6k"
+      },
+      {
+       "title": "Packaging",
+       "subtitle": "Eco boxes",
+       "emoji": "📦",
+       "meta": "₹9k"
+      },
+      {
+       "title": "Rider cost",
+       "subtitle": "Own riders",
+       "emoji": "🛵",
+       "meta": "₹21k"
+      }
+     ],
+     "title": "Commission saved",
+     "feature": "savings"
+    },
+    {
+     "type": "banner",
+     "text": "Reorder SMS campaign reached 1,200 customers",
+     "emoji": "📣"
+    }
+   ]
+  }
+ ],
+ "highlight": "Direct orders with a prep timer and live tracker"
+}

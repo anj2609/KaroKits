@@ -1,0 +1,285 @@
+import { AnimatePresence, motion } from "motion/react";
+import { createContext, useContext, useState, type ReactNode } from "react";
+import type { Item, Screen } from "../catalog/types";
+
+/**
+ * Makes every kit preview a clickable prototype without hand-written flows:
+ * tapping a row/card opens a generated detail screen, buttons go to the screen they
+ * name ("View cart" → Cart) or show a success step, and the preview keeps a back stack.
+ */
+
+export type Detail =
+  | { kind: "item"; item: Item; section?: string; siblings: Item[] }
+  | { kind: "row"; title?: string; columns: string[]; row: string[] };
+
+export interface PlayState {
+  interactive: boolean;
+  /** Search text typed on the current screen; lists and cards filter by it */
+  query: string;
+  setQuery: (q: string) => void;
+  open: (d: Detail) => void;
+  /** A button or CTA was tapped (item: the thing it acts on; note: form values) */
+  act: (label: string, item?: Item, note?: string) => void;
+  flash: (msg: string) => void;
+  /** Save something without leaving the screen (swipe right, shortlist) */
+  save?: (label: string, item: Item) => void;
+  /** Kit context for generating sensible labels */
+  category: string;
+  /** Main action for generated detail screens, taken from the kit's own screens */
+  cta?: string;
+}
+
+export const PlayContext = createContext<PlayState>({
+  interactive: false,
+  query: "",
+  setQuery: () => {},
+  open: () => {},
+  act: () => {},
+  flash: () => {},
+  category: "",
+});
+
+export const usePlay = () => useContext(PlayContext);
+
+const STOP = new Set(["the", "a", "an", "to", "my", "your", "now", "view", "go", "open", "see", "all", "and", "for", "of", "with", "new", "get", "start", "&", "·"]);
+const words = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, " ")
+    .split(/\s+/)
+    .filter((w) => w.length > 2 && !STOP.has(w));
+const stem = (w: string) => w.replace(/(ing|es|s)$/, "");
+
+/** The screen a label points at: "View cart" → Cart, "Track order" → Track */
+export function screenForLabel(label: string, screens: Screen[], currentId?: string): Screen | undefined {
+  const lw = words(label).map(stem);
+  if (!lw.length) return;
+  let best: { s: Screen; score: number } | undefined;
+  for (const s of screens) {
+    if (s.id === currentId) continue;
+    const sw = [...words(s.name), ...words(s.id.replace(/-/g, " "))].map(stem);
+    const score = lw.filter((w) => sw.includes(w)).length;
+    if (score > 0 && (!best || score > best.score)) best = { s, score };
+  }
+  return best?.s;
+}
+
+const OUTCOMES: [RegExp, string, string][] = [
+  [/\bpay|checkout|upi\b/i, "💳", "Payment successful"],
+  [/\bplace order|order now|^order\b|reorder/i, "🧾", "Order placed"],
+  [/\bbook|reserve|schedule/i, "📅", "Booked!"],
+  [/\bconfirm/i, "✅", "Confirmed"],
+  [/\bapply/i, "📨", "Application sent"],
+  [/\bsend|share|invite/i, "📤", "Sent"],
+  [/\bjoin|rsvp|register|enrol|enroll|sign up/i, "🎉", "You're in!"],
+  [/\bsubscribe|upgrade|buy|purchase|unlock/i, "⭐", "Subscribed"],
+  [/\bsave|update|edit/i, "💾", "Saved"],
+  [/\bsubmit|post|publish|create|add/i, "✅", "Done"],
+  [/\baccept|approve/i, "👍", "Accepted"],
+  [/\bplay|watch|listen|start|begin|resume/i, "▶️", "Playing"],
+  [/\bcall|chat|message|contact/i, "📞", "Connecting…"],
+  [/\bdownload|export/i, "⬇️", "Downloaded"],
+];
+
+export function outcomeFor(label: string): { icon: string; title: string } {
+  const hit = OUTCOMES.find(([re]) => re.test(label));
+  return hit ? { icon: hit[1], title: hit[2] } : { icon: "✅", title: "Done" };
+}
+
+const ACTION = /^(add to|order|book|buy|apply|join|enrol|enroll|watch|play|listen|start|reserve|subscribe|rent|hire|request|schedule|shop)\b/i;
+/** Short and generic: "Book now", "Add to cart", "Reserve my seat" — not "Book Mini" or "Add ₹500" */
+const generic = (label: string) => {
+  const w = label.trim().split(/\s+/);
+  return w.length <= 3 && !/[\d₹]/.test(label) && w.slice(1).every((x) => x === x.toLowerCase());
+};
+
+/** The kit's own main action: a Cart screen means "Add to cart", otherwise its first generic action button */
+export function kitCta(screens: Screen[]): string | undefined {
+  if (screens.some((s) => /cart|bag|basket/i.test(s.name))) return "Add to cart";
+  for (const s of screens)
+    for (const b of s.blocks) {
+      const label = b.type === "button" ? b.label : b.type === "hero" ? b.cta : b.type === "form" ? b.submit : undefined;
+      if (label && ACTION.test(label.trim()) && generic(label)) return label.trim();
+    }
+  return undefined;
+}
+
+/** Main button label on a generated detail screen */
+export function ctaFor(item: Item, category: string, kit?: string): string {
+  if (kit) return kit;
+  const priced = /₹|\d/.test(item.meta ?? "");
+  switch (category) {
+    case "Commerce":
+    case "Food & hospitality":
+      return priced ? "Add to cart" : "Order now";
+    case "Bookings & services":
+    case "Health & fitness":
+    case "Property & travel":
+      return "Book now";
+    case "Mobility & delivery":
+      return "Book this";
+    case "Media & events":
+      return /₹/.test(item.meta ?? "") ? "Get tickets" : "▶ Play";
+    case "Education":
+      return "Start lesson";
+    case "Jobs & hiring":
+      return "Apply now";
+    case "Community & social":
+      return "Join";
+    default:
+      return priced ? "Buy now" : "Open";
+  }
+}
+
+/* ---------- generated detail screen ---------- */
+
+export function DetailView({ detail, onBack, onOpen, onAct, category, kitAction }: { detail: Detail; onBack: () => void; onOpen: (d: Detail) => void; onAct: (label: string, item?: Item, note?: string) => void; category: string; kitAction?: string }) {
+  const [qty, setQty] = useState(1);
+  const [saved, setSaved] = useState(false);
+
+  if (detail.kind === "row") {
+    return (
+      <div className="pl-detail">
+        <BackBar title={detail.row[0]} onBack={onBack} />
+        <div className="pl-kv">
+          {detail.columns.map((c, i) => (
+            <div key={c}>
+              <span>{c}</span>
+              <b>{detail.row[i]}</b>
+            </div>
+          ))}
+        </div>
+        <div className="pl-actions">
+          <button className="dv-button pl-btn" onClick={() => onAct("Update", { title: detail.row[0], subtitle: detail.row.slice(1).join(" · "), emoji: "📝" })}>
+            Edit
+          </button>
+          <button className="pl-ghost" onClick={() => onAct("Message")}>
+            Message
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  const { item, section, siblings } = detail;
+  const cta = ctaFor(item, category, kitAction);
+  const priced = /₹/.test(item.meta ?? "");
+  const showQty = priced && (cta === "Add to cart" || category === "Commerce" || category === "Food & hospitality");
+  const more = siblings.filter((s) => s.title !== item.title).slice(0, 3);
+  return (
+    <div className="pl-detail">
+      <BackBar title={section ?? item.title} onBack={onBack} />
+      <motion.div className="pl-hero" initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}>
+        <span>{item.emoji ?? "✨"}</span>
+      </motion.div>
+      <div className="pl-title-row">
+        <div className="pl-grow">
+          <div className="dv-h1">{item.title}</div>
+          {item.subtitle && <div className="dv-sub">{item.subtitle}</div>}
+        </div>
+        <button className={`pl-heart ${saved ? "is-on" : ""}`} onClick={() => setSaved(!saved)} aria-label="Save">
+          {saved ? "♥" : "♡"}
+        </button>
+      </div>
+      {item.meta && <div className="pl-meta">{item.meta}</div>}
+      <div className="pl-facts">
+        {category && <span>{category}</span>}
+        {section && <span>{section}</span>}
+        <span>⭐ 4.{(item.title.length % 4) + 5}</span>
+      </div>
+      <p className="pl-copy">
+        {item.subtitle ? `${item.subtitle}. ` : ""}
+        Everything about {item.title.toLowerCase()} in one place. Tap below to continue, or go back to keep exploring.
+      </p>
+      <div className="pl-actions">
+        {showQty && (
+          <div className="pl-qty">
+            <button onClick={() => setQty(Math.max(1, qty - 1))}>−</button>
+            <b>{qty}</b>
+            <button onClick={() => setQty(qty + 1)}>+</button>
+          </div>
+        )}
+        <button className="dv-button pl-btn" onClick={() => onAct(cta, item, showQty && qty > 1 ? `qty:${qty}` : undefined)}>
+          {cta}
+          {showQty && qty > 1 ? ` · ${qty}` : ""}
+        </button>
+      </div>
+      {more.length > 0 && (
+        <>
+          <div className="dv-section" style={{ marginTop: 14 }}>
+            More like this
+          </div>
+          <div className="dv-list">
+            {more.map((s) => (
+              <button key={s.title} className="dv-row pl-tap" onClick={() => onOpen({ kind: "item", item: s, section, siblings })}>
+                {s.emoji && <div className="dv-row-icon">{s.emoji}</div>}
+                <div className="dv-row-text">
+                  <span className="dv-row-title">{s.title}</span>
+                  {s.subtitle && <span className="dv-row-sub">{s.subtitle}</span>}
+                </div>
+                {s.meta && <span className="dv-row-meta">{s.meta}</span>}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+function BackBar({ title, onBack }: { title: string; onBack: () => void }) {
+  return (
+    <div className="pl-backbar">
+      <button onClick={onBack} aria-label="Back">
+        ‹
+      </button>
+      <span>{title}</span>
+    </div>
+  );
+}
+
+/* ---------- overlays ---------- */
+
+export function SuccessSheet({ sheet, onClose, onNext }: { sheet: { icon: string; title: string; label: string; next?: string; live?: boolean } | null; onClose: () => void; onNext: () => void }) {
+  return (
+    <AnimatePresence>
+      {sheet && (
+        <motion.div className="pl-sheet-wrap" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
+          <motion.div className="pl-sheet" initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }} transition={{ type: "spring", stiffness: 420, damping: 36 }} onClick={(e) => e.stopPropagation()}>
+            <motion.div className="pl-sheet-icon" initial={{ scale: 0, rotate: -30 }} animate={{ scale: 1, rotate: 0 }} transition={{ delay: 0.1, type: "spring", stiffness: 300, damping: 12 }}>
+              {sheet.icon}
+            </motion.div>
+            <div className="dv-h1">{sheet.title}</div>
+            <div className="dv-sub">{sheet.live ? "Saved. The other side of the app can see it now: switch sides above to handle it." : `“${sheet.label}” worked.`}</div>
+            <button className="dv-button pl-btn" onClick={sheet.next ? onNext : onClose}>
+              {sheet.next ? `${sheet.live ? "See it in" : "Continue to"} ${sheet.next} →` : "Great"}
+            </button>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
+export function Flash({ msg }: { msg: string | null }) {
+  return (
+    <AnimatePresence>
+      {msg && (
+        <motion.div className="pl-flash" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }}>
+          {msg}
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
+/** Wraps a tappable bit of a block; plain markup when the preview isn't interactive */
+export function Tap({ onTap, className, children }: { onTap: () => void; className?: string; children: ReactNode }) {
+  const { interactive } = usePlay();
+  if (!interactive) return <div className={className}>{children}</div>;
+  return (
+    <motion.div className={`${className ?? ""} pl-tap`} whileTap={{ scale: 0.97 }} onClick={onTap} role="button" tabIndex={0} onKeyDown={(e) => e.key === "Enter" && onTap()}>
+      {children}
+    </motion.div>
+  );
+}

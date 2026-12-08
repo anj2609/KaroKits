@@ -1,0 +1,743 @@
+{
+ "id": "homestay-booking-engine",
+ "name": "Homestay Booking Engine",
+ "tagline": "Direct bookings with a room calendar and UPI payments",
+ "description": "Direct bookings, room calendar and payments for a property. A booking website for one homestay, villa or small hotel so you stop paying portal commission: guests check dates, pick a room and pay a deposit by UPI. The front desk sees one room calendar and confirmations; the owner sees revenue, occupancy and rates.",
+ "category": "Property & travel",
+ "platform": "web",
+ "icon": "🏡",
+ "tags": [
+  "homestay",
+  "booking engine",
+  "direct booking",
+  "room calendar",
+  "villa",
+  "guest house",
+  "upi deposit",
+  "single property"
+ ],
+ "keywords": [
+  "own booking website",
+  "no commission",
+  "homestay website",
+  "villa booking",
+  "resort booking engine",
+  "channel manager lite",
+  "room availability calendar",
+  "advance payment",
+  "check in check out",
+  "seasonal rates",
+  "coorg homestay",
+  "goa villa",
+  "farmstay",
+  "bed and breakfast",
+  "enquiry to booking"
+ ],
+ "inspiredBy": [
+  "Airbnb",
+  "Booking.com"
+ ],
+ "idealFor": [
+  "Homestay and farmstay owners",
+  "Villa and resort owners",
+  "Small hotels and guest houses",
+  "Heritage haveli stays"
+ ],
+ "channels": [
+  "Web"
+ ],
+ "pricing": {
+  "tier": "Pro",
+  "oneTime": 100000,
+  "monthly": 10000,
+  "yearOne": 220000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#B45309",
+  "accent": "#0D9488",
+  "mode": "light",
+  "font": "serif",
+  "radius": 10
+ },
+ "stack": [
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay",
+  "WhatsApp Cloud API"
+ ],
+ "roles": [
+  {
+   "id": "guest",
+   "name": "Guest",
+   "icon": "🧳",
+   "description": "Checks dates, picks a room and pays a deposit"
+  },
+  {
+   "id": "frontdesk",
+   "name": "Front Desk",
+   "icon": "🛎️",
+   "description": "Manages the room calendar and guest check-ins"
+  },
+  {
+   "id": "owner",
+   "name": "Owner",
+   "icon": "🏡",
+   "description": "Sets rates, tracks revenue and occupancy"
+  }
+ ],
+ "features": [
+  {
+   "id": "availability",
+   "name": "Date & room search",
+   "icon": "📅",
+   "description": "Guests see live availability and price for their dates.",
+   "core": true
+  },
+  {
+   "id": "deposit",
+   "name": "UPI deposit & balance",
+   "icon": "💸",
+   "description": "Pay 30% to confirm and the rest at check-in.",
+   "core": true
+  },
+  {
+   "id": "addons",
+   "name": "Meals & experiences",
+   "icon": "🍳",
+   "description": "Add breakfast, bonfire, treks or airport pickup."
+  },
+  {
+   "id": "calendar",
+   "name": "Room calendar",
+   "icon": "🗓️",
+   "description": "All rooms, bookings and blocks on one grid.",
+   "screen": "calendar"
+  },
+  {
+   "id": "rates",
+   "name": "Seasonal rates & offers",
+   "icon": "🏷️",
+   "description": "Weekend, season and long-stay pricing rules.",
+   "screen": "revenue"
+  },
+  {
+   "id": "whatsapp",
+   "name": "WhatsApp confirmations",
+   "icon": "💬",
+   "description": "Booking vouchers and directions sent automatically."
+  },
+  {
+   "id": "reviews",
+   "name": "Guest reviews",
+   "icon": "⭐",
+   "description": "Showcase verified reviews on your site."
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Book",
+   "icon": "🏡",
+   "blocks": [
+    {
+     "type": "hero",
+     "title": "Misty Hills Homestay, Coorg",
+     "subtitle": "Coffee estate · 6 rooms · ★ 4.8",
+     "cta": "Check availability",
+     "emoji": "☕"
+    },
+    {
+     "type": "carousel",
+     "items": [
+      {
+       "title": "Pine cottage",
+       "subtitle": "₹3,200/night · valley view",
+       "emoji": "🌲",
+       "tag": "Popular"
+      },
+      {
+       "title": "Riverside room",
+       "subtitle": "₹2,400/night · sit-out",
+       "emoji": "🏞️",
+       "tag": "Quiet"
+      },
+      {
+       "title": "Family suite",
+       "subtitle": "₹4,800/night · sleeps 5",
+       "emoji": "👨‍👩‍👧",
+       "tag": "Spacious"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Check-in",
+      "Check-out",
+      "Guests"
+     ],
+     "submit": "Search rooms"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Rating",
+       "value": "4.8"
+      },
+      {
+       "label": "Rooms",
+       "value": "6"
+      },
+      {
+       "label": "From",
+       "value": "₹3,200"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Guest love",
+     "items": [
+      {
+       "title": "Best stay in Coorg",
+       "subtitle": "Priya M · Nov 2026",
+       "emoji": "⭐",
+       "meta": "5.0"
+      },
+      {
+       "title": "Peaceful and clean",
+       "subtitle": "Arjun K · Oct 2026",
+       "emoji": "⭐",
+       "meta": "5.0"
+      },
+      {
+       "title": "Loved the bonfire",
+       "subtitle": "Sana R · Sep 2026",
+       "emoji": "🔥",
+       "meta": "4.9"
+      },
+      {
+       "title": "Great breakfast",
+       "subtitle": "Rohit D · Sep 2026",
+       "emoji": "🍳",
+       "meta": "4.8"
+      }
+     ],
+     "feature": "reviews"
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Estate View",
+       "subtitle": "Queen bed",
+       "emoji": "🛏️",
+       "meta": "₹3,200"
+      },
+      {
+       "title": "Planter's Cottage",
+       "subtitle": "2 rooms",
+       "emoji": "🏠",
+       "meta": "₹5,800"
+      },
+      {
+       "title": "Family Suite",
+       "subtitle": "4 guests",
+       "emoji": "👨‍👩‍👧",
+       "meta": "₹6,400"
+      }
+     ],
+     "title": "Our rooms"
+    },
+    {
+     "type": "banner",
+     "text": "Pay 30% now and the rest at check-in",
+     "emoji": "💳"
+    },
+    {
+     "type": "button",
+     "label": "View Rooms"
+    }
+   ]
+  },
+  {
+   "id": "rooms",
+   "name": "Rooms",
+   "icon": "🛏️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Available 14-16 Dec",
+     "subtitle": "2 nights · 2 guests"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Rooms free",
+       "value": "4"
+      },
+      {
+       "label": "Nights",
+       "value": "2"
+      },
+      {
+       "label": "Guests",
+       "value": "2"
+      }
+     ]
+    },
+    {
+     "type": "seats",
+     "title": "Pick your room",
+     "rows": 4,
+     "cols": 6,
+     "taken": [
+      1,
+      5,
+      8,
+      14,
+      15,
+      22
+     ],
+     "price": 3200,
+     "unit": "night"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Estate View Room",
+       "subtitle": "Queen bed · Balcony",
+       "emoji": "🛏️",
+       "meta": "₹3,200"
+      },
+      {
+       "title": "Planter's Cottage",
+       "subtitle": "2 rooms · Fireplace",
+       "emoji": "🏠",
+       "meta": "₹5,800"
+      },
+      {
+       "title": "Family Suite",
+       "subtitle": "4 guests · Kitchenette",
+       "emoji": "👨‍👩‍👧",
+       "meta": "₹6,400"
+      },
+      {
+       "title": "Garden Room",
+       "subtitle": "Twin beds · Patio",
+       "emoji": "🌿",
+       "meta": "₹2,800"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "+ Breakfast ₹300",
+      "+ Bonfire ₹500",
+      "+ Pickup ₹1,200"
+     ],
+     "feature": "addons"
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Coffee estate walk",
+       "subtitle": "2 hours",
+       "emoji": "☕",
+       "meta": "₹400"
+      },
+      {
+       "title": "Bonfire night",
+       "subtitle": "With dinner",
+       "emoji": "🔥",
+       "meta": "₹500"
+      },
+      {
+       "title": "Waterfall trek",
+       "subtitle": "Half day",
+       "emoji": "💦",
+       "meta": "₹600"
+      }
+     ],
+     "title": "Experiences"
+    },
+    {
+     "type": "banner",
+     "text": "Book 3 nights and get breakfast free",
+     "emoji": "🎁"
+    },
+    {
+     "type": "button",
+     "label": "Go to Pay"
+    }
+   ]
+  },
+  {
+   "id": "pay",
+   "name": "Pay",
+   "icon": "💸",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Confirm booking",
+     "subtitle": "Estate View Room · 2 nights"
+    },
+    {
+     "type": "countdown",
+     "label": "Your room is held for",
+     "minutes": 10,
+     "sub": "Pay 30% to confirm"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Total",
+       "value": "₹6,400"
+      },
+      {
+       "label": "Pay now",
+       "value": "₹1,920"
+      },
+      {
+       "label": "At check-in",
+       "value": "₹4,480"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Full name",
+      "Phone / WhatsApp",
+      "Arrival time"
+     ],
+     "submit": "Pay ₹1,920 by UPI"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Estate View Room",
+       "subtitle": "2 nights · 14-16 Dec",
+       "emoji": "🛏️",
+       "meta": "₹6,400"
+      },
+      {
+       "title": "Breakfast add-on",
+       "subtitle": "2 guests × 2 days",
+       "emoji": "🍳",
+       "meta": "₹600"
+      },
+      {
+       "title": "Taxes",
+       "subtitle": "GST 12%",
+       "emoji": "🧾",
+       "meta": "₹768"
+      },
+      {
+       "title": "Total",
+       "subtitle": "Pay 30% now",
+       "emoji": "💳",
+       "meta": "₹7,768"
+      }
+     ],
+     "title": "Booking summary"
+    },
+    {
+     "type": "banner",
+     "text": "Free cancellation until 7 days before",
+     "emoji": "✅"
+    },
+    {
+     "type": "progress",
+     "label": "Step 2 of 3: details and payment",
+     "value": 66
+    },
+    {
+     "type": "button",
+     "label": "Change dates in Rooms"
+    }
+   ]
+  },
+  {
+   "id": "calendar",
+   "name": "Calendar",
+   "icon": "🗓️",
+   "role": "frontdesk",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Room calendar",
+     "subtitle": "December"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Arrivals",
+       "value": "3"
+      },
+      {
+       "label": "Departures",
+       "value": "2"
+      },
+      {
+       "label": "Occupied",
+       "value": "4"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Room",
+      "14",
+      "15",
+      "16",
+      "17"
+     ],
+     "rows": [
+      [
+       "Estate View",
+       "Priya",
+       "Priya",
+       "—",
+       "Arjun"
+      ],
+      [
+       "Cottage",
+       "Block",
+       "—",
+       "Kiran",
+       "Kiran"
+      ],
+      [
+       "Suite",
+       "—",
+       "—",
+       "—",
+       "—"
+      ],
+      [
+       "Estate View",
+       "Meera",
+       "Meera",
+       "Arjun",
+       "Arjun"
+      ],
+      [
+       "Cottage",
+       "Nisha",
+       "Nisha",
+       "—",
+       "—"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Arrivals today",
+     "items": [
+      {
+       "title": "Priya Mehta",
+       "subtitle": "2 guests · 3 pm",
+       "emoji": "🧳",
+       "meta": "Check in"
+      },
+      {
+       "title": "Arjun Kapoor",
+       "subtitle": "2 guests · 4 pm",
+       "emoji": "🧳",
+       "meta": "Check in"
+      },
+      {
+       "title": "Sana Rao",
+       "subtitle": "3 guests · 6 pm",
+       "emoji": "🧳",
+       "meta": "Check in"
+      },
+      {
+       "title": "Rohit D",
+       "subtitle": "Departing 11 am",
+       "emoji": "👋",
+       "meta": "Check out"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Occupancy by day (%)",
+     "kind": "bar",
+     "values": [
+      40,
+      55,
+      60,
+      75,
+      80,
+      65,
+      90,
+      85
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Cottage is blocked on 17 Dec for repairs",
+     "emoji": "🔧"
+    }
+   ]
+  },
+  {
+   "id": "revenue",
+   "name": "Revenue",
+   "icon": "📈",
+   "role": "owner",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Owner dashboard",
+     "subtitle": "This month"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Direct bookings",
+       "value": 42,
+       "live": true
+      },
+      {
+       "label": "Revenue this month",
+       "value": 386000,
+       "prefix": "₹",
+       "live": true
+      },
+      {
+       "label": "Occupancy",
+       "value": 74,
+       "suffix": "%"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Revenue",
+       "value": "₹3.2L"
+      },
+      {
+       "label": "Occupancy",
+       "value": "68%"
+      },
+      {
+       "label": "Direct share",
+       "value": "74%"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Occupancy by week (%)",
+     "kind": "line",
+     "values": [
+      42,
+      55,
+      61,
+      72,
+      80,
+      68,
+      74,
+      85
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Rate rules",
+     "items": [
+      {
+       "title": "Weekend +25%",
+       "subtitle": "Fri-Sun",
+       "emoji": "🏷️",
+       "meta": "On"
+      },
+      {
+       "title": "Peak season +40%",
+       "subtitle": "20 Dec - 5 Jan",
+       "emoji": "🎄",
+       "meta": "On"
+      },
+      {
+       "title": "Festival +30%",
+       "subtitle": "Diwali week",
+       "emoji": "🪔",
+       "meta": "On"
+      },
+      {
+       "title": "Long stay -10%",
+       "subtitle": "4+ nights",
+       "emoji": "🛌",
+       "meta": "On"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Source",
+      "Bookings",
+      "Revenue",
+      "Share"
+     ],
+     "rows": [
+      [
+       "Direct website",
+       "28",
+       "₹2.4L",
+       "74%"
+      ],
+      [
+       "WhatsApp",
+       "9",
+       "₹54k",
+       "17%"
+      ],
+      [
+       "Travel portal",
+       "4",
+       "₹26k",
+       "8%"
+      ],
+      [
+       "Walk-in",
+       "1",
+       "₹6k",
+       "1%"
+      ],
+      [
+       "Repeat guests",
+       "6",
+       "₹48k",
+       "15%"
+      ]
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Direct bookings saved you ₹38,000 in commission",
+     "emoji": "💰"
+    }
+   ]
+  }
+ ],
+ "highlight": "Pick your cottage on a map, with room-hold timer"
+}

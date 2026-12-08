@@ -1,0 +1,737 @@
+{
+ "id": "temple-devotional-app",
+ "name": "Temple & Devotional App",
+ "tagline": "Live darshan, puja booking and donations for your temple",
+ "description": "Live darshan, puja bookings, donations and festival updates for a temple. A temple's own app where devotees watch live darshan, book pujas and sevas for a chosen date, donate by UPI and follow festival and aarti timings. Trustees and temple staff manage slots, receipts, prasad orders and announcements from the web panel.",
+ "category": "Community & social",
+ "platform": "mobile",
+ "icon": "🛕",
+ "tags": [
+  "temple",
+  "mandir",
+  "darshan",
+  "puja booking",
+  "donation",
+  "aarti",
+  "festival",
+  "devotional"
+ ],
+ "keywords": [
+  "live darshan",
+  "online puja",
+  "prasad delivery",
+  "dan daan",
+  "seva booking",
+  "temple trust",
+  "panchang",
+  "bhajan",
+  "festival calendar",
+  "mandir app",
+  "donation receipt 80g",
+  "gurudwara",
+  "ashram",
+  "pandit booking",
+  "archana"
+ ],
+ "inspiredBy": [
+  "Sri Mandir",
+  "VAMA"
+ ],
+ "idealFor": [
+  "Temple trusts",
+  "Mandir committees",
+  "Ashrams and mutts",
+  "Pilgrimage town trusts"
+ ],
+ "channels": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "pricing": {
+  "tier": "Mobile Lite",
+  "oneTime": 100000,
+  "monthly": 7500,
+  "yearOne": 190000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#EA580C",
+  "accent": "#FACC15",
+  "mode": "light",
+  "font": "serif",
+  "radius": 14
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay",
+  "Firebase Cloud Messaging"
+ ],
+ "roles": [
+  {
+   "id": "devotee",
+   "name": "Devotee",
+   "icon": "🙏",
+   "description": "Watches darshan, books pujas and donates"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Manages slots, donations, prasad and notices",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "darshan",
+   "name": "Live darshan & aarti times",
+   "icon": "📺",
+   "description": "Watch aarti live and see daily timings.",
+   "core": true
+  },
+  {
+   "id": "donations",
+   "name": "Donations with 80G receipt",
+   "icon": "🪔",
+   "description": "Give by UPI and get a receipt instantly.",
+   "core": true
+  },
+  {
+   "id": "puja",
+   "name": "Puja & seva booking",
+   "icon": "🛕",
+   "description": "Choose a puja, date and sankalp name.",
+   "screen": "puja"
+  },
+  {
+   "id": "festivals",
+   "name": "Festival & panchang",
+   "icon": "🪔",
+   "description": "Festival calendar with tithi and special events."
+  },
+  {
+   "id": "prasad",
+   "name": "Prasad delivery",
+   "icon": "🍬",
+   "description": "Order prasad to your doorstep after a puja."
+  },
+  {
+   "id": "notices",
+   "name": "Trust announcements",
+   "icon": "📢",
+   "description": "Crowd, closure and event alerts from the trust."
+  },
+  {
+   "id": "trust-panel",
+   "name": "Trust accounts",
+   "icon": "📒",
+   "description": "Donation reports, bookings and receipts for trustees.",
+   "screen": "trust"
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Darshan",
+   "icon": "🙏",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Jai Shree Ram, Meera",
+     "subtitle": "Shri Siddhivinayak Mandir",
+     "avatar": "🙏"
+    },
+    {
+     "type": "live",
+     "title": "Live darshan: Mangala aarti",
+     "viewers": 3840,
+     "emoji": "🪔",
+     "host": "Pt. Shastri"
+    },
+    {
+     "type": "hero",
+     "title": "Live Aarti · 7:30 pm",
+     "subtitle": "1.2k devotees watching",
+     "cta": "Watch live",
+     "emoji": "🛕"
+    },
+    {
+     "type": "countdown",
+     "label": "Next aarti begins in",
+     "minutes": 95,
+     "sub": "Sandhya aarti · 6:30 pm"
+    },
+    {
+     "type": "list",
+     "title": "Today's timings",
+     "items": [
+      {
+       "title": "Kakad Aarti",
+       "subtitle": "5:30 am",
+       "emoji": "🪔",
+       "meta": "Done"
+      },
+      {
+       "title": "Madhyan Aarti",
+       "subtitle": "12:15 pm",
+       "emoji": "🪔",
+       "meta": "Done"
+      },
+      {
+       "title": "Shej Aarti",
+       "subtitle": "9:30 pm",
+       "emoji": "🪔",
+       "meta": "Next"
+      },
+      {
+       "title": "Pratah Puja",
+       "subtitle": "7:00 am",
+       "emoji": "🌼",
+       "meta": "Done"
+      },
+      {
+       "title": "Sandhya Aarti",
+       "subtitle": "7:30 pm",
+       "emoji": "🪔",
+       "meta": "Next"
+      },
+      {
+       "title": "Rudrabhishek",
+       "subtitle": "8:15 pm",
+       "emoji": "💧",
+       "meta": "Today"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Temple closes at 10 pm tonight",
+     "emoji": "📢",
+     "feature": "notices"
+    },
+    {
+     "type": "list",
+     "title": "Festivals",
+     "items": [
+      {
+       "title": "Vivah Panchami",
+       "subtitle": "Special puja and aarti",
+       "emoji": "🎊",
+       "meta": "6 Dec"
+      },
+      {
+       "title": "Gita Jayanti",
+       "subtitle": "Recitation from 6 am",
+       "emoji": "📖",
+       "meta": "11 Dec"
+      },
+      {
+       "title": "Ekadashi",
+       "subtitle": "Fasting special bhog",
+       "emoji": "🍚",
+       "meta": "10 Dec"
+      },
+      {
+       "title": "Margashirsha Guruvar",
+       "subtitle": "Special darshan",
+       "emoji": "🌺",
+       "meta": "12 Dec"
+      }
+     ],
+     "feature": "festivals"
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Book Puja",
+       "subtitle": "From ₹251",
+       "emoji": "🌸"
+      },
+      {
+       "title": "Donate",
+       "subtitle": "80G receipt",
+       "emoji": "🙏"
+      },
+      {
+       "title": "Prasad",
+       "subtitle": "Home delivery",
+       "emoji": "🍬"
+      }
+     ],
+     "title": "Quick seva"
+    },
+    {
+     "type": "button",
+     "label": "Go to Puja booking"
+    }
+   ]
+  },
+  {
+   "id": "puja",
+   "name": "Puja",
+   "icon": "🛕",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Book a puja",
+     "subtitle": "Choose seva and date"
+    },
+    {
+     "type": "qr",
+     "label": "Puja booking pass",
+     "code": "PUJA-SK-8831",
+     "sub": "Satyanarayan puja · Sat 7 am"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Next slot",
+       "value": "Tomorrow"
+      },
+      {
+       "label": "Booked",
+       "value": "214"
+      },
+      {
+       "label": "Devotees",
+       "value": "12k"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Abhishek",
+       "subtitle": "45 min",
+       "emoji": "💧",
+       "meta": "₹1,100"
+      },
+      {
+       "title": "Satyanarayan",
+       "subtitle": "2 hrs",
+       "emoji": "📿",
+       "meta": "₹2,500"
+      },
+      {
+       "title": "Archana",
+       "subtitle": "15 min",
+       "emoji": "🌸",
+       "meta": "₹251"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Name for sankalp",
+      "Gotra",
+      "Date"
+     ],
+     "submit": "Book and pay by UPI"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "+ Prasad delivery"
+     ],
+     "feature": "prasad"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Satyanarayan Puja",
+       "subtitle": "Sat 14 Dec · 10 am",
+       "emoji": "📿",
+       "meta": "₹2,500"
+      },
+      {
+       "title": "Archana",
+       "subtitle": "Sun 15 Dec · 7 am",
+       "emoji": "🌸",
+       "meta": "₹251"
+      },
+      {
+       "title": "Ganesh Havan",
+       "subtitle": "Tue 17 Dec · 9 am",
+       "emoji": "🔥",
+       "meta": "₹1,800"
+      },
+      {
+       "title": "Laghu Rudra",
+       "subtitle": "Thu 19 Dec · 6 am",
+       "emoji": "🕉️",
+       "meta": "₹3,100"
+      }
+     ],
+     "title": "Upcoming sevas"
+    },
+    {
+     "type": "banner",
+     "text": "Prasad delivered to your home in 3 days",
+     "emoji": "🍬",
+     "feature": "prasad"
+    },
+    {
+     "type": "button",
+     "label": "Go to Donate"
+    }
+   ]
+  },
+  {
+   "id": "donate",
+   "name": "Donate",
+   "icon": "🪔",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Daan & seva",
+     "subtitle": "All donations get 80G receipts"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Your giving",
+       "value": "₹5,100"
+      },
+      {
+       "label": "Receipts",
+       "value": "4"
+      },
+      {
+       "label": "Streak",
+       "value": "3 months"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "₹101",
+      "₹501",
+      "₹1,100",
+      "₹5,100",
+      "Custom"
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Annadaan fund",
+       "subtitle": "Feed 500 devotees daily",
+       "emoji": "🍛",
+       "meta": "₹51"
+      },
+      {
+       "title": "Temple renovation",
+       "subtitle": "₹18.2L of ₹25L raised",
+       "emoji": "🏗️",
+       "meta": "Give"
+      },
+      {
+       "title": "Gau seva",
+       "subtitle": "Feed 40 cows daily",
+       "emoji": "🐄",
+       "meta": "₹201"
+      },
+      {
+       "title": "Vidya daan",
+       "subtitle": "Books for 100 students",
+       "emoji": "📚",
+       "meta": "₹501"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Renovation fund",
+     "value": 73
+    },
+    {
+     "type": "banner",
+     "text": "Download your 80G receipt from the profile",
+     "emoji": "🧾"
+    },
+    {
+     "type": "button",
+     "label": "Back to Darshan"
+    }
+   ]
+  },
+  {
+   "id": "trust",
+   "name": "Trust panel",
+   "icon": "📒",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Trust dashboard",
+     "subtitle": "This month"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Donations today",
+       "value": 184500,
+       "prefix": "₹",
+       "live": true
+      },
+      {
+       "label": "Devotees online",
+       "value": 1260,
+       "live": true
+      },
+      {
+       "label": "Pujas booked",
+       "value": 86
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Donations",
+       "value": "₹8.4L"
+      },
+      {
+       "label": "Pujas",
+       "value": "612"
+      },
+      {
+       "label": "Prasad orders",
+       "value": "188"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Donations (₹k)",
+     "kind": "line",
+     "values": [
+      210,
+      260,
+      240,
+      310,
+      420,
+      380,
+      450
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Devotee",
+      "Puja",
+      "Date",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Meera K",
+       "Abhishek",
+       "6 Dec",
+       "Paid"
+      ],
+      [
+       "R. Joshi",
+       "Satyanarayan",
+       "7 Dec",
+       "Paid"
+      ],
+      [
+       "S. Iyer",
+       "Archana",
+       "7 Dec",
+       "Pending"
+      ],
+      [
+       "Anita D",
+       "Archana",
+       "8 Dec",
+       "Paid"
+      ],
+      [
+       "K. Reddy",
+       "Abhishek",
+       "8 Dec",
+       "Paid"
+      ],
+      [
+       "V. Menon",
+       "Satyanarayan",
+       "9 Dec",
+       "Pending"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Vivah Panchami",
+       "subtitle": "Expected 4,000 devotees",
+       "emoji": "🎊",
+       "meta": "6 Dec"
+      },
+      {
+       "title": "Gita Jayanti",
+       "subtitle": "Pravachan 6 am",
+       "emoji": "📖",
+       "meta": "11 Dec"
+      },
+      {
+       "title": "Datta Jayanti",
+       "subtitle": "Palkhi evening",
+       "emoji": "🪔",
+       "meta": "14 Dec"
+      },
+      {
+       "title": "Makar Sankranti",
+       "subtitle": "Til-gud distribution",
+       "emoji": "🪁",
+       "meta": "14 Jan"
+      }
+     ],
+     "title": "Festival plan"
+    },
+    {
+     "type": "banner",
+     "text": "Annadaan fund is 82% funded this month",
+     "emoji": "🍛"
+    }
+   ]
+  },
+  {
+   "id": "slots",
+   "name": "Puja slots",
+   "icon": "📅",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Puja slots",
+     "subtitle": "Tomorrow"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Booked",
+       "value": "38"
+      },
+      {
+       "label": "Free",
+       "value": "14"
+      },
+      {
+       "label": "Prasad packs",
+       "value": "61"
+      }
+     ]
+    },
+    {
+     "type": "calendar",
+     "title": "Abhishek slots",
+     "slots": [
+      "6:00",
+      "8:00",
+      "10:00",
+      "5:00 pm"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Prasad orders",
+     "items": [
+      {
+       "title": "Order #2041",
+       "subtitle": "Meera K · Mumbai",
+       "emoji": "🍬",
+       "meta": "Pack"
+      },
+      {
+       "title": "Order #2042",
+       "subtitle": "R. Joshi · Pune",
+       "emoji": "🍬",
+       "meta": "Pack"
+      },
+      {
+       "title": "Order #2043",
+       "subtitle": "S. Iyer · Chennai",
+       "emoji": "🍬",
+       "meta": "Ship"
+      },
+      {
+       "title": "Order #2044",
+       "subtitle": "A. Kulkarni · Nashik",
+       "emoji": "🍬",
+       "meta": "Ship"
+      },
+      {
+       "title": "Order #2045",
+       "subtitle": "P. Das · Kolkata",
+       "emoji": "🍬",
+       "meta": "Pack"
+      }
+     ],
+     "feature": "prasad"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Devotee",
+      "Puja",
+      "Slot",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Meera K",
+       "Abhishek",
+       "8:00",
+       "Booked"
+      ],
+      [
+       "R. Joshi",
+       "Satyanarayan",
+       "10:00",
+       "Booked"
+      ],
+      [
+       "S. Iyer",
+       "Archana",
+       "10:30",
+       "Pending"
+      ],
+      [
+       "A. Shah",
+       "Havan",
+       "5:00 pm",
+       "Booked"
+      ],
+      [
+       "P. Nair",
+       "Abhishek",
+       "6:00",
+       "Booked"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "highlight": "Live darshan with aarti countdown and puja pass QR"
+}

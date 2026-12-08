@@ -1,0 +1,704 @@
+{
+ "id": "tour-operator-app",
+ "name": "Tour Operator App",
+ "tagline": "Tour packages, bookings and trip-day updates",
+ "description": "Tour packages, bookings, itineraries and trip-day updates. An app for a tour company: travellers browse packages with day-wise itineraries, book with a UPI deposit, and get pickup times, hotel details and guide contacts on trip days. The operator's team creates packages, manages departures and sends updates from the web panel.",
+ "category": "Property & travel",
+ "platform": "mobile",
+ "icon": "🧭",
+ "tags": [
+  "tour packages",
+  "travel agency",
+  "itinerary",
+  "holiday",
+  "trip booking",
+  "group tour",
+  "tour operator",
+  "travel"
+ ],
+ "keywords": [
+  "holiday packages",
+  "char dham yatra",
+  "kashmir tour",
+  "goa trip",
+  "rajasthan tour",
+  "honeymoon package",
+  "family tour",
+  "group departure",
+  "day wise itinerary",
+  "trip updates",
+  "tour guide",
+  "travel agent app",
+  "inclusions exclusions",
+  "visa and flights",
+  "weekend getaway"
+ ],
+ "inspiredBy": [
+  "Thrillophilia",
+  "MakeMyTrip Holidays"
+ ],
+ "idealFor": [
+  "Tour operators and travel agencies",
+  "Pilgrimage tour organisers",
+  "Adventure and trek companies",
+  "Destination management companies"
+ ],
+ "channels": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "pricing": {
+  "tier": "Mobile Lite",
+  "oneTime": 100000,
+  "monthly": 7500,
+  "yearOne": 190000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#0891B2",
+  "accent": "#F97316",
+  "mode": "light",
+  "font": "grotesk",
+  "radius": 18
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay",
+  "Firebase Cloud Messaging"
+ ],
+ "roles": [
+  {
+   "id": "traveller",
+   "name": "Traveller",
+   "icon": "🧳",
+   "description": "Browses packages, books and follows the trip"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Creates packages, departures and trip updates",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "packages",
+   "name": "Package catalogue",
+   "icon": "🗺️",
+   "description": "Packages by destination, duration and budget.",
+   "core": true
+  },
+  {
+   "id": "booking",
+   "name": "Booking with UPI deposit",
+   "icon": "💸",
+   "description": "Reserve seats with a part payment and pay the rest later.",
+   "core": true
+  },
+  {
+   "id": "itinerary",
+   "name": "Day-wise itinerary",
+   "icon": "📋",
+   "description": "Hotels, meals, sightseeing and inclusions per day.",
+   "screen": "itinerary"
+  },
+  {
+   "id": "trip-day",
+   "name": "Trip-day updates",
+   "icon": "📍",
+   "description": "Pickup points, driver details and live notices.",
+   "screen": "trip"
+  },
+  {
+   "id": "docs",
+   "name": "Traveller documents",
+   "icon": "🪪",
+   "description": "Upload ID and get vouchers in the app."
+  },
+  {
+   "id": "reviews",
+   "name": "Traveller reviews",
+   "icon": "⭐",
+   "description": "Ratings and photos from past tours."
+  },
+  {
+   "id": "departures",
+   "name": "Departure manager",
+   "icon": "📅",
+   "description": "Seats, batches and pricing per departure.",
+   "screen": "departures"
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Explore",
+   "icon": "🧭",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Namaste, Rohan",
+     "subtitle": "Where's your next trip?",
+     "avatar": "🧳"
+    },
+    {
+     "type": "search",
+     "placeholder": "Destination or package"
+    },
+    {
+     "type": "carousel",
+     "items": [
+      {
+       "title": "Kashmir 6N/7D",
+       "subtitle": "From ₹32,500",
+       "emoji": "🏔️",
+       "tag": "Bestseller"
+      },
+      {
+       "title": "Kerala backwaters",
+       "subtitle": "From ₹18,900",
+       "emoji": "🛶",
+       "tag": "Family"
+      },
+      {
+       "title": "Rajasthan royal tour",
+       "subtitle": "From ₹24,000",
+       "emoji": "🏰",
+       "tag": "Heritage"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Honeymoon",
+      "Family",
+      "Pilgrimage",
+      "Adventure",
+      "Weekend"
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Popular packages",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Kashmir 6N/7D",
+       "subtitle": "Srinagar · Gulmarg",
+       "emoji": "🏔️",
+       "meta": "₹28,500"
+      },
+      {
+       "title": "Goa 3N/4D",
+       "subtitle": "Beach + nightlife",
+       "emoji": "🏖️",
+       "meta": "₹12,900"
+      },
+      {
+       "title": "Char Dham 11N",
+       "subtitle": "Haridwar start",
+       "emoji": "🛕",
+       "meta": "₹42,000"
+      },
+      {
+       "title": "Ladakh 7N/8D",
+       "subtitle": "Leh · Nubra",
+       "emoji": "🏜️",
+       "meta": "₹36,000"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Rishikesh 2N/3D",
+       "subtitle": "Rafting + camp",
+       "emoji": "🛶",
+       "meta": "₹6,500"
+      },
+      {
+       "title": "Udaipur 3N/4D",
+       "subtitle": "Lakes and palaces",
+       "emoji": "🏰",
+       "meta": "₹14,200"
+      },
+      {
+       "title": "Munnar 3N/4D",
+       "subtitle": "Tea estates",
+       "emoji": "🍃",
+       "meta": "₹11,800"
+      },
+      {
+       "title": "Jaipur 2N/3D",
+       "subtitle": "Forts and bazaars",
+       "emoji": "🕌",
+       "meta": "₹9,900"
+      }
+     ],
+     "title": "Last-minute deals"
+    },
+    {
+     "type": "banner",
+     "text": "Book now and get ₹2,000 off group trips",
+     "emoji": "🎟️"
+    },
+    {
+     "type": "button",
+     "label": "View Itinerary"
+    }
+   ]
+  },
+  {
+   "id": "itinerary",
+   "name": "Itinerary",
+   "icon": "📋",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Kashmir 6N/7D",
+     "subtitle": "Departs 18 Jan · 12 seats left"
+    },
+    {
+     "type": "checklist",
+     "title": "Packing checklist",
+     "items": [
+      "Woollens and gloves",
+      "ID and tickets",
+      "Power bank",
+      "Medicines",
+      "Sunscreen"
+     ],
+     "done": [
+      0
+     ]
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Shikara ride",
+       "subtitle": "Dal Lake",
+       "emoji": "🛶"
+      },
+      {
+       "title": "Gondola",
+       "subtitle": "Gulmarg",
+       "emoji": "🚡"
+      },
+      {
+       "title": "Pahalgam",
+       "subtitle": "Betaab Valley",
+       "emoji": "🌲"
+      }
+     ],
+     "title": "Highlights"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Day 1 · Srinagar arrival",
+       "subtitle": "Houseboat check-in, shikara ride",
+       "emoji": "🛶",
+       "meta": "D1"
+      },
+      {
+       "title": "Day 2 · Gulmarg",
+       "subtitle": "Gondola ride, snow play",
+       "emoji": "🚡",
+       "meta": "D2"
+      },
+      {
+       "title": "Day 3 · Pahalgam",
+       "subtitle": "Betaab Valley, Aru",
+       "emoji": "🌲",
+       "meta": "D3"
+      },
+      {
+       "title": "Day 4 · Srinagar",
+       "subtitle": "Dal Lake, Mughal gardens",
+       "emoji": "🌷",
+       "meta": "D4"
+      },
+      {
+       "title": "Day 5 · Return flight",
+       "subtitle": "Airport drop 11 am",
+       "emoji": "✈️",
+       "meta": "D5"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Per person",
+       "value": "₹28.5k"
+      },
+      {
+       "label": "Deposit",
+       "value": "₹8k"
+      },
+      {
+       "label": "Group size",
+       "value": "12-40"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Free cancellation up to 30 days before",
+     "emoji": "✅"
+    },
+    {
+     "type": "button",
+     "label": "Book with ₹8,000 deposit"
+    }
+   ]
+  },
+  {
+   "id": "trip",
+   "name": "My trip",
+   "icon": "📍",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Kashmir · Day 2",
+     "subtitle": "Gulmarg today"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Today",
+       "value": "Gulmarg"
+      },
+      {
+       "label": "Weather",
+       "value": "2°C"
+      },
+      {
+       "label": "Group",
+       "value": "28"
+      }
+     ]
+    },
+    {
+     "type": "tracker",
+     "title": "Today's trip",
+     "steps": [
+      "Pickup",
+      "Breakfast stop",
+      "Sightseeing",
+      "Hotel check-in"
+     ],
+     "current": 1,
+     "eta": "Hotel by 5:30 pm",
+     "mover": "🚐"
+    },
+    {
+     "type": "banner",
+     "text": "Pickup at hotel lobby 8:30 am. Carry warm clothes.",
+     "emoji": "📍"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Driver: Bashir Ahmad",
+       "subtitle": "JK01 AB 4422 · Innova",
+       "emoji": "🚐",
+       "meta": "Call"
+      },
+      {
+       "title": "Tour lead: Sameer",
+       "subtitle": "+91 98xxx 12345",
+       "emoji": "🧑‍✈️",
+       "meta": "Call"
+      },
+      {
+       "title": "8:30 am · Pickup",
+       "subtitle": "Hotel lobby",
+       "emoji": "🚐",
+       "meta": "Done"
+      },
+      {
+       "title": "10:30 am · Gondola",
+       "subtitle": "Phase 1 tickets",
+       "emoji": "🚡",
+       "meta": "Next"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Trip progress · 2 of 7 days",
+     "value": 29
+    },
+    {
+     "type": "button",
+     "label": "Open Itinerary"
+    }
+   ]
+  },
+  {
+   "id": "departures",
+   "name": "Departures",
+   "icon": "📅",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Operations",
+     "subtitle": "Jan departures"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Travellers this month",
+       "value": 842,
+       "live": true
+      },
+      {
+       "label": "Bookings today",
+       "value": 36,
+       "live": true
+      },
+      {
+       "label": "Pending payments",
+       "value": 14
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Bookings",
+       "value": "146"
+      },
+      {
+       "label": "Revenue",
+       "value": "₹32L"
+      },
+      {
+       "label": "Seats left",
+       "value": "58"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Package",
+      "Date",
+      "Booked",
+      "Seats"
+     ],
+     "rows": [
+      [
+       "Kashmir 6N",
+       "18 Jan",
+       "28/40",
+       "12"
+      ],
+      [
+       "Goa 3N",
+       "24 Jan",
+       "19/25",
+       "6"
+      ],
+      [
+       "Char Dham",
+       "2 Feb",
+       "10/30",
+       "20"
+      ],
+      [
+       "Ladakh 7N",
+       "2 Mar",
+       "22/30",
+       "8"
+      ],
+      [
+       "Rishikesh 2N",
+       "10 Jan",
+       "15/20",
+       "5"
+      ],
+      [
+       "Jaipur 2N",
+       "14 Jan",
+       "11/25",
+       "14"
+      ]
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Bookings per week",
+     "kind": "bar",
+     "values": [
+      18,
+      24,
+      31,
+      28,
+      36,
+      42,
+      39,
+      47
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Mehta family",
+       "subtitle": "Kashmir · ₹16,000 due",
+       "emoji": "💸",
+       "meta": "Remind"
+      },
+      {
+       "title": "Rohan S",
+       "subtitle": "Goa · ₹4,500 due",
+       "emoji": "💸",
+       "meta": "Remind"
+      },
+      {
+       "title": "Priya N",
+       "subtitle": "Ladakh · ₹12,000 due",
+       "emoji": "💸",
+       "meta": "Remind"
+      },
+      {
+       "title": "Kapoor group",
+       "subtitle": "Char Dham · ₹40k",
+       "emoji": "💸",
+       "meta": "Remind"
+      }
+     ],
+     "title": "Pending payments"
+    }
+   ]
+  },
+  {
+   "id": "updates",
+   "name": "Updates",
+   "icon": "📣",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Send trip update",
+     "subtitle": "Kashmir · 18 Jan batch"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Sent",
+       "value": "34"
+      },
+      {
+       "label": "Read rate",
+       "value": "92%"
+      },
+      {
+       "label": "Travellers",
+       "value": "146"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Message to travellers",
+      "Pickup point",
+      "Time"
+     ],
+     "submit": "Send to 28 travellers"
+    },
+    {
+     "type": "list",
+     "title": "Recent updates",
+     "items": [
+      {
+       "title": "Flight delay notice",
+       "subtitle": "Sent yesterday",
+       "emoji": "✈️",
+       "meta": "28 read"
+      },
+      {
+       "title": "Packing checklist",
+       "subtitle": "Sent 2 days ago",
+       "emoji": "🎒",
+       "meta": "140 read"
+      },
+      {
+       "title": "Hotel details",
+       "subtitle": "Sent last week",
+       "emoji": "🏨",
+       "meta": "128 read"
+      },
+      {
+       "title": "Welcome note",
+       "subtitle": "Sent last week",
+       "emoji": "👋",
+       "meta": "146 read"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Traveller",
+      "Package",
+      "Paid",
+      "Docs"
+     ],
+     "rows": [
+      [
+       "Rohan Mehta",
+       "Kashmir 6N",
+       "₹28,500",
+       "Done"
+      ],
+      [
+       "Nisha Rao",
+       "Kashmir 6N",
+       "₹8,000",
+       "Pending"
+      ],
+      [
+       "Arvind Kumar",
+       "Goa 3N",
+       "₹12,900",
+       "Done"
+      ],
+      [
+       "Pooja S",
+       "Ladakh 7N",
+       "₹36,000",
+       "Done"
+      ],
+      [
+       "Imran Khan",
+       "Kashmir 6N",
+       "₹8,000",
+       "Pending"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "highlight": "Packages carousel, packing list and live trip tracker"
+}

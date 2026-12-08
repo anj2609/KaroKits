@@ -1,0 +1,674 @@
+{
+ "id": "tuition-class-manager",
+ "name": "Tuition Class Manager",
+ "tagline": "Run your tuition batches: attendance, fees and homework",
+ "highlight": "Tap attendance, homework board and fee QR",
+ "description": "A simple app for private tutors and small classes: batches, daily attendance, fee reminders on WhatsApp and homework. Teachers mark attendance in seconds; parents see attendance, homework and dues for their child.",
+ "category": "Education",
+ "platform": "mobile",
+ "icon": "🏫",
+ "tags": [
+  "tuition",
+  "batches",
+  "attendance",
+  "fee reminder",
+  "homework",
+  "parents",
+  "tutor",
+  "class"
+ ],
+ "keywords": [
+  "tuition classes app",
+  "home tutor",
+  "coaching class management",
+  "fee due",
+  "student attendance",
+  "parent updates",
+  "test marks",
+  "class timetable",
+  "whatsapp fee reminder",
+  "small coaching",
+  "maths tutor",
+  "chemistry classes",
+  "monthly fees",
+  "batch timing"
+ ],
+ "inspiredBy": [
+  "Classplus",
+  "Teachmint"
+ ],
+ "idealFor": [
+  "Home tutors and tuition teachers",
+  "Small coaching classes",
+  "Dance, music and art class owners",
+  "Hobby and skill trainers"
+ ],
+ "channels": [
+  "Web",
+  "Android"
+ ],
+ "pricing": {
+  "tier": "Growth",
+  "oneTime": 50000,
+  "monthly": 7500,
+  "yearOne": 140000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#F97316",
+  "accent": "#0EA5E9",
+  "mode": "light",
+  "font": "rounded",
+  "radius": 16
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "WhatsApp links",
+  "Razorpay UPI"
+ ],
+ "roles": [
+  {
+   "id": "teacher",
+   "name": "Teacher",
+   "icon": "👩‍🏫",
+   "description": "Marks attendance, sets homework and collects fees"
+  },
+  {
+   "id": "parent",
+   "name": "Parent",
+   "icon": "👪",
+   "description": "Follows attendance, homework and fee dues"
+  }
+ ],
+ "features": [
+  {
+   "id": "batches",
+   "name": "Batches & timetable",
+   "icon": "📚",
+   "description": "Group students by class and timing.",
+   "core": true
+  },
+  {
+   "id": "attendance",
+   "name": "Attendance",
+   "icon": "✅",
+   "description": "Mark present or absent in two taps.",
+   "core": true
+  },
+  {
+   "id": "fees",
+   "name": "Fee reminders",
+   "icon": "💰",
+   "description": "Auto reminders on WhatsApp with a UPI link.",
+   "screen": "pay"
+  },
+  {
+   "id": "homework",
+   "name": "Homework",
+   "icon": "📝",
+   "description": "Assign and check homework with photos.",
+   "screen": "homework"
+  },
+  {
+   "id": "marks",
+   "name": "Test marks",
+   "icon": "📊",
+   "description": "Record marks and share progress."
+  },
+  {
+   "id": "notices",
+   "name": "Notice board",
+   "icon": "📢",
+   "description": "Holiday and test notices to all parents."
+  },
+  {
+   "id": "alerts",
+   "name": "Absence alerts",
+   "icon": "🔔",
+   "description": "Parents get a message if their child is absent."
+  },
+  {
+   "id": "receipts",
+   "name": "Fee receipts",
+   "icon": "🧾",
+   "description": "Digital receipts after every payment."
+  }
+ ],
+ "screens": [
+  {
+   "id": "today",
+   "name": "Today",
+   "icon": "🏫",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Today, Mon 3 Nov",
+     "subtitle": "3 batches",
+     "avatar": "👩‍🏫"
+    },
+    {
+     "label": "Class 9 Maths starts in",
+     "minutes": 90,
+     "sub": "Room 2 · 4:30 pm",
+     "feature": "batches",
+     "type": "countdown"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Students",
+       "value": "29"
+      },
+      {
+       "label": "Present",
+       "value": "24"
+      },
+      {
+       "label": "Fees due",
+       "value": "₹6.3k"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Batches",
+     "items": [
+      {
+       "title": "Class 9 Maths",
+       "subtitle": "4:00 pm · 12 students",
+       "emoji": "📐",
+       "meta": "Mark"
+      },
+      {
+       "title": "Class 10 Science",
+       "subtitle": "5:30 pm · 9 students",
+       "emoji": "🔬",
+       "meta": "Mark"
+      },
+      {
+       "title": "Class 8 English",
+       "subtitle": "7:00 pm · 8 students",
+       "emoji": "📖",
+       "meta": "Mark"
+      }
+     ],
+     "feature": "batches"
+    },
+    {
+     "type": "banner",
+     "text": "2 students absent today",
+     "emoji": "🔔",
+     "feature": "alerts"
+    },
+    {
+     "type": "list",
+     "title": "Fees pending",
+     "items": [
+      {
+       "title": "Rohan Shah",
+       "subtitle": "Due 5 Nov",
+       "emoji": "⏳",
+       "meta": "₹1,500"
+      },
+      {
+       "title": "Isha Nair",
+       "subtitle": "Due 7 Nov",
+       "emoji": "⏳",
+       "meta": "₹1,800"
+      },
+      {
+       "title": "Dev Joshi",
+       "subtitle": "Due 10 Nov",
+       "emoji": "⏳",
+       "meta": "₹1,500"
+      },
+      {
+       "title": "Meera Rao",
+       "subtitle": "Due 12 Nov",
+       "emoji": "⏳",
+       "meta": "₹1,200"
+      }
+     ],
+     "feature": "fees"
+    },
+    {
+     "type": "cards",
+     "title": "Quick actions",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Attendance",
+       "subtitle": "Mark now",
+       "emoji": "✅"
+      },
+      {
+       "title": "Homework",
+       "subtitle": "Assign",
+       "emoji": "📝"
+      },
+      {
+       "title": "Notice",
+       "subtitle": "Send",
+       "emoji": "📢"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Send reminders on WhatsApp",
+     "feature": "fees"
+    }
+   ]
+  },
+  {
+   "id": "attend",
+   "name": "Attendance",
+   "icon": "✅",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Class 9 Maths",
+     "subtitle": "Mon 3 Nov · 4:00 pm",
+     "avatar": "✅"
+    },
+    {
+     "label": "Student scan-in",
+     "code": "BATCH-9M-MON",
+     "sub": "Students scan to mark present",
+     "feature": "attendance",
+     "type": "qr"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Present",
+       "value": "9"
+      },
+      {
+       "label": "Absent",
+       "value": "2"
+      },
+      {
+       "label": "Late",
+       "value": "1"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Students",
+     "items": [
+      {
+       "title": "Aarav Kulkarni",
+       "subtitle": "Present",
+       "emoji": "🟢",
+       "meta": "P"
+      },
+      {
+       "title": "Diya Menon",
+       "subtitle": "Present",
+       "emoji": "🟢",
+       "meta": "P"
+      },
+      {
+       "title": "Rohan Shah",
+       "subtitle": "Absent",
+       "emoji": "🔴",
+       "meta": "A"
+      },
+      {
+       "title": "Isha Nair",
+       "subtitle": "Late 10 min",
+       "emoji": "🟡",
+       "meta": "L"
+      },
+      {
+       "title": "Kabir Sen",
+       "subtitle": "Present",
+       "emoji": "🟢",
+       "meta": "P"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Class attendance: 82% this month",
+     "value": 82
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Marks",
+      "Notice",
+      "Homework",
+      "Mark all present"
+     ],
+     "feature": "marks"
+    },
+    {
+     "type": "banner",
+     "text": "Parents of absent students are notified",
+     "emoji": "📲",
+     "feature": "alerts"
+    },
+    {
+     "type": "button",
+     "label": "Save & notify parents"
+    }
+   ]
+  },
+  {
+   "id": "homework",
+   "name": "Homework",
+   "icon": "📝",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Assign homework",
+     "subtitle": "Class 9 Maths",
+     "avatar": "📝"
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Chapter",
+      "Details",
+      "Due date"
+     ],
+     "submit": "Assign"
+    },
+    {
+     "columns": [
+      {
+       "title": "Assigned",
+       "cards": [
+        "Ch 4 exercises",
+        "Algebra worksheet"
+       ]
+      },
+      {
+       "title": "Submitted",
+       "cards": [
+        "Mensuration quiz"
+       ]
+      },
+      {
+       "title": "Checked",
+       "cards": [
+        "Ch 3 test"
+       ]
+      }
+     ],
+     "feature": "homework",
+     "type": "kanban"
+    },
+    {
+     "type": "list",
+     "title": "Recent",
+     "items": [
+      {
+       "title": "Quadratic equations",
+       "subtitle": "Due Wed",
+       "emoji": "📝",
+       "meta": "6 done"
+      },
+      {
+       "title": "Linear equations",
+       "subtitle": "Due Mon",
+       "emoji": "📝",
+       "meta": "12 done"
+      },
+      {
+       "title": "Polynomials",
+       "subtitle": "Due last Fri",
+       "emoji": "📝",
+       "meta": "11 done"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Submissions per assignment",
+     "kind": "bar",
+     "values": [
+      8,
+      10,
+      12,
+      9,
+      11,
+      12,
+      6
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Pending review",
+     "items": [
+      {
+       "title": "Aarav K",
+       "subtitle": "Quadratics · photo",
+       "emoji": "📎",
+       "meta": "Review"
+      },
+      {
+       "title": "Diya M",
+       "subtitle": "Quadratics · photo",
+       "emoji": "📎",
+       "meta": "Review"
+      },
+      {
+       "title": "Kabir S",
+       "subtitle": "Quadratics · photo",
+       "emoji": "📎",
+       "meta": "Review"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Maths",
+      "Science",
+      "English"
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Back to Today"
+    }
+   ]
+  },
+  {
+   "id": "child",
+   "name": "My child",
+   "icon": "👪",
+   "role": "parent",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Aarav Kulkarni",
+     "subtitle": "Class 9 · Maths, Science",
+     "avatar": "🧒"
+    },
+    {
+     "days": 9,
+     "label": "Attendance streak",
+     "feature": "attendance",
+     "type": "streak"
+    },
+    {
+     "type": "progress",
+     "label": "Attendance this month: 92%",
+     "value": 92
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Maths",
+       "value": "86%"
+      },
+      {
+       "label": "Science",
+       "value": "82%"
+      },
+      {
+       "label": "Rank",
+       "value": "4"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Updates",
+     "items": [
+      {
+       "title": "Maths homework",
+       "subtitle": "Quadratics · due Wed",
+       "emoji": "📝",
+       "meta": "Pending"
+      },
+      {
+       "title": "Science test",
+       "subtitle": "Marks: 41/50",
+       "emoji": "📊",
+       "meta": "82%"
+      },
+      {
+       "title": "Attendance",
+       "subtitle": "Present today",
+       "emoji": "✅",
+       "meta": "P"
+      },
+      {
+       "title": "English essay",
+       "subtitle": "Submitted",
+       "emoji": "📖",
+       "meta": "Done"
+      }
+     ],
+     "feature": "homework"
+    },
+    {
+     "type": "banner",
+     "text": "Notice: no class on Fri",
+     "emoji": "📢",
+     "feature": "notices"
+    },
+    {
+     "type": "button",
+     "label": "Go to Pay fees"
+    }
+   ]
+  },
+  {
+   "id": "pay",
+   "name": "Pay fees",
+   "icon": "💳",
+   "role": "parent",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Fees",
+     "subtitle": "Aarav · November",
+     "avatar": "💳"
+    },
+    {
+     "label": "Pay fees by UPI",
+     "code": "upi://pay?pa=tuition@upi&am=1500",
+     "sub": "₹1,500 for November",
+     "feature": "fees",
+     "type": "qr"
+    },
+    {
+     "type": "list",
+     "title": "Fee details",
+     "items": [
+      {
+       "title": "Monthly fee",
+       "subtitle": "Due 5 Nov",
+       "emoji": "💰",
+       "meta": "₹1,500"
+      },
+      {
+       "title": "Test series",
+       "subtitle": "One-time",
+       "emoji": "📚",
+       "meta": "₹300"
+      },
+      {
+       "title": "Late fee",
+       "subtitle": "None",
+       "emoji": "🧾",
+       "meta": "₹0"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Paid",
+       "value": "₹9,000"
+      },
+      {
+       "label": "Due",
+       "value": "₹1,800"
+      },
+      {
+       "label": "Next",
+       "value": "5 Dec"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "UPI",
+      "Card",
+      "Netbanking"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Payment history",
+     "items": [
+      {
+       "title": "October fee",
+       "subtitle": "UPI · 3 Oct",
+       "emoji": "✅",
+       "meta": "₹1,500"
+      },
+      {
+       "title": "September fee",
+       "subtitle": "UPI · 4 Sep",
+       "emoji": "✅",
+       "meta": "₹1,500"
+      },
+      {
+       "title": "August fee",
+       "subtitle": "Cash · 2 Aug",
+       "emoji": "✅",
+       "meta": "₹1,500"
+      }
+     ],
+     "feature": "receipts"
+    },
+    {
+     "type": "banner",
+     "text": "Receipt sent on WhatsApp",
+     "emoji": "🧾",
+     "feature": "receipts"
+    },
+    {
+     "type": "button",
+     "label": "Pay by UPI"
+    }
+   ]
+  }
+ ]
+}

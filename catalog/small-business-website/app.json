@@ -1,0 +1,716 @@
+{
+ "id": "small-business-website",
+ "name": "Small Business Website",
+ "tagline": "A website for your shop or clinic with map, WhatsApp and reviews",
+ "highlight": "Before/after makeovers, offer countdown, review feed",
+ "description": "A simple website for a local business: services or menu, opening hours, Google map, a click-to-WhatsApp button and customer reviews. Owners edit their offering and see enquiries; customers find them quickly on a phone.",
+ "category": "Websites & creators",
+ "platform": "web",
+ "icon": "🏪",
+ "tags": [
+  "business website",
+  "local business",
+  "services",
+  "menu",
+  "google map",
+  "whatsapp button",
+  "reviews",
+  "shop"
+ ],
+ "keywords": [
+  "dukaan website",
+  "clinic website",
+  "salon website",
+  "restaurant website",
+  "tuition website",
+  "gym website",
+  "contact us page",
+  "opening hours",
+  "call button",
+  "get directions",
+  "maps listing",
+  "photo gallery",
+  "price list",
+  "kirana online"
+ ],
+ "inspiredBy": [
+  "Wix",
+  "Google Business Profile"
+ ],
+ "idealFor": [
+  "Salons, clinics and gyms",
+  "Restaurants and cafes",
+  "Repair shops and local services",
+  "Coaching classes and boutiques"
+ ],
+ "channels": [
+  "Web"
+ ],
+ "pricing": {
+  "tier": "Starter",
+  "oneTime": 25000,
+  "monthly": 5000,
+  "yearOne": 85000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#DC2626",
+  "accent": "#FBBF24",
+  "mode": "light",
+  "font": "jakarta",
+  "radius": 12
+ },
+ "stack": [
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Google Maps",
+  "WhatsApp link"
+ ],
+ "roles": [
+  {
+   "id": "visitor",
+   "name": "Customer",
+   "icon": "📱",
+   "description": "Finds services, hours and location, then calls or WhatsApps",
+   "platform": "mobile"
+  },
+  {
+   "id": "owner",
+   "name": "Owner",
+   "icon": "🧑‍🍳",
+   "description": "Edits services, hours, photos and reads enquiries",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "services",
+   "name": "Services or menu",
+   "icon": "📋",
+   "description": "Items with prices and photos.",
+   "core": true
+  },
+  {
+   "id": "contact",
+   "name": "Call & WhatsApp",
+   "icon": "💬",
+   "description": "Tap to call or chat on WhatsApp.",
+   "core": true
+  },
+  {
+   "id": "map",
+   "name": "Map & hours",
+   "icon": "📍",
+   "description": "Google map, directions and opening hours.",
+   "screen": "find"
+  },
+  {
+   "id": "reviews",
+   "name": "Customer reviews",
+   "icon": "⭐",
+   "description": "Show your best Google reviews.",
+   "screen": "reviews"
+  },
+  {
+   "id": "gallery",
+   "name": "Photo gallery",
+   "icon": "🖼️",
+   "description": "Photos of work, food or the shop."
+  },
+  {
+   "id": "offers",
+   "name": "Offer banner",
+   "icon": "🏷️",
+   "description": "Festival offers on top of the page."
+  },
+  {
+   "id": "enquiries",
+   "name": "Enquiry inbox",
+   "icon": "📥",
+   "description": "Every form lead in one list.",
+   "screen": "inbox"
+  },
+  {
+   "id": "hours",
+   "name": "Holiday hours",
+   "icon": "⏰",
+   "description": "Mark closed days in one tap."
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Home",
+   "icon": "🏪",
+   "blocks": [
+    {
+     "type": "hero",
+     "title": "Glow Salon & Spa",
+     "subtitle": "Indiranagar, Bengaluru · Open till 8 pm",
+     "cta": "Call now",
+     "emoji": "💇"
+    },
+    {
+     "label": "Diwali offer ends in",
+     "minutes": 600,
+     "sub": "20% off all services",
+     "feature": "offers",
+     "type": "countdown"
+    },
+    {
+     "label": "Hair spa makeover",
+     "before": "Before",
+     "after": "After",
+     "beforeEmoji": "😐",
+     "afterEmoji": "😍",
+     "feature": "gallery",
+     "type": "compare"
+    },
+    {
+     "type": "list",
+     "title": "Services",
+     "items": [
+      {
+       "title": "Haircut",
+       "subtitle": "Men & women",
+       "emoji": "✂️",
+       "meta": "₹299"
+      },
+      {
+       "title": "Facial",
+       "subtitle": "Glow package",
+       "emoji": "✨",
+       "meta": "₹799"
+      },
+      {
+       "title": "Bridal makeup",
+       "subtitle": "Trial included",
+       "emoji": "💄",
+       "meta": "₹9,999"
+      },
+      {
+       "title": "Manicure",
+       "subtitle": "Gel finish",
+       "emoji": "💅",
+       "meta": "₹599"
+      },
+      {
+       "title": "Hair spa",
+       "subtitle": "Keratin boost",
+       "emoji": "🧖",
+       "meta": "₹1,199"
+      }
+     ],
+     "feature": "services"
+    },
+    {
+     "type": "cards",
+     "title": "Gallery",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Before / after",
+       "emoji": "🖼️"
+      },
+      {
+       "title": "Bridal look",
+       "emoji": "👰"
+      },
+      {
+       "title": "Hair colour",
+       "emoji": "💇"
+      },
+      {
+       "title": "Nail art",
+       "emoji": "💅"
+      }
+     ],
+     "feature": "gallery"
+    },
+    {
+     "type": "list",
+     "title": "What clients say",
+     "items": [
+      {
+       "title": "Neha K.",
+       "subtitle": "Best bridal makeup",
+       "emoji": "⭐",
+       "meta": "★ 5"
+      },
+      {
+       "title": "Rahul S.",
+       "subtitle": "Clean and on time",
+       "emoji": "⭐",
+       "meta": "★ 5"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Services",
+      "Offers",
+      "Gallery",
+      "Reviews",
+      "Contact"
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Chat on WhatsApp",
+     "feature": "contact"
+    },
+    {
+     "type": "button",
+     "label": "See Find us"
+    }
+   ]
+  },
+  {
+   "id": "find",
+   "name": "Find us",
+   "icon": "📍",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Visit us",
+     "subtitle": "Indiranagar 100 Ft Road",
+     "avatar": "📍"
+    },
+    {
+     "label": "Show at the front desk",
+     "code": "GLOW-WALKIN-10",
+     "sub": "10% off your first visit",
+     "type": "qr"
+    },
+    {
+     "type": "map",
+     "label": "Glow Salon · 2 min from metro"
+    },
+    {
+     "type": "list",
+     "title": "Opening hours",
+     "items": [
+      {
+       "title": "Mon to Sat",
+       "subtitle": "10 am to 8 pm",
+       "emoji": "⏰",
+       "meta": "Open"
+      },
+      {
+       "title": "Sunday",
+       "subtitle": "11 am to 6 pm",
+       "emoji": "⏰",
+       "meta": "Open"
+      },
+      {
+       "title": "Diwali day",
+       "subtitle": "Closed",
+       "emoji": "🎉",
+       "meta": "Off"
+      }
+     ],
+     "feature": "hours"
+    },
+    {
+     "type": "list",
+     "title": "Contact",
+     "items": [
+      {
+       "title": "Call us",
+       "subtitle": "+91 98xxxx1020",
+       "emoji": "📞",
+       "meta": "Call"
+      },
+      {
+       "title": "WhatsApp",
+       "subtitle": "Replies in 10 min",
+       "emoji": "💬",
+       "meta": "Chat"
+      },
+      {
+       "title": "Email",
+       "subtitle": "hello@glowsalon.in",
+       "emoji": "✉️",
+       "meta": "Mail"
+      }
+     ],
+     "feature": "contact"
+    },
+    {
+     "type": "list",
+     "title": "Getting here",
+     "items": [
+      {
+       "title": "Indiranagar metro",
+       "subtitle": "2 min walk",
+       "emoji": "🚇",
+       "meta": "200 m"
+      },
+      {
+       "title": "Free parking",
+       "subtitle": "Behind the building",
+       "emoji": "🚗",
+       "meta": "Yes"
+      },
+      {
+       "title": "Bus stop 100 Ft Rd",
+       "subtitle": "1 min walk",
+       "emoji": "🚌",
+       "meta": "50 m"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Walk-ins welcome till 7 pm",
+     "emoji": "🚶"
+    },
+    {
+     "type": "button",
+     "label": "Read Reviews"
+    }
+   ]
+  },
+  {
+   "id": "reviews",
+   "name": "Reviews",
+   "icon": "⭐",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "4.8 from 312 reviews",
+     "subtitle": "Verified customers",
+     "avatar": "⭐"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Rating",
+       "value": "4.8"
+      },
+      {
+       "label": "Reviews",
+       "value": "312"
+      },
+      {
+       "label": "5 star",
+       "value": "86%"
+      }
+     ]
+    },
+    {
+     "posts": [
+      {
+       "author": "Pooja S.",
+       "avatar": "👩",
+       "time": "2d",
+       "text": "Best hair spa in Indiranagar!",
+       "emoji": "💇",
+       "likes": 18,
+       "comments": 2
+      },
+      {
+       "author": "Rohit M.",
+       "avatar": "🧔",
+       "time": "5d",
+       "text": "Quick, clean and fairly priced.",
+       "emoji": "✂️",
+       "likes": 9,
+       "comments": 1
+      }
+     ],
+     "feature": "reviews",
+     "type": "feed"
+    },
+    {
+     "type": "chart",
+     "title": "Ratings by month",
+     "kind": "bar",
+     "values": [
+      4.5,
+      4.6,
+      4.7,
+      4.7,
+      4.8,
+      4.8,
+      4.8
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Name",
+      "Your review"
+     ],
+     "submit": "Post review"
+    },
+    {
+     "type": "banner",
+     "text": "Rate us and get 10% off next visit",
+     "emoji": "🎁",
+     "feature": "offers"
+    },
+    {
+     "type": "button",
+     "label": "Go to Home"
+    }
+   ]
+  },
+  {
+   "id": "inbox",
+   "name": "Enquiries",
+   "icon": "📥",
+   "role": "owner",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "New enquiries",
+     "subtitle": "5 this week",
+     "avatar": "📥"
+    },
+    {
+     "items": [
+      {
+       "label": "Enquiries today",
+       "value": 9,
+       "live": true
+      },
+      {
+       "label": "Bookings",
+       "value": 24,
+       "live": true
+      },
+      {
+       "label": "Reviews",
+       "value": 312
+      }
+     ],
+     "type": "counter"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Visits",
+       "value": "1,240"
+      },
+      {
+       "label": "Calls",
+       "value": "86"
+      },
+      {
+       "label": "Chats",
+       "value": "142"
+      },
+      {
+       "label": "Enquiries",
+       "value": "23"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Name",
+      "For",
+      "Via",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Anita S",
+       "Bridal trial",
+       "Form",
+       "New"
+      ],
+      [
+       "Karan",
+       "Haircut",
+       "WhatsApp",
+       "Replied"
+      ],
+      [
+       "Meera",
+       "Facial",
+       "Call",
+       "Booked"
+      ],
+      [
+       "Rohit D",
+       "Hair spa",
+       "Form",
+       "New"
+      ],
+      [
+       "Sana K",
+       "Manicure",
+       "WhatsApp",
+       "New"
+      ]
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Visits per day",
+     "kind": "line",
+     "values": [
+      120,
+      160,
+      140,
+      210,
+      260,
+      310,
+      240
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Reviews to reply",
+     "items": [
+      {
+       "title": "Pooja D.",
+       "subtitle": "Fair prices",
+       "emoji": "⭐",
+       "meta": "Reply"
+      },
+      {
+       "title": "Sameer P.",
+       "subtitle": "Friendly staff",
+       "emoji": "⭐",
+       "meta": "Reply"
+      }
+     ],
+     "feature": "reviews"
+    },
+    {
+     "type": "button",
+     "label": "Reply to enquiries"
+    }
+   ]
+  },
+  {
+   "id": "edit",
+   "name": "Edit site",
+   "icon": "🛠️",
+   "role": "owner",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Edit your site",
+     "subtitle": "Last saved 2 min ago",
+     "avatar": "🛠️"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Services",
+       "value": "12"
+      },
+      {
+       "label": "Photos",
+       "value": "24"
+      },
+      {
+       "label": "Offers",
+       "value": "2"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Sections",
+     "items": [
+      {
+       "title": "Services",
+       "subtitle": "12 items",
+       "emoji": "📋",
+       "meta": "Edit"
+      },
+      {
+       "title": "Hours",
+       "subtitle": "Mon to Sun",
+       "emoji": "⏰",
+       "meta": "Edit"
+      },
+      {
+       "title": "Photos",
+       "subtitle": "24 photos",
+       "emoji": "🖼️",
+       "meta": "Edit"
+      },
+      {
+       "title": "Offers",
+       "subtitle": "2 active",
+       "emoji": "🏷️",
+       "meta": "Edit"
+      },
+      {
+       "title": "Reviews",
+       "subtitle": "312 synced",
+       "emoji": "⭐",
+       "meta": "Edit"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Service",
+      "Price",
+      "Duration",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Haircut",
+       "₹299",
+       "30 min",
+       "Live"
+      ],
+      [
+       "Facial",
+       "₹799",
+       "60 min",
+       "Live"
+      ],
+      [
+       "Bridal makeup",
+       "₹9,999",
+       "3 hrs",
+       "Live"
+      ],
+      [
+       "Manicure",
+       "₹599",
+       "45 min",
+       "Live"
+      ],
+      [
+       "Hair spa",
+       "₹1,199",
+       "60 min",
+       "Draft"
+      ]
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Business name",
+      "Phone",
+      "WhatsApp number"
+     ],
+     "submit": "Save"
+    },
+    {
+     "type": "button",
+     "label": "Publish changes"
+    }
+   ]
+  }
+ ]
+}

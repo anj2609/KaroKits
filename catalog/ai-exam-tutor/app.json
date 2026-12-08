@@ -1,0 +1,762 @@
+{
+ "id": "ai-exam-tutor",
+ "name": "AI Exam Tutor (18+)",
+ "tagline": "An AI tutor trained on your notes for UPSC, SSC and bank aspirants",
+ "highlight": "Doubt-solving AI with daily quizzes, flashcards and streaks",
+ "description": "Tutor bot trained on your notes for adult exam aspirants, in Hindi and English. Coaching institutes upload their own notes and PYQs, aspirants clear doubts, take practice sets and follow a study plan, and the admin watches the monthly AI usage cap. Built for adult learners (18+) preparing for competitive exams and upskilling.",
+ "category": "AI",
+ "platform": "mobile",
+ "icon": "🎓",
+ "tags": [
+  "exam tutor",
+  "ai tutor",
+  "doubt solving",
+  "upsc",
+  "ssc",
+  "banking exams",
+  "hindi english",
+  "adult learners"
+ ],
+ "keywords": [
+  "competitive exam preparation",
+  "ai doubt solver",
+  "coaching notes chatbot",
+  "pyq practice",
+  "mcq practice",
+  "current affairs",
+  "study plan",
+  "railway exam",
+  "ibps po",
+  "gate preparation",
+  "photo doubt",
+  "hindi medium",
+  "upskilling course bot",
+  "answer writing practice",
+  "coaching institute app"
+ ],
+ "inspiredBy": [
+  "Khanmigo",
+  "Doubtnut"
+ ],
+ "idealFor": [
+  "Coaching institutes for competitive exams",
+  "Online test-prep creators",
+  "Upskilling and certification academies",
+  "Library and study-centre owners"
+ ],
+ "channels": [
+  "Web",
+  "Android"
+ ],
+ "pricing": {
+  "tier": "AI",
+  "oneTime": 75000,
+  "monthly": 10000,
+  "yearOne": 195000,
+  "trial": "1 day"
+ },
+ "theme": {
+  "primary": "#1D4ED8",
+  "accent": "#F59E0B",
+  "mode": "light",
+  "font": "grotesk",
+  "radius": 12
+ },
+ "stack": [
+  "Flutter",
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Claude API",
+  "Razorpay"
+ ],
+ "roles": [
+  {
+   "id": "aspirant",
+   "name": "Aspirant",
+   "icon": "🎓",
+   "description": "Asks doubts, practises questions and follows a study plan"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Uploads notes and PYQs and watches the monthly usage cap",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "doubts",
+   "name": "Doubt solving",
+   "icon": "💡",
+   "description": "Step-by-step answers in Hindi or English.",
+   "core": true
+  },
+  {
+   "id": "notes",
+   "name": "Trained on your notes",
+   "icon": "📚",
+   "description": "Answers come from the institute's own notes and PYQs.",
+   "core": true
+  },
+  {
+   "id": "practice",
+   "name": "Practice sets",
+   "icon": "📝",
+   "description": "MCQs by topic with explanations.",
+   "screen": "practice"
+  },
+  {
+   "id": "plan",
+   "name": "Study plan",
+   "icon": "🗓️",
+   "description": "A daily plan built from the exam date.",
+   "screen": "plan"
+  },
+  {
+   "id": "photo",
+   "name": "Photo doubts",
+   "icon": "📷",
+   "description": "Snap a question from a book or test paper."
+  },
+  {
+   "id": "language",
+   "name": "Hindi-English toggle",
+   "icon": "🌐",
+   "description": "Switch the whole explanation language in one tap."
+  },
+  {
+   "id": "library",
+   "name": "Notes library",
+   "icon": "🗂️",
+   "description": "Admin uploads notes, PYQs and current affairs.",
+   "screen": "library"
+  },
+  {
+   "id": "usage",
+   "name": "Usage cap & fair use",
+   "icon": "📊",
+   "description": "Monthly AI cap with per-student daily limits.",
+   "screen": "usage"
+  }
+ ],
+ "screens": [
+  {
+   "id": "tutor",
+   "name": "Tutor",
+   "icon": "💡",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Ask your doubt",
+     "subtitle": "UPSC Prelims · Polity",
+     "avatar": "🎓"
+    },
+    {
+     "type": "chat",
+     "messages": [
+      {
+       "from": "me",
+       "text": "Article 356 aur President's Rule mein kya difference hai?"
+      },
+      {
+       "from": "them",
+       "text": "Article 356 is the provision; President's Rule is its effect. It lets the Centre take over a state when the constitutional machinery fails, for 6 months at first. (Laxmikanth, Ch. 16)"
+      },
+      {
+       "from": "me",
+       "text": "S.R. Bommai case batao"
+      }
+     ]
+    },
+    {
+     "type": "ai",
+     "prompt": "Fundamental Rights kitne hain?",
+     "answer": "Constitution mein 6 Fundamental Rights hain: samanta, swatantrata, shoshan ke viruddh, dharm ki swatantrata, sanskritik aur shaikshik, aur sanvaidhanik upchar ka adhikar.",
+     "suggestions": [
+      {
+       "q": "Article 21 kya hai?",
+       "a": "Article 21 jeevan aur vyaktigat swatantrata ki suraksha deta hai."
+      },
+      {
+       "q": "Property right?",
+       "a": "Ab yeh Article 300A ke tahat ek kanooni adhikar hai."
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Answers cite NCERT and Laxmikanth chapters",
+     "emoji": "📚"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Explain simply",
+      "Give example",
+      "Practice question"
+     ],
+     "feature": "language"
+    },
+    {
+     "type": "cards",
+     "title": "Subjects",
+     "layout": "grid",
+     "items": [
+      {
+       "emoji": "🏛️",
+       "title": "Polity",
+       "subtitle": "412 doubts",
+       "meta": "Open"
+      },
+      {
+       "emoji": "💰",
+       "title": "Economy",
+       "subtitle": "287 doubts",
+       "meta": "Open"
+      },
+      {
+       "emoji": "📜",
+       "title": "History",
+       "subtitle": "356 doubts",
+       "meta": "Open"
+      },
+      {
+       "emoji": "🌏",
+       "title": "Geography",
+       "subtitle": "198 doubts",
+       "meta": "Open"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Recent doubts",
+     "items": [
+      {
+       "emoji": "🏛️",
+       "title": "Article 356 vs 352",
+       "subtitle": "Polity",
+       "meta": "Today"
+      },
+      {
+       "emoji": "💰",
+       "title": "Repo rate and CRR",
+       "subtitle": "Economy",
+       "meta": "Yest."
+      },
+      {
+       "emoji": "📜",
+       "title": "Revolt of 1857 causes",
+       "subtitle": "History",
+       "meta": "Mon"
+      },
+      {
+       "emoji": "🌏",
+       "title": "Monsoon mechanism",
+       "subtitle": "Geography",
+       "meta": "Sun"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Snap a photo doubt",
+     "feature": "photo"
+    },
+    {
+     "type": "button",
+     "label": "Start Practice"
+    }
+   ]
+  },
+  {
+   "id": "practice",
+   "name": "Practice",
+   "icon": "📝",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Polity · Set 12",
+     "subtitle": "10 questions · 12 min"
+    },
+    {
+     "type": "hero",
+     "title": "Q3. Who appoints the CEC?",
+     "subtitle": "Pick one answer",
+     "cta": "Next",
+     "emoji": "🗳️"
+    },
+    {
+     "type": "quiz",
+     "question": "Who is the head of the Rajya Sabha?",
+     "options": [
+      "President",
+      "Vice President",
+      "Prime Minister",
+      "Speaker"
+     ],
+     "answer": 1,
+     "explain": "The Vice President is the ex-officio Chairman of the Rajya Sabha."
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Answered",
+       "value": "2"
+      },
+      {
+       "label": "Correct",
+       "value": "2"
+      },
+      {
+       "label": "Time",
+       "value": "2:10"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Options",
+     "items": [
+      {
+       "title": "A. Prime Minister",
+       "emoji": "🔘"
+      },
+      {
+       "title": "B. President of India",
+       "emoji": "🔘"
+      },
+      {
+       "title": "C. Chief Justice",
+       "emoji": "🔘"
+      },
+      {
+       "emoji": "🔘",
+       "title": "D. Election Commission"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Accuracy this week",
+     "value": 71
+    },
+    {
+     "type": "chart",
+     "title": "Accuracy by subject (%)",
+     "kind": "bar",
+     "values": [
+      78,
+      64,
+      71,
+      58,
+      82,
+      69,
+      75
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Hint: see Article 324 of the Constitution",
+     "emoji": "💡"
+    },
+    {
+     "type": "flashcards",
+     "cards": [
+      {
+       "front": "Article 370",
+       "back": "Special status to J&K, abrogated in 2019"
+      },
+      {
+       "front": "Preamble word added in 1976",
+       "back": "Socialist, Secular and Integrity"
+      },
+      {
+       "front": "Finance Commission",
+       "back": "Constituted every 5 years under Article 280"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "plan",
+   "name": "Plan",
+   "icon": "🗓️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Study plan",
+     "subtitle": "Prelims in 98 days"
+    },
+    {
+     "type": "streak",
+     "days": 12,
+     "label": "Study streak · 12 days in a row"
+    },
+    {
+     "type": "progress",
+     "label": "Syllabus covered",
+     "value": 38
+    },
+    {
+     "type": "calendar",
+     "title": "This week",
+     "slots": [
+      "Mon · Polity",
+      "Tue · Economy",
+      "Thu · History",
+      "Sat · Mock test"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Today",
+     "items": [
+      {
+       "title": "Polity: Parliament",
+       "subtitle": "90 min",
+       "emoji": "📖",
+       "meta": "Done"
+      },
+      {
+       "title": "Economy: Inflation",
+       "subtitle": "60 min",
+       "emoji": "📖",
+       "meta": "Next"
+      },
+      {
+       "title": "20 PYQs: History",
+       "subtitle": "40 min",
+       "emoji": "📝",
+       "meta": "Later"
+      },
+      {
+       "emoji": "🔁",
+       "title": "Revise: Rivers of India",
+       "subtitle": "30 min",
+       "meta": "Later"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Study hours per day",
+     "kind": "bar",
+     "values": [
+      4,
+      5,
+      3.5,
+      4.5,
+      6,
+      5,
+      2
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Streak",
+       "value": "12 days"
+      },
+      {
+       "label": "Hours",
+       "value": "4.5"
+      },
+      {
+       "label": "PYQs",
+       "value": "240"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Weak topics",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "💰",
+       "title": "Inflation",
+       "subtitle": "58% accuracy",
+       "meta": "Revise"
+      },
+      {
+       "emoji": "🌏",
+       "title": "Rivers of India",
+       "subtitle": "61% accuracy",
+       "meta": "Revise"
+      },
+      {
+       "emoji": "📜",
+       "title": "Mughal economy",
+       "subtitle": "55% accuracy",
+       "meta": "Revise"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Open Tutor"
+    }
+   ]
+  },
+  {
+   "id": "library",
+   "name": "Notes",
+   "icon": "📚",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Notes library",
+     "subtitle": "Rajpath Academy · 312 files"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Doubts solved",
+       "value": 4820,
+       "live": true
+      },
+      {
+       "label": "Active aspirants",
+       "value": 612,
+       "live": true
+      },
+      {
+       "label": "Notes indexed",
+       "value": 340
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Files",
+       "value": "312"
+      },
+      {
+       "label": "Indexed",
+       "value": "300"
+      },
+      {
+       "label": "Queries today",
+       "value": "1.2k"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Polity by Laxmikanth, summary",
+       "subtitle": "86 pages",
+       "emoji": "📄",
+       "meta": "Indexed"
+      },
+      {
+       "title": "PYQ 2015-2024 Prelims",
+       "subtitle": "10 PDFs",
+       "emoji": "📄",
+       "meta": "Indexed"
+      },
+      {
+       "title": "Current affairs, Nov 2024",
+       "subtitle": "Monthly",
+       "emoji": "📰",
+       "meta": "New"
+      },
+      {
+       "emoji": "📄",
+       "title": "Economy Survey 2024",
+       "subtitle": "112 pages",
+       "meta": "Indexed"
+      },
+      {
+       "emoji": "📄",
+       "title": "Ethics case studies",
+       "subtitle": "54 pages",
+       "meta": "OCR"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Topic",
+      "Questions",
+      "Students",
+      "Accuracy"
+     ],
+     "rows": [
+      [
+       "Fundamental Rights",
+       "1,240",
+       "612",
+       "74%"
+      ],
+      [
+       "Monetary policy",
+       "980",
+       "540",
+       "66%"
+      ],
+      [
+       "Modern History",
+       "870",
+       "498",
+       "71%"
+      ],
+      [
+       "Climate change",
+       "760",
+       "420",
+       "69%"
+      ],
+      [
+       "Parliament",
+       "690",
+       "380",
+       "77%"
+      ]
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "12 files are waiting for OCR",
+     "emoji": "⏳"
+    },
+    {
+     "type": "button",
+     "label": "Upload notes"
+    }
+   ]
+  },
+  {
+   "id": "usage",
+   "name": "Usage",
+   "icon": "📊",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "AI usage",
+     "subtitle": "December"
+    },
+    {
+     "type": "progress",
+     "label": "Monthly cap: 82k of 120k answers",
+     "value": 68
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Active students",
+       "value": "1,860"
+      },
+      {
+       "label": "Doubts",
+       "value": "82k"
+      },
+      {
+       "label": "Avg per day",
+       "value": "27"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Doubts per day (k)",
+     "kind": "line",
+     "values": [
+      2.1,
+      2.4,
+      2.6,
+      2.8,
+      3,
+      2.7,
+      3.2
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Fair use",
+     "items": [
+      {
+       "title": "Daily limit per student",
+       "subtitle": "40 doubts",
+       "emoji": "⏱️",
+       "meta": "Edit"
+      },
+      {
+       "title": "Alert at 80% of cap",
+       "subtitle": "Email to admin",
+       "emoji": "🔔",
+       "meta": "On"
+      },
+      {
+       "emoji": "🌐",
+       "title": "Languages",
+       "subtitle": "Hindi, English",
+       "meta": "Edit"
+      },
+      {
+       "emoji": "📚",
+       "title": "Answer sources",
+       "subtitle": "Only your notes",
+       "meta": "On"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Student",
+      "Doubts",
+      "Practice sets",
+      "Accuracy"
+     ],
+     "rows": [
+      [
+       "Aarav Singh",
+       "412",
+       "38",
+       "78%"
+      ],
+      [
+       "Divya Menon",
+       "388",
+       "41",
+       "82%"
+      ],
+      [
+       "Nikhil Rao",
+       "340",
+       "29",
+       "69%"
+      ],
+      [
+       "Sana Qureshi",
+       "312",
+       "35",
+       "74%"
+      ],
+      [
+       "Harish Patel",
+       "286",
+       "27",
+       "66%"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

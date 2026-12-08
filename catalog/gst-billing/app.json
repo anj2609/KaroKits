@@ -1,0 +1,763 @@
+{
+  "id": "gst-billing",
+  "name": "GST Billing",
+  "tagline": "GST invoices, estimates and payment reminders for your business",
+  "description": "GST invoices, estimates and payment reminders. A shop, trader or service business creates tax invoices from a desktop, tracks who has paid and sends reminders; the accountant gets GST reports and exports for filing.",
+  "category": "Business operations",
+  "platform": "web",
+  "icon": "🧾",
+  "tags": [
+    "gst billing",
+    "tax invoice",
+    "estimate",
+    "payment reminder",
+    "accounting",
+    "invoice software",
+    "receivables",
+    "gstr"
+  ],
+  "keywords": [
+    "gst invoice maker",
+    "vyapar alternative",
+    "zoho invoice alternative",
+    "quotation to invoice",
+    "e invoice",
+    "hsn sac code",
+    "credit note",
+    "outstanding payments",
+    "cheque and upi",
+    "ca export",
+    "tally export",
+    "b2b invoice",
+    "invoice pdf",
+    "sales register"
+  ],
+  "inspiredBy": [
+    "Vyapar",
+    "Zoho Invoice"
+  ],
+  "idealFor": [
+    "Traders and wholesalers",
+    "Service providers and consultants",
+    "Small manufacturers",
+    "CAs managing client billing"
+  ],
+  "channels": [
+    "Web",
+    "Android"
+  ],
+  "pricing": {
+    "tier": "Growth",
+    "oneTime": 50000,
+    "monthly": 7500,
+    "yearOne": 140000,
+    "trial": "2 days"
+  },
+  "theme": {
+    "primary": "#1E40AF",
+    "accent": "#F59E0B",
+    "mode": "light",
+    "font": "inter",
+    "radius": 8
+  },
+  "stack": [
+    "Next.js",
+    "Node.js",
+    "PostgreSQL",
+    "Razorpay",
+    "WhatsApp Cloud API"
+  ],
+  "roles": [
+    {
+      "id": "owner",
+      "name": "Owner",
+      "icon": "💼",
+      "description": "Creates invoices, tracks dues and sends reminders"
+    },
+    {
+      "id": "accountant",
+      "name": "Accountant",
+      "icon": "🧮",
+      "description": "Reviews GST reports and exports for filing"
+    }
+  ],
+  "features": [
+    {
+      "id": "invoices",
+      "name": "GST invoices",
+      "icon": "🧾",
+      "description": "CGST, SGST and IGST auto-picked by state and HSN.",
+      "core": true
+    },
+    {
+      "id": "customers",
+      "name": "Customers & items",
+      "icon": "👥",
+      "description": "Saved GSTIN, addresses and item rates.",
+      "core": true
+    },
+    {
+      "id": "estimates",
+      "name": "Estimates to invoice",
+      "icon": "📝",
+      "description": "Convert an accepted estimate to an invoice in one click.",
+      "screen": "estimates"
+    },
+    {
+      "id": "reminders",
+      "name": "Payment reminders",
+      "icon": "⏰",
+      "description": "Auto WhatsApp or email nudges on due dates."
+    },
+    {
+      "id": "upi-link",
+      "name": "UPI pay link",
+      "icon": "💸",
+      "description": "Every invoice carries a pay-now UPI link."
+    },
+    {
+      "id": "gst-reports",
+      "name": "GST reports",
+      "icon": "📊",
+      "description": "GSTR-1 and GSTR-3B summaries and exports.",
+      "screen": "gst"
+    }
+  ],
+  "screens": [
+    {
+      "id": "dashboard",
+      "name": "Dashboard",
+      "icon": "📊",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Dashboard",
+          "subtitle": "Navkar Traders · FY 2026-27"
+        },
+        {
+          "type": "counter",
+          "items": [
+            {
+              "label": "Sales this month",
+              "value": 386500,
+              "prefix": "₹",
+              "live": true
+            },
+            {
+              "label": "Unpaid invoices",
+              "value": 94200,
+              "prefix": "₹"
+            },
+            {
+              "label": "GST payable",
+              "value": 41800,
+              "prefix": "₹"
+            }
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Sales",
+              "value": "₹8.4L"
+            },
+            {
+              "label": "Received",
+              "value": "₹6.1L"
+            },
+            {
+              "label": "Overdue",
+              "value": "₹1.2L"
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "title": "Monthly sales (₹L)",
+          "kind": "bar",
+          "values": [
+            5.2,
+            6.1,
+            7.4,
+            6.8,
+            8.4,
+            7.9,
+            9.1,
+            8.6
+          ],
+          "feature": "invoices"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Invoice",
+            "Customer",
+            "Amount",
+            "Status"
+          ],
+          "rows": [
+            [
+              "INV-231",
+              "Patel Builders",
+              "₹17,800",
+              "Draft"
+            ],
+            [
+              "INV-230",
+              "Kiran Enterprises",
+              "₹41,300",
+              "Paid"
+            ],
+            [
+              "INV-229",
+              "Rao Interiors",
+              "₹36,400",
+              "Paid"
+            ],
+            [
+              "INV-224",
+              "Om Hardware",
+              "₹22,500",
+              "Overdue"
+            ],
+            [
+              "INV-218",
+              "Shree Agencies",
+              "₹48,000",
+              "Overdue"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Overdue",
+          "items": [
+            {
+              "title": "INV-218 · Shree Agencies",
+              "subtitle": "12 days late",
+              "emoji": "🔴",
+              "meta": "₹48,000"
+            },
+            {
+              "title": "INV-224 · Om Hardware",
+              "subtitle": "5 days late",
+              "emoji": "🟠",
+              "meta": "₹22,500"
+            },
+            {
+              "title": "INV-226 · Jain Traders",
+              "subtitle": "2 days late",
+              "emoji": "🟡",
+              "meta": "₹12,300"
+            },
+            {
+              "title": "INV-227 · Metro Pipes",
+              "subtitle": "1 day late",
+              "emoji": "🟡",
+              "meta": "₹9,800"
+            }
+          ],
+          "feature": "reminders"
+        },
+        {
+          "type": "banner",
+          "text": "Send a WhatsApp reminder with a UPI link to all overdue",
+          "emoji": "💬",
+          "feature": "reminders"
+        },
+        {
+          "type": "button",
+          "label": "Create New invoice"
+        }
+      ]
+    },
+    {
+      "id": "new",
+      "name": "New invoice",
+      "icon": "🧾",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "New invoice",
+          "subtitle": "INV-231 · 1 Dec 2026"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Subtotal",
+              "value": "₹17,800"
+            },
+            {
+              "label": "CGST 9%",
+              "value": "₹1,602"
+            },
+            {
+              "label": "SGST 9%",
+              "value": "₹1,602"
+            },
+            {
+              "label": "Total",
+              "value": "₹21,004"
+            }
+          ],
+          "feature": "invoices"
+        },
+        {
+          "type": "qr",
+          "label": "UPI pay link",
+          "code": "upi://pay?pa=shop@upi&am=11800",
+          "sub": "Customer scans to pay ₹11,800"
+        },
+        {
+          "type": "form",
+          "fields": [
+            "Customer (GSTIN)",
+            "Place of supply"
+          ],
+          "submit": "Add items"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Item",
+            "HSN",
+            "Qty",
+            "Amount"
+          ],
+          "rows": [
+            [
+              "PVC pipe 4 inch",
+              "3917",
+              "40",
+              "₹14,200"
+            ],
+            [
+              "Elbow joint",
+              "3917",
+              "60",
+              "₹3,600"
+            ],
+            [
+              "Solvent cement",
+              "3506",
+              "12",
+              "₹1,800"
+            ],
+            [
+              "Tape roll",
+              "3919",
+              "30",
+              "₹900"
+            ],
+            [
+              "Delivery",
+              "9965",
+              "1",
+              "₹500"
+            ]
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "CGST 9% + SGST 9% = ₹3,204",
+          "emoji": "🧮"
+        },
+        {
+          "type": "button",
+          "label": "Save and send with UPI link",
+          "feature": "upi-link"
+        }
+      ]
+    },
+    {
+      "id": "parties",
+      "name": "Customers",
+      "icon": "👥",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Customers",
+          "subtitle": "86 parties"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Parties",
+              "value": "86"
+            },
+            {
+              "label": "Receivable",
+              "value": "₹4.2L"
+            },
+            {
+              "label": "Overdue",
+              "value": "₹1.2L"
+            },
+            {
+              "label": "New (30d)",
+              "value": "6"
+            }
+          ],
+          "feature": "customers"
+        },
+        {
+          "type": "search",
+          "placeholder": "Search name or GSTIN"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Customer",
+            "GSTIN",
+            "City",
+            "Due"
+          ],
+          "rows": [
+            [
+              "Shree Agencies",
+              "27AAxxx",
+              "Pune",
+              "₹48,000"
+            ],
+            [
+              "Om Hardware",
+              "24BBxxx",
+              "Surat",
+              "₹22,500"
+            ],
+            [
+              "Kiran Enterprises",
+              "29CCxxx",
+              "Bengaluru",
+              "₹0"
+            ],
+            [
+              "Patel Builders",
+              "24DDxxx",
+              "Vadodara",
+              "₹17,800"
+            ],
+            [
+              "Rao Interiors",
+              "36EExxx",
+              "Hyderabad",
+              "₹0"
+            ],
+            [
+              "Jain Traders",
+              "08FFxxx",
+              "Jaipur",
+              "₹12,300"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Top customers",
+          "items": [
+            {
+              "title": "Kiran Enterprises",
+              "subtitle": "₹3.1L this year",
+              "emoji": "🥇",
+              "meta": "₹0 due"
+            },
+            {
+              "title": "Shree Agencies",
+              "subtitle": "₹2.4L this year",
+              "emoji": "🥈",
+              "meta": "₹48k due"
+            },
+            {
+              "title": "Rao Interiors",
+              "subtitle": "₹1.9L this year",
+              "emoji": "🥉",
+              "meta": "₹0 due"
+            },
+            {
+              "title": "Om Hardware",
+              "subtitle": "₹1.4L this year",
+              "emoji": "⭐",
+              "meta": "₹22k due"
+            }
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Add a GSTIN to auto-fill name and address",
+          "emoji": "🔎"
+        },
+        {
+          "type": "button",
+          "label": "Open Estimates"
+        }
+      ]
+    },
+    {
+      "id": "estimates",
+      "name": "Estimates",
+      "icon": "📝",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Estimates",
+          "subtitle": "5 open"
+        },
+        {
+          "type": "tracker",
+          "steps": [
+            "Draft",
+            "Sent",
+            "Accepted",
+            "Invoiced"
+          ],
+          "current": 1,
+          "title": "Estimate EST-077",
+          "eta": "Reply expected Fri",
+          "mover": "🧾"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Open",
+              "value": "5"
+            },
+            {
+              "label": "Value",
+              "value": "₹3.1L"
+            },
+            {
+              "label": "Accepted",
+              "value": "2"
+            },
+            {
+              "label": "Expiring",
+              "value": "1"
+            }
+          ],
+          "feature": "estimates"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Estimate",
+            "Customer",
+            "Valid till",
+            "Amount"
+          ],
+          "rows": [
+            [
+              "EST-45",
+              "Patel Builders",
+              "10 Dec",
+              "₹92,000"
+            ],
+            [
+              "EST-44",
+              "Rao Interiors",
+              "Accepted",
+              "₹36,400"
+            ],
+            [
+              "EST-43",
+              "Jain Traders",
+              "6 Dec",
+              "₹54,200"
+            ],
+            [
+              "EST-42",
+              "Metro Pipes",
+              "Accepted",
+              "₹71,000"
+            ],
+            [
+              "EST-41",
+              "Om Hardware",
+              "2 Dec",
+              "₹28,900"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Open",
+          "items": [
+            {
+              "title": "EST-45 · Patel Builders",
+              "subtitle": "Valid till 10 Dec",
+              "emoji": "📝",
+              "meta": "₹92,000"
+            },
+            {
+              "title": "EST-44 · Rao Interiors",
+              "subtitle": "Accepted",
+              "emoji": "✅",
+              "meta": "₹36,400"
+            },
+            {
+              "title": "EST-43 · Jain Traders",
+              "subtitle": "Valid till 6 Dec",
+              "emoji": "📝",
+              "meta": "₹54,200"
+            },
+            {
+              "title": "EST-41 · Om Hardware",
+              "subtitle": "Expires in 1 day",
+              "emoji": "⏰",
+              "meta": "₹28,900"
+            }
+          ],
+          "feature": "estimates"
+        },
+        {
+          "type": "button",
+          "label": "Convert accepted to invoice"
+        },
+        {
+          "type": "banner",
+          "text": "Share an estimate on WhatsApp or by email link",
+          "emoji": "📤"
+        }
+      ]
+    },
+    {
+      "id": "gst",
+      "name": "GST",
+      "icon": "📊",
+      "role": "accountant",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "GST reports",
+          "subtitle": "November 2026"
+        },
+        {
+          "type": "checklist",
+          "title": "GSTR-1 filing steps",
+          "items": [
+            "Reconcile invoices",
+            "Check HSN codes",
+            "Export JSON",
+            "File on portal"
+          ],
+          "done": [
+            0,
+            1
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Output GST",
+              "value": "₹1.12L"
+            },
+            {
+              "label": "Input GST",
+              "value": "₹78k"
+            },
+            {
+              "label": "Payable",
+              "value": "₹34k"
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "title": "GST payable by month (₹k)",
+          "kind": "line",
+          "values": [
+            28,
+            31,
+            26,
+            38,
+            34,
+            29,
+            36,
+            41
+          ],
+          "feature": "gst-reports"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Report",
+            "Period",
+            "Status",
+            "Action"
+          ],
+          "rows": [
+            [
+              "GSTR-1",
+              "Nov 2026",
+              "Ready",
+              "File"
+            ],
+            [
+              "GSTR-3B",
+              "Nov 2026",
+              "Draft",
+              "Review"
+            ],
+            [
+              "HSN summary",
+              "Nov 2026",
+              "Ready",
+              "Export"
+            ],
+            [
+              "Purchase register",
+              "Nov 2026",
+              "Ready",
+              "Export"
+            ],
+            [
+              "GSTR-1",
+              "Oct 2026",
+              "Filed",
+              "View"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Checks",
+          "items": [
+            {
+              "title": "Invoices with GSTIN",
+              "subtitle": "86 of 86",
+              "emoji": "✅",
+              "meta": "OK"
+            },
+            {
+              "title": "Missing HSN codes",
+              "subtitle": "3 items",
+              "emoji": "⚠️",
+              "meta": "Fix"
+            },
+            {
+              "title": "Place of supply set",
+              "subtitle": "All invoices",
+              "emoji": "✅",
+              "meta": "OK"
+            },
+            {
+              "title": "Input credit mismatch",
+              "subtitle": "₹2,100",
+              "emoji": "⚠️",
+              "meta": "Check"
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "label": "Export to Excel / Tally"
+        }
+      ]
+    }
+  ],
+  "highlight": "GST invoice with UPI QR and reminder countdown"
+}

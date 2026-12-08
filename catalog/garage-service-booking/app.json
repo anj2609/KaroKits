@@ -1,0 +1,783 @@
+{
+ "id": "garage-service-booking",
+ "name": "Garage Service Booking",
+ "tagline": "Service booking, job cards and live status for your garage",
+ "description": "Service booking, job cards and status updates for a garage. Customers book a service slot for their bike or car, and your garage tracks each vehicle with a job card from check-in to delivery, sending status updates along the way. The owner manages bays, mechanics and the estimate approval flow.",
+ "category": "Bookings & services",
+ "platform": "mobile",
+ "icon": "🚗",
+ "tags": [
+  "garage",
+  "car service",
+  "bike service",
+  "job card",
+  "status updates",
+  "workshop",
+  "vehicle",
+  "estimate"
+ ],
+ "keywords": [
+  "car workshop",
+  "bike service centre",
+  "two wheeler service",
+  "periodic service",
+  "oil change",
+  "denting painting",
+  "wheel alignment",
+  "mechanic",
+  "service history",
+  "pickup and drop",
+  "insurance claim",
+  "multi brand garage",
+  "service reminder",
+  "estimate approval"
+ ],
+ "inspiredBy": [
+  "GoMechanic"
+ ],
+ "idealFor": [
+  "Multi-brand car garages",
+  "Two-wheeler service centres",
+  "Denting and painting shops",
+  "Tyre and battery dealers"
+ ],
+ "channels": [
+  "Web",
+  "Android"
+ ],
+ "pricing": {
+  "tier": "Growth",
+  "oneTime": 50000,
+  "monthly": 7500,
+  "yearOne": 140000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#DC2626",
+  "accent": "#1F2937",
+  "mode": "light",
+  "font": "grotesk",
+  "radius": 8
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "WhatsApp Cloud API",
+  "Razorpay"
+ ],
+ "roles": [
+  {
+   "id": "customer",
+   "name": "Customer",
+   "icon": "🙋",
+   "description": "Books a service, approves estimates and tracks status"
+  },
+  {
+   "id": "garage-owner",
+   "name": "Garage Owner",
+   "icon": "🔧",
+   "description": "Runs job cards, bays and mechanics",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "service-booking",
+   "name": "Service booking",
+   "icon": "📅",
+   "description": "Choose vehicle, service package and a drop-off slot.",
+   "core": true
+  },
+  {
+   "id": "job-cards",
+   "name": "Digital job cards",
+   "icon": "📋",
+   "description": "Each vehicle gets a job card with work items and parts.",
+   "core": true
+  },
+  {
+   "id": "status-updates",
+   "name": "Status updates",
+   "icon": "🔔",
+   "description": "Inspection, work started, ready for delivery alerts.",
+   "screen": "status"
+  },
+  {
+   "id": "estimate-approval",
+   "name": "Estimate approval",
+   "icon": "✅",
+   "description": "Customer approves extra work from the app before it starts."
+  },
+  {
+   "id": "pickup-drop",
+   "name": "Pickup & drop",
+   "icon": "🚚",
+   "description": "Optional doorstep pickup and delivery."
+  },
+  {
+   "id": "service-history",
+   "name": "Service history",
+   "icon": "🗂️",
+   "description": "Past invoices and next-service due date per vehicle."
+  },
+  {
+   "id": "invoices",
+   "name": "UPI & invoices",
+   "icon": "💸",
+   "description": "Pay online and download a GST invoice."
+  },
+  {
+   "id": "bay-planner",
+   "name": "Bay planner",
+   "icon": "🛠️",
+   "description": "Owner allocates bays and mechanics for the day.",
+   "screen": "bays"
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Service",
+   "icon": "🚗",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Hi Vikram",
+     "subtitle": "Maruti Swift · KA 03 MN 4455",
+     "avatar": "🙋"
+    },
+    {
+     "type": "carousel",
+     "items": [
+      {
+       "title": "Full service ₹2,999",
+       "subtitle": "Oil, filter, 40-point check",
+       "emoji": "🛠️",
+       "tag": "Popular"
+      },
+      {
+       "title": "AC check ₹499",
+       "subtitle": "Gas top-up extra",
+       "emoji": "❄️",
+       "tag": "Summer"
+      },
+      {
+       "title": "Free pickup and drop",
+       "subtitle": "Within 10 km",
+       "emoji": "🚚",
+       "tag": "Offer"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Service",
+      "Repair",
+      "Wash",
+      "Tyres",
+      "Battery",
+      "Denting"
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Book a service",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Periodic service",
+       "subtitle": "Oil, filters, wash",
+       "emoji": "🛠️",
+       "meta": "₹2,499"
+      },
+      {
+       "title": "AC service",
+       "subtitle": "Gas + clean",
+       "emoji": "❄️",
+       "meta": "₹1,799"
+      },
+      {
+       "title": "Brake pads",
+       "subtitle": "Front set",
+       "emoji": "🛑",
+       "meta": "₹1,999"
+      },
+      {
+       "emoji": "🔋",
+       "title": "Battery check",
+       "subtitle": "Test + replace",
+       "meta": "₹499"
+      }
+     ]
+    },
+    {
+     "type": "hero",
+     "title": "Free pickup and drop",
+     "subtitle": "Within 10 km · Bengaluru",
+     "cta": "Book Service",
+     "emoji": "🚚",
+     "feature": "pickup-drop"
+    },
+    {
+     "type": "list",
+     "title": "Last service",
+     "items": [
+      {
+       "title": "Periodic service",
+       "subtitle": "12 Jun · ₹2,350",
+       "emoji": "🧾",
+       "meta": "Invoice"
+      },
+      {
+       "emoji": "🧾",
+       "title": "Tyre rotation",
+       "subtitle": "2 Mar · ₹600",
+       "meta": "Invoice"
+      },
+      {
+       "emoji": "🧾",
+       "title": "Wiper blades",
+       "subtitle": "18 Jan · ₹450",
+       "meta": "Invoice"
+      },
+      {
+       "emoji": "🧾",
+       "title": "Battery check",
+       "subtitle": "2 Dec last yr · Free",
+       "meta": "Invoice"
+      }
+     ],
+     "feature": "service-history"
+    },
+    {
+     "type": "cards",
+     "title": "Garage offers",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "🛞",
+       "title": "Wheel alignment",
+       "subtitle": "Free with service",
+       "meta": "Free"
+      },
+      {
+       "emoji": "🧽",
+       "title": "Interior spa",
+       "subtitle": "Steam clean",
+       "meta": "₹1,299"
+      },
+      {
+       "emoji": "🛡️",
+       "title": "Ceramic coat",
+       "subtitle": "9H, 1-yr warranty",
+       "meta": "₹6,999"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Book Slot for service"
+    }
+   ]
+  },
+  {
+   "id": "slot",
+   "name": "Slot",
+   "icon": "📅",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Periodic service",
+     "subtitle": "₹2,499 · ~5 hrs"
+    },
+    {
+     "type": "calendar",
+     "title": "Drop-off",
+     "slots": [
+      "Sat 9am",
+      "Sat 11am",
+      "Mon 9am",
+      "Mon 11am"
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Drop at garage",
+      "Pickup & drop"
+     ],
+     "feature": "pickup-drop"
+    },
+    {
+     "type": "list",
+     "title": "Add-ons",
+     "items": [
+      {
+       "title": "Car wash",
+       "subtitle": "Foam wash",
+       "emoji": "🧽",
+       "meta": "₹299"
+      },
+      {
+       "title": "Wheel balancing",
+       "subtitle": "4 wheels",
+       "emoji": "🛞",
+       "meta": "₹499"
+      },
+      {
+       "emoji": "🔧",
+       "title": "Wiper blades",
+       "subtitle": "Front pair",
+       "meta": "₹450"
+      },
+      {
+       "emoji": "🧴",
+       "title": "AC sanitise",
+       "subtitle": "Foam clean",
+       "meta": "₹399"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Estimate",
+     "items": [
+      {
+       "emoji": "🛠️",
+       "title": "Periodic service",
+       "subtitle": "Oil, filters, wash",
+       "meta": "₹2,499"
+      },
+      {
+       "emoji": "🧽",
+       "title": "Car wash add-on",
+       "subtitle": "Foam wash",
+       "meta": "₹299"
+      },
+      {
+       "emoji": "🧾",
+       "title": "GST 18%",
+       "subtitle": "Included",
+       "meta": "₹504"
+      },
+      {
+       "emoji": "🎟️",
+       "title": "FIRST10",
+       "subtitle": "First booking",
+       "meta": "-₹250"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Name",
+      "Mobile number",
+      "Registration number"
+     ],
+     "submit": "Save vehicle"
+    },
+    {
+     "type": "button",
+     "label": "Confirm booking"
+    }
+   ]
+  },
+  {
+   "id": "status",
+   "name": "Status",
+   "icon": "🔔",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Job card #3187",
+     "subtitle": "Swift · in progress"
+    },
+    {
+     "type": "tracker",
+     "title": "Your Swift, KA 03 MN 4821",
+     "steps": [
+      "Received",
+      "Inspection",
+      "Repairing",
+      "Washing",
+      "Ready"
+     ],
+     "current": 2,
+     "eta": "Ready by 5:30 PM",
+     "mover": "🔧"
+    },
+    {
+     "type": "list",
+     "title": "Live updates",
+     "items": [
+      {
+       "emoji": "✅",
+       "title": "Car received",
+       "subtitle": "Sat 9:05am",
+       "meta": "Done"
+      },
+      {
+       "emoji": "✅",
+       "title": "Inspection complete",
+       "subtitle": "9:40am",
+       "meta": "Done"
+      },
+      {
+       "emoji": "🛠️",
+       "title": "Oil change done",
+       "subtitle": "11:20am",
+       "meta": "Done"
+      },
+      {
+       "emoji": "⚠️",
+       "title": "Brake pads worn",
+       "subtitle": "Approve ₹1,999",
+       "meta": "Approve"
+      },
+      {
+       "emoji": "⏳",
+       "title": "Wash and finish",
+       "subtitle": "Pending",
+       "meta": "Next"
+      }
+     ],
+     "feature": "estimate-approval"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Approve",
+      "Decline",
+      "Ask mechanic",
+      "Call garage"
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Estimated ready by 3:30 pm",
+     "value": 60
+    },
+    {
+     "type": "cards",
+     "title": "Photos from the bay",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "📷",
+       "title": "Old brake pad",
+       "subtitle": "Worn to 2 mm",
+       "meta": "View"
+      },
+      {
+       "emoji": "📷",
+       "title": "Oil filter",
+       "subtitle": "Replaced",
+       "meta": "View"
+      },
+      {
+       "emoji": "📷",
+       "title": "Air filter",
+       "subtitle": "Cleaned",
+       "meta": "View"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Pay by UPI",
+     "feature": "invoices"
+    }
+   ]
+  },
+  {
+   "id": "bays",
+   "name": "Workshop",
+   "icon": "🛠️",
+   "role": "garage-owner",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Today’s workshop",
+     "subtitle": "7 vehicles · 5 bays"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Open jobs",
+       "value": "7"
+      },
+      {
+       "label": "Ready",
+       "value": "2"
+      },
+      {
+       "label": "Revenue",
+       "value": "₹21k"
+      }
+     ]
+    },
+    {
+     "type": "kanban",
+     "columns": [
+      {
+       "title": "Waiting",
+       "cards": [
+        "KA01 AB 1234, Service",
+        "MH12 XY 9087, Brakes"
+       ]
+      },
+      {
+       "title": "InBay",
+       "cards": [
+        "KA03 MN 4821, Clutch",
+        "KA05 CD 7710, AC"
+       ]
+      },
+      {
+       "title": "Ready",
+       "cards": [
+        "TN09 PQ 3345, Wash"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Jobs per day",
+     "kind": "bar",
+     "values": [
+      6,
+      8,
+      7,
+      9,
+      11,
+      12,
+      7
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Vehicle",
+      "Job",
+      "Bay",
+      "Status"
+     ],
+     "rows": [
+      [
+       "KA03 MN4455",
+       "Service",
+       "Bay 2",
+       "In progress"
+      ],
+      [
+       "KA05 JK2210",
+       "Chain set",
+       "Bay 4",
+       "Ready"
+      ],
+      [
+       "KA01 PQ8821",
+       "Dent",
+       "Bay 1",
+       "Waiting"
+      ],
+      [
+       "KA02 HG7712",
+       "Brakes",
+       "Bay 3",
+       "In progress"
+      ],
+      [
+       "KA51 AB3002",
+       "AC gas",
+       "Bay 5",
+       "Ready"
+      ],
+      [
+       "KA04 MM1190",
+       "Service",
+       "Bay 1",
+       "Waiting"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Mechanics",
+     "items": [
+      {
+       "emoji": "🧑‍🔧",
+       "title": "Suresh",
+       "subtitle": "Bay 2 · Service",
+       "meta": "Busy"
+      },
+      {
+       "emoji": "🧑‍🔧",
+       "title": "Mahesh",
+       "subtitle": "Bay 4 · Chain set",
+       "meta": "Busy"
+      },
+      {
+       "emoji": "🧑‍🔧",
+       "title": "Irfan",
+       "subtitle": "Bay 1 · Dent",
+       "meta": "Free"
+      },
+      {
+       "emoji": "🧑‍🔧",
+       "title": "Dilip",
+       "subtitle": "Bay 5 · AC",
+       "meta": "Busy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jobcards",
+   "name": "Job cards",
+   "icon": "📋",
+   "role": "garage-owner",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Job card #3187",
+     "subtitle": "KA 03 MN 4455 · Swift"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Work items",
+       "value": "5"
+      },
+      {
+       "label": "Approved",
+       "value": "3"
+      },
+      {
+       "label": "Total",
+       "value": "₹4,248"
+      }
+     ]
+    },
+    {
+     "type": "checklist",
+     "title": "Inspection list",
+     "items": [
+      "Tyres and pressure",
+      "Brake pads",
+      "Battery health",
+      "Fluid levels",
+      "Lights and horn"
+     ],
+     "done": [
+      0,
+      1
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Work items",
+     "items": [
+      {
+       "title": "Engine oil + filter",
+       "subtitle": "Done",
+       "emoji": "✅",
+       "meta": "₹1,450"
+      },
+      {
+       "title": "Brake pads",
+       "subtitle": "Awaiting approval",
+       "emoji": "⏳",
+       "meta": "₹1,999"
+      },
+      {
+       "title": "Wash",
+       "subtitle": "Pending",
+       "emoji": "🧽",
+       "meta": "₹299"
+      },
+      {
+       "emoji": "🛞",
+       "title": "Wheel balancing",
+       "subtitle": "Pending",
+       "meta": "₹499"
+      },
+      {
+       "emoji": "🧴",
+       "title": "AC sanitise",
+       "subtitle": "Pending",
+       "meta": "₹399"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Part",
+      "Qty",
+      "Price",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Engine oil 3.5L",
+       "1",
+       "₹1,150",
+       "Used"
+      ],
+      [
+       "Oil filter",
+       "1",
+       "₹300",
+       "Used"
+      ],
+      [
+       "Brake pad set",
+       "1",
+       "₹1,999",
+       "Awaiting"
+      ],
+      [
+       "Air filter",
+       "1",
+       "₹420",
+       "Used"
+      ],
+      [
+       "Wiper blades",
+       "2",
+       "₹450",
+       "Added"
+      ]
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Customer approval pending",
+     "value": 50
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Send estimate",
+      "Add photo",
+      "Add note",
+      "Print job card"
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Mark ready for delivery"
+    }
+   ]
+  }
+ ],
+ "highlight": "Live service tracker and bay planner board"
+}

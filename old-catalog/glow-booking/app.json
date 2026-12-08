@@ -1,0 +1,80 @@
+{
+  "id": "glow-booking",
+  "name": "Glow Booking",
+  "tagline": "Appointments, staff and reminders for salons and studios",
+  "description": "Clients pick a service, a stylist and a time slot in three taps. Owners see the day's schedule, send reminders and take deposits so no-shows stop costing money.",
+  "category": "Booking & Services",
+  "platform": "mobile",
+  "icon": "💇",
+  "tags": ["booking", "appointments", "salon", "spa", "schedule", "calendar", "beauty", "reservations"],
+  "keywords": ["barber", "nails", "massage", "clinic", "studio", "yoga", "tutor", "therapist", "slots", "reminder", "deposit", "stylist", "grooming"],
+  "idealFor": ["Hair & beauty salons", "Spas and massage studios", "Barbers", "Any business that books time slots"],
+  "complexity": "standard",
+  "launchTime": "Launch in ~3 days",
+  "theme": { "primary": "#E0567A", "accent": "#FFB86B", "mode": "light", "font": "serif", "radius": 18 },
+  "stack": ["Flutter", "Firebase"],
+  "sample": true,
+  "features": [
+    { "id": "booking", "name": "Online booking", "icon": "📅", "description": "Clients choose service, stylist and slot.", "core": true, "screen": "book" },
+    { "id": "services", "name": "Service menu", "icon": "💅", "description": "Prices, durations and photos for every service.", "core": true },
+    { "id": "staff", "name": "Staff profiles", "icon": "👩‍🎨", "description": "Let clients pick their favourite stylist." },
+    { "id": "reminders", "name": "SMS reminders", "icon": "⏰", "description": "Automatic reminders 24h and 2h before." },
+    { "id": "deposits", "name": "Deposits", "icon": "💳", "description": "Take a deposit to cut no-shows." },
+    { "id": "loyalty", "name": "Loyalty stamps", "icon": "🎁", "description": "Every 10th visit is free.", "screen": "rewards" }
+  ],
+  "screens": [
+    {
+      "id": "home",
+      "name": "Home",
+      "icon": "🏠",
+      "blocks": [
+        { "type": "header", "title": "Hi Priya 👋", "subtitle": "Ready for a fresh look?", "avatar": "👩" },
+        { "type": "hero", "title": "20% off your first colour", "subtitle": "This week only", "cta": "Book now", "emoji": "✨" },
+        { "type": "chips", "items": ["Hair", "Nails", "Spa", "Makeup"] },
+        { "type": "cards", "title": "Popular services", "layout": "row", "items": [
+          { "title": "Haircut & style", "subtitle": "45 min", "emoji": "💇", "meta": "₹800" },
+          { "title": "Gel manicure", "subtitle": "60 min", "emoji": "💅", "meta": "₹1,200" },
+          { "title": "Head massage", "subtitle": "30 min", "emoji": "💆", "meta": "₹600" }
+        ] },
+        { "type": "list", "title": "Top stylists", "feature": "staff", "items": [
+          { "title": "Ananya", "subtitle": "Colour specialist", "emoji": "👩‍🎨", "meta": "★ 4.9" },
+          { "title": "Rohan", "subtitle": "Cuts & beard", "emoji": "🧔", "meta": "★ 4.8" }
+        ] }
+      ]
+    },
+    {
+      "id": "book",
+      "name": "Book",
+      "icon": "📅",
+      "blocks": [
+        { "type": "header", "title": "Pick a time", "subtitle": "Haircut & style · 45 min" },
+        { "type": "calendar", "title": "Thursday, 12 Dec", "slots": ["10:00", "11:30", "13:00", "15:30", "17:00", "18:30"] },
+        { "type": "banner", "text": "₹200 deposit, refunded if you cancel 24h ahead", "emoji": "💳", "feature": "deposits" },
+        { "type": "button", "label": "Confirm booking" }
+      ]
+    },
+    {
+      "id": "rewards",
+      "name": "Rewards",
+      "icon": "🎁",
+      "blocks": [
+        { "type": "header", "title": "Your rewards" },
+        { "type": "progress", "label": "7 of 10 visits to a free cut", "value": 70 },
+        { "type": "list", "items": [
+          { "title": "Free haircut", "subtitle": "At 10 visits", "emoji": "✂️", "meta": "3 to go" },
+          { "title": "Birthday treat", "subtitle": "Every year", "emoji": "🎂", "meta": "Unlocked" }
+        ] }
+      ]
+    },
+    {
+      "id": "profile",
+      "name": "Me",
+      "icon": "👤",
+      "blocks": [
+        { "type": "profile", "name": "Priya Sharma", "subtitle": "Member since 2024", "emoji": "👩" },
+        { "type": "stats", "items": [ { "label": "Visits", "value": "7" }, { "label": "Saved", "value": "₹1.4k" }, { "label": "Points", "value": "320" } ] },
+        { "type": "list", "title": "Upcoming", "items": [ { "title": "Haircut & style", "subtitle": "Thu 12 Dec · 11:30", "emoji": "📅", "meta": "Ananya" } ] }
+      ]
+    }
+  ]
+}

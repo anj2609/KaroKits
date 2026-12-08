@@ -1,0 +1,790 @@
+{
+ "id": "salon-spa-booking",
+ "name": "Salon & Spa Booking",
+ "tagline": "Services menu, staff slots and WhatsApp reminders for your salon",
+ "description": "Services menu, staff slots and WhatsApp reminders. Customers browse your services menu, choose a stylist and book a free slot in a few taps, then get a WhatsApp reminder. The owner manages the menu, staff schedules and the day’s appointments from one screen.",
+ "category": "Bookings & services",
+ "platform": "mobile",
+ "icon": "💇",
+ "tags": [
+  "salon",
+  "spa",
+  "booking",
+  "appointments",
+  "stylist",
+  "services menu",
+  "reminders",
+  "beauty"
+ ],
+ "keywords": [
+  "beauty parlour",
+  "barber shop",
+  "hair salon",
+  "unisex salon",
+  "haircut booking",
+  "spa booking",
+  "facial",
+  "massage",
+  "nail studio",
+  "staff schedule",
+  "whatsapp reminder",
+  "walk-in",
+  "salon owner",
+  "ladies parlour"
+ ],
+ "inspiredBy": [
+  "Fresha",
+  "Booksy"
+ ],
+ "idealFor": [
+  "Unisex salons",
+  "Barber shops",
+  "Day spas",
+  "Nail and makeup studios"
+ ],
+ "channels": [
+  "Web",
+  "Android"
+ ],
+ "pricing": {
+  "tier": "Growth",
+  "oneTime": 50000,
+  "monthly": 7500,
+  "yearOne": 140000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#C026D3",
+  "accent": "#FDE047",
+  "mode": "light",
+  "font": "serif",
+  "radius": 18
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "WhatsApp Cloud API",
+  "Razorpay"
+ ],
+ "roles": [
+  {
+   "id": "customer",
+   "name": "Customer",
+   "icon": "🙋",
+   "description": "Browses the menu and books a stylist slot"
+  },
+  {
+   "id": "owner",
+   "name": "Owner",
+   "icon": "💼",
+   "description": "Manages services, staff and appointments",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "services-menu",
+   "name": "Services menu",
+   "icon": "📋",
+   "description": "Haircuts, colour, spa and grooming with price and time.",
+   "core": true
+  },
+  {
+   "id": "staff-slots",
+   "name": "Staff & slots",
+   "icon": "🗓️",
+   "description": "Pick a stylist and an open slot, or choose any available.",
+   "core": true
+  },
+  {
+   "id": "whatsapp-reminders",
+   "name": "WhatsApp reminders",
+   "icon": "💬",
+   "description": "Confirmation and a reminder before the appointment."
+  },
+  {
+   "id": "deposit",
+   "name": "Booking deposit",
+   "icon": "💸",
+   "description": "Take ₹100–200 by UPI to cut no-shows."
+  },
+  {
+   "id": "offers",
+   "name": "Offers & combos",
+   "icon": "🎁",
+   "description": "Festive and first-visit offers shown on the menu.",
+   "screen": "offers"
+  },
+  {
+   "id": "staff-roster",
+   "name": "Staff roster",
+   "icon": "👥",
+   "description": "Owner sets each stylist’s shifts and leave.",
+   "screen": "roster"
+  },
+  {
+   "id": "day-view",
+   "name": "Day view",
+   "icon": "📅",
+   "description": "See all appointments by stylist for today.",
+   "screen": "today"
+  },
+  {
+   "id": "feedback",
+   "name": "Post-visit feedback",
+   "icon": "⭐",
+   "description": "Rating request sent after the service."
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Menu",
+   "icon": "💇",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Glow Salon & Spa",
+     "subtitle": "Open till 9pm · Jaipur",
+     "avatar": "💇"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search haircut, facial, spa"
+    },
+    {
+     "type": "carousel",
+     "items": [
+      {
+       "title": "Haircut + beard ₹499",
+       "subtitle": "Weekday special",
+       "emoji": "💈",
+       "tag": "Offer"
+      },
+      {
+       "title": "Full body spa ₹2,499",
+       "subtitle": "90 min, any day",
+       "emoji": "🧖",
+       "tag": "Relax"
+      },
+      {
+       "title": "Bridal trial ₹999",
+       "subtitle": "Book 2 weeks ahead",
+       "emoji": "👰",
+       "tag": "New"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Hair",
+      "Skin",
+      "Spa",
+      "Grooming",
+      "Nails"
+     ]
+    },
+    {
+     "type": "hero",
+     "title": "First visit: 20% off",
+     "subtitle": "Any service · Book today",
+     "cta": "Book a slot",
+     "emoji": "🎁"
+    },
+    {
+     "type": "list",
+     "title": "Popular",
+     "items": [
+      {
+       "title": "Haircut + wash",
+       "subtitle": "45 min",
+       "emoji": "✂️",
+       "meta": "₹499"
+      },
+      {
+       "title": "Global colour",
+       "subtitle": "2 hrs",
+       "emoji": "🎨",
+       "meta": "₹2,499"
+      },
+      {
+       "title": "Aroma massage",
+       "subtitle": "60 min",
+       "emoji": "💆",
+       "meta": "₹1,499"
+      },
+      {
+       "emoji": "💅",
+       "title": "Gel manicure",
+       "subtitle": "45 min",
+       "meta": "₹799"
+      },
+      {
+       "emoji": "🧖",
+       "title": "Face cleanup",
+       "subtitle": "40 min",
+       "meta": "₹699"
+      },
+      {
+       "emoji": "💈",
+       "title": "Beard trim",
+       "subtitle": "20 min",
+       "meta": "₹199"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Our stylists",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "💇‍♀️",
+       "title": "Farah",
+       "subtitle": "Hair · 8 yrs",
+       "meta": "4.9★"
+      },
+      {
+       "emoji": "💈",
+       "title": "Kabir",
+       "subtitle": "Men's grooming",
+       "meta": "4.8★"
+      },
+      {
+       "emoji": "💅",
+       "title": "Meena",
+       "subtitle": "Skin and nails",
+       "meta": "4.9★"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Pick a stylist and Book"
+    }
+   ]
+  },
+  {
+   "id": "book",
+   "name": "Book",
+   "icon": "🗓️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Haircut + wash",
+     "subtitle": "₹499 · 45 min"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Any stylist",
+      "Farah",
+      "Kabir",
+      "Meena"
+     ]
+    },
+    {
+     "type": "countdown",
+     "label": "Your slot is held for",
+     "minutes": 10,
+     "sub": "Pay the ₹200 deposit to confirm"
+    },
+    {
+     "type": "calendar",
+     "title": "Today’s slots",
+     "slots": [
+      "11:00",
+      "12:15",
+      "3:30",
+      "5:00",
+      "6:45",
+      "7:30"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Your booking",
+     "items": [
+      {
+       "emoji": "✂️",
+       "title": "Haircut + wash",
+       "subtitle": "45 min with Farah",
+       "meta": "₹499"
+      },
+      {
+       "emoji": "🧴",
+       "title": "Hair mask add-on",
+       "subtitle": "15 min",
+       "meta": "₹299"
+      },
+      {
+       "emoji": "🎟️",
+       "title": "FIRST20",
+       "subtitle": "First visit offer",
+       "meta": "-₹160"
+      },
+      {
+       "emoji": "💸",
+       "title": "Deposit today",
+       "subtitle": "Rest at salon",
+       "meta": "₹100"
+      }
+     ],
+     "feature": "deposit"
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Name",
+      "Mobile number",
+      "Notes"
+     ],
+     "submit": "Save details"
+    },
+    {
+     "type": "banner",
+     "text": "WhatsApp reminder 2 hours before your slot",
+     "emoji": "💬",
+     "feature": "whatsapp-reminders"
+    },
+    {
+     "type": "button",
+     "label": "Pay ₹100 deposit",
+     "feature": "deposit"
+    }
+   ]
+  },
+  {
+   "id": "offers",
+   "name": "Offers",
+   "icon": "🎁",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Offers",
+     "subtitle": "Valid this week"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "All",
+      "Hair",
+      "Skin",
+      "Spa",
+      "Combos"
+     ]
+    },
+    {
+     "type": "cards",
+     "layout": "grid",
+     "items": [
+      {
+       "title": "Diwali glow combo",
+       "subtitle": "Facial + manicure",
+       "emoji": "✨",
+       "meta": "₹1,299"
+      },
+      {
+       "title": "Bring a friend",
+       "subtitle": "2 haircuts",
+       "emoji": "👯",
+       "meta": "₹799"
+      },
+      {
+       "emoji": "💆",
+       "title": "Spa Sunday",
+       "subtitle": "Massage + steam",
+       "meta": "₹1,799"
+      },
+      {
+       "emoji": "🎓",
+       "title": "Student cut",
+       "subtitle": "With ID, Mon-Thu",
+       "meta": "₹299"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Refer a friend, get ₹200 off",
+     "emoji": "🎁"
+    },
+    {
+     "type": "list",
+     "title": "Loyalty",
+     "items": [
+      {
+       "emoji": "⭐",
+       "title": "Visits this year",
+       "subtitle": "6 of 10",
+       "meta": "6"
+      },
+      {
+       "emoji": "🎁",
+       "title": "Free haircut at 10",
+       "subtitle": "4 to go",
+       "meta": "4"
+      },
+      {
+       "emoji": "🎟️",
+       "title": "Birthday month",
+       "subtitle": "20% off",
+       "meta": "Dec"
+      },
+      {
+       "emoji": "👯",
+       "title": "Referrals",
+       "subtitle": "2 friends joined",
+       "meta": "₹400"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Loyalty: 6 of 10 visits",
+     "value": 60
+    },
+    {
+     "type": "button",
+     "label": "Open Menu to book"
+    }
+   ]
+  },
+  {
+   "id": "today",
+   "name": "Today",
+   "icon": "📅",
+   "role": "owner",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Today · 14 bookings",
+     "subtitle": "Fri 1 Dec"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Booked",
+       "value": "14"
+      },
+      {
+       "label": "Free slots",
+       "value": "9"
+      },
+      {
+       "label": "Revenue",
+       "value": "₹11k"
+      }
+     ]
+    },
+    {
+     "type": "kanban",
+     "columns": [
+      {
+       "title": "Booked",
+       "cards": [
+        "Meera: Facial 11:00",
+        "Aman: Haircut 11:30"
+       ]
+      },
+      {
+       "title": "InChair",
+       "cards": [
+        "Neha: Hair spa"
+       ]
+      },
+      {
+       "title": "Done",
+       "cards": [
+        "Ritu: Manicure"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Bookings per day",
+     "kind": "bar",
+     "values": [
+      10,
+      12,
+      11,
+      14,
+      16,
+      19,
+      22
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Time",
+      "Customer",
+      "Service",
+      "Stylist"
+     ],
+     "rows": [
+      [
+       "11:00",
+       "Ananya S",
+       "Haircut",
+       "Farah"
+      ],
+      [
+       "12:15",
+       "Rohit M",
+       "Beard trim",
+       "Kabir"
+      ],
+      [
+       "3:30",
+       "Sunita P",
+       "Facial",
+       "Meena"
+      ],
+      [
+       "5:00",
+       "Imran Q",
+       "Haircut",
+       "Farah"
+      ],
+      [
+       "5:45",
+       "Deepa N",
+       "Facial",
+       "Meena"
+      ],
+      [
+       "6:45",
+       "Aarav P",
+       "Haircut",
+       "Kabir"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "WhatsApp reminders",
+     "items": [
+      {
+       "emoji": "💬",
+       "title": "11:00 Ananya S.",
+       "subtitle": "Sent · confirmed",
+       "meta": "Done"
+      },
+      {
+       "emoji": "💬",
+       "title": "12:15 Rohit M.",
+       "subtitle": "Sent · no reply",
+       "meta": "Sent"
+      },
+      {
+       "emoji": "💬",
+       "title": "3:30 Sunita P.",
+       "subtitle": "Queued",
+       "meta": "Queued"
+      },
+      {
+       "emoji": "💬",
+       "title": "5:00 Imran Q.",
+       "subtitle": "Queued",
+       "meta": "Queued"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Feedback",
+     "items": [
+      {
+       "emoji": "⭐",
+       "title": "Ananya S.",
+       "subtitle": "Loved the haircut",
+       "meta": "5.0"
+      },
+      {
+       "emoji": "⭐",
+       "title": "Meenal K.",
+       "subtitle": "Wait was long",
+       "meta": "3.5"
+      },
+      {
+       "emoji": "⭐",
+       "title": "Rohit M.",
+       "subtitle": "Great beard trim",
+       "meta": "4.8"
+      },
+      {
+       "emoji": "⭐",
+       "title": "Sunita P.",
+       "subtitle": "Friendly staff",
+       "meta": "4.9"
+      }
+     ],
+     "feature": "feedback"
+    }
+   ]
+  },
+  {
+   "id": "roster",
+   "name": "Roster",
+   "icon": "👥",
+   "role": "owner",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Staff roster",
+     "subtitle": "This week"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "On duty",
+       "value": "3"
+      },
+      {
+       "label": "On leave",
+       "value": "1"
+      },
+      {
+       "label": "Chair hrs",
+       "value": "86"
+      }
+     ]
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Appointments",
+       "value": 36,
+       "live": true
+      },
+      {
+       "label": "Walk-ins",
+       "value": 9,
+       "live": true
+      },
+      {
+       "label": "Today's revenue",
+       "value": 18400,
+       "prefix": "₹"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Stylists",
+     "items": [
+      {
+       "title": "Farah",
+       "subtitle": "Mon–Sat · 10–7",
+       "emoji": "💇‍♀️",
+       "meta": "On"
+      },
+      {
+       "title": "Kabir",
+       "subtitle": "Tue–Sun · 11–8",
+       "emoji": "💈",
+       "meta": "On"
+      },
+      {
+       "title": "Meena",
+       "subtitle": "Mon–Fri · 10–6",
+       "emoji": "💅",
+       "meta": "Leave Thu"
+      },
+      {
+       "emoji": "💅",
+       "title": "Sana",
+       "subtitle": "Wed–Sun · 12–9",
+       "meta": "On"
+      },
+      {
+       "emoji": "🧖",
+       "title": "Ritu",
+       "subtitle": "Mon–Sat · 10–7",
+       "meta": "On"
+      },
+      {
+       "emoji": "💇",
+       "title": "Aman",
+       "subtitle": "Tue–Sun · 11–8",
+       "meta": "Off Fri"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Stylist",
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu"
+     ],
+     "rows": [
+      [
+       "Farah",
+       "10-7",
+       "10-7",
+       "10-7",
+       "10-7"
+      ],
+      [
+       "Kabir",
+       "Off",
+       "11-8",
+       "11-8",
+       "11-8"
+      ],
+      [
+       "Meena",
+       "10-6",
+       "10-6",
+       "10-6",
+       "Leave"
+      ],
+      [
+       "Sana",
+       "Off",
+       "Off",
+       "12-9",
+       "12-9"
+      ],
+      [
+       "Ritu",
+       "10-7",
+       "10-7",
+       "10-7",
+       "10-7"
+      ]
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Revenue per stylist (₹k)",
+     "kind": "bar",
+     "values": [
+      18,
+      14,
+      12,
+      9,
+      11,
+      8,
+      7
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Add staff member"
+    }
+   ]
+  }
+ ],
+ "highlight": "Slot hold timer, offers carousel and day board"
+}

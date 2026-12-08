@@ -1,0 +1,13 @@
+node_modules
+dist
+public/demos
+.DS_Store
+server/data
+tsconfig.tsbuildinfo
+*.zip
+*.mp4
+.env
+.env.*
+*.p8
+*.jks
+*.keystore

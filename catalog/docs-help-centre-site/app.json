@@ -1,0 +1,761 @@
+{
+ "id": "docs-help-centre-site",
+ "name": "Docs & Help Centre Site",
+ "tagline": "A searchable help centre or docs site for your product",
+ "highlight": "AI answers with follow-ups and a helpfulness poll",
+ "description": "A public documentation site with categories, search, article pages and a helpful-or-not vote. Support teams write and organise articles; customers search for answers on their phones and only then reach out.",
+ "category": "Websites & creators",
+ "platform": "web",
+ "icon": "📚",
+ "tags": [
+  "help centre",
+  "documentation",
+  "knowledge base",
+  "faq",
+  "support articles",
+  "search",
+  "guides",
+  "how to"
+ ],
+ "keywords": [
+  "help center",
+  "user manual",
+  "product docs",
+  "api docs",
+  "faq page",
+  "self service support",
+  "docs site builder",
+  "customer support articles",
+  "setup guides",
+  "saas help",
+  "school fee help page",
+  "how-to guides",
+  "release notes",
+  "support deflection"
+ ],
+ "inspiredBy": [
+  "GitBook",
+  "Notion Sites"
+ ],
+ "idealFor": [
+  "SaaS and app startups",
+  "Service companies with many FAQs",
+  "Schools and colleges with FAQs",
+  "Hardware and appliance brands"
+ ],
+ "channels": [
+  "Web"
+ ],
+ "pricing": {
+  "tier": "Starter",
+  "oneTime": 25000,
+  "monthly": 5000,
+  "yearOne": 85000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#4F46E5",
+  "accent": "#10B981",
+  "mode": "light",
+  "font": "inter",
+  "radius": 8
+ },
+ "stack": [
+  "Next.js",
+  "Node.js",
+  "PostgreSQL"
+ ],
+ "roles": [
+  {
+   "id": "visitor",
+   "name": "Reader",
+   "icon": "📱",
+   "description": "Searches, reads an article and rates it",
+   "platform": "mobile"
+  },
+  {
+   "id": "editor",
+   "name": "Editor",
+   "icon": "✏️",
+   "description": "Writes articles, organises categories and checks searches",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "search",
+   "name": "Instant search",
+   "icon": "🔍",
+   "description": "Answers appear as customers type.",
+   "core": true
+  },
+  {
+   "id": "articles",
+   "name": "Article pages",
+   "icon": "📄",
+   "description": "Headings, images, steps and code blocks.",
+   "core": true
+  },
+  {
+   "id": "categories",
+   "name": "Categories",
+   "icon": "🗂️",
+   "description": "Group guides by topic.",
+   "screen": "topics"
+  },
+  {
+   "id": "feedback",
+   "name": "Was this helpful?",
+   "icon": "👍",
+   "description": "Thumbs up or down on every article."
+  },
+  {
+   "id": "contact",
+   "name": "Contact support",
+   "icon": "💬",
+   "description": "A ticket form when the answer isn't there."
+  },
+  {
+   "id": "versions",
+   "name": "Version switcher",
+   "icon": "🔖",
+   "description": "Docs for v1, v2 and so on."
+  },
+  {
+   "id": "insights",
+   "name": "Search insights",
+   "icon": "📊",
+   "description": "What readers searched and didn't find.",
+   "screen": "insights"
+  },
+  {
+   "id": "changelog",
+   "name": "Release notes",
+   "icon": "🆕",
+   "description": "What's new, with dates."
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Help",
+   "icon": "📚",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "PayEasy Help Centre",
+     "subtitle": "How can we help?",
+     "avatar": "📚"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search articles"
+    },
+    {
+     "prompt": "How do I download a GST invoice?",
+     "answer": "Open Payments, pick the transaction and tap Download invoice. GST invoices are generated automatically within 24 hours of settlement.",
+     "suggestions": [
+      {
+       "q": "Where is my GSTIN set?",
+       "a": "Settings, then Business details, then GSTIN."
+      },
+      {
+       "q": "Invoice not showing?",
+       "a": "Wait 24 hours after settlement, then contact support."
+      }
+     ],
+     "feature": "search",
+     "type": "ai"
+    },
+    {
+     "type": "cards",
+     "title": "Topics",
+     "layout": "grid",
+     "items": [
+      {
+       "title": "Getting started",
+       "subtitle": "6 articles",
+       "emoji": "🚀"
+      },
+      {
+       "title": "Payments",
+       "subtitle": "14 articles",
+       "emoji": "💳"
+      },
+      {
+       "title": "Account",
+       "subtitle": "9 articles",
+       "emoji": "👤"
+      },
+      {
+       "title": "Billing & GST",
+       "subtitle": "8 articles",
+       "emoji": "🧾"
+      }
+     ],
+     "feature": "categories"
+    },
+    {
+     "type": "list",
+     "title": "Popular",
+     "items": [
+      {
+       "title": "Set up UPI collect link",
+       "subtitle": "3 min",
+       "emoji": "📄",
+       "meta": "Guide"
+      },
+      {
+       "title": "Download GST invoice",
+       "subtitle": "2 min",
+       "emoji": "📄",
+       "meta": "Guide"
+      },
+      {
+       "title": "Refund a customer",
+       "subtitle": "4 min",
+       "emoji": "📄",
+       "meta": "Guide"
+      },
+      {
+       "title": "Change settlement bank",
+       "subtitle": "3 min",
+       "emoji": "📄",
+       "meta": "Guide"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "What's new in v2.4: WhatsApp alerts",
+     "emoji": "🆕",
+     "feature": "changelog"
+    },
+    {
+     "type": "list",
+     "title": "Need more help?",
+     "items": [
+      {
+       "title": "Chat with support",
+       "subtitle": "Mon to Sat · 9 to 7",
+       "emoji": "💬",
+       "meta": "Chat"
+      },
+      {
+       "title": "Call us",
+       "subtitle": "1800-xxx-1020",
+       "emoji": "📞",
+       "meta": "Call"
+      }
+     ],
+     "feature": "contact"
+    },
+    {
+     "type": "button",
+     "label": "Open Topics"
+    }
+   ]
+  },
+  {
+   "id": "article",
+   "name": "Article",
+   "icon": "📄",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Download GST invoice",
+     "subtitle": "Updated 3 Nov · 2 min read",
+     "avatar": "📄"
+    },
+    {
+     "type": "list",
+     "title": "Steps",
+     "items": [
+      {
+       "title": "Open Billing",
+       "subtitle": "Settings menu",
+       "emoji": "1️⃣",
+       "meta": "Step 1"
+      },
+      {
+       "title": "Choose month",
+       "subtitle": "Invoices tab",
+       "emoji": "2️⃣",
+       "meta": "Step 2"
+      },
+      {
+       "title": "Tap Download",
+       "subtitle": "PDF in seconds",
+       "emoji": "3️⃣",
+       "meta": "Step 3"
+      },
+      {
+       "title": "Share with your CA",
+       "subtitle": "Email or WhatsApp",
+       "emoji": "4️⃣",
+       "meta": "Step 4"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Tip: invoices are generated on the 2nd of each month",
+     "emoji": "💡"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Yes, helpful",
+      "Not really"
+     ],
+     "feature": "feedback"
+    },
+    {
+     "type": "list",
+     "title": "Related articles",
+     "items": [
+      {
+       "title": "Update GST number",
+       "subtitle": "2 min",
+       "emoji": "📄",
+       "meta": "Guide"
+      },
+      {
+       "title": "Understand your fees",
+       "subtitle": "4 min",
+       "emoji": "📄",
+       "meta": "Guide"
+      },
+      {
+       "title": "Settlement timelines",
+       "subtitle": "3 min",
+       "emoji": "📄",
+       "meta": "Guide"
+      }
+     ]
+    },
+    {
+     "question": "Was this article helpful?",
+     "options": [
+      "Yes, solved it",
+      "Partly",
+      "No"
+     ],
+     "votes": [
+      312,
+      64,
+      21
+     ],
+     "feature": "feedback",
+     "type": "poll"
+    },
+    {
+     "type": "button",
+     "label": "Contact support",
+     "feature": "contact"
+    },
+    {
+     "type": "button",
+     "label": "Back to Topics"
+    }
+   ]
+  },
+  {
+   "id": "topics",
+   "name": "Topics",
+   "icon": "🗂️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Payments",
+     "subtitle": "14 articles",
+     "avatar": "🗂️"
+    },
+    {
+     "title": "Getting started with payments",
+     "items": [
+      "Verify your business",
+      "Add a bank account",
+      "Create a payment link",
+      "Make a test payment"
+     ],
+     "done": [
+      0,
+      1
+     ],
+     "type": "checklist"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search in Payments"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "v1",
+      "v2",
+      "v3"
+     ],
+     "feature": "versions"
+    },
+    {
+     "type": "list",
+     "title": "Articles",
+     "items": [
+      {
+       "title": "Accept your first payment",
+       "subtitle": "Basics",
+       "emoji": "💳",
+       "meta": "3 min"
+      },
+      {
+       "title": "Refunds and disputes",
+       "subtitle": "Guides",
+       "emoji": "↩️",
+       "meta": "5 min"
+      },
+      {
+       "title": "Settlement timelines",
+       "subtitle": "Reference",
+       "emoji": "⏱️",
+       "meta": "2 min"
+      },
+      {
+       "title": "UPI collect links",
+       "subtitle": "Guides",
+       "emoji": "🔗",
+       "meta": "3 min"
+      },
+      {
+       "title": "Payment receipts",
+       "subtitle": "Reference",
+       "emoji": "🧾",
+       "meta": "2 min"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Guides",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Quickstart",
+       "subtitle": "10 min",
+       "emoji": "📘"
+      },
+      {
+       "title": "API basics",
+       "subtitle": "25 min",
+       "emoji": "🛠️"
+      },
+      {
+       "title": "Security",
+       "subtitle": "8 min",
+       "emoji": "🔐"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Settlements now happen in T+1",
+     "emoji": "⚡",
+     "feature": "changelog"
+    },
+    {
+     "type": "button",
+     "label": "Back to Help"
+    }
+   ]
+  },
+  {
+   "id": "insights",
+   "name": "Search insights",
+   "icon": "📊",
+   "role": "editor",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Searches",
+     "subtitle": "Last 7 days",
+     "avatar": "📊"
+    },
+    {
+     "items": [
+      {
+       "label": "Searches today",
+       "value": 1420,
+       "live": true
+      },
+      {
+       "label": "Helpful votes",
+       "value": 86,
+       "suffix": "%"
+      },
+      {
+       "label": "Tickets avoided",
+       "value": 212,
+       "live": true
+      }
+     ],
+     "type": "counter"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Searches",
+       "value": "4,210"
+      },
+      {
+       "label": "No result",
+       "value": "6%"
+      },
+      {
+       "label": "Helpful",
+       "value": "91%"
+      },
+      {
+       "label": "Tickets saved",
+       "value": "312"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Search term",
+      "Count",
+      "Result",
+      "Action"
+     ],
+     "rows": [
+      [
+       "refund",
+       "412",
+       "Found",
+       "Good"
+      ],
+      [
+       "gst invoice",
+       "305",
+       "Found",
+       "Good"
+      ],
+      [
+       "whatsapp alerts",
+       "88",
+       "None",
+       "Write"
+      ],
+      [
+       "change bank",
+       "76",
+       "Found",
+       "Good"
+      ],
+      [
+       "api key",
+       "61",
+       "None",
+       "Write"
+      ],
+      [
+       "upi limit",
+       "54",
+       "Found",
+       "Good"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      {
+       "title": "Gaps found",
+       "cards": [
+        "Refund timelines",
+        "UPI limits"
+       ]
+      },
+      {
+       "title": "Writing",
+       "cards": [
+        "Failed payments"
+       ]
+      },
+      {
+       "title": "Published",
+       "cards": [
+        "GST invoices"
+       ]
+      }
+     ],
+     "type": "kanban"
+    },
+    {
+     "type": "chart",
+     "title": "Searches per day",
+     "kind": "line",
+     "values": [
+      520,
+      610,
+      580,
+      640,
+      700,
+      590,
+      570
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Content gaps",
+     "items": [
+      {
+       "title": "whatsapp alerts",
+       "subtitle": "88 searches",
+       "emoji": "✍️",
+       "meta": "Write"
+      },
+      {
+       "title": "api key",
+       "subtitle": "61 searches",
+       "emoji": "✍️",
+       "meta": "Write"
+      },
+      {
+       "title": "dark mode",
+       "subtitle": "22 searches",
+       "emoji": "✍️",
+       "meta": "Plan"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Write missing articles"
+    }
+   ]
+  },
+  {
+   "id": "write",
+   "name": "Write",
+   "icon": "✏️",
+   "role": "editor",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Edit article",
+     "subtitle": "Draft",
+     "avatar": "✏️"
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Title",
+      "Topic",
+      "Body"
+     ],
+     "submit": "Publish"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Published",
+       "value": "46"
+      },
+      {
+       "label": "Drafts",
+       "value": "5"
+      },
+      {
+       "label": "Reviews",
+       "value": "3"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Articles",
+     "items": [
+      {
+       "title": "Set up UPI collect link",
+       "subtitle": "Published",
+       "emoji": "📄",
+       "meta": "Live"
+      },
+      {
+       "title": "WhatsApp alerts",
+       "subtitle": "Draft",
+       "emoji": "📝",
+       "meta": "Draft"
+      },
+      {
+       "title": "Download GST invoice",
+       "subtitle": "Published",
+       "emoji": "📄",
+       "meta": "Live"
+      },
+      {
+       "title": "API keys",
+       "subtitle": "Draft",
+       "emoji": "📝",
+       "meta": "Draft"
+      },
+      {
+       "title": "Refund a customer",
+       "subtitle": "Published",
+       "emoji": "📄",
+       "meta": "Live"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Article",
+      "Views",
+      "Helpful",
+      "Updated"
+     ],
+     "rows": [
+      [
+       "UPI collect link",
+       "2,140",
+       "94%",
+       "3 Nov"
+      ],
+      [
+       "GST invoice",
+       "1,820",
+       "92%",
+       "3 Nov"
+      ],
+      [
+       "Refund a customer",
+       "1,410",
+       "89%",
+       "28 Oct"
+      ],
+      [
+       "Settlement bank",
+       "980",
+       "90%",
+       "20 Oct"
+      ],
+      [
+       "Settlement timelines",
+       "760",
+       "86%",
+       "12 Oct"
+      ]
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Save draft"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,723 @@
+{
+ "id": "wedding-website",
+ "name": "Wedding Website",
+ "tagline": "Your wedding site: schedule, venue maps, RSVP and guest photos",
+ "highlight": "Wedding-day countdown, guest photo feed and QR entry pass",
+ "description": "A shareable wedding website with the event schedule, venue maps, RSVP and a place for guests to upload photos. The couple or planner manages the guest list and sees replies; guests just open the link on WhatsApp.",
+ "category": "Websites & creators",
+ "platform": "web",
+ "icon": "💍",
+ "tags": [
+  "wedding",
+  "shaadi",
+  "rsvp",
+  "invitation",
+  "guest list",
+  "venue map",
+  "event schedule",
+  "couple"
+ ],
+ "keywords": [
+  "wedding invite website",
+  "digital invitation",
+  "e-invite",
+  "sangeet",
+  "haldi",
+  "mehendi",
+  "guest photos",
+  "save the date",
+  "shaadi card",
+  "wedding planner",
+  "engagement",
+  "destination wedding",
+  "rsvp form",
+  "family functions"
+ ],
+ "inspiredBy": [
+  "Zola",
+  "The Knot"
+ ],
+ "idealFor": [
+  "Couples and their families",
+  "Wedding planners",
+  "Event management companies",
+  "Destination wedding organisers"
+ ],
+ "channels": [
+  "Web"
+ ],
+ "pricing": {
+  "tier": "Starter",
+  "oneTime": 25000,
+  "monthly": 5000,
+  "yearOne": 85000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#BE185D",
+  "accent": "#D4A017",
+  "mode": "light",
+  "font": "serif",
+  "radius": 18
+ },
+ "stack": [
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Google Maps",
+  "Amazon S3"
+ ],
+ "roles": [
+  {
+   "id": "visitor",
+   "name": "Guest",
+   "icon": "📱",
+   "description": "Checks the schedule, finds the venue, RSVPs and shares photos",
+   "platform": "mobile"
+  },
+  {
+   "id": "couple",
+   "name": "Couple",
+   "icon": "💑",
+   "description": "Manages guests, events and RSVP replies",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "schedule",
+   "name": "Event schedule",
+   "icon": "🗓️",
+   "description": "Haldi, sangeet, pheras and reception with times.",
+   "core": true
+  },
+  {
+   "id": "rsvp",
+   "name": "RSVP form",
+   "icon": "💌",
+   "description": "Guests reply with headcount and meal choice.",
+   "core": true
+  },
+  {
+   "id": "venues",
+   "name": "Venue maps",
+   "icon": "📍",
+   "description": "Map and directions for every function.",
+   "screen": "venues"
+  },
+  {
+   "id": "photos",
+   "name": "Guest photo wall",
+   "icon": "📷",
+   "description": "Guests upload photos and videos from the day.",
+   "screen": "photos"
+  },
+  {
+   "id": "story",
+   "name": "Our story",
+   "icon": "📖",
+   "description": "Photos and a short story of the couple."
+  },
+  {
+   "id": "stay",
+   "name": "Stay & travel",
+   "icon": "🏨",
+   "description": "Hotel blocks and airport pickup details."
+  },
+  {
+   "id": "guests",
+   "name": "Guest list manager",
+   "icon": "📋",
+   "description": "Track replies, meals and table seats.",
+   "screen": "guestlist"
+  },
+  {
+   "id": "registry",
+   "name": "Gift wishes",
+   "icon": "🎁",
+   "description": "UPI gifting or a charity link."
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Invite",
+   "icon": "💍",
+   "blocks": [
+    {
+     "type": "hero",
+     "title": "Riya & Aman",
+     "subtitle": "12 Dec 2026 · Udaipur",
+     "cta": "RSVP",
+     "emoji": "💍",
+     "feature": "rsvp"
+    },
+    {
+     "label": "Mehendi begins in",
+     "minutes": 1380,
+     "sub": "Thu, 4 pm · Jaipur",
+     "feature": "schedule",
+     "type": "countdown"
+    },
+    {
+     "items": [
+      {
+       "title": "How we met",
+       "emoji": "🚆"
+      },
+      {
+       "title": "The proposal",
+       "emoji": "💍"
+      },
+      {
+       "title": "Pre-wedding",
+       "emoji": "📸"
+      },
+      {
+       "title": "Our families",
+       "emoji": "👪"
+      }
+     ],
+     "type": "stories"
+    },
+    {
+     "type": "list",
+     "title": "Schedule",
+     "items": [
+      {
+       "title": "Haldi",
+       "subtitle": "11 Dec · 10:00 am",
+       "emoji": "🌼",
+       "meta": "Villa Rose"
+      },
+      {
+       "title": "Sangeet",
+       "subtitle": "11 Dec · 7:00 pm",
+       "emoji": "🎶",
+       "meta": "Lawn"
+      },
+      {
+       "title": "Pheras",
+       "subtitle": "12 Dec · 8:00 pm",
+       "emoji": "🔥",
+       "meta": "Mandap"
+      },
+      {
+       "title": "Reception",
+       "subtitle": "13 Dec · 7:30 pm",
+       "emoji": "🥂",
+       "meta": "Ballroom"
+      }
+     ],
+     "feature": "schedule"
+    },
+    {
+     "type": "banner",
+     "text": "How we met: a Pune train, 2019",
+     "emoji": "📖",
+     "feature": "story"
+    },
+    {
+     "type": "cards",
+     "title": "Our story",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Pune train",
+       "subtitle": "2019",
+       "emoji": "🚆",
+       "meta": "Met"
+      },
+      {
+       "title": "First chai",
+       "subtitle": "2020",
+       "emoji": "💬",
+       "meta": "Date"
+      },
+      {
+       "title": "Mussoorie",
+       "subtitle": "2025",
+       "emoji": "💍",
+       "meta": "Yes!"
+      }
+     ],
+     "feature": "story"
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Your name",
+      "Guests",
+      "Meal: Veg / Jain"
+     ],
+     "submit": "Send RSVP",
+     "feature": "rsvp"
+    },
+    {
+     "type": "banner",
+     "text": "Send a gift by UPI",
+     "emoji": "🎁",
+     "feature": "registry"
+    },
+    {
+     "type": "button",
+     "label": "See Venues"
+    }
+   ]
+  },
+  {
+   "id": "venues",
+   "name": "Venues",
+   "icon": "📍",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Where to go",
+     "subtitle": "3 venues · Udaipur",
+     "avatar": "📍"
+    },
+    {
+     "type": "map",
+     "label": "The Lake Palace Lawn · 4 km from airport"
+    },
+    {
+     "type": "list",
+     "title": "Venues",
+     "items": [
+      {
+       "title": "Haldi: Villa Rose",
+       "subtitle": "Fatehsagar",
+       "emoji": "🌼",
+       "meta": "Map"
+      },
+      {
+       "title": "Wedding: Lake Palace Lawn",
+       "subtitle": "Pichola",
+       "emoji": "🏰",
+       "meta": "Map"
+      },
+      {
+       "title": "Reception: Royal Ballroom",
+       "subtitle": "City Palace Rd",
+       "emoji": "🥂",
+       "meta": "Map"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Stay",
+     "items": [
+      {
+       "title": "Hotel Lake View",
+       "subtitle": "Code: RIYAMAN",
+       "emoji": "🏨",
+       "meta": "₹3,800"
+      },
+      {
+       "title": "Haveli Heritage",
+       "subtitle": "Block of 12 rooms",
+       "emoji": "🏨",
+       "meta": "₹4,500"
+      },
+      {
+       "title": "Budget Inn Udaipur",
+       "subtitle": "Near station",
+       "emoji": "🏨",
+       "meta": "₹1,600"
+      }
+     ],
+     "feature": "stay"
+    },
+    {
+     "type": "list",
+     "title": "Getting there",
+     "items": [
+      {
+       "title": "Maharana Pratap Airport",
+       "subtitle": "4 km from venue",
+       "emoji": "✈️",
+       "meta": "15 min"
+      },
+      {
+       "title": "Udaipur City station",
+       "subtitle": "7 km",
+       "emoji": "🚆",
+       "meta": "25 min"
+      },
+      {
+       "title": "Shuttle from hotels",
+       "subtitle": "Every 30 min",
+       "emoji": "🚌",
+       "meta": "Free"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Airport",
+      "Station",
+      "Parking",
+      "Dress code"
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Open Photos"
+    }
+   ]
+  },
+  {
+   "id": "photos",
+   "name": "Photos",
+   "icon": "📷",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Guest photo wall",
+     "subtitle": "218 photos",
+     "avatar": "📷"
+    },
+    {
+     "type": "cards",
+     "title": "Albums",
+     "layout": "grid",
+     "items": [
+      {
+       "title": "Sangeet",
+       "emoji": "💃",
+       "meta": "42"
+      },
+      {
+       "title": "Haldi",
+       "emoji": "🌼",
+       "meta": "31"
+      },
+      {
+       "title": "Reception",
+       "emoji": "🥂",
+       "meta": "18"
+      },
+      {
+       "title": "Pheras",
+       "emoji": "🔥",
+       "meta": "27"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "All",
+      "Haldi",
+      "Sangeet",
+      "Wedding",
+      "Reception"
+     ]
+    },
+    {
+     "posts": [
+      {
+       "author": "Neha (bride's sister)",
+       "avatar": "👩",
+       "time": "10m",
+       "text": "Haldi was pure joy!",
+       "emoji": "🌼",
+       "likes": 48,
+       "comments": 6
+      },
+      {
+       "author": "Karan mama",
+       "avatar": "👨",
+       "time": "1h",
+       "text": "Dancing with the dhol wallahs",
+       "emoji": "🥁",
+       "likes": 72,
+       "comments": 11
+      }
+     ],
+     "feature": "photos",
+     "type": "feed"
+    },
+    {
+     "type": "progress",
+     "label": "Photo wall goal: 218 of 300",
+     "value": 73
+    },
+    {
+     "type": "banner",
+     "text": "Scan the table QR to upload",
+     "emoji": "🔳"
+    },
+    {
+     "type": "button",
+     "label": "Upload photos"
+    }
+   ]
+  },
+  {
+   "id": "guestlist",
+   "name": "Guest list",
+   "icon": "📋",
+   "role": "couple",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Guests",
+     "subtitle": "142 invited",
+     "avatar": "📋"
+    },
+    {
+     "items": [
+      {
+       "label": "Confirmed",
+       "value": 186,
+       "live": true
+      },
+      {
+       "label": "Pending",
+       "value": 34
+      },
+      {
+       "label": "Rooms booked",
+       "value": 42
+      }
+     ],
+     "type": "counter"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Yes",
+       "value": "96"
+      },
+      {
+       "label": "No",
+       "value": "9"
+      },
+      {
+       "label": "Pending",
+       "value": "37"
+      },
+      {
+       "label": "Meals",
+       "value": "Veg 71"
+      }
+     ]
+    },
+    {
+     "label": "Gate check-in pass",
+     "code": "RA-WEDDING-GUEST",
+     "sub": "Scan at the venue entrance",
+     "type": "qr"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Guest",
+      "Count",
+      "Meal",
+      "RSVP"
+     ],
+     "rows": [
+      [
+       "Sharma family",
+       "5",
+       "Veg",
+       "Yes"
+      ],
+      [
+       "Aman's office",
+       "8",
+       "Mixed",
+       "Yes"
+      ],
+      [
+       "Nair family",
+       "4",
+       "Jain",
+       "Yes"
+      ],
+      [
+       "College gang",
+       "12",
+       "Mixed",
+       "Pending"
+      ],
+      [
+       "Iyer family",
+       "3",
+       "Veg",
+       "No"
+      ],
+      [
+       "Khan family",
+       "6",
+       "Mixed",
+       "Pending"
+      ]
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "RSVPs by week",
+     "kind": "bar",
+     "values": [
+      5,
+      18,
+      30,
+      24,
+      19,
+      12,
+      8
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Needs follow-up",
+     "items": [
+      {
+       "title": "College gang",
+       "subtitle": "12 guests",
+       "emoji": "📞",
+       "meta": "Call"
+      },
+      {
+       "title": "Khan family",
+       "subtitle": "6 guests",
+       "emoji": "💬",
+       "meta": "WhatsApp"
+      },
+      {
+       "title": "Uncle Rajesh",
+       "subtitle": "2 guests",
+       "emoji": "✉️",
+       "meta": "Remind"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Send RSVP reminders"
+    }
+   ]
+  },
+  {
+   "id": "events",
+   "name": "Events",
+   "icon": "🗓️",
+   "role": "couple",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Edit events",
+     "subtitle": "4 events",
+     "avatar": "🗓️"
+    },
+    {
+     "type": "list",
+     "title": "Events",
+     "items": [
+      {
+       "title": "Haldi",
+       "subtitle": "11 Dec · Villa Rose",
+       "emoji": "🌼",
+       "meta": "Edit"
+      },
+      {
+       "title": "Sangeet",
+       "subtitle": "11 Dec · Lawn",
+       "emoji": "🎶",
+       "meta": "Edit"
+      },
+      {
+       "title": "Pheras",
+       "subtitle": "12 Dec · Mandap",
+       "emoji": "🔥",
+       "meta": "Edit"
+      },
+      {
+       "title": "Reception",
+       "subtitle": "13 Dec · Ballroom",
+       "emoji": "🥂",
+       "meta": "Edit"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Events",
+       "value": "4"
+      },
+      {
+       "label": "Venues",
+       "value": "3"
+      },
+      {
+       "label": "Hotels",
+       "value": "3"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Event",
+      "Date",
+      "Venue",
+      "Invited"
+     ],
+     "rows": [
+      [
+       "Haldi",
+       "11 Dec",
+       "Villa Rose",
+       "60"
+      ],
+      [
+       "Sangeet",
+       "11 Dec",
+       "Lawn",
+       "120"
+      ],
+      [
+       "Pheras",
+       "12 Dec",
+       "Mandap",
+       "142"
+      ],
+      [
+       "Reception",
+       "13 Dec",
+       "Ballroom",
+       "142"
+      ],
+      [
+       "Farewell lunch",
+       "14 Dec",
+       "Haveli",
+       "40"
+      ]
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Event name",
+      "Date and time",
+      "Venue"
+     ],
+     "submit": "Save event"
+    },
+    {
+     "type": "button",
+     "label": "Add event"
+    }
+   ]
+  }
+ ]
+}

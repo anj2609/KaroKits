@@ -1,0 +1,852 @@
+{
+ "id": "tiffin-subscription-app",
+ "name": "Tiffin Subscription App",
+ "tagline": "Daily home-style meals on a weekly or monthly plan",
+ "description": "Daily meal subscriptions with menu, pause/skip and delivery tracking. Built for tiffin providers: subscribers choose a plan, see the weekly menu and pause or skip a day. The kitchen gets a cooking count and delivery route, and the admin sees renewals and payments.",
+ "category": "Food & hospitality",
+ "platform": "mobile",
+ "icon": "🍱",
+ "tags": [
+  "tiffin",
+  "meal plan",
+  "subscription",
+  "pause skip",
+  "daily meals",
+  "weekly menu",
+  "kitchen",
+  "route"
+ ],
+ "keywords": [
+  "tiffin service",
+  "dabba",
+  "mess",
+  "home food",
+  "monthly tiffin",
+  "office lunch",
+  "pg meals",
+  "ghar ka khana",
+  "thali plan",
+  "skip today",
+  "dabbawala",
+  "meal subscription",
+  "veg tiffin",
+  "hostel mess app"
+ ],
+ "inspiredBy": [
+  "Swiggy Daily",
+  "local tiffin services"
+ ],
+ "idealFor": [
+  "Home-kitchen tiffin services",
+  "Hostel and PG mess owners",
+  "Office lunch caterers",
+  "Diet meal providers"
+ ],
+ "channels": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "pricing": {
+  "tier": "Mobile Pro",
+  "oneTime": 150000,
+  "monthly": 10000,
+  "yearOne": 270000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#EA580C",
+  "accent": "#FDE68A",
+  "mode": "light",
+  "font": "rounded",
+  "radius": 16
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Google Maps",
+  "Razorpay",
+  "Firebase Cloud Messaging"
+ ],
+ "roles": [
+  {
+   "id": "customer",
+   "name": "Customer",
+   "icon": "🙋",
+   "description": "Subscribes, sees the menu, pauses or skips meals"
+  },
+  {
+   "id": "kitchen-rider",
+   "name": "Kitchen/Rider",
+   "icon": "👩‍🍳",
+   "description": "Gets daily meal counts and a delivery route"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Manages plans, renewals and payments",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "plans",
+   "name": "Meal plans",
+   "icon": "📅",
+   "description": "Lunch, dinner or both, weekly or monthly.",
+   "core": true
+  },
+  {
+   "id": "menu",
+   "name": "Weekly menu",
+   "icon": "🍛",
+   "description": "Menu for each day with veg and Jain options.",
+   "core": true
+  },
+  {
+   "id": "skip",
+   "name": "Pause & skip",
+   "icon": "⏸️",
+   "description": "Skip a day or pause the plan with one tap.",
+   "screen": "manage"
+  },
+  {
+   "id": "tracking",
+   "name": "Delivery tracking",
+   "icon": "🛵",
+   "description": "See when the dabba leaves and arrives."
+  },
+  {
+   "id": "count",
+   "name": "Daily cooking count",
+   "icon": "🧮",
+   "description": "Kitchen sees today's meals by type and area.",
+   "screen": "cooking"
+  },
+  {
+   "id": "renewals",
+   "name": "Auto-renewal & UPI",
+   "icon": "🔁",
+   "description": "Reminder and UPI payment before the plan ends."
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Today",
+   "icon": "🍱",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Good morning, Rohan",
+     "subtitle": "Lunch arrives 12:30 to 1:00",
+     "avatar": "🙋"
+    },
+    {
+     "type": "countdown",
+     "label": "Skip tomorrow's meal before",
+     "minutes": 120,
+     "sub": "Cut-off 9:00 PM tonight"
+    },
+    {
+     "type": "tracker",
+     "steps": [
+      "Cooking",
+      "Packed",
+      "Out for delivery",
+      "Delivered"
+     ],
+     "current": 1,
+     "eta": "35 min",
+     "mover": "🍱",
+     "title": "Today's lunch · Veg Thali"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Today",
+      "Tomorrow",
+      "This week",
+      "Add-ons"
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Tue",
+       "subtitle": "Aloo Gobi + Dal",
+       "emoji": "🥘",
+       "meta": "Veg"
+      },
+      {
+       "title": "Wed",
+       "subtitle": "Paneer + Jeera Rice",
+       "emoji": "🍚",
+       "meta": "Veg"
+      },
+      {
+       "title": "Thu",
+       "subtitle": "Chole Bhature",
+       "emoji": "🫓",
+       "meta": "Veg"
+      },
+      {
+       "title": "Fri",
+       "subtitle": "Kadhi Pakoda + Rice",
+       "emoji": "🍛",
+       "meta": "Veg"
+      },
+      {
+       "title": "Sat",
+       "subtitle": "Veg Pulao + Raita",
+       "emoji": "🍚",
+       "meta": "Veg"
+      },
+      {
+       "title": "Sun",
+       "subtitle": "Sunday Special Thali",
+       "emoji": "🍱",
+       "meta": "Veg"
+      }
+     ],
+     "title": "This week"
+    },
+    {
+     "type": "progress",
+     "label": "18 of 26 meals left",
+     "value": 30
+    },
+    {
+     "type": "cards",
+     "title": "Add-ons",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Sweet dish",
+       "subtitle": "Gulab jamun",
+       "emoji": "🍮",
+       "meta": "₹25"
+      },
+      {
+       "title": "Extra roti",
+       "subtitle": "2 pcs",
+       "emoji": "🫓",
+       "meta": "₹12"
+      },
+      {
+       "title": "Buttermilk",
+       "subtitle": "200 ml",
+       "emoji": "🥛",
+       "meta": "₹15"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Renews on 28 Mar · 18 meals left",
+     "emoji": "🔁"
+    },
+    {
+     "type": "button",
+     "label": "Go to Manage"
+    }
+   ]
+  },
+  {
+   "id": "plans",
+   "name": "Plans",
+   "icon": "📅",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Choose a plan"
+    },
+    {
+     "type": "hero",
+     "title": "Try 6 days for ₹690",
+     "subtitle": "No lock-in, cancel anytime",
+     "cta": "Start trial",
+     "emoji": "🥗"
+    },
+    {
+     "type": "cards",
+     "layout": "grid",
+     "items": [
+      {
+       "title": "Lunch only",
+       "subtitle": "26 days",
+       "emoji": "🍛",
+       "meta": "₹2,600"
+      },
+      {
+       "title": "Lunch + Dinner",
+       "subtitle": "26 days",
+       "emoji": "🍱",
+       "meta": "₹4,700"
+      },
+      {
+       "title": "Trial week",
+       "subtitle": "6 days",
+       "emoji": "🥗",
+       "meta": "₹690"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "layout": "grid",
+     "items": [
+      {
+       "title": "Lunch only",
+       "subtitle": "26 days",
+       "emoji": "🍛",
+       "meta": "₹2,600"
+      },
+      {
+       "title": "Lunch + Dinner",
+       "subtitle": "26 days",
+       "emoji": "🍱",
+       "meta": "₹4,700"
+      },
+      {
+       "title": "Trial week",
+       "subtitle": "6 days",
+       "emoji": "🥗",
+       "meta": "₹690"
+      },
+      {
+       "title": "Dinner only",
+       "subtitle": "26 days",
+       "emoji": "🌙",
+       "meta": "₹2,400"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Veg",
+      "Jain",
+      "Non-veg"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Every plan includes",
+     "items": [
+      {
+       "title": "3 rotis + sabzi + dal",
+       "subtitle": "Home-style",
+       "emoji": "🍛",
+       "meta": "Daily"
+      },
+      {
+       "title": "Rice, salad, raita",
+       "subtitle": "Fresh",
+       "emoji": "🥗",
+       "meta": "Daily"
+      },
+      {
+       "title": "Free delivery",
+       "subtitle": "Within 5 km",
+       "emoji": "🛵",
+       "meta": "₹0"
+      },
+      {
+       "title": "Skip or pause",
+       "subtitle": "Till 9 am",
+       "emoji": "⏸️",
+       "meta": "Free"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Refer a friend and get 2 free meals",
+     "emoji": "🎁"
+    },
+    {
+     "type": "button",
+     "label": "Subscribe with UPI and see Today"
+    }
+   ]
+  },
+  {
+   "id": "manage",
+   "name": "Manage",
+   "icon": "⏸️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Pause or skip"
+    },
+    {
+     "type": "poll",
+     "question": "Tomorrow's sabzi?",
+     "options": [
+      "Aloo gobhi",
+      "Paneer bhurji",
+      "Mix veg"
+     ],
+     "votes": [
+      42,
+      67,
+      31
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Lunch",
+      "Dinner",
+      "Both"
+     ]
+    },
+    {
+     "type": "calendar",
+     "title": "March",
+     "slots": [
+      "Skip Tue",
+      "Skip Wed",
+      "Skip Thu",
+      "Pause all"
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Skip before 9 am to avoid being charged",
+     "emoji": "⏸️"
+    },
+    {
+     "type": "list",
+     "title": "Upcoming skips",
+     "items": [
+      {
+       "title": "Tue, 12 Mar",
+       "subtitle": "Skipped by you",
+       "emoji": "⏸️",
+       "meta": "Skipped"
+      },
+      {
+       "title": "Thu, 14 Mar",
+       "subtitle": "Holi holiday",
+       "emoji": "🎨",
+       "meta": "Paused"
+      },
+      {
+       "title": "Fri, 15 Mar",
+       "subtitle": "Regular delivery",
+       "emoji": "🍛",
+       "meta": "Active"
+      },
+      {
+       "title": "Sat, 16 Mar",
+       "subtitle": "Regular delivery",
+       "emoji": "🍛",
+       "meta": "Active"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "2 skips used of 4 this month",
+     "value": 50
+    },
+    {
+     "type": "button",
+     "label": "Confirm and go to Today"
+    }
+   ]
+  },
+  {
+   "id": "cooking",
+   "name": "Kitchen",
+   "icon": "👩‍🍳",
+   "role": "kitchen-rider",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Today's cooking",
+     "subtitle": "Sharma Tiffins"
+    },
+    {
+     "type": "checklist",
+     "title": "Batch prep · 120 tiffins",
+     "items": [
+      "Dal tadka ready",
+      "Rotis counted",
+      "Rice packed",
+      "Sabzi portioned",
+      "Labels printed"
+     ],
+     "done": [
+      0,
+      1
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Order cut-off: 9:00 am today",
+     "emoji": "⏰"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Veg",
+       "value": "84"
+      },
+      {
+       "label": "Jain",
+       "value": "12"
+      },
+      {
+       "label": "Non-veg",
+       "value": "20"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Rajma Chawal",
+       "subtitle": "116 dabbas",
+       "emoji": "🍛",
+       "meta": "12:00"
+      },
+      {
+       "title": "Extra roti",
+       "subtitle": "210 pcs",
+       "emoji": "🫓",
+       "meta": "12:15"
+      },
+      {
+       "title": "Dal Fry",
+       "subtitle": "104 dabbas",
+       "emoji": "🥘",
+       "meta": "12:05"
+      },
+      {
+       "title": "Jeera Rice",
+       "subtitle": "116 dabbas",
+       "emoji": "🍚",
+       "meta": "12:10"
+      }
+     ],
+     "title": "Cooking order"
+    },
+    {
+     "type": "list",
+     "title": "Packing",
+     "items": [
+      {
+       "title": "Route 1 · Powai",
+       "subtitle": "38 dabbas",
+       "emoji": "📦",
+       "meta": "12:20"
+      },
+      {
+       "title": "Route 2 · Andheri East",
+       "subtitle": "22 dabbas",
+       "emoji": "📦",
+       "meta": "12:30"
+      },
+      {
+       "title": "Route 3 · Goregaon",
+       "subtitle": "31 dabbas",
+       "emoji": "📦",
+       "meta": "12:35"
+      },
+      {
+       "title": "Route 4 · Vikhroli",
+       "subtitle": "19 dabbas",
+       "emoji": "📦",
+       "meta": "12:40"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Cooked: 82 of 116 dabbas",
+     "value": 70
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Ingredient",
+      "Needed",
+      "In stock"
+     ],
+     "rows": [
+      [
+       "Rajma",
+       "18 kg",
+       "24 kg"
+      ],
+      [
+       "Rice",
+       "22 kg",
+       "30 kg"
+      ],
+      [
+       "Atta",
+       "16 kg",
+       "12 kg"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "route",
+   "name": "Route",
+   "icon": "🛵",
+   "role": "kitchen-rider",
+   "blocks": [
+    {
+     "type": "map",
+     "label": "Route 2 · Andheri East · 22 stops"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Rohan M.",
+       "subtitle": "Hiranandani, Flat 504",
+       "emoji": "📍",
+       "meta": "12:40"
+      },
+      {
+       "title": "Pooja K.",
+       "subtitle": "Sakinaka, Bldg 7",
+       "emoji": "📍",
+       "meta": "12:50"
+      },
+      {
+       "title": "Karan V.",
+       "subtitle": "Saki Naka, Bldg 12",
+       "emoji": "📍",
+       "meta": "1:05"
+      },
+      {
+       "title": "Sneha R.",
+       "subtitle": "Chandivali, Tower 3",
+       "emoji": "📍",
+       "meta": "1:12"
+      }
+     ],
+     "title": "Next stops"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Rohan M.",
+       "subtitle": "Hiranandani, Flat 504",
+       "emoji": "📍",
+       "meta": "12:40"
+      },
+      {
+       "title": "Pooja K.",
+       "subtitle": "Sakinaka, Bldg 7",
+       "emoji": "📍",
+       "meta": "12:50"
+      },
+      {
+       "title": "Amit D.",
+       "subtitle": "Powai, Lake Homes B2",
+       "emoji": "📍",
+       "meta": "12:58"
+      },
+      {
+       "title": "Sneha R.",
+       "subtitle": "Chandivali, Tower 3",
+       "emoji": "📍",
+       "meta": "1:05"
+      },
+      {
+       "title": "Karan V.",
+       "subtitle": "Saki Naka, Bldg 12",
+       "emoji": "📍",
+       "meta": "1:12"
+      }
+     ],
+     "title": "Next stops"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Delivered",
+       "value": "9 of 22"
+      },
+      {
+       "label": "Distance",
+       "value": "14 km"
+      },
+      {
+       "label": "Earned",
+       "value": "₹360"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Route 2: 40% done",
+     "value": 40
+    },
+    {
+     "type": "button",
+     "label": "Mark delivered"
+    }
+   ]
+  },
+  {
+   "id": "ops",
+   "name": "Admin",
+   "icon": "🛠️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Subscriptions",
+     "subtitle": "This month"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Tiffins today",
+       "value": 1180,
+       "live": true
+      },
+      {
+       "label": "Active plans",
+       "value": 3420
+      },
+      {
+       "label": "Paused",
+       "value": 96
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Active",
+       "value": "412"
+      },
+      {
+       "label": "Renewals due",
+       "value": "37"
+      },
+      {
+       "label": "Revenue",
+       "value": "₹9.8L"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "New subscribers",
+     "kind": "line",
+     "values": [
+      8,
+      12,
+      9,
+      15,
+      18,
+      14,
+      20,
+      17,
+      22,
+      19
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Customer",
+      "Plan",
+      "Ends",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Rohan M.",
+       "Lunch",
+       "28 Mar",
+       "Active"
+      ],
+      [
+       "Pooja K.",
+       "Both",
+       "02 Apr",
+       "Active"
+      ],
+      [
+       "Amit D.",
+       "Lunch",
+       "20 Mar",
+       "Renew due"
+      ],
+      [
+       "Sneha R.",
+       "Dinner",
+       "25 Mar",
+       "Paused"
+      ],
+      [
+       "Karan V.",
+       "Both",
+       "10 Apr",
+       "Active"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Renewals due",
+     "items": [
+      {
+       "title": "Amit D.",
+       "subtitle": "Lunch · ends 20 Mar",
+       "emoji": "🔔",
+       "meta": "Remind"
+      },
+      {
+       "title": "Neha S.",
+       "subtitle": "Both · ends 22 Mar",
+       "emoji": "🔔",
+       "meta": "Remind"
+      },
+      {
+       "title": "Vivek P.",
+       "subtitle": "Lunch · ends 24 Mar",
+       "emoji": "🔔",
+       "meta": "Remind"
+      },
+      {
+       "title": "Pooja K.",
+       "subtitle": "Both · ends 26 Mar",
+       "emoji": "🔔",
+       "meta": "Remind"
+      }
+     ],
+     "feature": "renewals"
+    },
+    {
+     "type": "banner",
+     "text": "Menu for next week is not published yet",
+     "emoji": "📝"
+    }
+   ]
+  }
+ ],
+ "highlight": "Today's tiffin tracker with skip cut-off timer"
+}

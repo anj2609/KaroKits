@@ -1,0 +1,24 @@
+{
+  "module": "bookings",
+  "roles": { "customer": "client", "owner": "provider" },
+  "capabilities": { "deposit": "deposit", "whatsapp-reminders": "reminders", "feedback": "feedback", "staff-roster": "roster", "day-view": "day-view" },
+  "open": "10:00",
+  "close": "20:00",
+  "slotMinutes": 30,
+  "days": 7,
+  "depositPct": 20,
+  "services": [
+    { "id": "haircut", "name": "Haircut & blow-dry", "emoji": "💇", "minutes": 45, "price": 600, "category": "Hair" },
+    { "id": "colour", "name": "Global hair colour", "emoji": "🎨", "minutes": 120, "price": 2800, "category": "Hair" },
+    { "id": "keratin", "name": "Keratin treatment", "emoji": "✨", "minutes": 150, "price": 4500, "category": "Hair" },
+    { "id": "mani", "name": "Gel manicure", "emoji": "💅", "minutes": 60, "price": 900, "category": "Nails" },
+    { "id": "pedi", "name": "Spa pedicure", "emoji": "🦶", "minutes": 60, "price": 1100, "category": "Nails" },
+    { "id": "facial", "name": "Hydra facial", "emoji": "🧖", "minutes": 75, "price": 2200, "category": "Skin" },
+    { "id": "massage", "name": "Head & shoulder massage", "emoji": "💆", "minutes": 30, "price": 500, "category": "Spa" }
+  ],
+  "staff": [
+    { "id": "ananya", "name": "Ananya", "emoji": "👩‍🎨", "skills": ["haircut", "colour", "keratin"] },
+    { "id": "rohan", "name": "Rohan", "emoji": "🧔", "skills": ["haircut", "massage"] },
+    { "id": "meera", "name": "Meera", "emoji": "💁‍♀️", "skills": ["mani", "pedi", "facial", "massage"] }
+  ]
+}

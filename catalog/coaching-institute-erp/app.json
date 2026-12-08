@@ -1,0 +1,915 @@
+{
+ "id": "coaching-institute-erp",
+ "name": "Coaching Institute ERP",
+ "tagline": "Admissions, fees, staff and results for a coaching centre",
+ "highlight": "Live admissions counter, pipeline board and fee QR",
+ "description": "One system for the whole coaching centre: admission enquiries to enrolment, batch and fee management, staff attendance and salaries, and test results. The front office runs it on the web, teachers take attendance and enter marks, and parents follow results and fees on their phones.",
+ "category": "Education",
+ "platform": "web",
+ "icon": "🏢",
+ "tags": [
+  "coaching erp",
+  "admissions",
+  "fees",
+  "staff",
+  "results",
+  "batches",
+  "institute",
+  "management"
+ ],
+ "keywords": [
+  "coaching centre software",
+  "institute management",
+  "student admission",
+  "fee collection",
+  "staff salary",
+  "faculty attendance",
+  "result report card",
+  "id cards",
+  "batch management",
+  "enquiry follow up",
+  "receipt printing",
+  "parent app",
+  "neet jee institute",
+  "branch management"
+ ],
+ "inspiredBy": [
+  "Teachmint",
+  "Fedena"
+ ],
+ "idealFor": [
+  "Multi-batch coaching centres",
+  "JEE, NEET and UPSC institutes",
+  "Skill and computer training centres",
+  "Chains with several branches"
+ ],
+ "channels": [
+  "Web"
+ ],
+ "pricing": {
+  "tier": "Pro",
+  "oneTime": 100000,
+  "monthly": 10000,
+  "yearOne": 220000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#0369A1",
+  "accent": "#F59E0B",
+  "mode": "light",
+  "font": "inter",
+  "radius": 8
+ },
+ "stack": [
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay",
+  "SMS & WhatsApp gateway"
+ ],
+ "roles": [
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🧑‍💼",
+   "description": "Runs admissions, fees, batches and reports",
+   "platform": "web"
+  },
+  {
+   "id": "teacher",
+   "name": "Teacher",
+   "icon": "👩‍🏫",
+   "description": "Takes attendance, enters marks and sees timetable",
+   "platform": "web"
+  },
+  {
+   "id": "parent",
+   "name": "Parent",
+   "icon": "👪",
+   "description": "Follows attendance, results and fee dues",
+   "platform": "mobile"
+  }
+ ],
+ "features": [
+  {
+   "id": "admissions",
+   "name": "Admissions",
+   "icon": "📥",
+   "description": "Enquiry to enrolment with follow-up reminders.",
+   "core": true
+  },
+  {
+   "id": "fees",
+   "name": "Fee management",
+   "icon": "💰",
+   "description": "Instalments, receipts and dues.",
+   "core": true
+  },
+  {
+   "id": "batches",
+   "name": "Batches & timetable",
+   "icon": "🗓️",
+   "description": "Batches, rooms, teachers and timings."
+  },
+  {
+   "id": "staff",
+   "name": "Staff & salaries",
+   "icon": "👥",
+   "description": "Faculty attendance and monthly payroll."
+  },
+  {
+   "id": "results",
+   "name": "Results & report cards",
+   "icon": "📊",
+   "description": "Marks entry and printable report cards.",
+   "screen": "marks"
+  },
+  {
+   "id": "idcards",
+   "name": "ID cards",
+   "icon": "🪪",
+   "description": "Print student ID cards in bulk."
+  },
+  {
+   "id": "alerts",
+   "name": "SMS & WhatsApp alerts",
+   "icon": "🔔",
+   "description": "Dues, absence and result messages."
+  },
+  {
+   "id": "branches",
+   "name": "Multi-branch view",
+   "icon": "🏬",
+   "description": "Compare branches in one dashboard."
+  }
+ ],
+ "screens": [
+  {
+   "id": "dash",
+   "name": "Dashboard",
+   "icon": "🏢",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Vidya Coaching Centre",
+     "subtitle": "Central branch · Today",
+     "avatar": "🏢"
+    },
+    {
+     "items": [
+      {
+       "label": "Students",
+       "value": 842,
+       "live": true
+      },
+      {
+       "label": "Fees today",
+       "value": 64500,
+       "prefix": "₹",
+       "live": true
+      },
+      {
+       "label": "New enquiries",
+       "value": 19,
+       "live": true
+      }
+     ],
+     "type": "counter"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Students",
+       "value": "1,240"
+      },
+      {
+       "label": "Fees due",
+       "value": "₹8.4L"
+      },
+      {
+       "label": "Enquiries",
+       "value": "46"
+      },
+      {
+       "label": "Staff",
+       "value": "38"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Admissions per month",
+     "kind": "bar",
+     "values": [
+      120,
+      140,
+      110,
+      180,
+      210,
+      190,
+      230,
+      250
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Faculty",
+      "Subject",
+      "Batch",
+      "Attendance"
+     ],
+     "rows": [
+      [
+       "Dr. Rao",
+       "Physics",
+       "NEET A",
+       "96%"
+      ],
+      [
+       "Ms. Iyer",
+       "Chemistry",
+       "JEE B",
+       "92%"
+      ],
+      [
+       "Mr. Khan",
+       "Maths",
+       "JEE A",
+       "94%"
+      ],
+      [
+       "Ms. Das",
+       "Biology",
+       "NEET B",
+       "90%"
+      ],
+      [
+       "Mr. Nair",
+       "English",
+       "Class 10",
+       "95%"
+      ]
+     ],
+     "feature": "staff"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Branch",
+      "Students",
+      "Fees due",
+      "Staff"
+     ],
+     "rows": [
+      [
+       "Central",
+       "620",
+       "₹3.2L",
+       "18"
+      ],
+      [
+       "North",
+       "340",
+       "₹2.8L",
+       "10"
+      ],
+      [
+       "East",
+       "280",
+       "₹2.4L",
+       "10"
+      ],
+      [
+       "South",
+       "180",
+       "₹1.1L",
+       "6"
+      ],
+      [
+       "West",
+       "160",
+       "₹0.9L",
+       "5"
+      ]
+     ],
+     "feature": "branches"
+    },
+    {
+     "type": "list",
+     "title": "Today",
+     "items": [
+      {
+       "title": "6 new enquiries",
+       "subtitle": "2 demo classes booked",
+       "emoji": "📥",
+       "meta": "View"
+      },
+      {
+       "title": "₹1.2L collected",
+       "subtitle": "14 payments",
+       "emoji": "💰",
+       "meta": "View"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Open Admissions"
+    }
+   ]
+  },
+  {
+   "id": "admissions",
+   "name": "Admissions",
+   "icon": "📥",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Admissions",
+     "subtitle": "46 open enquiries",
+     "avatar": "📥"
+    },
+    {
+     "columns": [
+      {
+       "title": "Enquiry",
+       "cards": [
+        "Ritika, Class 11",
+        "Arjun, Class 12"
+       ]
+      },
+      {
+       "title": "Demo class",
+       "cards": [
+        "Pooja, NEET"
+       ]
+      },
+      {
+       "title": "Enrolled",
+       "cards": [
+        "Sahil, JEE"
+       ]
+      }
+     ],
+     "feature": "admissions",
+     "type": "kanban"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Enquiries",
+       "value": "46"
+      },
+      {
+       "label": "Demo",
+       "value": "12"
+      },
+      {
+       "label": "Admitted",
+       "value": "8"
+      },
+      {
+       "label": "Conv.",
+       "value": "17%"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Name",
+      "Course",
+      "Stage",
+      "Counsellor"
+     ],
+     "rows": [
+      [
+       "Riya Verma",
+       "NEET 2027",
+       "Counselling",
+       "Neha"
+      ],
+      [
+       "Sahil Jain",
+       "JEE 2027",
+       "Demo class",
+       "Ravi"
+      ],
+      [
+       "Pooja N",
+       "Class 10",
+       "Enquiry",
+       "Neha"
+      ],
+      [
+       "Aman Das",
+       "NEET 2027",
+       "Admitted",
+       "Ravi"
+      ],
+      [
+       "Kavya R",
+       "JEE 2027",
+       "Counselling",
+       "Neha"
+      ],
+      [
+       "Imran K",
+       "Class 9",
+       "Demo class",
+       "Ravi"
+      ]
+     ],
+     "feature": "admissions"
+    },
+    {
+     "type": "chart",
+     "title": "Enquiries per week",
+     "kind": "line",
+     "values": [
+      18,
+      22,
+      30,
+      26,
+      34,
+      40,
+      46
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Student name",
+      "Phone",
+      "Course"
+     ],
+     "submit": "Add enquiry"
+    },
+    {
+     "type": "button",
+     "label": "Convert to admission"
+    }
+   ]
+  },
+  {
+   "id": "fees",
+   "name": "Fees",
+   "icon": "💰",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Fee collection",
+     "subtitle": "This month",
+     "avatar": "💰"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Collected",
+       "value": "₹14.2L"
+      },
+      {
+       "label": "Pending",
+       "value": "₹8.4L"
+      },
+      {
+       "label": "Defaulters",
+       "value": "41"
+      },
+      {
+       "label": "Today",
+       "value": "₹1.2L"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Collection per week",
+     "kind": "bar",
+     "values": [
+      2.8,
+      3.4,
+      4.1,
+      3.9,
+      2.6,
+      3.3,
+      3.7
+     ],
+     "feature": "fees"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Student",
+      "Instalment",
+      "Due",
+      "Amount"
+     ],
+     "rows": [
+      [
+       "Riya Verma",
+       "2 of 4",
+       "5 Nov",
+       "₹18,000"
+      ],
+      [
+       "Sahil Jain",
+       "1 of 4",
+       "Paid",
+       "₹24,000"
+      ],
+      [
+       "Pooja N",
+       "3 of 3",
+       "8 Nov",
+       "₹6,500"
+      ],
+      [
+       "Aman Das",
+       "2 of 4",
+       "10 Nov",
+       "₹18,000"
+      ],
+      [
+       "Kavya R",
+       "1 of 4",
+       "12 Nov",
+       "₹24,000"
+      ]
+     ],
+     "feature": "fees"
+    },
+    {
+     "type": "list",
+     "title": "Recent payments",
+     "items": [
+      {
+       "title": "Sahil Jain",
+       "subtitle": "UPI · 3 Nov",
+       "emoji": "✅",
+       "meta": "₹24,000"
+      },
+      {
+       "title": "Meera P",
+       "subtitle": "Cash · 3 Nov",
+       "emoji": "✅",
+       "meta": "₹12,000"
+      },
+      {
+       "title": "Dev S",
+       "subtitle": "Card · 2 Nov",
+       "emoji": "✅",
+       "meta": "₹18,000"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Send fee reminders",
+     "feature": "alerts"
+    }
+   ]
+  },
+  {
+   "id": "attend",
+   "name": "Attendance",
+   "icon": "✅",
+   "role": "teacher",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "My batches",
+     "subtitle": "Today",
+     "avatar": "✅"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Batches",
+       "value": "3"
+      },
+      {
+       "label": "Students",
+       "value": "176"
+      },
+      {
+       "label": "Present",
+       "value": "158"
+      },
+      {
+       "label": "Avg",
+       "value": "90%"
+      }
+     ]
+    },
+    {
+     "title": "Before first class",
+     "items": [
+      "Open the room",
+      "Print attendance sheet",
+      "Check projector",
+      "Share the test schedule"
+     ],
+     "done": [
+      0
+     ],
+     "type": "checklist"
+    },
+    {
+     "type": "list",
+     "title": "Today's classes",
+     "items": [
+      {
+       "title": "NEET 2027 A",
+       "subtitle": "8:00 am · Physics",
+       "emoji": "✅",
+       "meta": "Mark"
+      },
+      {
+       "title": "JEE 2027 B",
+       "subtitle": "4:00 pm · Physics",
+       "emoji": "📚",
+       "meta": "Mark"
+      },
+      {
+       "title": "Class 12 C",
+       "subtitle": "6:00 pm · Physics",
+       "emoji": "📚",
+       "meta": "Mark"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Student",
+      "Batch",
+      "Today",
+      "Month"
+     ],
+     "rows": [
+      [
+       "Riya Verma",
+       "NEET A",
+       "Present",
+       "91%"
+      ],
+      [
+       "Aman Das",
+       "NEET A",
+       "Present",
+       "88%"
+      ],
+      [
+       "Sahil Jain",
+       "JEE B",
+       "Absent",
+       "84%"
+      ],
+      [
+       "Kavya R",
+       "JEE B",
+       "Present",
+       "95%"
+      ],
+      [
+       "Imran K",
+       "Class 12 C",
+       "Late",
+       "87%"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Batches & rooms",
+     "items": [
+      {
+       "title": "NEET 2027 A",
+       "subtitle": "8 am · Room 3",
+       "emoji": "🗓️",
+       "meta": "62"
+      },
+      {
+       "title": "JEE 2027 B",
+       "subtitle": "4 pm · Room 5",
+       "emoji": "🗓️",
+       "meta": "58"
+      },
+      {
+       "title": "Class 12 C",
+       "subtitle": "6 pm · Room 2",
+       "emoji": "🗓️",
+       "meta": "56"
+      }
+     ],
+     "feature": "batches"
+    },
+    {
+     "type": "button",
+     "label": "Save attendance"
+    }
+   ]
+  },
+  {
+   "id": "marks",
+   "name": "Marks",
+   "icon": "📊",
+   "role": "teacher",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Enter marks",
+     "subtitle": "Unit test 3",
+     "avatar": "📊"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Students",
+       "value": "62"
+      },
+      {
+       "label": "Avg",
+       "value": "71"
+      },
+      {
+       "label": "Highest",
+       "value": "96"
+      },
+      {
+       "label": "Absent",
+       "value": "3"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Batch",
+      "Student",
+      "Marks / 100"
+     ],
+     "submit": "Save marks"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Student",
+      "Marks",
+      "Rank",
+      "Change"
+     ],
+     "rows": [
+      [
+       "Neha S",
+       "96",
+       "1",
+       "+2"
+      ],
+      [
+       "Riya Verma",
+       "82",
+       "4",
+       "+1"
+      ],
+      [
+       "Aman Das",
+       "76",
+       "9",
+       "-2"
+      ],
+      [
+       "Kavya R",
+       "74",
+       "11",
+       "+3"
+      ],
+      [
+       "Imran K",
+       "68",
+       "18",
+       "0"
+      ]
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Marks distribution",
+     "kind": "bar",
+     "values": [
+      2,
+      5,
+      9,
+      14,
+      16,
+      10,
+      6
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Publish results"
+    }
+   ]
+  },
+  {
+   "id": "child",
+   "name": "My child",
+   "icon": "👪",
+   "role": "parent",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Riya Verma",
+     "subtitle": "NEET 2027 · Batch A",
+     "avatar": "👩‍🎓"
+    },
+    {
+     "label": "Student ID and fee QR",
+     "code": "VCC-RIYA-2287",
+     "sub": "Scan at the gate or fee desk",
+     "feature": "idcards",
+     "type": "qr"
+    },
+    {
+     "type": "progress",
+     "label": "Attendance 91%",
+     "value": 91
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Rank",
+       "value": "4"
+      },
+      {
+       "label": "Avg",
+       "value": "79%"
+      },
+      {
+       "label": "Tests",
+       "value": "6"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Updates",
+     "items": [
+      {
+       "title": "Unit test 3",
+       "subtitle": "82 / 100 · Rank 4",
+       "emoji": "📊",
+       "meta": "Good"
+      },
+      {
+       "title": "Fee instalment 2",
+       "subtitle": "Due 5 Nov",
+       "emoji": "💰",
+       "meta": "₹18,000"
+      },
+      {
+       "title": "Homework",
+       "subtitle": "Optics sheet · due Fri",
+       "emoji": "📝",
+       "meta": "Pending"
+      },
+      {
+       "title": "Parent meet",
+       "subtitle": "Sat 11 am",
+       "emoji": "📢",
+       "meta": "RSVP"
+      }
+     ],
+     "feature": "alerts"
+    },
+    {
+     "type": "chart",
+     "title": "Test scores",
+     "kind": "line",
+     "values": [
+      58,
+      62,
+      68,
+      71,
+      75,
+      79,
+      82
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Pay by UPI"
+    }
+   ]
+  }
+ ]
+}

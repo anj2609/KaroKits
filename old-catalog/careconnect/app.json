@@ -1,0 +1,92 @@
+{
+  "id": "careconnect",
+  "name": "CareConnect",
+  "tagline": "Doctor appointments, video consults and e-prescriptions",
+  "description": "Patients find the right specialist, book an in-clinic or video visit and get the prescription on their phone. Clinics manage doctor schedules, consult notes and follow-ups in one place.",
+  "category": "Healthcare",
+  "platform": "mobile",
+  "icon": "🩺",
+  "tags": ["doctor", "healthcare", "telemedicine", "consultation", "clinic", "prescriptions", "medical", "patients"],
+  "keywords": ["hospital", "physician", "dentist", "paediatrician", "dermatologist", "video consultation", "teleconsult", "pharmacy", "lab tests", "health records", "diagnostics", "ayurveda", "physiotherapy", "polyclinic", "opd"],
+  "idealFor": ["Clinics & polyclinics", "Independent doctors", "Diagnostic labs", "Hospitals"],
+  "complexity": "advanced",
+  "launchTime": "Launch in ~1 week",
+  "theme": { "primary": "#0891B2", "accent": "#34D399", "mode": "light", "font": "inter", "radius": 16 },
+  "stack": ["Flutter", "Node.js", "PostgreSQL", "Agora"],
+  "sample": true,
+  "features": [
+    { "id": "appointments", "name": "Appointment booking", "icon": "📅", "description": "Choose a doctor, then a clinic or video slot.", "core": true, "screen": "book" },
+    { "id": "video-consult", "name": "Video consults", "icon": "📹", "description": "HD video visits with in-call notes.", "screen": "consult" },
+    { "id": "prescriptions", "name": "E-prescriptions", "icon": "💊", "description": "Digital prescriptions with dosage instructions." },
+    { "id": "records", "name": "Health records", "icon": "🗂️", "description": "Reports, scans and visit history in one place.", "screen": "records" },
+    { "id": "lab-tests", "name": "Lab tests at home", "icon": "🧪", "description": "Book home sample collection with reports online." },
+    { "id": "reminders", "name": "Medicine reminders", "icon": "⏰", "description": "Gentle nudges so no dose is missed." }
+  ],
+  "screens": [
+    {
+      "id": "home",
+      "name": "Home",
+      "icon": "🏠",
+      "blocks": [
+        { "type": "header", "title": "Hello, Neha", "subtitle": "How are you feeling today?", "avatar": "👩" },
+        { "type": "search", "placeholder": "Search doctors, symptoms, clinics" },
+        { "type": "banner", "feature": "reminders", "text": "Take Metformin 500 mg at 2 PM", "emoji": "⏰" },
+        { "type": "chips", "items": ["General", "Dental", "Skin", "Child", "Heart"] },
+        { "type": "cards", "title": "Top doctors", "layout": "row", "items": [
+          { "title": "Dr. Sameer Rao", "subtitle": "Cardiologist · 14 yrs", "emoji": "👨‍⚕️", "meta": "★ 4.9" },
+          { "title": "Dr. Ayesha Khan", "subtitle": "Dermatologist · 9 yrs", "emoji": "👩‍⚕️", "meta": "★ 4.8" },
+          { "title": "Dr. Kiran Iyer", "subtitle": "Paediatrician · 11 yrs", "emoji": "🧑‍⚕️", "meta": "★ 4.9" }
+        ] },
+        { "type": "cards", "title": "Lab tests at home", "layout": "row", "feature": "lab-tests", "items": [
+          { "title": "Full body checkup", "subtitle": "72 tests", "emoji": "🧪", "meta": "₹1,499" },
+          { "title": "Thyroid profile", "subtitle": "T3, T4, TSH", "emoji": "🩸", "meta": "₹499" }
+        ] }
+      ]
+    },
+    {
+      "id": "book",
+      "name": "Book",
+      "icon": "📅",
+      "blocks": [
+        { "type": "header", "title": "Dr. Ayesha Khan", "subtitle": "Dermatologist · Indiranagar", "avatar": "👩‍⚕️" },
+        { "type": "chips", "items": ["In-clinic · ₹600", "Video · ₹450"] },
+        { "type": "calendar", "title": "Tomorrow, 10 Dec", "slots": ["09:30", "10:00", "11:30", "16:00", "17:30", "19:00"] },
+        { "type": "form", "fields": ["Patient name", "Age", "Reason for visit"], "submit": "Confirm appointment" }
+      ]
+    },
+    {
+      "id": "consult",
+      "name": "Consult",
+      "icon": "📹",
+      "blocks": [
+        { "type": "header", "title": "Video consult", "subtitle": "Dr. Sameer Rao · 12:04", "avatar": "👨‍⚕️" },
+        { "type": "banner", "text": "Connected · HD video", "emoji": "📹" },
+        { "type": "chat", "messages": [
+          { "from": "them", "text": "Your BP looks well controlled now." },
+          { "from": "me", "text": "Should I continue the same tablet?" },
+          { "from": "them", "text": "Yes, and I'm adding one for cholesterol." }
+        ] },
+        { "type": "list", "title": "Prescribed today", "feature": "prescriptions", "items": [
+          { "title": "Atorvastatin 10 mg", "subtitle": "1 at night · 30 days", "emoji": "💊", "meta": "Rx" },
+          { "title": "Telmisartan 40 mg", "subtitle": "1 after breakfast", "emoji": "💊", "meta": "Rx" }
+        ] },
+        { "type": "button", "label": "End call" }
+      ]
+    },
+    {
+      "id": "records",
+      "name": "Records",
+      "icon": "🗂️",
+      "blocks": [
+        { "type": "header", "title": "Health records", "subtitle": "Neha Verma · 32 yrs" },
+        { "type": "stats", "items": [ { "label": "BP", "value": "118/76" }, { "label": "Sugar", "value": "96" }, { "label": "Weight", "value": "61 kg" } ] },
+        { "type": "chart", "title": "Fasting sugar (mg/dL)", "kind": "line", "values": [118, 112, 109, 104, 101, 99, 97, 96] },
+        { "type": "list", "items": [
+          { "title": "Blood test report", "subtitle": "Lab · 2 Dec", "emoji": "📄", "meta": "PDF" },
+          { "title": "Prescription", "subtitle": "Dr. Rao · 28 Nov", "emoji": "💊", "meta": "Rx" },
+          { "title": "Chest X-ray", "subtitle": "Scan · 14 Oct", "emoji": "🩻", "meta": "Image" }
+        ] }
+      ]
+    }
+  ]
+}

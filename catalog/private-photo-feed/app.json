@@ -1,0 +1,690 @@
+{
+ "id": "private-photo-feed",
+ "name": "Private Photo Feed",
+ "tagline": "A private photo feed for your family, class or trip group",
+ "description": "Photo feed with likes and comments for a family, class or trip group. Share photos only with people you invite, with a simple feed, likes, comments and albums, perfect for a family, school class or friends' trip. Members upload and react; the group owner invites people, manages albums and can download everything.",
+ "category": "Community & social",
+ "platform": "mobile",
+ "icon": "👨‍👩‍👧",
+ "tags": [
+  "private photos",
+  "family album",
+  "class photos",
+  "trip group",
+  "invite only",
+  "photo feed",
+  "shared album",
+  "memories"
+ ],
+ "keywords": [
+  "family photo sharing",
+  "school class group",
+  "trip photos",
+  "wedding photos",
+  "invite only",
+  "private album",
+  "whatsapp photo alternative",
+  "reunion photos",
+  "baby photos",
+  "shared gallery",
+  "download all photos",
+  "likes and comments",
+  "no ads",
+  "group memories",
+  "full quality"
+ ],
+ "inspiredBy": [
+  "Instagram",
+  "Google Photos"
+ ],
+ "idealFor": [
+  "Joint families",
+  "School and college classes",
+  "Friend and trip groups",
+  "Wedding and event hosts"
+ ],
+ "channels": [
+  "Web",
+  "Android"
+ ],
+ "pricing": {
+  "tier": "Growth",
+  "oneTime": 50000,
+  "monthly": 7500,
+  "yearOne": 140000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#F43F5E",
+  "accent": "#FDBA74",
+  "mode": "light",
+  "font": "rounded",
+  "radius": 22
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Cloudinary",
+  "Firebase Cloud Messaging"
+ ],
+ "roles": [
+  {
+   "id": "member",
+   "name": "Member",
+   "icon": "🙋",
+   "description": "Uploads photos, likes and comments"
+  },
+  {
+   "id": "admin",
+   "name": "Group owner",
+   "icon": "🛠️",
+   "description": "Invites people, manages albums and downloads",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "feed",
+   "name": "Private feed",
+   "icon": "🖼️",
+   "description": "Photos visible only to invited members.",
+   "core": true
+  },
+  {
+   "id": "invites",
+   "name": "Invite by link or number",
+   "icon": "🔗",
+   "description": "Join with a private link or phone number OTP.",
+   "core": true
+  },
+  {
+   "id": "albums",
+   "name": "Albums",
+   "icon": "📂",
+   "description": "Group photos by trip, event or year.",
+   "screen": "albums"
+  },
+  {
+   "id": "reactions",
+   "name": "Likes & comments",
+   "icon": "❤️",
+   "description": "Heart a photo or add a caption."
+  },
+  {
+   "id": "full-quality",
+   "name": "Full-quality uploads",
+   "icon": "🔍",
+   "description": "Originals stored, no heavy compression."
+  },
+  {
+   "id": "on-this-day",
+   "name": "On this day",
+   "icon": "🕰️",
+   "description": "Throwback photos from past years."
+  },
+  {
+   "id": "export",
+   "name": "Download everything",
+   "icon": "⬇️",
+   "description": "Owner exports all photos as a zip."
+  }
+ ],
+ "screens": [
+  {
+   "id": "feed",
+   "name": "Feed",
+   "icon": "🖼️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Sharma Family",
+     "subtitle": "14 members · 2 new today",
+     "avatar": "👨‍👩‍👧"
+    },
+    {
+     "type": "stories",
+     "items": [
+      {
+       "title": "Add",
+       "emoji": "➕"
+      },
+      {
+       "title": "Goa trip",
+       "emoji": "🏖️"
+      },
+      {
+       "title": "Diwali",
+       "emoji": "🪔"
+      },
+      {
+       "title": "Grandma",
+       "emoji": "👵"
+      },
+      {
+       "title": "Class 12",
+       "emoji": "🎓"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "All",
+      "Photos",
+      "Videos",
+      "Favourites"
+     ]
+    },
+    {
+     "type": "carousel",
+     "items": [
+      {
+       "title": "On this day, 2019",
+       "subtitle": "Family trip to Coorg",
+       "emoji": "🌄",
+       "tag": "Memory"
+      },
+      {
+       "title": "2 years ago",
+       "subtitle": "Aarav's first day at school",
+       "emoji": "🎒",
+       "tag": "Memory"
+      },
+      {
+       "title": "Last Diwali",
+       "subtitle": "Rangoli at home",
+       "emoji": "🪔",
+       "tag": "Memory"
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "label": "Then and now",
+     "before": "Aarav, 2019",
+     "after": "Aarav, today",
+     "beforeEmoji": "👶",
+     "afterEmoji": "🧒"
+    },
+    {
+     "type": "hero",
+     "title": "Munna's first day at school",
+     "subtitle": "Posted by Pooja · 12 hearts",
+     "cta": "❤️ Like",
+     "emoji": "🎒"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Dadi's birthday cake",
+       "subtitle": "Rakesh · 5 comments",
+       "emoji": "🎂",
+       "meta": "3h"
+      },
+      {
+       "title": "Ranthambore safari",
+       "subtitle": "Pooja · 14 photos",
+       "emoji": "🐅",
+       "meta": "Yest"
+      },
+      {
+       "title": "Nani's mango garden",
+       "subtitle": "Pooja · 9 photos",
+       "emoji": "🥭",
+       "meta": "Yest"
+      },
+      {
+       "title": "Holi at the terrace",
+       "subtitle": "Rakesh · 22 photos",
+       "emoji": "🎨",
+       "meta": "Mon"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Goa 2026",
+       "subtitle": "96 photos",
+       "emoji": "🏖️"
+      },
+      {
+       "title": "Diwali",
+       "subtitle": "120 photos",
+       "emoji": "🪔"
+      },
+      {
+       "title": "School days",
+       "subtitle": "54 photos",
+       "emoji": "🎒"
+      }
+     ],
+     "title": "Albums"
+    },
+    {
+     "type": "button",
+     "label": "Open Albums"
+    }
+   ]
+  },
+  {
+   "id": "albums",
+   "name": "Albums",
+   "icon": "📂",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Albums",
+     "subtitle": "6 albums · 482 photos"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Albums",
+       "value": "6"
+      },
+      {
+       "label": "Photos",
+       "value": "482"
+      },
+      {
+       "label": "Videos",
+       "value": "36"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "layout": "grid",
+     "items": [
+      {
+       "title": "Goa 2026",
+       "subtitle": "96 photos",
+       "emoji": "🏖️"
+      },
+      {
+       "title": "Diwali",
+       "subtitle": "120 photos",
+       "emoji": "🪔"
+      },
+      {
+       "title": "School days",
+       "subtitle": "54 photos",
+       "emoji": "🎒"
+      },
+      {
+       "title": "Weddings",
+       "subtitle": "212 photos",
+       "emoji": "💒"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Newest",
+      "By year",
+      "Favourites"
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Goa sunset",
+       "subtitle": "Added by Pooja",
+       "emoji": "🌅",
+       "meta": "Today"
+      },
+      {
+       "title": "Dadi's 80th",
+       "subtitle": "Added by Rakesh",
+       "emoji": "🎂",
+       "meta": "2d"
+      },
+      {
+       "title": "Cousin wedding",
+       "subtitle": "Added by Aunty Sunita",
+       "emoji": "💒",
+       "meta": "5d"
+      },
+      {
+       "title": "Road trip to Jaipur",
+       "subtitle": "Added by Munna",
+       "emoji": "🚗",
+       "meta": "1w"
+      }
+     ],
+     "title": "Recently added"
+    },
+    {
+     "type": "banner",
+     "text": "Albums are only visible to family members",
+     "emoji": "🔒"
+    },
+    {
+     "type": "button",
+     "label": "New album"
+    }
+   ]
+  },
+  {
+   "id": "upload",
+   "name": "Add",
+   "icon": "➕",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Add photos",
+     "subtitle": "To Sharma Family"
+    },
+    {
+     "type": "progress",
+     "label": "Uploading 12 of 18 photos",
+     "value": 66
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Choose photos",
+      "Caption",
+      "Album"
+     ],
+     "submit": "Share with family"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Full quality ON"
+     ],
+     "feature": "full-quality"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "IMG_2041.jpg",
+       "subtitle": "3.2 MB · Uploaded",
+       "emoji": "🖼️",
+       "meta": "Done"
+      },
+      {
+       "title": "IMG_2042.jpg",
+       "subtitle": "2.9 MB · Uploaded",
+       "emoji": "🖼️",
+       "meta": "Done"
+      },
+      {
+       "title": "IMG_2043.jpg",
+       "subtitle": "3.4 MB · Uploading",
+       "emoji": "⏳",
+       "meta": "66%"
+      },
+      {
+       "title": "IMG_2044.jpg",
+       "subtitle": "3.1 MB · Waiting",
+       "emoji": "🕘",
+       "meta": "Queue"
+      }
+     ],
+     "title": "Recent uploads"
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Goa 2026",
+       "subtitle": "96 photos",
+       "emoji": "🏖️"
+      },
+      {
+       "title": "Diwali",
+       "subtitle": "120 photos",
+       "emoji": "🪔"
+      },
+      {
+       "title": "School days",
+       "subtitle": "54 photos",
+       "emoji": "🎒"
+      }
+     ],
+     "title": "Suggested albums"
+    },
+    {
+     "type": "banner",
+     "text": "Full quality uses 3.1 GB of 10 GB",
+     "emoji": "💾",
+     "feature": "full-quality"
+    },
+    {
+     "type": "button",
+     "label": "Go to Feed"
+    }
+   ]
+  },
+  {
+   "id": "manage",
+   "name": "Manage",
+   "icon": "🛠️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Group settings",
+     "subtitle": "You are the owner"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Members",
+       "value": "14"
+      },
+      {
+       "label": "Photos",
+       "value": "482"
+      },
+      {
+       "label": "Storage",
+       "value": "3.1 GB"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Invited",
+     "items": [
+      {
+       "title": "Rakesh Sharma",
+       "subtitle": "Joined",
+       "emoji": "✅",
+       "meta": "Member"
+      },
+      {
+       "title": "Aunty Sunita",
+       "subtitle": "Invite sent",
+       "emoji": "⏳",
+       "meta": "Resend"
+      },
+      {
+       "title": "Pooja Sharma",
+       "subtitle": "Joined",
+       "emoji": "✅",
+       "meta": "Member"
+      },
+      {
+       "title": "Munna",
+       "subtitle": "Joined",
+       "emoji": "✅",
+       "meta": "Member"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Member",
+      "Photos",
+      "Role",
+      "Joined"
+     ],
+     "rows": [
+      [
+       "Pooja Sharma",
+       "182",
+       "Admin",
+       "2024"
+      ],
+      [
+       "Rakesh Sharma",
+       "96",
+       "Member",
+       "2024"
+      ],
+      [
+       "Munna",
+       "54",
+       "Member",
+       "2025"
+      ],
+      [
+       "Aunty Sunita",
+       "38",
+       "Member",
+       "2025"
+      ],
+      [
+       "Chacha Ji",
+       "22",
+       "Member",
+       "2026"
+      ]
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Storage 31% used",
+     "value": 31
+    },
+    {
+     "type": "banner",
+     "text": "Photos are backed up every night",
+     "emoji": "☁️"
+    },
+    {
+     "type": "button",
+     "label": "Download all photos (zip)",
+     "feature": "export"
+    }
+   ]
+  },
+  {
+   "id": "invite",
+   "name": "Invite",
+   "icon": "🔗",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Invite people",
+     "subtitle": "Only invited people can see photos"
+    },
+    {
+     "type": "qr",
+     "label": "Invite QR",
+     "code": "FAM-INV-2291",
+     "sub": "Scan to join the family feed"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Invited",
+       "value": "14"
+      },
+      {
+       "label": "Pending",
+       "value": "2"
+      },
+      {
+       "label": "Joined",
+       "value": "12"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Phone number or email"
+     ],
+     "submit": "Send invite"
+    },
+    {
+     "type": "banner",
+     "text": "Private link: karo.app/j/sharma-fam",
+     "emoji": "🔗"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Invitee",
+      "Sent",
+      "Via",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Aunty Sunita",
+       "2 days ago",
+       "WhatsApp",
+       "Pending"
+      ],
+      [
+       "Chacha Ji",
+       "Yesterday",
+       "SMS",
+       "Pending"
+      ],
+      [
+       "Cousin Ria",
+       "Today",
+       "WhatsApp",
+       "Pending"
+      ],
+      [
+       "Mama Ji",
+       "Today",
+       "Email",
+       "Pending"
+      ],
+      [
+       "Rakesh S",
+       "Last week",
+       "WhatsApp",
+       "Joined"
+      ]
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Can view",
+      "Can upload",
+      "Admin"
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Manage group"
+    }
+   ]
+  }
+ ],
+ "highlight": "On-this-day memories, stories and before/after slider"
+}

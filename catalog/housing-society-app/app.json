@@ -1,0 +1,769 @@
+{
+ "id": "housing-society-app",
+ "name": "Housing Society App",
+ "tagline": "Society accounts, notices, facilities and visitor log in one app",
+ "description": "Notices, maintenance dues, complaints and visitor log. A committee-first app for apartment societies: publish notices, raise monthly maintenance bills, record expenses, book clubhouse and amenities, and keep a searchable visitor log. Residents pay dues and book facilities, guards record entries, and the committee runs accounts, AGM voting and complaints.",
+ "category": "Community & social",
+ "platform": "mobile",
+ "icon": "🏙️",
+ "tags": [
+  "housing society",
+  "rwa",
+  "maintenance bills",
+  "society accounts",
+  "notices",
+  "facility booking",
+  "visitor log",
+  "committee"
+ ],
+ "keywords": [
+  "apartment association",
+  "society accounting",
+  "maintenance collection",
+  "clubhouse booking",
+  "agm voting",
+  "society treasurer",
+  "expense ledger",
+  "complaint register",
+  "parking slots",
+  "vendor payments",
+  "society secretary",
+  "flat owners",
+  "gated community",
+  "water tanker",
+  "tally replacement"
+ ],
+ "inspiredBy": [
+  "MyGate",
+  "NoBrokerHood"
+ ],
+ "idealFor": [
+  "Apartment society committees",
+  "Resident welfare associations",
+  "Property managers handling several societies",
+  "Builders running maintenance before handover"
+ ],
+ "channels": [
+  "Web",
+  "Android"
+ ],
+ "pricing": {
+  "tier": "Pro",
+  "oneTime": 100000,
+  "monthly": 10000,
+  "yearOne": 220000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#15803D",
+  "accent": "#F59E0B",
+  "mode": "light",
+  "font": "grotesk",
+  "radius": 12
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay",
+  "Firebase Cloud Messaging"
+ ],
+ "roles": [
+  {
+   "id": "resident",
+   "name": "Resident",
+   "icon": "🏠",
+   "description": "Pays dues, reads notices and books facilities"
+  },
+  {
+   "id": "guard",
+   "name": "Guard",
+   "icon": "💂",
+   "description": "Records visitors and vehicles at the gate"
+  },
+  {
+   "id": "committee",
+   "name": "Committee",
+   "icon": "🛠️",
+   "description": "Runs accounts, notices, AGM votes and complaints",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "notices",
+   "name": "Notices & circulars",
+   "icon": "📌",
+   "description": "Committee notices with read receipts per flat.",
+   "core": true
+  },
+  {
+   "id": "dues",
+   "name": "Maintenance bills & UPI",
+   "icon": "💰",
+   "description": "Monthly bills, late fees, UPI payment and receipts.",
+   "core": true
+  },
+  {
+   "id": "facilities",
+   "name": "Clubhouse & amenity booking",
+   "icon": "🏊",
+   "description": "Book hall, court or pool slots with a fee.",
+   "screen": "book"
+  },
+  {
+   "id": "complaints",
+   "name": "Complaint register",
+   "icon": "🛠️",
+   "description": "Tickets with assignee and status for each issue.",
+   "screen": "complaints"
+  },
+  {
+   "id": "visitor-log",
+   "name": "Visitor & vehicle log",
+   "icon": "📒",
+   "description": "Searchable gate register of every entry.",
+   "screen": "gate"
+  },
+  {
+   "id": "agm",
+   "name": "AGM polls & voting",
+   "icon": "🗳️",
+   "description": "One-vote-per-flat polls and meeting minutes."
+  },
+  {
+   "id": "ledger",
+   "name": "Accounts ledger",
+   "icon": "📊",
+   "description": "Income, expenses and balance sheet for the treasurer.",
+   "screen": "accounts"
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Home",
+   "icon": "🏠",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "A-1204, Lakeview Heights",
+     "subtitle": "Dues paid till Nov",
+     "avatar": "🏠"
+    },
+    {
+     "type": "carousel",
+     "items": [
+      {
+       "title": "AGM on 21 Dec",
+       "subtitle": "11 am · Clubhouse",
+       "emoji": "📢",
+       "tag": "Notice"
+      },
+      {
+       "title": "Water tank cleaning",
+       "subtitle": "Sat 10 am to 2 pm",
+       "emoji": "🚰",
+       "tag": "Notice"
+      },
+      {
+       "title": "Diwali decor contest",
+       "subtitle": "Enter by 28 Oct",
+       "emoji": "🪔",
+       "tag": "Event"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "AGM on 21 Dec, 11 am: cast your vote on the lift upgrade",
+     "emoji": "🗳️",
+     "feature": "agm"
+    },
+    {
+     "type": "list",
+     "title": "Notices",
+     "items": [
+      {
+       "title": "Water tank cleaning",
+       "subtitle": "Sat 9 am - 1 pm",
+       "emoji": "💧",
+       "meta": "Today"
+      },
+      {
+       "title": "Diwali decoration fund",
+       "subtitle": "₹300 per flat",
+       "emoji": "🪔",
+       "meta": "2d"
+      },
+      {
+       "title": "Lift AMC visit",
+       "subtitle": "Tower A · Wed 11 am",
+       "emoji": "🛗",
+       "meta": "Wed"
+      },
+      {
+       "title": "Terrace party rules",
+       "subtitle": "Updated by committee",
+       "emoji": "📋",
+       "meta": "3d"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Pay dues",
+      "Book hall",
+      "Raise complaint",
+      "Parking"
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Complaint category",
+      "Details"
+     ],
+     "submit": "Raise complaint",
+     "feature": "complaints"
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Clubhouse",
+       "subtitle": "Open till 10 pm",
+       "emoji": "🏋️"
+      },
+      {
+       "title": "Swimming pool",
+       "subtitle": "6 am - 8 pm",
+       "emoji": "🏊"
+      },
+      {
+       "title": "Banquet hall",
+       "subtitle": "₹1,500",
+       "emoji": "🎉"
+      }
+     ],
+     "title": "Amenities"
+    },
+    {
+     "type": "button",
+     "label": "Go to Dues"
+    }
+   ]
+  },
+  {
+   "id": "dues",
+   "name": "Dues",
+   "icon": "💰",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Maintenance",
+     "subtitle": "FY 2026-27"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Due now",
+       "value": "₹3,850"
+      },
+      {
+       "label": "Late fee",
+       "value": "₹0"
+      },
+      {
+       "label": "Next due",
+       "value": "10 Dec"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Dec 2026 · Quarterly",
+       "subtitle": "Incl. sinking fund",
+       "emoji": "🧾",
+       "meta": "₹3,850"
+      },
+      {
+       "title": "Sep 2026",
+       "subtitle": "Paid via UPI",
+       "emoji": "✅",
+       "meta": "₹3,850"
+      },
+      {
+       "title": "Jun 2026 · Quarterly",
+       "subtitle": "Paid via UPI",
+       "emoji": "✅",
+       "meta": "₹3,850"
+      },
+      {
+       "title": "Mar 2026 · Quarterly",
+       "subtitle": "Paid via UPI",
+       "emoji": "✅",
+       "meta": "₹3,850"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Paid 3 of 4 quarters this year",
+     "value": 75
+    },
+    {
+     "type": "banner",
+     "text": "Pay before 15 Dec to avoid a late fee",
+     "emoji": "⏰"
+    },
+    {
+     "type": "button",
+     "label": "Pay ₹3,850 by UPI"
+    }
+   ]
+  },
+  {
+   "id": "book",
+   "name": "Book",
+   "icon": "🏊",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Facilities",
+     "subtitle": "Book for your flat"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Booked today",
+       "value": "3"
+      },
+      {
+       "label": "Slots left",
+       "value": "6"
+      },
+      {
+       "label": "Rating",
+       "value": "4.7"
+      }
+     ]
+    },
+    {
+     "type": "seats",
+     "title": "Clubhouse slots",
+     "rows": 5,
+     "cols": 6,
+     "taken": [
+      2,
+      3,
+      9,
+      14,
+      20
+     ],
+     "price": 200,
+     "unit": "slot"
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Clubhouse hall",
+       "subtitle": "₹1,500/4 hrs",
+       "emoji": "🎉"
+      },
+      {
+       "title": "Tennis court",
+       "subtitle": "Free · 1 hr",
+       "emoji": "🎾"
+      },
+      {
+       "title": "Guest room",
+       "subtitle": "₹800/night",
+       "emoji": "🛏️"
+      }
+     ]
+    },
+    {
+     "type": "calendar",
+     "title": "Saturday 14 Dec",
+     "slots": [
+      "10:00",
+      "2:00",
+      "6:00",
+      "8:00"
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Clubhouse hall",
+       "subtitle": "Sat 14 Dec · 6 pm",
+       "emoji": "🎉",
+       "meta": "Booked"
+      },
+      {
+       "title": "Tennis court",
+       "subtitle": "Sun 15 Dec · 7 am",
+       "emoji": "🎾",
+       "meta": "Booked"
+      },
+      {
+       "title": "Guest room",
+       "subtitle": "3-4 Jan · 1 night",
+       "emoji": "🛏️",
+       "meta": "Pending"
+      },
+      {
+       "title": "Yoga lawn",
+       "subtitle": "Mon 16 Dec · 6 am",
+       "emoji": "🧘",
+       "meta": "Free"
+      }
+     ],
+     "title": "My bookings"
+    },
+    {
+     "type": "banner",
+     "text": "Cancel up to 24 hours before for a refund",
+     "emoji": "✅"
+    },
+    {
+     "type": "button",
+     "label": "Back to Home"
+    }
+   ]
+  },
+  {
+   "id": "gate",
+   "name": "Gate log",
+   "icon": "📒",
+   "role": "guard",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Gate register",
+     "subtitle": "Tower A · shift 2-10 pm"
+    },
+    {
+     "type": "qr",
+     "label": "Guard scan pass",
+     "code": "GATE-SCAN-B",
+     "sub": "Scan visitor QR to log entry"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Inside now",
+       "value": "22"
+      },
+      {
+       "label": "Today",
+       "value": "84"
+      },
+      {
+       "label": "Pending",
+       "value": "3"
+      }
+     ]
+    },
+    {
+     "type": "search",
+     "placeholder": "Search name, vehicle or flat"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "KA 03 MN 4410",
+       "subtitle": "Visiting B-702 · Car",
+       "emoji": "🚗",
+       "meta": "4:12 pm"
+      },
+      {
+       "title": "Gas cylinder delivery",
+       "subtitle": "A-1204 · Agency staff",
+       "emoji": "🛢️",
+       "meta": "4:40 pm"
+      },
+      {
+       "title": "Electrician · Suresh",
+       "subtitle": "C-305 · Pass #118",
+       "emoji": "🔧",
+       "meta": "5:05 pm"
+      },
+      {
+       "title": "Swiggy · B-702",
+       "subtitle": "Allowed by resident",
+       "emoji": "🛵",
+       "meta": "5:20 pm"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Vehicle KA 05 XY 9911 is blacklisted",
+     "emoji": "🚫"
+    },
+    {
+     "type": "button",
+     "label": "New entry"
+    }
+   ]
+  },
+  {
+   "id": "complaints",
+   "name": "Complaints",
+   "icon": "🛠️",
+   "role": "committee",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Complaint register",
+     "subtitle": "11 open · 4 overdue"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Open",
+       "value": "11"
+      },
+      {
+       "label": "Overdue",
+       "value": "4"
+      },
+      {
+       "label": "Closed",
+       "value": "19"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Flat",
+      "Issue",
+      "Assignee",
+      "Status"
+     ],
+     "rows": [
+      [
+       "A-1204",
+       "Bathroom seepage",
+       "Plumber",
+       "Open"
+      ],
+      [
+       "C-305",
+       "Lift 2 stuck",
+       "Otis AMC",
+       "Overdue"
+      ],
+      [
+       "B-702",
+       "Parking dispute",
+       "Secretary",
+       "Closed"
+      ],
+      [
+       "B-702",
+       "Garden light off",
+       "Electrician",
+       "Open"
+      ],
+      [
+       "A-801",
+       "Water leakage",
+       "Plumber",
+       "Open"
+      ]
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Assign",
+      "Escalate",
+      "Close"
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Complaints per week",
+     "kind": "bar",
+     "values": [
+      6,
+      9,
+      7,
+      11,
+      8,
+      12,
+      10,
+      9
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "4 complaints crossed the 48-hour limit",
+     "emoji": "⏰"
+    }
+   ]
+  },
+  {
+   "id": "accounts",
+   "name": "Accounts",
+   "icon": "📊",
+   "role": "committee",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Society accounts",
+     "subtitle": "Treasurer · FY 2026-27"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Dues collected",
+       "value": 1860000,
+       "prefix": "₹",
+       "live": true
+      },
+      {
+       "label": "Visitors today",
+       "value": 286,
+       "live": true
+      },
+      {
+       "label": "Flats with dues",
+       "value": 18
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Collected",
+       "value": "₹14.8L"
+      },
+      {
+       "label": "Spent",
+       "value": "₹11.2L"
+      },
+      {
+       "label": "Balance",
+       "value": "₹6.4L"
+      },
+      {
+       "label": "Defaulters",
+       "value": "18"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Expenses by month (₹L)",
+     "kind": "bar",
+     "values": [
+      1.6,
+      1.9,
+      1.4,
+      2.2,
+      1.8,
+      2.3,
+      2.0,
+      2.4
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Head",
+      "Amount",
+      "Date",
+      "Mode"
+     ],
+     "rows": [
+      [
+       "Lift AMC",
+       "₹42,000",
+       "3 Dec",
+       "Cheque"
+      ],
+      [
+       "Security salary",
+       "₹1.8L",
+       "1 Dec",
+       "Bank"
+      ],
+      [
+       "Garden",
+       "₹9,500",
+       "28 Nov",
+       "UPI"
+      ],
+      [
+       "Cleaning",
+       "₹38,000",
+       "1 Dec",
+       "Bank"
+      ],
+      [
+       "Lift AMC",
+       "₹42,000",
+       "3 Dec",
+       "Cheque"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Painting Tower B",
+       "subtitle": "₹1.2L quote",
+       "emoji": "🎨",
+       "meta": "Review"
+      },
+      {
+       "title": "CCTV upgrade",
+       "subtitle": "₹86,000 quote",
+       "emoji": "📷",
+       "meta": "Review"
+      },
+      {
+       "title": "Generator service",
+       "subtitle": "₹24,000 quote",
+       "emoji": "🔧",
+       "meta": "Review"
+      },
+      {
+       "title": "Garden lights",
+       "subtitle": "₹18,500 quote",
+       "emoji": "💡",
+       "meta": "Review"
+      }
+     ],
+     "title": "Pending approvals"
+    },
+    {
+     "type": "banner",
+     "text": "18 flats have dues pending beyond 90 days",
+     "emoji": "⚠️"
+    }
+   ]
+  }
+ ],
+ "highlight": "Book facility slots, gate QR pass and live dues"
+}

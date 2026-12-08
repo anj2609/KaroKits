@@ -1,0 +1,714 @@
+{
+ "id": "gift-card-shop",
+ "name": "Gift Card Shop",
+ "tagline": "Sell gift cards for your business and redeem them with a code",
+ "description": "Sell gift cards for your business with redemption codes. Sell digital gift cards in fixed or custom amounts that buyers send to friends by email or WhatsApp. Recipients redeem the code at checkout or in store, and the owner tracks balance, expiry and unused value.",
+ "category": "Commerce",
+ "platform": "web",
+ "icon": "🎁",
+ "tags": [
+  "gift card",
+  "voucher",
+  "redeem code",
+  "prepaid",
+  "balance",
+  "gifting",
+  "e-gift",
+  "store credit"
+ ],
+ "keywords": [
+  "gift voucher",
+  "e gift card",
+  "sell vouchers",
+  "festival gifting",
+  "rakhi gift",
+  "birthday gift card",
+  "salon voucher",
+  "spa gift card",
+  "redeem code",
+  "card balance",
+  "corporate gifting",
+  "send by whatsapp",
+  "prepaid credit",
+  "gift certificate"
+ ],
+ "inspiredBy": [
+  "Shopify Gift Cards",
+  "Giftbit"
+ ],
+ "idealFor": [
+  "Salons, spas and cafes",
+  "Boutiques and gifting shops",
+  "Restaurants selling dining vouchers",
+  "Coaching and fitness studios"
+ ],
+ "channels": [
+  "Web"
+ ],
+ "pricing": {
+  "tier": "Growth",
+  "oneTime": 50000,
+  "monthly": 7500,
+  "yearOne": 140000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#BE185D",
+  "accent": "#FDE047",
+  "mode": "dark",
+  "font": "serif",
+  "radius": 20
+ },
+ "stack": [
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay",
+  "WhatsApp Cloud API"
+ ],
+ "roles": [
+  {
+   "id": "buyer",
+   "name": "Buyer",
+   "icon": "🎁",
+   "description": "Buys and sends a gift card, or redeems one"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Designs cards, tracks balances and redemptions"
+  }
+ ],
+ "features": [
+  {
+   "id": "designs",
+   "name": "Card designs & amounts",
+   "icon": "🎨",
+   "description": "Pick a theme and a value from ₹500 to ₹10,000.",
+   "core": true
+  },
+  {
+   "id": "checkout",
+   "name": "Pay & send",
+   "icon": "💳",
+   "description": "UPI payment, then delivery to the recipient.",
+   "core": true
+  },
+  {
+   "id": "schedule",
+   "name": "Scheduled delivery",
+   "icon": "⏰",
+   "description": "Send on a birthday or festival date."
+  },
+  {
+   "id": "redeem",
+   "name": "Code redemption",
+   "icon": "🔑",
+   "description": "Enter the code online or show it at the counter.",
+   "screen": "redeem"
+  },
+  {
+   "id": "balance",
+   "name": "Balance check",
+   "icon": "🧮",
+   "description": "Anyone can check what is left on a card."
+  },
+  {
+   "id": "expiry",
+   "name": "Expiry & unused value",
+   "icon": "📆",
+   "description": "Set validity and track what is unspent.",
+   "screen": "report"
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Gift",
+   "icon": "🎁",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Aura Salon & Spa",
+     "subtitle": "Gift a glow"
+    },
+    {
+     "type": "carousel",
+     "items": [
+      {
+       "title": "Birthday bash",
+       "subtitle": "Cards from ₹500",
+       "emoji": "🎂",
+       "tag": "POPULAR"
+      },
+      {
+       "title": "Diwali glow",
+       "subtitle": "Cards from ₹1,000",
+       "emoji": "🪔",
+       "tag": "SEASONAL"
+      },
+      {
+       "title": "Thank you",
+       "subtitle": "Cards from ₹250",
+       "emoji": "💐",
+       "tag": "ANYTIME"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Birthday",
+      "Anniversary",
+      "Thank you",
+      "Diwali"
+     ]
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Spa Day",
+       "subtitle": "Facial + massage",
+       "emoji": "💆",
+       "meta": "₹3,000"
+      },
+      {
+       "title": "Hair Care",
+       "subtitle": "Cut + spa",
+       "emoji": "💇",
+       "meta": "₹1,500"
+      },
+      {
+       "title": "Any amount",
+       "subtitle": "Custom",
+       "emoji": "🎁",
+       "meta": "₹500+"
+      },
+      {
+       "title": "Hair Colour",
+       "subtitle": "Global colour",
+       "emoji": "💇",
+       "meta": "₹4,500"
+      }
+     ],
+     "title": "Popular amounts"
+    },
+    {
+     "type": "cards",
+     "title": "Gift ideas",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Bridal Glow",
+       "subtitle": "Full-day package",
+       "emoji": "👰",
+       "meta": "₹6,000"
+      },
+      {
+       "title": "Couple Spa",
+       "subtitle": "Two people",
+       "emoji": "💑",
+       "meta": "₹5,500"
+      },
+      {
+       "title": "Nail Art",
+       "subtitle": "Gel + art",
+       "emoji": "💅",
+       "meta": "₹1,200"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "How it works",
+     "items": [
+      {
+       "title": "Pick a design",
+       "subtitle": "Birthday, Diwali, more",
+       "emoji": "🎨",
+       "meta": "Step 1"
+      },
+      {
+       "title": "Add a message",
+       "subtitle": "Text or video",
+       "emoji": "💌",
+       "meta": "Step 2"
+      },
+      {
+       "title": "Send instantly",
+       "subtitle": "WhatsApp or email",
+       "emoji": "📲",
+       "meta": "Step 3"
+      },
+      {
+       "title": "Share the code",
+       "subtitle": "Redeem at salon",
+       "emoji": "🔑",
+       "meta": "Step 4"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Corporate gifting? Order 10+ cards and save 8%",
+     "emoji": "🏢"
+    },
+    {
+     "type": "button",
+     "label": "Open Send"
+    }
+   ]
+  },
+  {
+   "id": "send",
+   "name": "Send",
+   "icon": "💌",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Personalise",
+     "subtitle": "Spa Day · ₹3,000"
+    },
+    {
+     "type": "countdown",
+     "label": "Scheduled gift sends in",
+     "minutes": 720,
+     "sub": "Rahul's birthday · 7:00 AM"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Spa Day",
+      "Hair Care",
+      "Bridal Glow",
+      "Any amount"
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Recipient name",
+      "Phone or email",
+      "Message"
+     ],
+     "submit": "Preview"
+    },
+    {
+     "type": "calendar",
+     "title": "Deliver on",
+     "slots": [
+      "Now",
+      "Tomorrow",
+      "14 Dec",
+      "Pick date"
+     ],
+     "feature": "schedule"
+    },
+    {
+     "type": "list",
+     "title": "Summary",
+     "items": [
+      {
+       "title": "Spa Day card",
+       "subtitle": "Facial + massage",
+       "emoji": "💆",
+       "meta": "₹3,000"
+      },
+      {
+       "title": "Delivery",
+       "subtitle": "WhatsApp",
+       "emoji": "📲",
+       "meta": "Free"
+      },
+      {
+       "title": "Valid for",
+       "subtitle": "6 months",
+       "emoji": "📆",
+       "meta": "Jun 27"
+      },
+      {
+       "title": "GST",
+       "subtitle": "18% on services",
+       "emoji": "🧾",
+       "meta": "Incl."
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Recipient gets a code and a link to book",
+     "emoji": "🔗"
+    },
+    {
+     "type": "button",
+     "label": "Pay ₹3,000 by UPI and check Balance"
+    }
+   ]
+  },
+  {
+   "id": "balance",
+   "name": "Balance",
+   "icon": "🧮",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Check balance"
+    },
+    {
+     "type": "qr",
+     "label": "Gift card GC-8842",
+     "code": "GC-8842-5000",
+     "sub": "Balance ₹3,500. Show at checkout"
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Gift card code"
+     ],
+     "submit": "Check"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Cards held",
+       "value": "3"
+      },
+      {
+       "label": "Total value",
+       "value": "₹9,700"
+      },
+      {
+       "label": "Expiring soon",
+       "value": "1"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Spa Day",
+       "subtitle": "₹2,200 left",
+       "emoji": "💆",
+       "meta": "AUR-4821"
+      },
+      {
+       "title": "Hair Care",
+       "subtitle": "₹1,500 left",
+       "emoji": "💇",
+       "meta": "AUR-9035"
+      },
+      {
+       "title": "Bridal Glow",
+       "subtitle": "₹6,000 left",
+       "emoji": "👰",
+       "meta": "AUR-5520"
+      },
+      {
+       "title": "Nail Art",
+       "subtitle": "₹1,200 left",
+       "emoji": "💅",
+       "meta": "AUR-7714"
+      }
+     ],
+     "title": "Your cards"
+    },
+    {
+     "type": "banner",
+     "text": "Valid till 30 Jun 2027",
+     "emoji": "📆"
+    },
+    {
+     "type": "list",
+     "title": "How to redeem",
+     "items": [
+      {
+       "title": "Show code",
+       "subtitle": "At the salon desk",
+       "emoji": "🔑",
+       "meta": "Step 1"
+      },
+      {
+       "title": "Book a slot",
+       "subtitle": "Call or WhatsApp",
+       "emoji": "📞",
+       "meta": "Step 2"
+      },
+      {
+       "title": "Pay the rest",
+       "subtitle": "UPI or cash",
+       "emoji": "💸",
+       "meta": "Step 3"
+      },
+      {
+       "title": "Enjoy",
+       "subtitle": "Valid 6 months",
+       "emoji": "✨",
+       "meta": "Step 4"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Gift someone too, open Send"
+    }
+   ]
+  },
+  {
+   "id": "redeem",
+   "name": "Redeem",
+   "icon": "🔑",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Redeem a code",
+     "subtitle": "Counter"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Redeemed today",
+       "value": "14"
+      },
+      {
+       "label": "Value",
+       "value": "₹18.4k"
+      },
+      {
+       "label": "Open cards",
+       "value": "212"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Code",
+      "Amount to use ₹"
+     ],
+     "submit": "Redeem"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "AUR-4821",
+       "subtitle": "₹800 used",
+       "emoji": "🔑",
+       "meta": "Today"
+      },
+      {
+       "title": "AUR-7710",
+       "subtitle": "Fully used",
+       "emoji": "✅",
+       "meta": "Today"
+      },
+      {
+       "title": "AUR-5520",
+       "subtitle": "₹1,200 used",
+       "emoji": "🔑",
+       "meta": "Today"
+      },
+      {
+       "title": "AUR-8832",
+       "subtitle": "₹600 used",
+       "emoji": "🔑",
+       "meta": "Today"
+      }
+     ],
+     "title": "Recent"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Code",
+      "Balance",
+      "Used",
+      "Branch"
+     ],
+     "rows": [
+      [
+       "AUR-5520",
+       "₹4,800",
+       "₹1,200",
+       "Baner"
+      ],
+      [
+       "AUR-8832",
+       "₹900",
+       "₹600",
+       "Kothrud"
+      ],
+      [
+       "AUR-7710",
+       "₹0",
+       "₹1,500",
+       "Baner"
+      ],
+      [
+       "AUR-4821",
+       "₹1,400",
+       "₹800",
+       "Aundh"
+      ],
+      [
+       "AUR-9035",
+       "₹1,500",
+       "₹0",
+       "Kothrud"
+      ]
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Codes are valid only at the issuing brand",
+     "emoji": "🔒"
+    }
+   ]
+  },
+  {
+   "id": "report",
+   "name": "Sales",
+   "icon": "📊",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Gift card sales",
+     "subtitle": "This quarter"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Cards sold today",
+       "value": 148,
+       "live": true
+      },
+      {
+       "label": "Value sold",
+       "value": 312000,
+       "prefix": "₹",
+       "live": true
+      },
+      {
+       "label": "Redeemed",
+       "value": 96,
+       "live": true
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Sold",
+       "value": "₹3.4L"
+      },
+      {
+       "label": "Redeemed",
+       "value": "₹2.1L"
+      },
+      {
+       "label": "Unused",
+       "value": "₹1.3L"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Cards sold per week",
+     "kind": "bar",
+     "values": [
+      14,
+      22,
+      35,
+      61,
+      48,
+      40,
+      55,
+      72
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Code",
+      "Balance",
+      "Expires"
+     ],
+     "rows": [
+      [
+       "AUR-4821",
+       "₹2,200",
+       "Jun 27"
+      ],
+      [
+       "AUR-9035",
+       "₹1,500",
+       "Jun 27"
+      ],
+      [
+       "AUR-5520",
+       "₹4,800",
+       "Jun 27"
+      ],
+      [
+       "AUR-8832",
+       "₹900",
+       "Jul 27"
+      ],
+      [
+       "AUR-7710",
+       "₹0",
+       "Used"
+      ]
+     ],
+     "feature": "expiry"
+    },
+    {
+     "type": "list",
+     "title": "Top designs",
+     "items": [
+      {
+       "title": "Spa Day",
+       "subtitle": "124 sold",
+       "emoji": "💆",
+       "meta": "₹3.7L"
+      },
+      {
+       "title": "Bridal Glow",
+       "subtitle": "41 sold",
+       "emoji": "👰",
+       "meta": "₹2.5L"
+      },
+      {
+       "title": "Hair Care",
+       "subtitle": "88 sold",
+       "emoji": "💇",
+       "meta": "₹1.3L"
+      },
+      {
+       "title": "Nail Art",
+       "subtitle": "64 sold",
+       "emoji": "💅",
+       "meta": "₹77k"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "₹38k of gift cards expire this month",
+     "emoji": "⏳"
+    }
+   ]
+  }
+ ],
+ "highlight": "Pick a design, schedule it, redeem by QR code"
+}

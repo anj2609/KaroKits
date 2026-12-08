@@ -1,0 +1,803 @@
+{
+ "id": "rental-store",
+ "name": "Rental Store",
+ "tagline": "Rent cameras, furniture or costumes with live availability",
+ "description": "Rent out cameras, furniture or costumes with an availability calendar and deposits. A rental shop's website where customers pick dates on an availability calendar, pay a refundable deposit and collect or get delivery. Staff handle handovers and returns with damage checks, and the owner sees what is out, late and earning.",
+ "category": "Commerce",
+ "platform": "web",
+ "icon": "📷",
+ "tags": [
+  "rental",
+  "availability calendar",
+  "deposit",
+  "camera rental",
+  "furniture rental",
+  "costume rental",
+  "returns",
+  "damage check"
+ ],
+ "keywords": [
+  "rent items",
+  "camera on rent",
+  "gear rental",
+  "party furniture",
+  "wedding costume",
+  "lehenga rental",
+  "dslr rent",
+  "per day rate",
+  "late fee",
+  "security deposit",
+  "kyc for rental",
+  "rent by month",
+  "handover",
+  "equipment hire"
+ ],
+ "inspiredBy": [
+  "RentoMojo",
+  "Furlenco"
+ ],
+ "idealFor": [
+  "Camera and gear rental shops",
+  "Furniture and appliance rental businesses",
+  "Costume, lehenga and sherwani rental boutiques",
+  "Party and event equipment hirers"
+ ],
+ "channels": [
+  "Web"
+ ],
+ "pricing": {
+  "tier": "Pro",
+  "oneTime": 100000,
+  "monthly": 10000,
+  "yearOne": 220000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#0369A1",
+  "accent": "#F59E0B",
+  "mode": "light",
+  "font": "grotesk",
+  "radius": 10
+ },
+ "stack": [
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay"
+ ],
+ "roles": [
+  {
+   "id": "renter",
+   "name": "Renter",
+   "icon": "🙋",
+   "description": "Picks dates, pays deposit and collects the item"
+  },
+  {
+   "id": "staff",
+   "name": "Staff",
+   "icon": "📋",
+   "description": "Handles handover, returns and damage checks"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Sets rates and deposits and sees utilisation"
+  }
+ ],
+ "features": [
+  {
+   "id": "catalogue",
+   "name": "Rental catalogue",
+   "icon": "📷",
+   "description": "Items with day, week and month rates.",
+   "core": true
+  },
+  {
+   "id": "availability",
+   "name": "Availability calendar",
+   "icon": "🗓️",
+   "description": "Dates blocked once an item is booked.",
+   "core": true
+  },
+  {
+   "id": "deposit",
+   "name": "Refundable deposit",
+   "icon": "🔐",
+   "description": "Held at booking and released after return."
+  },
+  {
+   "id": "kyc",
+   "name": "ID verification",
+   "icon": "🪪",
+   "description": "Aadhaar or licence upload for high-value items.",
+   "screen": "verify"
+  },
+  {
+   "id": "damage",
+   "name": "Handover & damage check",
+   "icon": "🔍",
+   "description": "Photos and notes at pickup and return.",
+   "screen": "handover"
+  },
+  {
+   "id": "late",
+   "name": "Late fee rules",
+   "icon": "⏰",
+   "description": "Automatic fee after the due time."
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Rent",
+   "icon": "📷",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "LensHire",
+     "subtitle": "Cameras and lenses, Mumbai"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search cameras, lenses, lights"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Cameras",
+      "Lenses",
+      "Lights",
+      "Drones",
+      "Tripods"
+     ]
+    },
+    {
+     "type": "carousel",
+     "items": [
+      {
+       "title": "Canon DSLR kit",
+       "subtitle": "₹800 per day",
+       "emoji": "📷",
+       "tag": "CAMERA"
+      },
+      {
+       "title": "Wedding lehenga",
+       "subtitle": "₹1,500 per day",
+       "emoji": "👗",
+       "tag": "COSTUME"
+      },
+      {
+       "title": "Sofa set 3+1",
+       "subtitle": "₹1,200 per month",
+       "emoji": "🛋️",
+       "tag": "FURNITURE"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "layout": "grid",
+     "items": [
+      {
+       "title": "Canon R6 body",
+       "subtitle": "Full frame",
+       "emoji": "📷",
+       "meta": "₹1,800/day"
+      },
+      {
+       "title": "Sony 24-70 f2.8",
+       "subtitle": "Lens",
+       "emoji": "🔭",
+       "meta": "₹900/day"
+      },
+      {
+       "title": "DJI Mini 3",
+       "subtitle": "Drone",
+       "emoji": "🚁",
+       "meta": "₹1,500/day"
+      },
+      {
+       "title": "Godox AD600 light",
+       "subtitle": "Strobe",
+       "emoji": "💡",
+       "meta": "₹700/day"
+      }
+     ],
+     "title": "Popular"
+    },
+    {
+     "type": "cards",
+     "title": "Rental packages",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Wedding kit",
+       "subtitle": "R6 + 2 lenses + light",
+       "emoji": "📷",
+       "meta": "₹3,200"
+      },
+      {
+       "title": "Vlog kit",
+       "subtitle": "Camera + mic + gimbal",
+       "emoji": "🎙️",
+       "meta": "₹1,900"
+      },
+      {
+       "title": "Drone kit",
+       "subtitle": "Mini 3 + 3 batteries",
+       "emoji": "🚁",
+       "meta": "₹2,100"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Free pickup at Andheri, Dadar and Powai",
+     "emoji": "📍"
+    },
+    {
+     "type": "button",
+     "label": "Open Book"
+    }
+   ]
+  },
+  {
+   "id": "book",
+   "name": "Book",
+   "icon": "🗓️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Canon R6 body",
+     "subtitle": "Available from 14 Dec"
+    },
+    {
+     "type": "seats",
+     "title": "Pick rental days",
+     "rows": 5,
+     "cols": 7,
+     "taken": [
+      2,
+      3,
+      9,
+      10,
+      16,
+      17,
+      23
+     ],
+     "price": 800,
+     "unit": "day"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "1 day",
+      "3 days",
+      "1 week",
+      "Month"
+     ]
+    },
+    {
+     "type": "calendar",
+     "title": "Pick dates",
+     "slots": [
+      "14 Dec",
+      "15 Dec",
+      "16 Dec",
+      "17 Dec"
+     ]
+    },
+    {
+     "type": "calendar",
+     "title": "Return by",
+     "slots": [
+      "17 Dec",
+      "18 Dec",
+      "19 Dec",
+      "20 Dec"
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "3 days",
+       "emoji": "📷",
+       "meta": "₹5,400"
+      },
+      {
+       "title": "Deposit",
+       "subtitle": "Refundable",
+       "emoji": "🔐",
+       "meta": "₹15,000"
+      },
+      {
+       "title": "Damage waiver",
+       "subtitle": "Optional",
+       "emoji": "🛡️",
+       "meta": "₹450"
+      },
+      {
+       "title": "Delivery",
+       "subtitle": "Within Mumbai",
+       "emoji": "🚚",
+       "meta": "₹300"
+      }
+     ],
+     "title": "Price",
+     "feature": "deposit"
+    },
+    {
+     "type": "list",
+     "title": "Add-ons",
+     "items": [
+      {
+       "title": "Extra battery",
+       "subtitle": "LP-E6NH",
+       "emoji": "🔋",
+       "meta": "₹150"
+      },
+      {
+       "title": "128GB card",
+       "subtitle": "Sandisk",
+       "emoji": "💾",
+       "meta": "₹100"
+      },
+      {
+       "title": "Tripod",
+       "subtitle": "Manfrotto",
+       "emoji": "📷",
+       "meta": "₹200"
+      },
+      {
+       "title": "Insurance",
+       "subtitle": "Optional",
+       "emoji": "🛡️",
+       "meta": "₹300"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Late return charges 1.5x per day",
+     "emoji": "⏰"
+    },
+    {
+     "type": "button",
+     "label": "Continue to Verify"
+    }
+   ]
+  },
+  {
+   "id": "verify",
+   "name": "Verify",
+   "icon": "🪪",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Verify your identity"
+    },
+    {
+     "type": "checklist",
+     "title": "Rental verification",
+     "items": [
+      "Upload Aadhaar",
+      "Selfie",
+      "Security deposit",
+      "Sign agreement"
+     ],
+     "done": [
+      0,
+      1
+     ]
+    },
+    {
+     "type": "profile",
+     "name": "Rohan Mehta",
+     "subtitle": "Photographer · Andheri",
+     "emoji": "📷"
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Aadhaar front",
+      "Selfie",
+      "Phone"
+     ],
+     "submit": "Submit"
+    },
+    {
+     "type": "banner",
+     "text": "Needed for items above ₹20,000",
+     "emoji": "🪪"
+    },
+    {
+     "type": "progress",
+     "label": "Usually done in 15 minutes",
+     "value": 30
+    },
+    {
+     "type": "list",
+     "title": "Checklist",
+     "items": [
+      {
+       "title": "Aadhaar front",
+       "subtitle": "Uploaded",
+       "emoji": "✅",
+       "meta": "Done"
+      },
+      {
+       "title": "Selfie",
+       "subtitle": "Awaiting",
+       "emoji": "🤳",
+       "meta": "Todo"
+      },
+      {
+       "title": "Phone OTP",
+       "subtitle": "Verified",
+       "emoji": "📱",
+       "meta": "Done"
+      },
+      {
+       "title": "Address proof",
+       "subtitle": "Optional",
+       "emoji": "🏠",
+       "meta": "Skip"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Submit and go to Rent"
+    }
+   ]
+  },
+  {
+   "id": "handover",
+   "name": "Handover",
+   "icon": "🔍",
+   "role": "staff",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Handover",
+     "subtitle": "Booking #RN-3120"
+    },
+    {
+     "type": "compare",
+     "label": "Condition check",
+     "before": "Pickup: lens clean",
+     "after": "Return: scratch on cap",
+     "beforeEmoji": "📷",
+     "afterEmoji": "⚠️"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Pickups today",
+       "value": "6"
+      },
+      {
+       "label": "Items out",
+       "value": "18"
+      },
+      {
+       "label": "Deposits held",
+       "value": "₹1.9L"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Body + battery x2",
+       "emoji": "🔋",
+       "meta": "OK"
+      },
+      {
+       "title": "Charger and strap",
+       "emoji": "🔌",
+       "meta": "OK"
+      },
+      {
+       "title": "Scratches photographed",
+       "emoji": "📸",
+       "meta": "Add"
+      },
+      {
+       "title": "Memory card 128GB",
+       "subtitle": "In case",
+       "emoji": "💾",
+       "meta": "OK"
+      },
+      {
+       "title": "Lens hood",
+       "subtitle": "Fitted",
+       "emoji": "🔭",
+       "meta": "OK"
+      }
+     ],
+     "title": "Check items"
+    },
+    {
+     "type": "profile",
+     "name": "Rohan Mehta",
+     "subtitle": "Booking #RN-3120 · 3 days",
+     "emoji": "🙋"
+    },
+    {
+     "type": "banner",
+     "text": "Customer signs damage form",
+     "emoji": "✍️"
+    },
+    {
+     "type": "button",
+     "label": "Hand over"
+    }
+   ]
+  },
+  {
+   "id": "returns",
+   "name": "Returns",
+   "icon": "↩️",
+   "role": "staff",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Due back today",
+     "subtitle": "4 items"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Due today",
+       "value": "4"
+      },
+      {
+       "label": "Late",
+       "value": "1"
+      },
+      {
+       "label": "Damage flags",
+       "value": "0"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Canon R6",
+       "subtitle": "Due 6 pm",
+       "emoji": "📷",
+       "meta": "Due"
+      },
+      {
+       "title": "Aputure 300d",
+       "subtitle": "Late by 1 day",
+       "emoji": "💡",
+       "meta": "Late fee"
+      },
+      {
+       "title": "Sony 24-70",
+       "subtitle": "Due 7 pm",
+       "emoji": "🔭",
+       "meta": "Due"
+      },
+      {
+       "title": "DJI Mini 3",
+       "subtitle": "Due 8 pm",
+       "emoji": "🚁",
+       "meta": "Due"
+      }
+     ],
+     "feature": "late"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Canon R6",
+       "subtitle": "Due 6 pm",
+       "emoji": "📷",
+       "meta": "Due"
+      },
+      {
+       "title": "Aputure 300d",
+       "subtitle": "Late by 1 day",
+       "emoji": "💡",
+       "meta": "Late fee"
+      },
+      {
+       "title": "Sony 24-70",
+       "subtitle": "Due 7 pm",
+       "emoji": "🔭",
+       "meta": "Due"
+      },
+      {
+       "title": "DJI Mini 3",
+       "subtitle": "Due 8 pm",
+       "emoji": "🚁",
+       "meta": "Due"
+      }
+     ],
+     "feature": "late"
+    },
+    {
+     "type": "list",
+     "title": "Return checklist",
+     "items": [
+      {
+       "title": "Compare photos",
+       "subtitle": "Scratch check",
+       "emoji": "📸",
+       "meta": "Check"
+      },
+      {
+       "title": "Battery count",
+       "subtitle": "Match issue",
+       "emoji": "🔋",
+       "meta": "Check"
+      },
+      {
+       "title": "Release deposit",
+       "subtitle": "After check",
+       "emoji": "🔐",
+       "meta": "Auto"
+      },
+      {
+       "title": "Accessories count",
+       "subtitle": "Bag, cap, hood",
+       "emoji": "🎒",
+       "meta": "Check"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Start return check"
+    }
+   ]
+  },
+  {
+   "id": "dash",
+   "name": "Utilisation",
+   "icon": "📊",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Rental performance",
+     "subtitle": "This month"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Items out",
+       "value": 62,
+       "live": true
+      },
+      {
+       "label": "Bookings today",
+       "value": 19,
+       "live": true
+      },
+      {
+       "label": "Deposits held",
+       "value": 286000,
+       "prefix": "₹"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Out now",
+       "value": "18"
+      },
+      {
+       "label": "Utilisation",
+       "value": "71%"
+      },
+      {
+       "label": "Revenue",
+       "value": "₹2.9L"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Bookings per week",
+     "kind": "bar",
+     "values": [
+      22,
+      28,
+      31,
+      36,
+      33,
+      40,
+      44,
+      47
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Item",
+      "Days out",
+      "Earned"
+     ],
+     "rows": [
+      [
+       "Canon R6",
+       "24",
+       "₹43k"
+      ],
+      [
+       "DJI Mini 3",
+       "19",
+       "₹28k"
+      ],
+      [
+       "Sony 24-70",
+       "21",
+       "₹19k"
+      ],
+      [
+       "Aputure 300d",
+       "17",
+       "₹14k"
+      ],
+      [
+       "Godox AD600",
+       "15",
+       "₹10k"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Maintenance due",
+     "items": [
+      {
+       "title": "Canon R6 #2",
+       "subtitle": "Sensor clean",
+       "emoji": "🔧",
+       "meta": "2 days"
+      },
+      {
+       "title": "DJI Mini 3 #1",
+       "subtitle": "Propeller swap",
+       "emoji": "🔧",
+       "meta": "Today"
+      },
+      {
+       "title": "Aputure 300d",
+       "subtitle": "Fan noise",
+       "emoji": "🔧",
+       "meta": "3 days"
+      },
+      {
+       "title": "Sony 24-70",
+       "subtitle": "Lens clean",
+       "emoji": "🔧",
+       "meta": "Today"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Utilisation is highest on weekends",
+     "emoji": "📈"
+    }
+   ]
+  }
+ ],
+ "highlight": "Rent gear with a date picker and damage check"
+}

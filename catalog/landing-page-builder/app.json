@@ -1,0 +1,729 @@
+{
+ "id": "landing-page-builder",
+ "name": "Landing Page Builder",
+ "tagline": "Build landing pages with blocks and capture leads",
+ "highlight": "Seat countdown, AI answers, QR entry and lead board",
+ "description": "Assemble a campaign page from ready sections, publish it on your domain and capture leads in a simple list. Marketers drag sections and test headlines; visitors see a fast mobile page and fill a short form.",
+ "category": "Websites & creators",
+ "platform": "web",
+ "icon": "🚀",
+ "tags": [
+  "landing page",
+  "lead capture",
+  "drag and drop",
+  "campaign",
+  "page builder",
+  "sections",
+  "lead form",
+  "ads"
+ ],
+ "keywords": [
+  "lead generation",
+  "facebook ad page",
+  "google ads landing",
+  "one page builder",
+  "one page website",
+  "webinar signup",
+  "coaching landing page",
+  "real estate leads",
+  "product launch page",
+  "a/b test",
+  "thank you page",
+  "utm tracking",
+  "form builder",
+  "page templates"
+ ],
+ "inspiredBy": [
+  "Carrd",
+  "Unbounce"
+ ],
+ "idealFor": [
+  "Digital marketers and agencies",
+  "Coaches running webinars",
+  "Real estate and insurance agents",
+  "D2C brands running ads"
+ ],
+ "channels": [
+  "Web"
+ ],
+ "pricing": {
+  "tier": "Starter",
+  "oneTime": 25000,
+  "monthly": 5000,
+  "yearOne": 85000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#7C3AED",
+  "accent": "#22D3EE",
+  "mode": "light",
+  "font": "grotesk",
+  "radius": 10
+ },
+ "stack": [
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay UPI"
+ ],
+ "roles": [
+  {
+   "id": "visitor",
+   "name": "Visitor",
+   "icon": "📱",
+   "description": "Reads the offer and submits the lead form",
+   "platform": "mobile"
+  },
+  {
+   "id": "marketer",
+   "name": "Marketer",
+   "icon": "📣",
+   "description": "Builds pages, tests headlines and exports leads",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "sections",
+   "name": "Section blocks",
+   "icon": "🧱",
+   "description": "Hero, benefits, proof, FAQ and form blocks.",
+   "core": true
+  },
+  {
+   "id": "leads",
+   "name": "Lead capture form",
+   "icon": "📝",
+   "description": "Short form with phone OTP check.",
+   "core": true
+  },
+  {
+   "id": "proof",
+   "name": "Social proof",
+   "icon": "⭐",
+   "description": "Logos, testimonials and counters."
+  },
+  {
+   "id": "sticky",
+   "name": "Sticky call button",
+   "icon": "📞",
+   "description": "Call and WhatsApp bar on mobile."
+  },
+  {
+   "id": "ab",
+   "name": "A/B headlines",
+   "icon": "🧪",
+   "description": "Split traffic between two headlines."
+  },
+  {
+   "id": "utm",
+   "name": "UTM tracking",
+   "icon": "🔎",
+   "description": "See which ad brought each lead.",
+   "screen": "leads"
+  },
+  {
+   "id": "thanks",
+   "name": "Thank-you page",
+   "icon": "🎉",
+   "description": "Redirect with a download or WhatsApp join.",
+   "screen": "thanks"
+  },
+  {
+   "id": "pixel",
+   "name": "Ad pixels",
+   "icon": "📡",
+   "description": "Meta and Google tags in one place."
+  }
+ ],
+ "screens": [
+  {
+   "id": "page",
+   "name": "Landing",
+   "icon": "🚀",
+   "blocks": [
+    {
+     "type": "hero",
+     "title": "Learn Excel in 7 days",
+     "subtitle": "Live workshop · Sat 7 pm · ₹99",
+     "cta": "Reserve my seat",
+     "emoji": "📊"
+    },
+    {
+     "label": "Next batch starts in",
+     "minutes": 600,
+     "sub": "Only 14 seats left",
+     "feature": "sections",
+     "type": "countdown"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Students",
+       "value": "4,200"
+      },
+      {
+       "label": "Rating",
+       "value": "4.8"
+      },
+      {
+       "label": "Seats left",
+       "value": "18"
+      }
+     ]
+    },
+    {
+     "prompt": "Is this for complete beginners?",
+     "answer": "Yes. We start from cells and formulas, then move to pivot tables and dashboards. No prior Excel experience is needed, only a laptop.",
+     "suggestions": [
+      {
+       "q": "Will I get a certificate?",
+       "a": "Yes, a completion certificate is shared the same evening."
+      },
+      {
+       "q": "What is the fee?",
+       "a": "₹999, with a refund until day 1."
+      }
+     ],
+     "type": "ai"
+    },
+    {
+     "type": "list",
+     "title": "What you get",
+     "items": [
+      {
+       "title": "Pivot tables",
+       "subtitle": "Hands-on",
+       "emoji": "✅"
+      },
+      {
+       "title": "Dashboards",
+       "subtitle": "Template included",
+       "emoji": "✅"
+      },
+      {
+       "title": "Formulas that matter",
+       "subtitle": "XLOOKUP, IF, SUMIFS",
+       "emoji": "✅"
+      },
+      {
+       "title": "Certificate",
+       "subtitle": "On attendance",
+       "emoji": "✅"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Students say",
+     "items": [
+      {
+       "title": "\"Worth every rupee\"",
+       "subtitle": "Sonal, Jaipur",
+       "emoji": "⭐",
+       "meta": "★ 5"
+      },
+      {
+       "title": "\"Got me a raise\"",
+       "subtitle": "Imran, Pune",
+       "emoji": "⭐",
+       "meta": "★ 5"
+      },
+      {
+       "title": "\"Clear and practical\"",
+       "subtitle": "Divya, Kochi",
+       "emoji": "⭐",
+       "meta": "★ 5"
+      }
+     ],
+     "feature": "proof"
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Name",
+      "WhatsApp number",
+      "City"
+     ],
+     "submit": "Reserve my seat"
+    },
+    {
+     "type": "banner",
+     "text": "Call us: 98xxxxxx10",
+     "emoji": "📞",
+     "feature": "sticky"
+    },
+    {
+     "type": "button",
+     "label": "Read FAQ"
+    }
+   ]
+  },
+  {
+   "id": "faq",
+   "name": "FAQ",
+   "icon": "❓",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Questions",
+     "subtitle": "Before you book",
+     "avatar": "❓"
+    },
+    {
+     "type": "list",
+     "title": "Common questions",
+     "items": [
+      {
+       "title": "Is it live?",
+       "subtitle": "Yes, online",
+       "emoji": "❓",
+       "meta": "Online"
+      },
+      {
+       "title": "Will I get a recording?",
+       "subtitle": "For 30 days",
+       "emoji": "❓",
+       "meta": "Yes"
+      },
+      {
+       "title": "Need Excel installed?",
+       "subtitle": "Sheets works too",
+       "emoji": "❓",
+       "meta": "No"
+      },
+      {
+       "title": "Is it beginner friendly?",
+       "subtitle": "Yes, from zero",
+       "emoji": "❓",
+       "meta": "Yes"
+      },
+      {
+       "title": "Refund policy",
+       "subtitle": "Full refund before class",
+       "emoji": "❓",
+       "meta": "7 days"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Timing",
+      "Payment",
+      "Recording",
+      "Certificate"
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Seats are limited to 100",
+     "emoji": "⏳"
+    },
+    {
+     "type": "list",
+     "title": "Need help?",
+     "items": [
+      {
+       "title": "WhatsApp us",
+       "subtitle": "Reply in 10 min",
+       "emoji": "💬",
+       "meta": "Chat"
+      },
+      {
+       "title": "Call",
+       "subtitle": "10 am to 7 pm",
+       "emoji": "📞",
+       "meta": "Call"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Reserve my seat"
+    }
+   ]
+  },
+  {
+   "id": "thanks",
+   "name": "Thank you",
+   "icon": "🎉",
+   "blocks": [
+    {
+     "type": "banner",
+     "text": "You're in! Seat reserved",
+     "emoji": "🎉"
+    },
+    {
+     "label": "Your entry pass",
+     "code": "EXCEL-SEAT-0231",
+     "sub": "Show it at the check-in desk",
+     "type": "qr"
+    },
+    {
+     "type": "list",
+     "title": "Next steps",
+     "items": [
+      {
+       "title": "Add to calendar",
+       "subtitle": "Sat 7 pm",
+       "emoji": "🗓️",
+       "meta": "Add"
+      },
+      {
+       "title": "Join WhatsApp group",
+       "subtitle": "Updates",
+       "emoji": "💬",
+       "meta": "Join"
+      },
+      {
+       "title": "Download practice file",
+       "subtitle": "Excel · 1 MB",
+       "emoji": "📎",
+       "meta": "Get"
+      },
+      {
+       "title": "Invite a friend",
+       "subtitle": "Both get ₹20 off",
+       "emoji": "👥",
+       "meta": "Share"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Setup checklist: 1 of 4 done",
+     "value": 25
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Calendar",
+      "WhatsApp",
+      "Practice file"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Your booking",
+     "items": [
+      {
+       "title": "Excel in 7 days",
+       "subtitle": "UPI · ₹99",
+       "emoji": "🧾",
+       "meta": "Paid"
+      },
+      {
+       "title": "Seat",
+       "subtitle": "Row A · 42",
+       "emoji": "🎟️",
+       "meta": "Held"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Join WhatsApp group"
+    }
+   ]
+  },
+  {
+   "id": "sections",
+   "name": "Sections",
+   "icon": "🧱",
+   "role": "marketer",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Page: Excel Workshop",
+     "subtitle": "Draft",
+     "avatar": "🧱"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Visitors",
+       "value": "6,420"
+      },
+      {
+       "label": "Leads",
+       "value": "214"
+      },
+      {
+       "label": "Conv.",
+       "value": "3.3%"
+      },
+      {
+       "label": "Page speed",
+       "value": "94"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Sections",
+     "items": [
+      {
+       "title": "Hero",
+       "subtitle": "Headline + CTA",
+       "emoji": "🧱",
+       "meta": "Edit"
+      },
+      {
+       "title": "Benefits",
+       "subtitle": "3 points",
+       "emoji": "🧱",
+       "meta": "Edit"
+      },
+      {
+       "title": "Testimonials",
+       "subtitle": "3 quotes",
+       "emoji": "🧱",
+       "meta": "Edit"
+      },
+      {
+       "title": "Form",
+       "subtitle": "3 fields",
+       "emoji": "🧱",
+       "meta": "Edit"
+      },
+      {
+       "title": "FAQ",
+       "subtitle": "5 questions",
+       "emoji": "🧱",
+       "meta": "Edit"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "A: Learn Excel",
+       "value": "11.2%"
+      },
+      {
+       "label": "B: Get hired",
+       "value": "14.8%"
+      },
+      {
+       "label": "Winner",
+       "value": "B"
+      }
+     ],
+     "feature": "ab"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Variant",
+      "Visitors",
+      "Leads",
+      "Conv."
+     ],
+     "rows": [
+      [
+       "A: Learn Excel",
+       "3,210",
+       "360",
+       "11.2%"
+      ],
+      [
+       "B: Get hired",
+       "3,210",
+       "475",
+       "14.8%"
+      ],
+      [
+       "C: Free demo",
+       "900",
+       "95",
+       "10.6%"
+      ],
+      [
+       "D: Weekend",
+       "640",
+       "52",
+       "8.1%"
+      ],
+      [
+       "E: Early bird",
+       "420",
+       "61",
+       "14.5%"
+      ]
+     ],
+     "feature": "ab"
+    },
+    {
+     "type": "button",
+     "label": "Publish page"
+    }
+   ]
+  },
+  {
+   "id": "leads",
+   "name": "Leads",
+   "icon": "👥",
+   "role": "marketer",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Leads",
+     "subtitle": "This week: 214",
+     "avatar": "👥"
+    },
+    {
+     "items": [
+      {
+       "label": "Leads today",
+       "value": 47,
+       "live": true
+      },
+      {
+       "label": "Conversion",
+       "value": 12,
+       "suffix": "%"
+      },
+      {
+       "label": "Seats left",
+       "value": 14,
+       "live": true
+      }
+     ],
+     "type": "counter"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "This week",
+       "value": "214"
+      },
+      {
+       "label": "Meta ads",
+       "value": "96"
+      },
+      {
+       "label": "Google",
+       "value": "61"
+      },
+      {
+       "label": "Direct",
+       "value": "57"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Leads per day",
+     "kind": "bar",
+     "values": [
+      22,
+      35,
+      41,
+      28,
+      52,
+      36,
+      48
+     ]
+    },
+    {
+     "columns": [
+      {
+       "title": "New",
+       "cards": [
+        "Anita, Pune",
+        "Rahul, Delhi"
+       ]
+      },
+      {
+       "title": "Called",
+       "cards": [
+        "Sunil, Jaipur"
+       ]
+      },
+      {
+       "title": "Paid",
+       "cards": [
+        "Meena, Surat"
+       ]
+      }
+     ],
+     "type": "kanban"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Name",
+      "City",
+      "Source",
+      "Campaign"
+     ],
+     "rows": [
+      [
+       "Sonal M",
+       "Jaipur",
+       "Meta ad",
+       "excel-nov"
+      ],
+      [
+       "Imran K",
+       "Pune",
+       "Google",
+       "excel-search"
+      ],
+      [
+       "Divya R",
+       "Kochi",
+       "Direct",
+       "-"
+      ],
+      [
+       "Rahul T",
+       "Indore",
+       "Meta ad",
+       "excel-nov"
+      ],
+      [
+       "Nikita P",
+       "Surat",
+       "Google",
+       "excel-search"
+      ],
+      [
+       "Sunil M",
+       "Nagpur",
+       "Direct",
+       "-"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Top campaigns",
+     "items": [
+      {
+       "title": "excel-nov",
+       "subtitle": "96 leads",
+       "emoji": "📣",
+       "meta": "₹42 each"
+      },
+      {
+       "title": "excel-search",
+       "subtitle": "61 leads",
+       "emoji": "🔎",
+       "meta": "₹58 each"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Export CSV"
+    }
+   ]
+  }
+ ]
+}

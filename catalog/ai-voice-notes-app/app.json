@@ -1,0 +1,746 @@
+{
+ "id": "ai-voice-notes-app",
+ "name": "AI Voice Notes App",
+ "tagline": "Speak in Hindi or English, get clean notes and a short summary",
+ "highlight": "Record in Hindi or English, watch the transcript stream in",
+ "description": "Record, transcribe and summarise notes in Hindi and English. Users capture quick voice memos, lectures or site visits and get a text transcript, summary and to-do list, while the admin sets language options and watches the monthly transcription cap.",
+ "category": "AI",
+ "platform": "mobile",
+ "icon": "🎙️",
+ "tags": [
+  "voice notes",
+  "transcription",
+  "hindi transcription",
+  "voice to text",
+  "ai summary",
+  "voice memo",
+  "hinglish",
+  "recorder"
+ ],
+ "keywords": [
+  "audio to text",
+  "bolkar likho",
+  "voice typing",
+  "lecture notes",
+  "site visit notes",
+  "doctor voice notes",
+  "advocate dictation",
+  "hindi english mix",
+  "record and summarise",
+  "speech to text india",
+  "voice diary",
+  "to do from voice",
+  "searchable recordings",
+  "dictation app",
+  "transcript export"
+ ],
+ "inspiredBy": [
+  "Otter.ai",
+  "Google Recorder"
+ ],
+ "idealFor": [
+  "Students recording lectures",
+  "Doctors and lawyers dictating notes",
+  "Field sales and site engineers",
+  "Writers and journalists"
+ ],
+ "channels": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "pricing": {
+  "tier": "AI",
+  "oneTime": 75000,
+  "monthly": 10000,
+  "yearOne": 195000,
+  "trial": "1 day"
+ },
+ "theme": {
+  "primary": "#0D9488",
+  "accent": "#F59E0B",
+  "mode": "light",
+  "font": "jakarta",
+  "radius": 16
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Claude API",
+  "Speech-to-text service",
+  "Razorpay"
+ ],
+ "roles": [
+  {
+   "id": "user",
+   "name": "User",
+   "icon": "🎙️",
+   "description": "Records voice notes and reads the transcript and summary"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Manages languages, plans and the monthly transcription cap",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "record",
+   "name": "One-tap recording",
+   "icon": "⏺️",
+   "description": "Record with the screen locked, up to 3 hours.",
+   "core": true
+  },
+  {
+   "id": "transcript",
+   "name": "Hindi-English transcript",
+   "icon": "📝",
+   "description": "Handles Hinglish and switching mid-sentence.",
+   "core": true
+  },
+  {
+   "id": "summary",
+   "name": "AI summary & to-dos",
+   "icon": "✨",
+   "description": "Key points and action items pulled out for you."
+  },
+  {
+   "id": "search",
+   "name": "Search across notes",
+   "icon": "🔍",
+   "description": "Find any word spoken in any recording."
+  },
+  {
+   "id": "folders",
+   "name": "Folders & tags",
+   "icon": "🏷️",
+   "description": "Group notes as Class, Client or Ideas."
+  },
+  {
+   "id": "export",
+   "name": "Share & export",
+   "icon": "📤",
+   "description": "Send as PDF, text or to WhatsApp."
+  },
+  {
+   "id": "usage",
+   "name": "Usage cap & plans",
+   "icon": "📊",
+   "description": "Monthly minutes cap with free and paid plans.",
+   "screen": "usage"
+  },
+  {
+   "id": "languages",
+   "name": "Language settings",
+   "icon": "🌐",
+   "description": "Admin chooses supported languages and defaults.",
+   "screen": "settings"
+  }
+ ],
+ "screens": [
+  {
+   "id": "record",
+   "name": "Record",
+   "icon": "⏺️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "New note",
+     "subtitle": "Hindi + English",
+     "avatar": "🎙️"
+    },
+    {
+     "type": "hero",
+     "title": "00:42",
+     "subtitle": "Recording: Site visit, Baner",
+     "cta": "Stop",
+     "emoji": "⏺️"
+    },
+    {
+     "type": "record",
+     "label": "Tap to record a note",
+     "transcript": "Aaj ki meeting mein tay hua ki Diwali sale pandrah October se shuru hogi. Priya poster banayegi aur Sunil stock check karega. Budget ₹40,000 tak rakhna hai."
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Hindi",
+      "English",
+      "Auto"
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Live transcript is on",
+     "emoji": "📝"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Words",
+       "value": "128"
+      },
+      {
+       "label": "Language",
+       "value": "Hinglish"
+      },
+      {
+       "label": "Mic",
+       "value": "Good"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Recent recordings",
+     "items": [
+      {
+       "emoji": "🏗️",
+       "title": "Site visit, Baner plot",
+       "subtitle": "6 min",
+       "meta": "Today"
+      },
+      {
+       "emoji": "🎓",
+       "title": "Lecture: Indian polity",
+       "subtitle": "1 hr 04 min",
+       "meta": "Today"
+      },
+      {
+       "emoji": "💡",
+       "title": "Idea: reel on kirana",
+       "subtitle": "42 sec",
+       "meta": "Today"
+      },
+      {
+       "emoji": "📞",
+       "title": "Call with Mehta ji",
+       "subtitle": "11 min",
+       "meta": "Yest."
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Open Notes"
+    }
+   ]
+  },
+  {
+   "id": "notes",
+   "name": "Notes",
+   "icon": "📝",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "My notes",
+     "subtitle": "128 notes · 36 hours",
+     "avatar": "📝"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search all notes",
+     "feature": "search"
+    },
+    {
+     "type": "ai",
+     "prompt": "Summarise today's 3 notes",
+     "answer": "Diwali sale 15 October se shuru hogi. Priya poster banayegi, Sunil stock dekhega, budget ₹40,000.",
+     "suggestions": [
+      {
+       "q": "Action items?",
+       "a": "Poster by Priya, stock check by Sunil."
+      },
+      {
+       "q": "Translate to English",
+       "a": "Diwali sale starts 15 October; budget capped at Rs 40,000."
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Notes",
+       "value": "128"
+      },
+      {
+       "label": "This week",
+       "value": "14"
+      },
+      {
+       "label": "Hours",
+       "value": "36"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Today",
+     "items": [
+      {
+       "title": "Site visit, Baner plot",
+       "subtitle": "3 key points · 6 min",
+       "emoji": "🏗️",
+       "meta": "Done"
+      },
+      {
+       "title": "Lecture: Indian polity",
+       "subtitle": "1 hr 04 min",
+       "emoji": "🎓",
+       "meta": "Done"
+      },
+      {
+       "title": "Idea: reel on kirana",
+       "subtitle": "42 sec",
+       "emoji": "💡",
+       "meta": "Done"
+      },
+      {
+       "emoji": "📞",
+       "title": "Call with Mehta ji",
+       "subtitle": "11 min · 2 to-dos",
+       "meta": "Yest."
+      },
+      {
+       "emoji": "🛒",
+       "title": "Grocery list by voice",
+       "subtitle": "25 sec",
+       "meta": "Yest."
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Folders",
+     "layout": "grid",
+     "items": [
+      {
+       "emoji": "🎓",
+       "title": "Class",
+       "subtitle": "42 notes",
+       "meta": "Open"
+      },
+      {
+       "emoji": "💼",
+       "title": "Client",
+       "subtitle": "31 notes",
+       "meta": "Open"
+      },
+      {
+       "emoji": "💡",
+       "title": "Ideas",
+       "subtitle": "55 notes",
+       "meta": "Open"
+      }
+     ],
+     "feature": "folders"
+    },
+    {
+     "type": "progress",
+     "label": "Free minutes: 41 of 60 used",
+     "value": 68
+    },
+    {
+     "type": "chips",
+     "items": [
+      "All",
+      "Class",
+      "Client",
+      "Ideas"
+     ],
+     "feature": "folders"
+    },
+    {
+     "type": "button",
+     "label": "New note · go to Record"
+    }
+   ]
+  },
+  {
+   "id": "detail",
+   "name": "Summary",
+   "icon": "✨",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Site visit, Baner plot",
+     "subtitle": "6 min · Hindi + English"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Summary",
+      "Transcript",
+      "To-dos",
+      "Speakers"
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Duration",
+       "value": "6 min"
+      },
+      {
+       "label": "Words",
+       "value": "742"
+      },
+      {
+       "label": "Speakers",
+       "value": "2"
+      }
+     ]
+    },
+    {
+     "type": "checklist",
+     "title": "Action items",
+     "items": [
+      "Priya: design Diwali poster",
+      "Sunil: check stock by Friday",
+      "Share budget with accounts"
+     ],
+     "done": [
+      0
+     ]
+    },
+    {
+     "type": "chat",
+     "messages": [
+      {
+       "from": "them",
+       "text": "Summary: Plot ₹1.2 Cr, 3 guntha. Boundary dispute on the east side; owner wants token by Friday."
+      },
+      {
+       "from": "them",
+       "text": "To-do: ask for 7/12 extract, call surveyor, share quote with Mehta ji."
+      }
+     ],
+     "feature": "summary"
+    },
+    {
+     "type": "list",
+     "title": "Action items",
+     "items": [
+      {
+       "emoji": "✅",
+       "title": "Ask for 7/12 extract",
+       "subtitle": "Due Fri",
+       "meta": "Open"
+      },
+      {
+       "emoji": "✅",
+       "title": "Call the surveyor",
+       "subtitle": "Due Thu",
+       "meta": "Open"
+      },
+      {
+       "emoji": "✅",
+       "title": "Share quote with Mehta ji",
+       "subtitle": "Due Sat",
+       "meta": "Open"
+      },
+      {
+       "emoji": "✅",
+       "title": "Token advance ₹25,000",
+       "subtitle": "Due Fri",
+       "meta": "Open"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Related notes",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "📞",
+       "title": "Call with Mehta ji",
+       "subtitle": "11 min",
+       "meta": "Yest."
+      },
+      {
+       "emoji": "🏗️",
+       "title": "Plot 12, Wakad",
+       "subtitle": "8 min",
+       "meta": "Mon"
+      },
+      {
+       "emoji": "💡",
+       "title": "Quote draft",
+       "subtitle": "3 min",
+       "meta": "Sun"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Share as PDF",
+     "feature": "export"
+    },
+    {
+     "type": "button",
+     "label": "Open Notes"
+    }
+   ]
+  },
+  {
+   "id": "usage",
+   "name": "Usage",
+   "icon": "📊",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Transcription usage",
+     "subtitle": "December"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Minutes today",
+       "value": 8420,
+       "live": true
+      },
+      {
+       "label": "Notes saved",
+       "value": 1260,
+       "live": true
+      },
+      {
+       "label": "Cap used",
+       "value": 64,
+       "suffix": "%"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Monthly cap: 41k of 60k minutes",
+     "value": 68
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Notes",
+       "value": "9.8k"
+      },
+      {
+       "label": "Minutes",
+       "value": "41k"
+      },
+      {
+       "label": "Paid users",
+       "value": "820"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Minutes per day (k)",
+     "kind": "line",
+     "values": [
+      1.2,
+      1.4,
+      1.1,
+      1.6,
+      1.9,
+      1.7,
+      2
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Plans",
+     "items": [
+      {
+       "title": "Free",
+       "subtitle": "60 min a month",
+       "emoji": "🆓",
+       "meta": "Edit"
+      },
+      {
+       "title": "Pro",
+       "subtitle": "20 hrs · ₹199",
+       "emoji": "👑",
+       "meta": "Edit"
+      },
+      {
+       "emoji": "🆓",
+       "title": "Free trial",
+       "subtitle": "10 min a note",
+       "meta": "Edit"
+      },
+      {
+       "emoji": "🏢",
+       "title": "Team",
+       "subtitle": "50 hrs · ₹799",
+       "meta": "Edit"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "User",
+      "Notes",
+      "Minutes",
+      "Plan"
+     ],
+     "rows": [
+      [
+       "Rekha Joshi",
+       "214",
+       "1,820",
+       "Pro"
+      ],
+      [
+       "Sandeep Kale",
+       "188",
+       "1,540",
+       "Pro"
+      ],
+      [
+       "Farah Khan",
+       "142",
+       "980",
+       "Free"
+      ],
+      [
+       "Mohan Das",
+       "131",
+       "870",
+       "Pro"
+      ],
+      [
+       "Tanvi Shah",
+       "96",
+       "620",
+       "Free"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "settings",
+   "name": "Settings",
+   "icon": "⚙️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Language settings",
+     "subtitle": "Default: Hinglish"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Enabled",
+       "value": "2"
+      },
+      {
+       "label": "Beta",
+       "value": "1"
+      },
+      {
+       "label": "Accuracy",
+       "value": "96%"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Hindi",
+       "subtitle": "Enabled",
+       "emoji": "✅",
+       "meta": "On"
+      },
+      {
+       "title": "English (India)",
+       "subtitle": "Enabled",
+       "emoji": "✅",
+       "meta": "On"
+      },
+      {
+       "title": "Marathi",
+       "subtitle": "Beta",
+       "emoji": "🧪",
+       "meta": "Off"
+      },
+      {
+       "title": "Tamil",
+       "subtitle": "Coming soon",
+       "emoji": "🕓",
+       "meta": "Off"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Language",
+      "Accuracy",
+      "Notes",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Hindi",
+       "97%",
+       "6.2k",
+       "On"
+      ],
+      [
+       "English (India)",
+       "98%",
+       "3.1k",
+       "On"
+      ],
+      [
+       "Hinglish",
+       "94%",
+       "4.4k",
+       "On"
+      ],
+      [
+       "Marathi",
+       "88%",
+       "210",
+       "Beta"
+      ],
+      [
+       "Tamil",
+       "-",
+       "0",
+       "Off"
+      ]
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Hinglish mixes both languages automatically",
+     "emoji": "🔀"
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Max recording length",
+      "Auto-delete after"
+     ],
+     "submit": "Save"
+    }
+   ]
+  }
+ ]
+}

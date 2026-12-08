@@ -1,0 +1,942 @@
+{
+  "id": "wholesale-ordering-app",
+  "name": "Wholesale Ordering App",
+  "tagline": "Retailers reorder in minutes with price lists and credit limits",
+  "description": "Retailers reorder from a distributor with price lists and credit limits. Distributors upload rate lists and approve credit while retailers place repeat orders from their phone, so fewer orders go through salesmen on calls.",
+  "category": "Business operations",
+  "platform": "mobile",
+  "icon": "🚚",
+  "tags": [
+    "wholesale",
+    "distributor",
+    "retailer",
+    "b2b ordering",
+    "price list",
+    "credit limit",
+    "reorder",
+    "fmcg"
+  ],
+  "keywords": [
+    "stockist",
+    "super stockist",
+    "kirana ordering",
+    "b2b app",
+    "repeat order",
+    "scheme and offers",
+    "rate list",
+    "udhaar limit",
+    "dealer app",
+    "fmcg distribution",
+    "minimum order value",
+    "retailer app",
+    "order from distributor",
+    "mandi"
+  ],
+  "inspiredBy": [
+    "Udaan",
+    "Jumbotail"
+  ],
+  "idealFor": [
+    "FMCG distributors and stockists",
+    "Pharma wholesalers",
+    "Stationery and garment wholesalers",
+    "Dealers supplying kirana shops"
+  ],
+  "channels": [
+    "Android",
+    "iOS",
+    "Web admin"
+  ],
+  "pricing": {
+    "tier": "Mobile Lite",
+    "oneTime": 100000,
+    "monthly": 7500,
+    "yearOne": 190000,
+    "trial": "2 days"
+  },
+  "theme": {
+    "primary": "#B45309",
+    "accent": "#16A34A",
+    "mode": "light",
+    "font": "grotesk",
+    "radius": 10
+  },
+  "stack": [
+    "Flutter",
+    "Node.js",
+    "PostgreSQL",
+    "Razorpay",
+    "Firebase Cloud Messaging"
+  ],
+  "roles": [
+    {
+      "id": "retailer",
+      "name": "Retailer",
+      "icon": "🏬",
+      "description": "Browses the price list and reorders on credit or UPI"
+    },
+    {
+      "id": "distributor",
+      "name": "Distributor",
+      "icon": "🏭",
+      "description": "Manages rates, credit limits and incoming orders",
+      "platform": "web"
+    }
+  ],
+  "features": [
+    {
+      "id": "catalog",
+      "name": "Distributor price list",
+      "icon": "🏷️",
+      "description": "Retailer-wise rates with pack sizes and MOQ.",
+      "core": true
+    },
+    {
+      "id": "reorder",
+      "name": "One-tap reorder",
+      "icon": "🔁",
+      "description": "Repeat last order or a saved list instantly.",
+      "core": true
+    },
+    {
+      "id": "credit",
+      "name": "Credit limit & dues",
+      "icon": "💳",
+      "description": "See available credit and pay outstanding dues.",
+      "screen": "credit"
+    },
+    {
+      "id": "schemes",
+      "name": "Schemes & offers",
+      "icon": "🎁",
+      "description": "Slab and free-item schemes shown on the product."
+    },
+    {
+      "id": "order-track",
+      "name": "Order status",
+      "icon": "📦",
+      "description": "Track packed, dispatched and delivered orders.",
+      "screen": "orders"
+    },
+    {
+      "id": "approvals",
+      "name": "Credit approvals",
+      "icon": "👍",
+      "description": "Distributor approves orders that cross the limit.",
+      "screen": "inbox"
+    }
+  ],
+  "screens": [
+    {
+      "id": "shop",
+      "name": "Shop",
+      "icon": "🏬",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Gupta Kirana",
+          "subtitle": "Credit left ₹42,000",
+          "avatar": "🏬"
+        },
+        {
+          "type": "search",
+          "placeholder": "Search product or brand"
+        },
+        {
+          "type": "countdown",
+          "label": "Scheme ends: Atta 10% off",
+          "minutes": 190,
+          "sub": "Bulk orders above ₹25,000"
+        },
+        {
+          "type": "hero",
+          "title": "Diwali stock offer",
+          "subtitle": "Extra 3% off on 10+ cases",
+          "cta": "View Cart",
+          "emoji": "🪔",
+          "feature": "schemes"
+        },
+        {
+          "type": "carousel",
+          "items": [
+            {
+              "title": "Festive pack",
+              "subtitle": "Oil + dal + sugar combo",
+              "emoji": "🛍️",
+              "tag": "₹4,999"
+            },
+            {
+              "title": "Credit boost",
+              "subtitle": "Limit up to ₹1.5 lakh",
+              "emoji": "💳",
+              "tag": "Offer"
+            },
+            {
+              "title": "Free delivery",
+              "subtitle": "Orders above ₹20,000",
+              "emoji": "🚚",
+              "tag": "Today"
+            }
+          ]
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Biscuits",
+            "Tea",
+            "Oil",
+            "Soaps",
+            "Staples"
+          ]
+        },
+        {
+          "type": "cards",
+          "title": "Top brands",
+          "layout": "row",
+          "items": [
+            {
+              "title": "Parle",
+              "subtitle": "120 products",
+              "emoji": "🍪",
+              "meta": "View"
+            },
+            {
+              "title": "Tata Tea",
+              "subtitle": "42 products",
+              "emoji": "🍵",
+              "meta": "View"
+            },
+            {
+              "title": "Fortune",
+              "subtitle": "28 products",
+              "emoji": "🛢️",
+              "meta": "View"
+            },
+            {
+              "title": "Hindustan Unilever",
+              "subtitle": "210 products",
+              "emoji": "🧼",
+              "meta": "View"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Your usual",
+          "items": [
+            {
+              "title": "Parle-G 800g · case of 24",
+              "subtitle": "Rate ₹1,420",
+              "emoji": "🍪",
+              "meta": "Add"
+            },
+            {
+              "title": "Tata Tea Gold 1kg",
+              "subtitle": "Rate ₹560 · 4% off",
+              "emoji": "🍵",
+              "meta": "Add"
+            },
+            {
+              "title": "Fortune Oil 1L · 12 pack",
+              "subtitle": "Rate ₹1,380",
+              "emoji": "🛢️",
+              "meta": "Add"
+            },
+            {
+              "title": "Maggi 12 pack · case",
+              "subtitle": "Rate ₹1,680",
+              "emoji": "🍜",
+              "meta": "Add"
+            },
+            {
+              "title": "Surf Excel 1kg · 12",
+              "subtitle": "Rate ₹2,580",
+              "emoji": "🧴",
+              "meta": "Add"
+            }
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Buy 10 cases of Maggi, get 1 free",
+          "emoji": "🎁",
+          "feature": "schemes"
+        },
+        {
+          "type": "button",
+          "label": "View Cart"
+        }
+      ]
+    },
+    {
+      "id": "cart",
+      "name": "Cart",
+      "icon": "🛒",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Cart",
+          "subtitle": "4 items · MOQ ₹5,000 met"
+        },
+        {
+          "type": "list",
+          "title": "Order",
+          "items": [
+            {
+              "title": "Parle-G 800g × 3 cases",
+              "subtitle": "₹1,420 each",
+              "emoji": "🍪",
+              "meta": "₹4,260"
+            },
+            {
+              "title": "Tata Tea Gold × 6",
+              "subtitle": "₹560 each",
+              "emoji": "🍵",
+              "meta": "₹3,360"
+            },
+            {
+              "title": "Fortune Oil × 2 cases",
+              "subtitle": "₹1,380 each",
+              "emoji": "🛢️",
+              "meta": "₹2,760"
+            },
+            {
+              "title": "Maggi 12 pack × 1 case",
+              "subtitle": "₹1,680 each",
+              "emoji": "🍜",
+              "meta": "₹1,680"
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "title": "Add to complete the order",
+          "layout": "row",
+          "items": [
+            {
+              "title": "Maggi 12 pack · case",
+              "subtitle": "Scheme: 1 free",
+              "emoji": "🍜",
+              "meta": "₹1,680"
+            },
+            {
+              "title": "Tata Salt 1kg · 25",
+              "subtitle": "Fast moving",
+              "emoji": "🧂",
+              "meta": "₹640"
+            },
+            {
+              "title": "Surf Excel 1kg · 12",
+              "subtitle": "4% off",
+              "emoji": "🧴",
+              "meta": "₹2,580"
+            }
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Subtotal",
+              "value": "₹10,380"
+            },
+            {
+              "label": "GST",
+              "value": "₹1,246"
+            },
+            {
+              "label": "Scheme",
+              "value": "-₹320"
+            }
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Credit available: ₹42,000 · pay later in 15 days",
+          "emoji": "💳",
+          "feature": "credit"
+        },
+        {
+          "type": "button",
+          "label": "Reorder last order",
+          "feature": "reorder"
+        },
+        {
+          "type": "button",
+          "label": "Place order · ₹10,380"
+        },
+        {
+          "type": "button",
+          "label": "Go to Orders"
+        }
+      ]
+    },
+    {
+      "id": "orders",
+      "name": "Orders",
+      "icon": "📦",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "My orders",
+          "subtitle": "Last 30 days"
+        },
+        {
+          "type": "tracker",
+          "steps": [
+            "Placed",
+            "Packed",
+            "Out for delivery",
+            "Delivered"
+          ],
+          "current": 2,
+          "title": "Order #WO-2291",
+          "eta": "Arrives 4:40 pm",
+          "mover": "🚚"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "All",
+            "Active",
+            "Delivered",
+            "Cancelled"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Orders",
+          "items": [
+            {
+              "title": "#WO-2291",
+              "subtitle": "Out for delivery",
+              "emoji": "🚚",
+              "meta": "₹10,380"
+            },
+            {
+              "title": "#WO-2270",
+              "subtitle": "Delivered 24 Nov",
+              "emoji": "✅",
+              "meta": "₹8,940"
+            },
+            {
+              "title": "#WO-2254",
+              "subtitle": "Delivered 17 Nov",
+              "emoji": "✅",
+              "meta": "₹12,100"
+            },
+            {
+              "title": "#WO-2239",
+              "subtitle": "Delivered 9 Nov",
+              "emoji": "✅",
+              "meta": "₹7,260"
+            },
+            {
+              "title": "#WO-2218",
+              "subtitle": "Delivered 1 Nov",
+              "emoji": "✅",
+              "meta": "₹15,480"
+            }
+          ]
+        },
+        {
+          "type": "progress",
+          "label": "Delivery in 2 hours",
+          "value": 70
+        },
+        {
+          "type": "list",
+          "title": "Delivery updates",
+          "items": [
+            {
+              "title": "Vehicle MH 12 AB 4410",
+              "subtitle": "Left depot 11:20 am",
+              "emoji": "🚚",
+              "meta": "On way"
+            },
+            {
+              "title": "Packed at Pune depot",
+              "subtitle": "Order #WO-2291",
+              "emoji": "📦",
+              "meta": "9:40 am"
+            },
+            {
+              "title": "Order confirmed",
+              "subtitle": "By Sharma Distributors",
+              "emoji": "✔️",
+              "meta": "8:15 am"
+            },
+            {
+              "title": "Invoice generated",
+              "subtitle": "GST invoice ready",
+              "emoji": "🧾",
+              "meta": "8:05 am"
+            }
+          ],
+          "feature": "order-track"
+        },
+        {
+          "type": "banner",
+          "text": "Reorder any past order in one tap",
+          "emoji": "🔁",
+          "feature": "reorder"
+        },
+        {
+          "type": "button",
+          "label": "Check Credit"
+        }
+      ]
+    },
+    {
+      "id": "credit",
+      "name": "Credit",
+      "icon": "💳",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Credit & dues",
+          "subtitle": "Limit ₹1,00,000"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Limit",
+              "value": "₹1L"
+            },
+            {
+              "label": "Used",
+              "value": "₹58k"
+            },
+            {
+              "label": "Due",
+              "value": "₹21k"
+            }
+          ]
+        },
+        {
+          "type": "progress",
+          "label": "Credit used",
+          "value": 58
+        },
+        {
+          "type": "chart",
+          "title": "Monthly purchases (₹k)",
+          "kind": "bar",
+          "values": [
+            42,
+            55,
+            38,
+            61,
+            47,
+            58,
+            72,
+            66
+          ],
+          "feature": "credit"
+        },
+        {
+          "type": "list",
+          "title": "Upcoming dues",
+          "items": [
+            {
+              "title": "Invoice #2270",
+              "subtitle": "Due 5 Dec",
+              "emoji": "⏰",
+              "meta": "₹8,940"
+            },
+            {
+              "title": "Invoice #2291",
+              "subtitle": "Due 12 Dec",
+              "emoji": "🗓️",
+              "meta": "₹10,380"
+            },
+            {
+              "title": "Invoice #2254",
+              "subtitle": "Paid 20 Nov",
+              "emoji": "🗓️",
+              "meta": "₹12,100"
+            },
+            {
+              "title": "Invoice #2239",
+              "subtitle": "Paid 12 Nov",
+              "emoji": "⏰",
+              "meta": "₹7,260"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Recent payments",
+          "items": [
+            {
+              "title": "UPI payment",
+              "subtitle": "28 Nov",
+              "emoji": "💸",
+              "meta": "₹15,000"
+            },
+            {
+              "title": "UPI payment",
+              "subtitle": "14 Nov",
+              "emoji": "💸",
+              "meta": "₹9,500"
+            },
+            {
+              "title": "NEFT",
+              "subtitle": "2 Nov",
+              "emoji": "🏦",
+              "meta": "₹20,000"
+            },
+            {
+              "title": "Cash on delivery",
+              "subtitle": "24 Oct",
+              "emoji": "💵",
+              "meta": "₹6,200"
+            }
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Pay by 5 Dec to keep your Gold price tier",
+          "emoji": "🏅"
+        },
+        {
+          "type": "button",
+          "label": "Pay via UPI"
+        }
+      ]
+    },
+    {
+      "id": "inbox",
+      "name": "Orders",
+      "icon": "📥",
+      "role": "distributor",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Incoming orders",
+          "subtitle": "14 today · ₹3.1L"
+        },
+        {
+          "type": "counter",
+          "items": [
+            {
+              "label": "Orders today",
+              "value": 86,
+              "live": true
+            },
+            {
+              "label": "Order value",
+              "value": 412000,
+              "prefix": "₹",
+              "live": true
+            },
+            {
+              "label": "Credit pending",
+              "value": 138500,
+              "prefix": "₹"
+            }
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Orders",
+              "value": "14"
+            },
+            {
+              "label": "Value",
+              "value": "₹3.1L"
+            },
+            {
+              "label": "Pending",
+              "value": "5"
+            },
+            {
+              "label": "Over limit",
+              "value": "1"
+            }
+          ],
+          "feature": "approvals"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Retailer",
+            "Value",
+            "Credit",
+            "Area"
+          ],
+          "rows": [
+            [
+              "Gupta Kirana",
+              "₹10,380",
+              "OK",
+              "Kothrud"
+            ],
+            [
+              "Rao Stores",
+              "₹24,600",
+              "Over",
+              "Baner"
+            ],
+            [
+              "Metro Mart",
+              "₹6,200",
+              "OK",
+              "Wakad"
+            ],
+            [
+              "Patil Traders",
+              "₹14,900",
+              "OK",
+              "Hadapsar"
+            ],
+            [
+              "Shree Sai Store",
+              "₹8,350",
+              "OK",
+              "Pimpri"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Retailer",
+            "Value",
+            "Credit",
+            "Area"
+          ],
+          "rows": [
+            [
+              "Gupta Kirana",
+              "₹10,380",
+              "OK",
+              "Kothrud"
+            ],
+            [
+              "Rao Stores",
+              "₹24,600",
+              "Over",
+              "Baner"
+            ],
+            [
+              "Metro Mart",
+              "₹6,200",
+              "OK",
+              "Wakad"
+            ],
+            [
+              "Patil Traders",
+              "₹14,900",
+              "OK",
+              "Hadapsar"
+            ],
+            [
+              "Shree Sai Store",
+              "₹8,350",
+              "OK",
+              "Pimpri"
+            ]
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Rao Stores is over limit by ₹4,600",
+          "emoji": "⚠️"
+        },
+        {
+          "type": "list",
+          "title": "Packing queue",
+          "items": [
+            {
+              "title": "#WO-2291 · Gupta Kirana",
+              "subtitle": "14 items · van 2",
+              "emoji": "📦",
+              "meta": "Packing"
+            },
+            {
+              "title": "#WO-2293 · Metro Mart",
+              "subtitle": "9 items · van 1",
+              "emoji": "📦",
+              "meta": "Ready"
+            },
+            {
+              "title": "#WO-2296 · Patil Traders",
+              "subtitle": "18 items",
+              "emoji": "⏳",
+              "meta": "Waiting"
+            },
+            {
+              "title": "#WO-2297 · Shree Sai",
+              "subtitle": "11 items",
+              "emoji": "⏳",
+              "meta": "Waiting"
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "label": "Approve and pack"
+        }
+      ]
+    },
+    {
+      "id": "rates",
+      "name": "Rate list",
+      "icon": "🏷️",
+      "role": "distributor",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Price lists",
+          "subtitle": "3 tiers · 412 products"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Products",
+              "value": "412"
+            },
+            {
+              "label": "Tiers",
+              "value": "3"
+            },
+            {
+              "label": "Retailers",
+              "value": "390"
+            },
+            {
+              "label": "Schemes",
+              "value": "6"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Product",
+            "Standard",
+            "Silver",
+            "Gold"
+          ],
+          "rows": [
+            [
+              "Parle-G 800g · case",
+              "₹1,460",
+              "₹1,440",
+              "₹1,420"
+            ],
+            [
+              "Tata Tea Gold 1kg",
+              "₹580",
+              "₹570",
+              "₹560"
+            ],
+            [
+              "Fortune Oil 1L · 12",
+              "₹1,420",
+              "₹1,400",
+              "₹1,380"
+            ],
+            [
+              "Maggi 12 pack · case",
+              "₹1,720",
+              "₹1,700",
+              "₹1,680"
+            ],
+            [
+              "Surf Excel 1kg · 12",
+              "₹2,640",
+              "₹2,610",
+              "₹2,580"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Product",
+            "Standard",
+            "Silver",
+            "Gold"
+          ],
+          "rows": [
+            [
+              "Parle-G 800g · case",
+              "₹1,460",
+              "₹1,440",
+              "₹1,420"
+            ],
+            [
+              "Tata Tea Gold 1kg",
+              "₹580",
+              "₹570",
+              "₹560"
+            ],
+            [
+              "Fortune Oil 1L · 12",
+              "₹1,420",
+              "₹1,400",
+              "₹1,380"
+            ],
+            [
+              "Maggi 12 pack · case",
+              "₹1,720",
+              "₹1,700",
+              "₹1,680"
+            ],
+            [
+              "Surf Excel 1kg · 12",
+              "₹2,640",
+              "₹2,610",
+              "₹2,580"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Active schemes",
+          "items": [
+            {
+              "title": "Maggi buy 10 get 1",
+              "subtitle": "Till 31 Dec",
+              "emoji": "🎁",
+              "meta": "Live"
+            },
+            {
+              "title": "Diwali 3% extra",
+              "subtitle": "10+ cases",
+              "emoji": "🪔",
+              "meta": "Live"
+            },
+            {
+              "title": "Soap combo ₹200 off",
+              "subtitle": "Min ₹5,000",
+              "emoji": "🧴",
+              "meta": "Live"
+            },
+            {
+              "title": "Tea New Year offer",
+              "subtitle": "Starts 1 Jan",
+              "emoji": "⏳",
+              "meta": "Soon"
+            }
+          ],
+          "feature": "schemes"
+        },
+        {
+          "type": "form",
+          "fields": [
+            "Upload rate list (CSV)"
+          ],
+          "submit": "Publish rates"
+        }
+      ]
+    }
+  ],
+  "highlight": "One-tap reorder, credit limit and live dispatch"
+}

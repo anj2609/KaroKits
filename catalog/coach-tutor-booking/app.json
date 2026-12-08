@@ -1,0 +1,829 @@
+{
+ "id": "coach-tutor-booking",
+ "name": "Coach & Tutor Booking",
+ "tagline": "Your coach profile, session packages and slot booking online",
+ "description": "Coach profile, session packages and slot booking. Show who you are, sell session packages and let students book open slots in your calendar, then pay by UPI. Coaches get a one-page dashboard for bookings and packages, students see their sessions, credits and Meet links.",
+ "category": "Bookings & services",
+ "platform": "web",
+ "icon": "🎓",
+ "tags": [
+  "coach",
+  "tutor",
+  "booking",
+  "session packages",
+  "profile page",
+  "calendar",
+  "online classes",
+  "1 to 1"
+ ],
+ "keywords": [
+  "private tutor",
+  "home tuition",
+  "maths tutor",
+  "spoken english coach",
+  "life coach",
+  "career coach",
+  "music teacher",
+  "ielts coach",
+  "book a session",
+  "demo class",
+  "trial class",
+  "session credits",
+  "tutor website",
+  "zoom booking"
+ ],
+ "inspiredBy": [
+  "Superprof",
+  "Calendly"
+ ],
+ "idealFor": [
+  "Private tutors",
+  "Life and career coaches",
+  "Music and language teachers",
+  "Exam mentors"
+ ],
+ "channels": [
+  "Web"
+ ],
+ "pricing": {
+  "tier": "Growth",
+  "oneTime": 50000,
+  "monthly": 7500,
+  "yearOne": 140000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#EA580C",
+  "accent": "#1E3A8A",
+  "mode": "light",
+  "font": "serif",
+  "radius": 14
+ },
+ "stack": [
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay",
+  "Google Calendar"
+ ],
+ "roles": [
+  {
+   "id": "student",
+   "name": "Student",
+   "icon": "🙋",
+   "description": "Views the coach, books slots and uses package credits"
+  },
+  {
+   "id": "coach",
+   "name": "Coach",
+   "icon": "🧑‍🏫",
+   "description": "Sets availability, sells packages and tracks bookings"
+  }
+ ],
+ "features": [
+  {
+   "id": "coach-profile",
+   "name": "Coach profile",
+   "icon": "🪪",
+   "description": "Bio, subjects, experience and testimonials in a shareable page.",
+   "core": true
+  },
+  {
+   "id": "slot-booking",
+   "name": "Slot booking",
+   "icon": "🗓️",
+   "description": "Students book from your open hours with timezone handling.",
+   "core": true
+  },
+  {
+   "id": "packages",
+   "name": "Session packages",
+   "icon": "📦",
+   "description": "Sell single sessions, 5-packs and monthly plans.",
+   "screen": "packages"
+  },
+  {
+   "id": "free-trial",
+   "name": "Free demo call",
+   "icon": "🎁",
+   "description": "A 15-minute intro slot for first-time students."
+  },
+  {
+   "id": "video-links",
+   "name": "Auto meeting links",
+   "icon": "🎥",
+   "description": "Each booking gets its own video link and calendar invite."
+  },
+  {
+   "id": "testimonials",
+   "name": "Testimonials",
+   "icon": "⭐",
+   "description": "Reviews and results shown on your profile."
+  },
+  {
+   "id": "coach-dashboard",
+   "name": "Coach dashboard",
+   "icon": "📊",
+   "description": "Upcoming sessions, earnings and package balances.",
+   "screen": "dashboard"
+  },
+  {
+   "id": "reminders",
+   "name": "Session reminders",
+   "icon": "🔔",
+   "description": "Email and WhatsApp reminders an hour before."
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Profile",
+   "icon": "🪪",
+   "blocks": [
+    {
+     "type": "hero",
+     "title": "Hi, I am Aditi Verma",
+     "subtitle": "IELTS and spoken English coach · 9 years",
+     "emoji": "🎓",
+     "cta": "Book a session"
+    },
+    {
+     "type": "carousel",
+     "items": [
+      {
+       "title": "Aarav scored 96%",
+       "subtitle": "Maths boards, 3 months",
+       "emoji": "🏆",
+       "tag": "Result"
+      },
+      {
+       "title": "IELTS 8.0 in 6 weeks",
+       "subtitle": "Priya, Pune",
+       "emoji": "🎓",
+       "tag": "Result"
+      },
+      {
+       "title": "Free trial class",
+       "subtitle": "30 min, no payment",
+       "emoji": "🎁",
+       "tag": "Offer"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Students",
+       "value": "340"
+      },
+      {
+       "label": "Band 7+",
+       "value": "92%"
+      },
+      {
+       "label": "Rating",
+       "value": "4.9"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "What I teach",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "🎯",
+       "title": "IELTS prep",
+       "subtitle": "Band 7+ in 8 weeks",
+       "meta": "₹8,500"
+      },
+      {
+       "emoji": "🗣️",
+       "title": "Spoken English",
+       "subtitle": "Fluency and accent",
+       "meta": "₹6,000"
+      },
+      {
+       "emoji": "✍️",
+       "title": "Writing clinic",
+       "subtitle": "Essays and SOPs",
+       "meta": "₹4,500"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Testimonials",
+     "items": [
+      {
+       "title": "Scored 8.0 in 6 weeks",
+       "subtitle": "Harsh, Pune",
+       "emoji": "⭐",
+       "meta": "5.0"
+      },
+      {
+       "title": "Very structured",
+       "subtitle": "Nisha, Delhi",
+       "emoji": "⭐",
+       "meta": "5.0"
+      },
+      {
+       "emoji": "⭐",
+       "title": "Fixed my speaking fear",
+       "subtitle": "Aarti, Mumbai",
+       "meta": "5.0"
+      },
+      {
+       "emoji": "⭐",
+       "title": "Worth every rupee",
+       "subtitle": "Jatin, Surat",
+       "meta": "4.9"
+      },
+      {
+       "emoji": "⭐",
+       "title": "Band 7.5 first attempt",
+       "subtitle": "Sneha, Indore",
+       "meta": "5.0"
+      }
+     ],
+     "feature": "testimonials"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Result",
+      "Student",
+      "City",
+      "Time"
+     ],
+     "rows": [
+      [
+       "Band 8.0",
+       "Harsh P.",
+       "Pune",
+       "6 weeks"
+      ],
+      [
+       "Band 7.5",
+       "Sneha R.",
+       "Indore",
+       "8 weeks"
+      ],
+      [
+       "Band 7.0",
+       "Nisha R.",
+       "Delhi",
+       "5 weeks"
+      ],
+      [
+       "Band 7.5",
+       "Jatin M.",
+       "Surat",
+       "7 weeks"
+      ],
+      [
+       "Band 8.5",
+       "Aarti K.",
+       "Mumbai",
+       "10 weeks"
+      ]
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Watch a 2-minute intro video",
+     "emoji": "🎥",
+     "feature": "video-links"
+    },
+    {
+     "type": "button",
+     "label": "Book free 15-min demo",
+     "feature": "free-trial"
+    }
+   ]
+  },
+  {
+   "id": "book",
+   "name": "Book",
+   "icon": "🗓️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Pick a time",
+     "subtitle": "60-min session · ₹1,200"
+    },
+    {
+     "type": "countdown",
+     "label": "Your slot is held for",
+     "minutes": 10,
+     "sub": "Confirm to lock it in"
+    },
+    {
+     "type": "calendar",
+     "title": "Thursday",
+     "slots": [
+      "6:00 pm",
+      "7:00 pm",
+      "8:00 pm",
+      "9:00 pm"
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Duration",
+       "value": "60 min"
+      },
+      {
+       "label": "Fee",
+       "value": "₹1,200"
+      },
+      {
+       "label": "Mode",
+       "value": "Video"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Name",
+      "Email",
+      "Goal"
+     ],
+     "submit": "Book and pay by UPI"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "When",
+      "Session",
+      "Mode",
+      "Fee"
+     ],
+     "rows": [
+      [
+       "Thu 6pm",
+       "IELTS speaking",
+       "Video",
+       "₹1,200"
+      ],
+      [
+       "Thu 7pm",
+       "Spoken English",
+       "Video",
+       "₹1,200"
+      ],
+      [
+       "Fri 8pm",
+       "Writing clinic",
+       "Video",
+       "₹1,200"
+      ],
+      [
+       "Sat 10am",
+       "IELTS mock",
+       "Video",
+       "₹1,500"
+      ],
+      [
+       "Sun 6pm",
+       "Free demo",
+       "Video",
+       "Free"
+      ]
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Meeting link sent by email",
+     "emoji": "🎥",
+     "feature": "video-links"
+    },
+    {
+     "type": "button",
+     "label": "Book and open Packages"
+    }
+   ]
+  },
+  {
+   "id": "packages",
+   "name": "Packages",
+   "icon": "📦",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Packages",
+     "subtitle": "Save with a pack"
+    },
+    {
+     "type": "cards",
+     "layout": "grid",
+     "items": [
+      {
+       "emoji": "1️⃣",
+       "title": "Single session",
+       "subtitle": "60 min",
+       "meta": "₹1,200"
+      },
+      {
+       "emoji": "🎯",
+       "title": "IELTS 8-pack",
+       "subtitle": "8 sessions",
+       "meta": "₹8,500"
+      },
+      {
+       "emoji": "📅",
+       "title": "Monthly",
+       "subtitle": "12 sessions",
+       "meta": "₹11,500"
+      },
+      {
+       "emoji": "🎓",
+       "title": "Crash course",
+       "subtitle": "20 sessions",
+       "meta": "₹17,000"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Credits left",
+       "value": "3"
+      },
+      {
+       "label": "Expires",
+       "value": "30 Jan"
+      },
+      {
+       "label": "Used",
+       "value": "5"
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Your credits: 3 of 8 left",
+     "value": 37
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Package",
+      "Sessions",
+      "Valid",
+      "Price"
+     ],
+     "rows": [
+      [
+       "Single",
+       "1",
+       "1 week",
+       "₹1,200"
+      ],
+      [
+       "IELTS 8-pack",
+       "8",
+       "3 months",
+       "₹8,500"
+      ],
+      [
+       "Monthly",
+       "12",
+       "1 month",
+       "₹11,500"
+      ],
+      [
+       "Crash course",
+       "20",
+       "2 months",
+       "₹17,000"
+      ],
+      [
+       "Group batch",
+       "10",
+       "1 month",
+       "₹4,000"
+      ]
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Pay by UPI or card · GST invoice sent by email",
+     "emoji": "🧾"
+    },
+    {
+     "type": "button",
+     "label": "Open Book to schedule"
+    }
+   ]
+  },
+  {
+   "id": "dashboard",
+   "name": "Dashboard",
+   "icon": "📊",
+   "role": "coach",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "This week",
+     "subtitle": "Coach dashboard"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Sessions",
+       "value": "14"
+      },
+      {
+       "label": "Earned",
+       "value": "₹16.8k"
+      },
+      {
+       "label": "New",
+       "value": "3"
+      }
+     ]
+    },
+    {
+     "type": "kanban",
+     "columns": [
+      {
+       "title": "Trial",
+       "cards": [
+        "Rohan, Class 10",
+        "Sana, IELTS"
+       ]
+      },
+      {
+       "title": "Active",
+       "cards": [
+        "Aarav, Maths",
+        "Diya, Physics",
+        "Kabir, SAT"
+       ]
+      },
+      {
+       "title": "Renewal",
+       "cards": [
+        "Isha, 2 sessions left"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Earnings per week (₹k)",
+     "kind": "bar",
+     "values": [
+      11.2,
+      12.8,
+      14.6,
+      13.9,
+      16.8,
+      15.2,
+      17.4,
+      18.1
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Student",
+      "Time",
+      "Package",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Harsh P",
+       "Thu 6pm",
+       "8-pack",
+       "Booked"
+      ],
+      [
+       "Nisha R",
+       "Thu 7pm",
+       "Single",
+       "Paid"
+      ],
+      [
+       "Karan S",
+       "Fri 8pm",
+       "Demo",
+       "Booked"
+      ],
+      [
+       "Aarti K",
+       "Sat 10am",
+       "Monthly",
+       "Paid"
+      ],
+      [
+       "Jatin M",
+       "Sat 11am",
+       "Single",
+       "Booked"
+      ],
+      [
+       "Sneha R",
+       "Sun 6pm",
+       "8-pack",
+       "Booked"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "New enquiries",
+     "items": [
+      {
+       "emoji": "📩",
+       "title": "Rohit V. · IELTS",
+       "subtitle": "Wants evening slots",
+       "meta": "Reply"
+      },
+      {
+       "emoji": "📩",
+       "title": "Priya D. · Spoken",
+       "subtitle": "From Instagram",
+       "meta": "Reply"
+      },
+      {
+       "emoji": "📩",
+       "title": "Karan S. · Writing",
+       "subtitle": "Needs SOP help",
+       "meta": "Reply"
+      },
+      {
+       "emoji": "📩",
+       "title": "Meena T. · IELTS",
+       "subtitle": "Demo requested",
+       "meta": "Reply"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Add package"
+    }
+   ]
+  },
+  {
+   "id": "availability",
+   "name": "Availability",
+   "icon": "⏰",
+   "role": "coach",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Weekly hours",
+     "subtitle": "Asia/Kolkata"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Hours/week",
+       "value": "14"
+      },
+      {
+       "label": "Booked",
+       "value": "11"
+      },
+      {
+       "label": "Open",
+       "value": "3"
+      }
+     ]
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Hours booked",
+       "value": 28
+      },
+      {
+       "label": "Students",
+       "value": 19
+      },
+      {
+       "label": "Earned this month",
+       "value": 46800,
+       "prefix": "₹",
+       "live": true
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Weekly hours",
+     "items": [
+      {
+       "emoji": "🗓️",
+       "title": "Mon, Wed, Fri",
+       "subtitle": "6pm – 9pm",
+       "meta": "On"
+      },
+      {
+       "emoji": "🗓️",
+       "title": "Thu",
+       "subtitle": "7pm – 9pm",
+       "meta": "On"
+      },
+      {
+       "emoji": "🗓️",
+       "title": "Sat",
+       "subtitle": "10am – 1pm",
+       "meta": "On"
+      },
+      {
+       "emoji": "🧪",
+       "title": "Demo slots",
+       "subtitle": "Sat 4pm – 5pm",
+       "meta": "On"
+      },
+      {
+       "emoji": "🌴",
+       "title": "Leave",
+       "subtitle": "24–26 Dec",
+       "meta": "Blocked"
+      },
+      {
+       "emoji": "🚫",
+       "title": "Sun",
+       "subtitle": "Off",
+       "meta": "Off"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Day",
+      "Hours",
+      "Booked",
+      "Open"
+     ],
+     "rows": [
+      [
+       "Mon",
+       "6-9pm",
+       "3",
+       "0"
+      ],
+      [
+       "Wed",
+       "6-9pm",
+       "2",
+       "1"
+      ],
+      [
+       "Fri",
+       "6-9pm",
+       "3",
+       "0"
+      ],
+      [
+       "Sat",
+       "10am-1pm",
+       "2",
+       "1"
+      ],
+      [
+       "Thu",
+       "7-9pm",
+       "1",
+       "1"
+      ]
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Booked hours by day",
+     "kind": "bar",
+     "values": [
+      3,
+      0,
+      2,
+      1,
+      3,
+      2,
+      0
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Block a date"
+    }
+   ]
+  }
+ ],
+ "highlight": "Student results carousel and pipeline board"
+}

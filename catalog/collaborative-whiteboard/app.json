@@ -1,0 +1,1026 @@
+{
+  "id": "collaborative-whiteboard",
+  "name": "Collaborative Whiteboard",
+  "tagline": "A shared canvas for sticky notes, shapes and team feedback",
+  "description": "Shared board with sticky notes, shapes and comments. Teams run brainstorms, workshops and class sessions on an infinite board; members add notes together, guests comment via a link, and admins manage boards and access.",
+  "category": "Productivity",
+  "platform": "web",
+  "icon": "🖌️",
+  "tags": [
+    "whiteboard",
+    "sticky notes",
+    "brainstorm",
+    "canvas",
+    "mind map",
+    "collaboration",
+    "workshop",
+    "comments"
+  ],
+  "keywords": [
+    "miro alternative",
+    "figjam alternative",
+    "retro board",
+    "online brainstorming",
+    "team canvas",
+    "flowchart",
+    "design workshop",
+    "teaching board",
+    "live cursors",
+    "voting dots",
+    "shapes and arrows",
+    "template boards",
+    "remote workshop",
+    "idea wall"
+  ],
+  "inspiredBy": [
+    "Miro",
+    "FigJam"
+  ],
+  "idealFor": [
+    "Design and product teams",
+    "Training and coaching firms",
+    "Online teachers",
+    "Strategy consultants"
+  ],
+  "channels": [
+    "Web"
+  ],
+  "pricing": {
+    "tier": "Pro",
+    "oneTime": 100000,
+    "monthly": 10000,
+    "yearOne": 220000,
+    "trial": "2 days"
+  },
+  "theme": {
+    "primary": "#F59E0B",
+    "accent": "#6366F1",
+    "mode": "dark",
+    "font": "rounded",
+    "radius": 14
+  },
+  "stack": [
+    "Next.js",
+    "Node.js",
+    "PostgreSQL",
+    "WebSocket",
+    "Redis"
+  ],
+  "roles": [
+    {
+      "id": "member",
+      "name": "Member",
+      "icon": "🧑‍🎨",
+      "description": "Adds notes and shapes and works live with the team"
+    },
+    {
+      "id": "guest",
+      "name": "Guest",
+      "icon": "👀",
+      "description": "Views and comments through an invite link"
+    },
+    {
+      "id": "admin",
+      "name": "Admin",
+      "icon": "🛠️",
+      "description": "Manages boards, templates and access"
+    }
+  ],
+  "features": [
+    {
+      "id": "canvas",
+      "name": "Infinite canvas",
+      "icon": "🖌️",
+      "description": "Pan and zoom a board with notes, shapes and lines.",
+      "core": true
+    },
+    {
+      "id": "realtime",
+      "name": "Live collaboration",
+      "icon": "👥",
+      "description": "See teammates cursors and edits as they happen.",
+      "core": true
+    },
+    {
+      "id": "sticky",
+      "name": "Sticky notes & voting",
+      "icon": "🟨",
+      "description": "Cluster ideas and vote with dots."
+    },
+    {
+      "id": "comments",
+      "name": "Comments",
+      "icon": "💬",
+      "description": "Pin comments to any note and resolve them.",
+      "screen": "comments"
+    },
+    {
+      "id": "templates",
+      "name": "Board templates",
+      "icon": "🧩",
+      "description": "Retro, SWOT, journey map and flowchart starters.",
+      "screen": "templates"
+    },
+    {
+      "id": "access",
+      "name": "Board access",
+      "icon": "🔐",
+      "description": "Share by link with view, comment or edit rights.",
+      "screen": "access"
+    }
+  ],
+  "screens": [
+    {
+      "id": "board",
+      "name": "Board",
+      "icon": "🖌️",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Q1 Planning Workshop",
+          "subtitle": "5 people editing"
+        },
+        {
+          "type": "kanban",
+          "columns": [
+            {
+              "title": "Ideas",
+              "cards": [
+                "Offer free trial",
+                "Refer & earn"
+              ]
+            },
+            {
+              "title": "Discuss",
+              "cards": [
+                "Dark mode"
+              ]
+            },
+            {
+              "title": "Decided",
+              "cards": [
+                "Hindi support"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Online",
+              "value": "5"
+            },
+            {
+              "label": "Stickies",
+              "value": "42"
+            },
+            {
+              "label": "Votes",
+              "value": "31"
+            },
+            {
+              "label": "Comments",
+              "value": "12"
+            }
+          ],
+          "feature": "realtime"
+        },
+        {
+          "type": "poll",
+          "question": "Dot-vote: next feature?",
+          "options": [
+            "WhatsApp alerts",
+            "Dark mode",
+            "Exports"
+          ],
+          "votes": [
+            11,
+            7,
+            5
+          ]
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Sticky",
+            "Shape",
+            "Arrow",
+            "Text",
+            "Vote"
+          ],
+          "feature": "sticky"
+        },
+        {
+          "type": "cards",
+          "title": "Sticky notes",
+          "layout": "grid",
+          "items": [
+            {
+              "title": "Launch in Tier-2 cities",
+              "subtitle": "Neha · 4 votes",
+              "emoji": "🟨",
+              "meta": "4"
+            },
+            {
+              "title": "Fix onboarding drop",
+              "subtitle": "Arjun · 7 votes",
+              "emoji": "🟦",
+              "meta": "7"
+            },
+            {
+              "title": "WhatsApp support",
+              "subtitle": "Kabir · 3 votes",
+              "emoji": "🟩",
+              "meta": "3"
+            },
+            {
+              "title": "Referral rewards",
+              "subtitle": "Isha · 5 votes",
+              "emoji": "🟪",
+              "meta": "5"
+            }
+          ],
+          "feature": "canvas"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Idea",
+            "By",
+            "Votes",
+            "Group"
+          ],
+          "rows": [
+            [
+              "Fix onboarding drop",
+              "Arjun",
+              "7",
+              "Product"
+            ],
+            [
+              "Referral rewards",
+              "Isha",
+              "5",
+              "Growth"
+            ],
+            [
+              "Launch in Tier-2 cities",
+              "Neha",
+              "4",
+              "Growth"
+            ],
+            [
+              "WhatsApp support",
+              "Kabir",
+              "3",
+              "Support"
+            ],
+            [
+              "Dark mode",
+              "Rahul",
+              "2",
+              "Product"
+            ],
+            [
+              "Festival offers",
+              "Meera",
+              "2",
+              "Growth"
+            ]
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Neha and Arjun are editing right now",
+          "emoji": "🟢",
+          "feature": "realtime"
+        },
+        {
+          "type": "button",
+          "label": "See all Boards"
+        }
+      ]
+    },
+    {
+      "id": "boards",
+      "name": "Boards",
+      "icon": "🗂️",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "My boards",
+          "subtitle": "12 boards"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Boards",
+              "value": "12"
+            },
+            {
+              "label": "Shared",
+              "value": "5"
+            },
+            {
+              "label": "Edited today",
+              "value": "3"
+            },
+            {
+              "label": "Members",
+              "value": "18"
+            }
+          ]
+        },
+        {
+          "type": "search",
+          "placeholder": "Search boards"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Board",
+            "Owner",
+            "Edited",
+            "Access"
+          ],
+          "rows": [
+            [
+              "Q1 Planning Workshop",
+              "Neha",
+              "5 min ago",
+              "Team"
+            ],
+            [
+              "Retro · Sprint 18",
+              "Arjun",
+              "Yesterday",
+              "Team"
+            ],
+            [
+              "Customer journey",
+              "Isha",
+              "3 d ago",
+              "Shared"
+            ],
+            [
+              "Brand ideas",
+              "Kabir",
+              "1 wk ago",
+              "Private"
+            ],
+            [
+              "Offsite agenda",
+              "Meera",
+              "2 wks ago",
+              "Team"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Recent",
+          "items": [
+            {
+              "title": "Q1 Planning Workshop",
+              "subtitle": "Edited 5 min ago",
+              "emoji": "🖌️",
+              "meta": "Team"
+            },
+            {
+              "title": "Retro · Sprint 18",
+              "subtitle": "Edited yesterday",
+              "emoji": "🔁",
+              "meta": "Team"
+            },
+            {
+              "title": "Customer journey",
+              "subtitle": "Edited 3 d ago",
+              "emoji": "🗺️",
+              "meta": "Shared"
+            },
+            {
+              "title": "Brand ideas",
+              "subtitle": "Edited 1 wk ago",
+              "emoji": "💡",
+              "meta": "Private"
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "title": "Start from a template",
+          "layout": "row",
+          "items": [
+            {
+              "title": "Retro",
+              "subtitle": "4 columns",
+              "emoji": "🔁",
+              "meta": "Use"
+            },
+            {
+              "title": "SWOT",
+              "subtitle": "2x2 grid",
+              "emoji": "🧭",
+              "meta": "Use"
+            },
+            {
+              "title": "Journey map",
+              "subtitle": "7 stages",
+              "emoji": "🗺️",
+              "meta": "Use"
+            }
+          ],
+          "feature": "templates"
+        },
+        {
+          "type": "button",
+          "label": "Open Comments"
+        }
+      ]
+    },
+    {
+      "id": "comments",
+      "name": "Comments",
+      "icon": "💬",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Comments",
+          "subtitle": "Fix onboarding drop"
+        },
+        {
+          "type": "live",
+          "title": "Design sprint in progress",
+          "viewers": 8,
+          "emoji": "🎨",
+          "host": "Neha Kulkarni"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Open",
+              "value": "5"
+            },
+            {
+              "label": "Resolved",
+              "value": "7"
+            },
+            {
+              "label": "Mentions",
+              "value": "2"
+            },
+            {
+              "label": "Replies",
+              "value": "19"
+            }
+          ],
+          "feature": "comments"
+        },
+        {
+          "type": "chat",
+          "messages": [
+            {
+              "from": "them",
+              "text": "Can we cut the signup form to 3 fields?"
+            },
+            {
+              "from": "me",
+              "text": "Yes, drafting a mockup"
+            },
+            {
+              "from": "them",
+              "text": "Great, resolve after review"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "On",
+            "By",
+            "Comment",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Fix onboarding drop",
+              "Isha",
+              "Cut form to 3 fields",
+              "Open"
+            ],
+            [
+              "Referral rewards",
+              "Arjun",
+              "Check budget",
+              "Open"
+            ],
+            [
+              "WhatsApp support",
+              "Kabir",
+              "Need template list",
+              "Open"
+            ],
+            [
+              "Launch in Tier-2",
+              "Neha",
+              "Start with Surat",
+              "Resolved"
+            ],
+            [
+              "Dark mode",
+              "Rahul",
+              "Later in Q2",
+              "Resolved"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Mentions you",
+          "items": [
+            {
+              "title": "Isha on Fix onboarding drop",
+              "subtitle": "Can you draft the mockup?",
+              "emoji": "💬",
+              "meta": "Now"
+            },
+            {
+              "title": "Neha on Launch in Tier-2",
+              "subtitle": "Which cities first?",
+              "emoji": "💬",
+              "meta": "1h"
+            },
+            {
+              "title": "Kabir attached a sheet",
+              "subtitle": "WhatsApp templates",
+              "emoji": "📎",
+              "meta": "Today"
+            },
+            {
+              "title": "Arjun resolved a thread",
+              "subtitle": "Retro notes",
+              "emoji": "✅",
+              "meta": "Yesterday"
+            }
+          ],
+          "feature": "comments"
+        },
+        {
+          "type": "button",
+          "label": "Resolve thread"
+        },
+        {
+          "type": "banner",
+          "text": "Resolved threads stay in history for 30 days",
+          "emoji": "🗂️"
+        }
+      ]
+    },
+    {
+      "id": "view",
+      "name": "View",
+      "icon": "👀",
+      "role": "guest",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Shared: Q1 Planning",
+          "subtitle": "View and comment only"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Stickies",
+              "value": "42"
+            },
+            {
+              "label": "Votes",
+              "value": "31"
+            },
+            {
+              "label": "Viewers",
+              "value": "3"
+            },
+            {
+              "label": "Can",
+              "value": "Comment"
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "title": "Highlights",
+          "layout": "row",
+          "items": [
+            {
+              "title": "Fix onboarding drop",
+              "subtitle": "Product · 7 votes",
+              "emoji": "🟦",
+              "meta": "7"
+            },
+            {
+              "title": "Referral rewards",
+              "subtitle": "Growth · 5 votes",
+              "emoji": "🟪",
+              "meta": "5"
+            },
+            {
+              "title": "Launch in Tier-2 cities",
+              "subtitle": "Growth · 4 votes",
+              "emoji": "🟨",
+              "meta": "4"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Idea",
+            "Votes",
+            "Group",
+            "Comments"
+          ],
+          "rows": [
+            [
+              "Fix onboarding drop",
+              "7",
+              "Product",
+              "4"
+            ],
+            [
+              "Referral rewards",
+              "5",
+              "Growth",
+              "2"
+            ],
+            [
+              "Launch in Tier-2",
+              "4",
+              "Growth",
+              "3"
+            ],
+            [
+              "WhatsApp support",
+              "3",
+              "Support",
+              "1"
+            ],
+            [
+              "Dark mode",
+              "2",
+              "Product",
+              "0"
+            ]
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "You are a guest: you can view and comment only",
+          "emoji": "👀",
+          "feature": "access"
+        },
+        {
+          "type": "form",
+          "fields": [
+            "Your name",
+            "Comment"
+          ],
+          "submit": "Add comment"
+        },
+        {
+          "type": "list",
+          "title": "Comment trail",
+          "items": [
+            {
+              "title": "Isha",
+              "subtitle": "Cut the form to 3 fields",
+              "emoji": "💬",
+              "meta": "Today"
+            },
+            {
+              "title": "Arjun",
+              "subtitle": "Agree, drafting mockup",
+              "emoji": "💬",
+              "meta": "Today"
+            },
+            {
+              "title": "Neha",
+              "subtitle": "Tier-2 needs Hindi UI",
+              "emoji": "💬",
+              "meta": "Yesterday"
+            },
+            {
+              "title": "Kabir",
+              "subtitle": "Support macros ready",
+              "emoji": "💬",
+              "meta": "Yesterday"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "templates",
+      "name": "Admin",
+      "icon": "🛠️",
+      "role": "admin",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Workspace admin",
+          "subtitle": "18 members"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Members",
+              "value": "18"
+            },
+            {
+              "label": "Templates",
+              "value": "12"
+            },
+            {
+              "label": "Boards",
+              "value": "46"
+            },
+            {
+              "label": "Storage",
+              "value": "1.8 GB"
+            }
+          ],
+          "feature": "templates"
+        },
+        {
+          "type": "cards",
+          "title": "Templates",
+          "layout": "grid",
+          "items": [
+            {
+              "title": "Retro",
+              "subtitle": "4 columns",
+              "emoji": "🔁",
+              "meta": "Used 14"
+            },
+            {
+              "title": "SWOT",
+              "subtitle": "2x2 grid",
+              "emoji": "🧭",
+              "meta": "Used 9"
+            },
+            {
+              "title": "Journey map",
+              "subtitle": "7 stages",
+              "emoji": "🗺️",
+              "meta": "Used 6"
+            },
+            {
+              "title": "Flowchart",
+              "subtitle": "Starter",
+              "emoji": "🔀",
+              "meta": "Used 11"
+            }
+          ],
+          "feature": "templates"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Member",
+            "Role",
+            "Boards",
+            "Last seen"
+          ],
+          "rows": [
+            [
+              "Neha",
+              "Admin",
+              "8",
+              "Now"
+            ],
+            [
+              "Arjun",
+              "Member",
+              "6",
+              "Now"
+            ],
+            [
+              "Isha",
+              "Member",
+              "5",
+              "1h ago"
+            ],
+            [
+              "Kabir",
+              "Member",
+              "4",
+              "Today"
+            ],
+            [
+              "Meera",
+              "Guest",
+              "1",
+              "3 d ago"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Pending invites",
+          "items": [
+            {
+              "title": "rahul@brandstudio.in",
+              "subtitle": "Member · sent 2 d ago",
+              "emoji": "📧",
+              "meta": "Resend"
+            },
+            {
+              "title": "sana@brandstudio.in",
+              "subtitle": "Guest · sent 4 d ago",
+              "emoji": "📧",
+              "meta": "Resend"
+            },
+            {
+              "title": "dev@clientco.in",
+              "subtitle": "Guest · sent 5 d ago",
+              "emoji": "📧",
+              "meta": "Resend"
+            },
+            {
+              "title": "pooja@brandstudio.in",
+              "subtitle": "Member · sent 1 wk ago",
+              "emoji": "📧",
+              "meta": "Resend"
+            }
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Your plan includes 25 members",
+          "emoji": "👥"
+        },
+        {
+          "type": "button",
+          "label": "Open Access"
+        }
+      ]
+    },
+    {
+      "id": "access",
+      "name": "Access",
+      "icon": "🔐",
+      "role": "admin",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Share settings",
+          "subtitle": "Q1 Planning Workshop"
+        },
+        {
+          "type": "qr",
+          "label": "Guest invite",
+          "code": "https://board.karo.in/j/sprint7",
+          "sub": "Scan to join as a guest"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Links",
+              "value": "3"
+            },
+            {
+              "label": "Editors",
+              "value": "8"
+            },
+            {
+              "label": "Commenters",
+              "value": "7"
+            },
+            {
+              "label": "Viewers",
+              "value": "3"
+            }
+          ],
+          "feature": "access"
+        },
+        {
+          "type": "list",
+          "title": "Link access",
+          "items": [
+            {
+              "title": "Anyone with link",
+              "subtitle": "Can comment",
+              "emoji": "🔗",
+              "meta": "Edit"
+            },
+            {
+              "title": "Team",
+              "subtitle": "Can edit",
+              "emoji": "👥",
+              "meta": "Edit"
+            },
+            {
+              "title": "Client team",
+              "subtitle": "Can view",
+              "emoji": "🧑‍💼",
+              "meta": "Edit"
+            },
+            {
+              "title": "Private",
+              "subtitle": "Only invited people",
+              "emoji": "🔒",
+              "meta": "Edit"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Who",
+            "Access",
+            "Via",
+            "Expires"
+          ],
+          "rows": [
+            [
+              "Team",
+              "Can edit",
+              "Workspace",
+              "Never"
+            ],
+            [
+              "Anyone with link",
+              "Can comment",
+              "Link",
+              "31 Dec"
+            ],
+            [
+              "Client team",
+              "Can view",
+              "Invite",
+              "15 Dec"
+            ],
+            [
+              "Meera (guest)",
+              "Can comment",
+              "Invite",
+              "Never"
+            ],
+            [
+              "Dev agency",
+              "Can edit",
+              "Invite",
+              "20 Dec"
+            ]
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Link expires on 31 Dec, then needs a new invite",
+          "emoji": "⏳"
+        },
+        {
+          "type": "list",
+          "title": "Share options",
+          "items": [
+            {
+              "title": "Copy invite link",
+              "subtitle": "Anyone can comment",
+              "emoji": "🔗",
+              "meta": "Copy"
+            },
+            {
+              "title": "Invite by email",
+              "subtitle": "Add names or groups",
+              "emoji": "📧",
+              "meta": "Invite"
+            },
+            {
+              "title": "Password protect",
+              "subtitle": "Ask on open",
+              "emoji": "🔒",
+              "meta": "Off"
+            },
+            {
+              "title": "Export as PDF",
+              "subtitle": "Whole board",
+              "emoji": "📥",
+              "meta": "Export"
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "label": "Copy invite link"
+        }
+      ]
+    }
+  ],
+  "highlight": "Live board with sticky notes and a vote"
+}

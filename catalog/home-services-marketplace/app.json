@@ -1,0 +1,877 @@
+{
+ "id": "home-services-marketplace",
+ "name": "Home Services Marketplace",
+ "tagline": "Book vetted AC, cleaning and repair pros by slot",
+ "description": "Book vetted professionals by slot, with ratings, job status and payments. Independent professionals sign up on the partner app, get background-verified by your team, and earn per job while you take a commission. Customers book and pay in the app, partners manage their jobs and payouts, and admins run vetting, pricing and disputes.",
+ "category": "Bookings & services",
+ "platform": "mobile",
+ "icon": "🛠️",
+ "tags": [
+  "home services",
+  "marketplace",
+  "handyman",
+  "ac repair",
+  "cleaning",
+  "plumber",
+  "electrician",
+  "partner app",
+  "vetted professionals"
+ ],
+ "keywords": [
+  "local services marketplace",
+  "book plumber online",
+  "ac service at home",
+  "home cleaning",
+  "deep cleaning",
+  "painter",
+  "carpenter",
+  "pest control",
+  "multi vendor services",
+  "service partners",
+  "commission model",
+  "mistri",
+  "bai maid booking",
+  "appliance repair"
+ ],
+ "inspiredBy": [
+  "Urban Company"
+ ],
+ "idealFor": [
+  "Home-service aggregators",
+  "City-level service startups",
+  "Franchise networks of independent pros",
+  "Property managers sourcing vendors"
+ ],
+ "channels": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "pricing": {
+  "tier": "Mobile Pro",
+  "oneTime": 150000,
+  "monthly": 10000,
+  "yearOne": 270000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#7C3AED",
+  "accent": "#F59E0B",
+  "mode": "light",
+  "font": "jakarta",
+  "radius": 16
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Google Maps",
+  "Razorpay",
+  "Firebase Cloud Messaging"
+ ],
+ "roles": [
+  {
+   "id": "customer",
+   "name": "Customer",
+   "icon": "🙋",
+   "description": "Browses pros, books a slot and pays after the job"
+  },
+  {
+   "id": "partner",
+   "name": "Partner",
+   "icon": "🧰",
+   "description": "Accepts jobs, updates status and tracks payouts"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Vets partners, sets prices and commission",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "vetted-pros",
+   "name": "Vetted professionals",
+   "icon": "✅",
+   "description": "Every partner is ID, police and skill verified before going live.",
+   "core": true
+  },
+  {
+   "id": "slot-booking",
+   "name": "Slot booking",
+   "icon": "🗓️",
+   "description": "Customers pick a date and a 2-hour arrival window.",
+   "core": true
+  },
+  {
+   "id": "job-status",
+   "name": "Job status tracking",
+   "icon": "📍",
+   "description": "Follow the pro from assigned to on the way to job done.",
+   "screen": "job"
+  },
+  {
+   "id": "ratings",
+   "name": "Ratings & reviews",
+   "icon": "⭐",
+   "description": "Customers rate each job and low scores trigger a review."
+  },
+  {
+   "id": "packages",
+   "name": "Service bundles",
+   "icon": "📦",
+   "description": "Fixed-price packs like full home deep clean."
+  },
+  {
+   "id": "payments",
+   "name": "UPI payments",
+   "icon": "💸",
+   "description": "Pay online by UPI or cash after the job, with GST invoice."
+  },
+  {
+   "id": "partner-earnings",
+   "name": "Partner payouts",
+   "icon": "💰",
+   "description": "Weekly payouts after commission, with per-job breakup.",
+   "screen": "payouts"
+  },
+  {
+   "id": "commission",
+   "name": "Commission control",
+   "icon": "📊",
+   "description": "Set the platform cut per category from the admin panel."
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Home",
+   "icon": "🏠",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Hi Neha",
+     "subtitle": "Book a pro · Pune 411045",
+     "avatar": "🙋"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search AC repair, cleaning..."
+    },
+    {
+     "type": "carousel",
+     "items": [
+      {
+       "title": "Deep clean from ₹1,499",
+       "subtitle": "Bathroom + kitchen combo",
+       "emoji": "🧼",
+       "tag": "20% off"
+      },
+      {
+       "title": "AC service ₹549",
+       "subtitle": "Gas check included",
+       "emoji": "❄️",
+       "tag": "Summer"
+      },
+      {
+       "title": "Sofa shampoo",
+       "subtitle": "Fabric care by experts",
+       "emoji": "🛋️",
+       "tag": "New"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Cleaning",
+      "AC",
+      "Plumbing",
+      "Electrician",
+      "Painting",
+      "Pest control"
+     ]
+    },
+    {
+     "type": "hero",
+     "title": "Summer AC service ₹499",
+     "subtitle": "Foam wash + gas check · Pune",
+     "cta": "Book AC service",
+     "emoji": "❄️"
+    },
+    {
+     "type": "cards",
+     "title": "Popular services",
+     "layout": "row",
+     "items": [
+      {
+       "title": "AC service",
+       "subtitle": "From ₹499",
+       "emoji": "❄️",
+       "meta": "4.8★"
+      },
+      {
+       "title": "Deep clean",
+       "subtitle": "From ₹1,999",
+       "emoji": "🧹",
+       "meta": "4.7★"
+      },
+      {
+       "title": "Plumber",
+       "subtitle": "From ₹249",
+       "emoji": "🔧",
+       "meta": "4.6★"
+      },
+      {
+       "emoji": "🔌",
+       "title": "Electrician",
+       "subtitle": "From ₹199",
+       "meta": "4.7★"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Book again",
+     "items": [
+      {
+       "emoji": "🧹",
+       "title": "Bathroom deep clean",
+       "subtitle": "Last: 12 Oct · Meera K",
+       "meta": "₹799"
+      },
+      {
+       "emoji": "🔧",
+       "title": "Tap repair",
+       "subtitle": "Last: 3 Sep · Imran S",
+       "meta": "₹349"
+      },
+      {
+       "emoji": "❄️",
+       "title": "AC service",
+       "subtitle": "Last: 20 Apr · Sunil P",
+       "meta": "₹599"
+      },
+      {
+       "emoji": "💡",
+       "title": "Fan installation",
+       "subtitle": "Last: 2 Mar · Ravi D",
+       "meta": "₹249"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Book a slot for AC service"
+    }
+   ]
+  },
+  {
+   "id": "slots",
+   "name": "Book",
+   "icon": "🗓️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "AC Service · Split 1.5T",
+     "subtitle": "Verified pro · ₹599"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Split AC",
+      "Window AC",
+      "Gas refill",
+      "Repair"
+     ]
+    },
+    {
+     "type": "calendar",
+     "title": "Pick a slot",
+     "slots": [
+      "Sat 9-11am",
+      "Sat 11-1pm",
+      "Sat 2-4pm",
+      "Sun 10-12pm",
+      "Sun 4-6pm"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Your pro",
+     "items": [
+      {
+       "title": "Sunil Pawar",
+       "subtitle": "142 jobs · ID verified",
+       "emoji": "🧑‍🔧",
+       "meta": "4.9★"
+      },
+      {
+       "emoji": "🧑‍🔧",
+       "title": "Deepak Shinde",
+       "subtitle": "98 jobs · ID verified",
+       "meta": "4.8★"
+      },
+      {
+       "emoji": "🧑‍🔧",
+       "title": "Imran Sheikh",
+       "subtitle": "76 jobs · ID verified",
+       "meta": "4.7★"
+      },
+      {
+       "emoji": "🧑‍🔧",
+       "title": "Rahul Kamble",
+       "subtitle": "64 jobs · ID verified",
+       "meta": "4.6★"
+      }
+     ],
+     "feature": "ratings"
+    },
+    {
+     "type": "list",
+     "title": "Price summary",
+     "items": [
+      {
+       "emoji": "❄️",
+       "title": "Split AC service",
+       "subtitle": "Foam wash + filter clean",
+       "meta": "₹599"
+      },
+      {
+       "emoji": "🔩",
+       "title": "Visit charge",
+       "subtitle": "Waived on booking",
+       "meta": "₹0"
+      },
+      {
+       "emoji": "🧾",
+       "title": "GST 18%",
+       "subtitle": "Included",
+       "meta": "₹108"
+      },
+      {
+       "emoji": "🎟️",
+       "title": "Coupon NEHA50",
+       "subtitle": "Applied",
+       "meta": "-₹50"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Covered by 30-day service warranty",
+     "emoji": "🛡️",
+     "feature": "ratings"
+    },
+    {
+     "type": "button",
+     "label": "Pay ₹599 by UPI",
+     "feature": "payments"
+    }
+   ]
+  },
+  {
+   "id": "job",
+   "name": "Job",
+   "icon": "📍",
+   "blocks": [
+    {
+     "type": "map",
+     "label": "Sunil is 12 min away"
+    },
+    {
+     "type": "profile",
+     "name": "Sunil Pawar",
+     "subtitle": "AC technician · MH 12 partner",
+     "emoji": "🧑‍🔧"
+    },
+    {
+     "type": "tracker",
+     "title": "Your pro is on the way",
+     "steps": [
+      "Booked",
+      "Pro assigned",
+      "On the way",
+      "Job started",
+      "Done"
+     ],
+     "current": 2,
+     "eta": "Arrives in 12 min",
+     "mover": "🧑‍🔧"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Call",
+      "Chat",
+      "Share OTP",
+      "Reschedule"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Job timeline",
+     "items": [
+      {
+       "emoji": "📍",
+       "title": "Booked",
+       "subtitle": "Sat 9:02 am",
+       "meta": "Done"
+      },
+      {
+       "emoji": "🧑‍🔧",
+       "title": "Pro assigned",
+       "subtitle": "Sunil Pawar",
+       "meta": "Done"
+      },
+      {
+       "emoji": "🚗",
+       "title": "On the way",
+       "subtitle": "ETA 12 min",
+       "meta": "Now"
+      },
+      {
+       "emoji": "🔧",
+       "title": "Work started",
+       "subtitle": "Starts on arrival",
+       "meta": "Next"
+      },
+      {
+       "emoji": "💸",
+       "title": "Pay by UPI",
+       "subtitle": "After job",
+       "meta": "Pending"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Recent reviews",
+     "items": [
+      {
+       "title": "Quick and clean work",
+       "subtitle": "Anita, Baner",
+       "emoji": "⭐",
+       "meta": "5.0"
+      },
+      {
+       "title": "Arrived on time",
+       "subtitle": "Rohit, Wakad",
+       "emoji": "⭐",
+       "meta": "4.5"
+      },
+      {
+       "emoji": "⭐",
+       "title": "Explained the issue well",
+       "subtitle": "Sneha, Aundh",
+       "meta": "5.0"
+      },
+      {
+       "emoji": "⭐",
+       "title": "Cleaned up after work",
+       "subtitle": "Vikas, Hadapsar",
+       "meta": "4.8"
+      }
+     ],
+     "feature": "ratings"
+    },
+    {
+     "type": "banner",
+     "text": "Share OTP 4172 when the pro arrives",
+     "emoji": "🔢"
+    },
+    {
+     "type": "button",
+     "label": "Go to Home"
+    }
+   ]
+  },
+  {
+   "id": "jobs",
+   "name": "Jobs",
+   "icon": "🧰",
+   "role": "partner",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Today · 3 jobs",
+     "subtitle": "Online · Hinjewadi",
+     "avatar": "🟢"
+    },
+    {
+     "type": "hero",
+     "title": "New request · 2.4 km",
+     "subtitle": "AC service · 11am · ₹599",
+     "emoji": "❄️",
+     "cta": "Accept"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Today",
+       "value": "₹3.9k"
+      },
+      {
+       "label": "Jobs",
+       "value": "3"
+      },
+      {
+       "label": "Rating",
+       "value": "4.9"
+      }
+     ]
+    },
+    {
+     "type": "checklist",
+     "title": "Before you start",
+     "items": [
+      "Verify customer OTP",
+      "Wear uniform and shoe covers",
+      "Photo of work area",
+      "Confirm price on app"
+     ],
+     "done": [
+      0
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Upcoming",
+     "items": [
+      {
+       "title": "Deep clean 2BHK",
+       "subtitle": "2pm · Baner",
+       "emoji": "🧹",
+       "meta": "₹1,999"
+      },
+      {
+       "title": "Tap repair",
+       "subtitle": "5pm · Aundh",
+       "emoji": "🔧",
+       "meta": "₹349"
+      },
+      {
+       "emoji": "🔌",
+       "title": "Fan repair",
+       "subtitle": "7pm · Wakad",
+       "meta": "₹299"
+      },
+      {
+       "emoji": "🧹",
+       "title": "Sofa cleaning",
+       "subtitle": "Tomorrow 10am",
+       "meta": "₹899"
+      }
+     ]
+    },
+    {
+     "type": "map",
+     "label": "Next job: Baner, 2.4 km away"
+    },
+    {
+     "type": "list",
+     "title": "Job checklist",
+     "items": [
+      {
+       "emoji": "📸",
+       "title": "Photo before work",
+       "subtitle": "Required",
+       "meta": "Pending"
+      },
+      {
+       "emoji": "🔢",
+       "title": "Customer OTP",
+       "subtitle": "At arrival",
+       "meta": "Pending"
+      },
+      {
+       "emoji": "📸",
+       "title": "Photo after work",
+       "subtitle": "Required",
+       "meta": "Pending"
+      },
+      {
+       "emoji": "💸",
+       "title": "Collect UPI payment",
+       "subtitle": "After job",
+       "meta": "Pending"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Open Payouts"
+    }
+   ]
+  },
+  {
+   "id": "payouts",
+   "name": "Payouts",
+   "icon": "💰",
+   "role": "partner",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Earnings",
+     "subtitle": "This week"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Earned",
+       "value": "₹11.4k"
+      },
+      {
+       "label": "Jobs",
+       "value": "19"
+      },
+      {
+       "label": "Rating",
+       "value": "4.9"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Daily earnings",
+     "kind": "bar",
+     "values": [
+      1400,
+      1900,
+      1200,
+      2100,
+      1800,
+      2600,
+      400,
+      1700
+     ]
+    },
+    {
+     "type": "progress",
+     "label": "Next payout Monday",
+     "value": 80
+    },
+    {
+     "type": "list",
+     "title": "Recent payouts",
+     "items": [
+      {
+       "emoji": "💰",
+       "title": "Week 47 payout",
+       "subtitle": "Credited to HDFC ••4412",
+       "meta": "₹10,820"
+      },
+      {
+       "emoji": "💰",
+       "title": "Week 46 payout",
+       "subtitle": "Credited to HDFC ••4412",
+       "meta": "₹9,640"
+      },
+      {
+       "emoji": "🎁",
+       "title": "Festive bonus",
+       "subtitle": "20 jobs target",
+       "meta": "₹500"
+      },
+      {
+       "emoji": "📉",
+       "title": "Commission 15%",
+       "subtitle": "Deducted this week",
+       "meta": "-₹1,880"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Complete 5 more jobs for a ₹600 bonus",
+     "emoji": "🎯"
+    },
+    {
+     "type": "button",
+     "label": "Withdraw to bank"
+    }
+   ]
+  },
+  {
+   "id": "ops",
+   "name": "Operations",
+   "icon": "🛠️",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Marketplace ops",
+     "subtitle": "Pune · live"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Bookings",
+       "value": "412"
+      },
+      {
+       "label": "Active partners",
+       "value": "186"
+      },
+      {
+       "label": "Pending vetting",
+       "value": "14"
+      },
+      {
+       "label": "GMV",
+       "value": "₹6.1L"
+      }
+     ]
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Jobs today",
+       "value": 482,
+       "live": true
+      },
+      {
+       "label": "Active pros",
+       "value": 136,
+       "live": true
+      },
+      {
+       "label": "Revenue",
+       "value": 184500,
+       "prefix": "₹"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Bookings per day",
+     "kind": "bar",
+     "values": [
+      210,
+      248,
+      262,
+      301,
+      340,
+      388,
+      412
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Partner",
+      "Category",
+      "Jobs",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Sunil P",
+       "AC",
+       "19",
+       "Active"
+      ],
+      [
+       "Meera K",
+       "Cleaning",
+       "24",
+       "Active"
+      ],
+      [
+       "Imran S",
+       "Plumber",
+       "0",
+       "Vetting"
+      ],
+      [
+       "Deepak S",
+       "AC",
+       "17",
+       "Active"
+      ],
+      [
+       "Kavita L",
+       "Cleaning",
+       "21",
+       "Active"
+      ],
+      [
+       "Ravi D",
+       "Electrician",
+       "0",
+       "Vetting"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Commission",
+     "items": [
+      {
+       "title": "Cleaning",
+       "subtitle": "18% per job",
+       "emoji": "🧹",
+       "meta": "Edit"
+      },
+      {
+       "title": "AC & appliance",
+       "subtitle": "15% per job",
+       "emoji": "❄️",
+       "meta": "Edit"
+      },
+      {
+       "emoji": "🔧",
+       "title": "Plumbing",
+       "subtitle": "20% per job",
+       "meta": "Edit"
+      },
+      {
+       "emoji": "💡",
+       "title": "Electrical",
+       "subtitle": "16% per job",
+       "meta": "Edit"
+      }
+     ],
+     "feature": "commission"
+    },
+    {
+     "type": "list",
+     "title": "Vetting queue",
+     "items": [
+      {
+       "emoji": "🪪",
+       "title": "Imran Sheikh",
+       "subtitle": "Aadhaar + police check",
+       "meta": "Review"
+      },
+      {
+       "emoji": "🪪",
+       "title": "Ravi Dange",
+       "subtitle": "Skill test passed",
+       "meta": "Review"
+      },
+      {
+       "emoji": "🪪",
+       "title": "Nilesh Gaikwad",
+       "subtitle": "Docs pending",
+       "meta": "Pending"
+      },
+      {
+       "emoji": "🪪",
+       "title": "Pooja Salve",
+       "subtitle": "Interview 3pm",
+       "meta": "Today"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "highlight": "Book a pro, track them live, OTP start"
+}

@@ -1,0 +1,763 @@
+{
+ "id": "digital-business-card",
+ "name": "Digital Business Card",
+ "tagline": "A shareable contact card with QR code and save-contact",
+ "highlight": "Scan-to-save QR card with live view counter",
+ "description": "A digital card that replaces printed visiting cards: your photo, role, links and a QR that opens it. People tap Save contact to add you to their phone; you edit the card and see who viewed it.",
+ "category": "Websites & creators",
+ "platform": "mobile",
+ "icon": "🪪",
+ "tags": [
+  "business card",
+  "visiting card",
+  "qr code",
+  "save contact",
+  "vcard",
+  "networking",
+  "digital card",
+  "nfc"
+ ],
+ "keywords": [
+  "visiting card online",
+  "e-card",
+  "card with qr",
+  "whatsapp share card",
+  "save to contacts",
+  "nfc card",
+  "sales rep card",
+  "real estate agent card",
+  "doctor card",
+  "team cards",
+  "company cards",
+  "contact sharing",
+  "tap to share",
+  "social links card"
+ ],
+ "inspiredBy": [
+  "Blinq",
+  "Popl"
+ ],
+ "idealFor": [
+  "Sales and real estate agents",
+  "Freelancers and consultants",
+  "Doctors, lawyers and CAs",
+  "Companies issuing cards to teams"
+ ],
+ "channels": [
+  "Web",
+  "Android"
+ ],
+ "pricing": {
+  "tier": "Starter",
+  "oneTime": 25000,
+  "monthly": 5000,
+  "yearOne": 85000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#0891B2",
+  "accent": "#F59E0B",
+  "mode": "light",
+  "font": "rounded",
+  "radius": 20
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "QR codes"
+ ],
+ "roles": [
+  {
+   "id": "visitor",
+   "name": "Contact",
+   "icon": "📇",
+   "description": "Opens a card, saves the contact and gets in touch",
+   "platform": "mobile"
+  },
+  {
+   "id": "owner",
+   "name": "Card owner",
+   "icon": "🪪",
+   "description": "Edits the card, shares the QR and sees views",
+   "platform": "mobile"
+  }
+ ],
+ "features": [
+  {
+   "id": "card",
+   "name": "Digital card",
+   "icon": "🪪",
+   "description": "Photo, role, company and contact details.",
+   "core": true
+  },
+  {
+   "id": "save",
+   "name": "Save contact",
+   "icon": "📲",
+   "description": "One tap adds a .vcf to the phone.",
+   "core": true
+  },
+  {
+   "id": "qr",
+   "name": "QR code",
+   "icon": "🔳",
+   "description": "Print on cards, standees or email signatures.",
+   "screen": "share"
+  },
+  {
+   "id": "socials",
+   "name": "Social links",
+   "icon": "🔗",
+   "description": "LinkedIn, Instagram, website and maps."
+  },
+  {
+   "id": "catalog",
+   "name": "Catalogue PDF",
+   "icon": "📄",
+   "description": "Attach a brochure or price list.",
+   "screen": "catalog"
+  },
+  {
+   "id": "exchange",
+   "name": "Exchange contact",
+   "icon": "🤝",
+   "description": "Visitors leave their details in return.",
+   "screen": "exchange"
+  },
+  {
+   "id": "views",
+   "name": "Card views",
+   "icon": "👁️",
+   "description": "Who opened your card and when.",
+   "screen": "views"
+  },
+  {
+   "id": "team",
+   "name": "Team cards",
+   "icon": "👥",
+   "description": "Matching cards for every employee."
+  }
+ ],
+ "screens": [
+  {
+   "id": "card",
+   "name": "Card",
+   "icon": "🪪",
+   "blocks": [
+    {
+     "type": "profile",
+     "name": "Vikram Rathore",
+     "subtitle": "Regional Sales Manager · Shree Pipes",
+     "emoji": "🧑‍💼"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Call",
+      "WhatsApp",
+      "Email",
+      "Maps"
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Experience",
+       "value": "12 yrs"
+      },
+      {
+       "label": "Dealers",
+       "value": "340"
+      },
+      {
+       "label": "Cities",
+       "value": "14"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "About",
+     "items": [
+      {
+       "title": "Shree Pipes",
+       "subtitle": "PVC & CPVC pipes since 1998",
+       "emoji": "🏢",
+       "meta": "Pune"
+      },
+      {
+       "title": "Office",
+       "subtitle": "MIDC Bhosari, Pune",
+       "emoji": "📍",
+       "meta": "Map"
+      },
+      {
+       "title": "Available",
+       "subtitle": "Mon to Sat · 9 am to 7 pm",
+       "emoji": "🕘",
+       "meta": "Open"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Links",
+     "items": [
+      {
+       "title": "Website",
+       "subtitle": "shreepipes.in",
+       "emoji": "🌐",
+       "meta": "Open"
+      },
+      {
+       "title": "LinkedIn",
+       "subtitle": "/in/vikramrathore",
+       "emoji": "💼",
+       "meta": "Open"
+      },
+      {
+       "title": "Instagram",
+       "subtitle": "@shreepipes",
+       "emoji": "📸",
+       "meta": "Open"
+      },
+      {
+       "title": "YouTube",
+       "subtitle": "Plant tour video",
+       "emoji": "▶️",
+       "meta": "Watch"
+      }
+     ],
+     "feature": "socials"
+    },
+    {
+     "label": "Scan to save Vikram's card",
+     "code": "BEGIN:VCARD Vikram Shah",
+     "sub": "Opens save-contact on any phone",
+     "feature": "qr",
+     "type": "qr"
+    },
+    {
+     "type": "button",
+     "label": "Save contact",
+     "feature": "save"
+    },
+    {
+     "type": "button",
+     "label": "Open Catalogue"
+    }
+   ]
+  },
+  {
+   "id": "catalog",
+   "name": "Catalogue",
+   "icon": "📄",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Shree Pipes",
+     "subtitle": "Brochures & price lists",
+     "avatar": "📄"
+    },
+    {
+     "items": [
+      {
+       "title": "PVC pipes",
+       "subtitle": "1/2 to 4 inch",
+       "emoji": "🚰",
+       "tag": "Top seller"
+      },
+      {
+       "title": "Fittings",
+       "subtitle": "Elbows, tees, couplers",
+       "emoji": "🔧",
+       "tag": "New"
+      },
+      {
+       "title": "Bulk orders",
+       "subtitle": "Above ₹50,000",
+       "emoji": "📦",
+       "tag": "10% off"
+      }
+     ],
+     "type": "carousel"
+    },
+    {
+     "type": "list",
+     "title": "Documents",
+     "items": [
+      {
+       "title": "Product catalogue",
+       "subtitle": "PDF · 3.2 MB",
+       "emoji": "📄",
+       "meta": "Open"
+      },
+      {
+       "title": "Price list 2026",
+       "subtitle": "PDF · 0.8 MB",
+       "emoji": "💰",
+       "meta": "Open"
+      },
+      {
+       "title": "Dealer terms",
+       "subtitle": "PDF · 0.4 MB",
+       "emoji": "📋",
+       "meta": "Open"
+      },
+      {
+       "title": "Project gallery",
+       "subtitle": "PDF · 5 MB",
+       "emoji": "🏗️",
+       "meta": "Open"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Top products",
+     "layout": "row",
+     "items": [
+      {
+       "title": "CPVC pipes",
+       "subtitle": "½ to 2 inch",
+       "emoji": "🚰",
+       "meta": "₹48/m"
+      },
+      {
+       "title": "Fittings",
+       "subtitle": "Elbow, tee, valve",
+       "emoji": "🔧",
+       "meta": "₹12 up"
+      },
+      {
+       "title": "Water tanks",
+       "subtitle": "500 to 2000 L",
+       "emoji": "💧",
+       "meta": "₹4,200"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Pipes",
+      "Fittings",
+      "Tanks",
+      "Adhesives"
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Bulk orders above ₹50,000 get 8% off",
+     "emoji": "🏷️"
+    },
+    {
+     "type": "list",
+     "title": "Certifications",
+     "items": [
+      {
+       "title": "ISI marked",
+       "subtitle": "IS 15778",
+       "emoji": "✅",
+       "meta": "Valid"
+      },
+      {
+       "title": "ISO 9001",
+       "subtitle": "2025 audit",
+       "emoji": "✅",
+       "meta": "Valid"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Go to Exchange"
+    }
+   ]
+  },
+  {
+   "id": "exchange",
+   "name": "Exchange",
+   "icon": "🤝",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Share your details",
+     "subtitle": "Vikram will get them",
+     "avatar": "🤝"
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Your name",
+      "Phone",
+      "Company"
+     ],
+     "submit": "Send my details"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Dealer",
+      "Contractor",
+      "Architect",
+      "Builder"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "What happens next",
+     "items": [
+      {
+       "title": "Vikram calls you",
+       "subtitle": "Within 1 day",
+       "emoji": "📞",
+       "meta": "Step 1"
+      },
+      {
+       "title": "You get the price list",
+       "subtitle": "On WhatsApp",
+       "emoji": "📄",
+       "meta": "Step 2"
+      },
+      {
+       "title": "Sample dispatch",
+       "subtitle": "If needed",
+       "emoji": "🚚",
+       "meta": "Step 3"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Vikram will call you soon",
+     "emoji": "📞"
+    },
+    {
+     "type": "list",
+     "title": "Meet Vikram",
+     "items": [
+      {
+       "title": "Book a visit",
+       "subtitle": "Plant tour · Bhosari",
+       "emoji": "📅",
+       "meta": "Pick"
+      },
+      {
+       "title": "Call now",
+       "subtitle": "+91 98xxxx0142",
+       "emoji": "☎️",
+       "meta": "Call"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Back to Card"
+    }
+   ]
+  },
+  {
+   "id": "share",
+   "name": "Share",
+   "icon": "🔳",
+   "role": "owner",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Share my card",
+     "subtitle": "shreepipes.in/vikram",
+     "avatar": "🔳"
+    },
+    {
+     "type": "map",
+     "label": "QR code · Scan to open"
+    },
+    {
+     "title": "Before a meeting",
+     "items": [
+      "Update your phone number",
+      "Pick today's best product",
+      "Charge your phone",
+      "Keep the QR on screen"
+     ],
+     "done": [
+      0
+     ],
+     "type": "checklist"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "WhatsApp",
+      "Copy link",
+      "Email signature",
+      "NFC tag"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Recent shares",
+     "items": [
+      {
+       "title": "WhatsApp",
+       "subtitle": "Dealer group",
+       "emoji": "💬",
+       "meta": "12 views"
+      },
+      {
+       "title": "Email signature",
+       "subtitle": "Auto",
+       "emoji": "✉️",
+       "meta": "28 views"
+      },
+      {
+       "title": "Trade fair QR",
+       "subtitle": "Pune expo",
+       "emoji": "🪪",
+       "meta": "41 views"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Shares",
+       "value": "64"
+      },
+      {
+       "label": "Scans",
+       "value": "112"
+      },
+      {
+       "label": "Taps",
+       "value": "38"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Download QR"
+    }
+   ]
+  },
+  {
+   "id": "edit",
+   "name": "Edit card",
+   "icon": "🛠️",
+   "role": "owner",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Edit card",
+     "subtitle": "Last updated 3 Nov",
+     "avatar": "🛠️"
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Name",
+      "Designation",
+      "Company",
+      "Phone",
+      "Email"
+     ],
+     "submit": "Save card"
+    },
+    {
+     "type": "list",
+     "title": "Card sections",
+     "items": [
+      {
+       "title": "Photo and logo",
+       "subtitle": "Looks great",
+       "emoji": "🖼️",
+       "meta": "Edit"
+      },
+      {
+       "title": "Social links",
+       "subtitle": "4 links",
+       "emoji": "🔗",
+       "meta": "Edit"
+      },
+      {
+       "title": "Documents",
+       "subtitle": "4 files",
+       "emoji": "📄",
+       "meta": "Edit"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Team cards",
+     "items": [
+      {
+       "title": "Shree Pipes team",
+       "subtitle": "12 employees",
+       "emoji": "👥",
+       "meta": "Manage"
+      },
+      {
+       "title": "Anita Desai",
+       "subtitle": "Sales · Mumbai",
+       "emoji": "🧑‍💼",
+       "meta": "Edit"
+      },
+      {
+       "title": "Kiran Patil",
+       "subtitle": "Support · Pune",
+       "emoji": "🧑‍💼",
+       "meta": "Edit"
+      }
+     ],
+     "feature": "team"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Blue",
+      "Green",
+      "Dark",
+      "Minimal"
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Preview Views"
+    }
+   ]
+  },
+  {
+   "id": "views",
+   "name": "Views",
+   "icon": "👁️",
+   "role": "owner",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Card views",
+     "subtitle": "This month",
+     "avatar": "👁️"
+    },
+    {
+     "items": [
+      {
+       "label": "Views today",
+       "value": 128,
+       "live": true
+      },
+      {
+       "label": "Contacts saved",
+       "value": 41,
+       "live": true
+      },
+      {
+       "label": "Leads",
+       "value": 9
+      }
+     ],
+     "type": "counter"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Views",
+       "value": "386"
+      },
+      {
+       "label": "Saves",
+       "value": "94"
+      },
+      {
+       "label": "Leads",
+       "value": "27"
+      },
+      {
+       "label": "Calls",
+       "value": "41"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Views per day",
+     "kind": "bar",
+     "values": [
+      8,
+      14,
+      11,
+      22,
+      31,
+      19,
+      26,
+      34,
+      28
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Top cities",
+     "items": [
+      {
+       "title": "Pune",
+       "subtitle": "118 views",
+       "emoji": "📍",
+       "meta": "31%"
+      },
+      {
+       "title": "Mumbai",
+       "subtitle": "74 views",
+       "emoji": "📍",
+       "meta": "19%"
+      },
+      {
+       "title": "Nashik",
+       "subtitle": "42 views",
+       "emoji": "📍",
+       "meta": "11%"
+      },
+      {
+       "title": "Ahmedabad",
+       "subtitle": "36 views",
+       "emoji": "📍",
+       "meta": "9%"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "New leads",
+     "items": [
+      {
+       "title": "Ramesh Constructions",
+       "subtitle": "Pune",
+       "emoji": "🤝",
+       "meta": "Today"
+      },
+      {
+       "title": "Joshi Builders",
+       "subtitle": "Nashik",
+       "emoji": "🤝",
+       "meta": "Yesterday"
+      },
+      {
+       "title": "Patel Hardware",
+       "subtitle": "Surat",
+       "emoji": "🤝",
+       "meta": "2 days"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Back to Share"
+    }
+   ]
+  }
+ ]
+}

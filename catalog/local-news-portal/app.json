@@ -1,0 +1,770 @@
+{
+ "id": "local-news-portal",
+ "name": "Local News Portal",
+ "tagline": "Hyperlocal news by ward and town, with citizen reports and ad slots",
+ "highlight": "Ward-wise stories, citizen voice reports and an editor board",
+ "description": "Hyperlocal news with categories and ad slots. A town's news team publishes stories by area and category, takes citizen reports and sells local ad slots, while readers follow their own ward, read classifieds and get alerts. Longer, locality-first stories rather than quick cards.",
+ "category": "Media & events",
+ "platform": "mobile",
+ "icon": "🏘️",
+ "tags": [
+  "local news",
+  "hyperlocal",
+  "news portal",
+  "ad slots",
+  "citizen reporter",
+  "classifieds",
+  "town news",
+  "ward news"
+ ],
+ "keywords": [
+  "city news website",
+  "taluka news",
+  "district samachar",
+  "mohalla news",
+  "local newspaper",
+  "news website with ads",
+  "sponsored banner",
+  "local classifieds",
+  "citizen journalism",
+  "ward wise news",
+  "bijli paani notice",
+  "local events listing",
+  "advertise in news",
+  "digital newspaper small town",
+  "weekly paper"
+ ],
+ "inspiredBy": [
+  "Way2News",
+  "Inshorts"
+ ],
+ "idealFor": [
+  "Small-town newspapers",
+  "City news websites",
+  "Local YouTube news channels",
+  "Residents' federations with a news page"
+ ],
+ "channels": [
+  "Web",
+  "Android"
+ ],
+ "pricing": {
+  "tier": "Growth",
+  "oneTime": 50000,
+  "monthly": 7500,
+  "yearOne": 140000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#0F766E",
+  "accent": "#F59E0B",
+  "mode": "light",
+  "font": "serif",
+  "radius": 6
+ },
+ "stack": [
+  "Flutter",
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Firebase Cloud Messaging",
+  "Razorpay"
+ ],
+ "roles": [
+  {
+   "id": "reader",
+   "name": "Reader",
+   "icon": "📖",
+   "description": "Reads local stories by ward, posts reports and checks classifieds"
+  },
+  {
+   "id": "editor",
+   "name": "Editor",
+   "icon": "✍️",
+   "description": "Publishes stories, reviews citizen reports and sells ad slots",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "stories",
+   "name": "Local stories",
+   "icon": "📰",
+   "description": "Long-form stories with photos and categories.",
+   "core": true
+  },
+  {
+   "id": "wards",
+   "name": "Ward & area feed",
+   "icon": "📍",
+   "description": "Readers pick their area to see news near them.",
+   "core": true
+  },
+  {
+   "id": "report",
+   "name": "Citizen reports",
+   "icon": "📸",
+   "description": "Readers send photos of local issues to the desk.",
+   "screen": "report"
+  },
+  {
+   "id": "classifieds",
+   "name": "Local classifieds",
+   "icon": "📌",
+   "description": "Rooms, jobs and shop offers from nearby.",
+   "screen": "classifieds"
+  },
+  {
+   "id": "alerts",
+   "name": "Area alerts",
+   "icon": "🚨",
+   "description": "Power cuts, road closures and civic notices."
+  },
+  {
+   "id": "comments",
+   "name": "Comments",
+   "icon": "💬",
+   "description": "Readers discuss stories, moderated by the editor."
+  },
+  {
+   "id": "desk",
+   "name": "Editor desk",
+   "icon": "✍️",
+   "description": "Write, schedule and approve stories.",
+   "screen": "desk"
+  },
+  {
+   "id": "ads",
+   "name": "Ad slots & bookings",
+   "icon": "📢",
+   "description": "Banner and sponsored-story slots with rates.",
+   "screen": "ads"
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Home",
+   "icon": "📰",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Nashik Samachar",
+     "subtitle": "Ward: Panchavati",
+     "avatar": "📍"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search stories, wards, topics"
+    },
+    {
+     "type": "stories",
+     "items": [
+      {
+       "title": "Ward 12",
+       "emoji": "📍"
+      },
+      {
+       "title": "Traffic",
+       "emoji": "🚦"
+      },
+      {
+       "title": "Weather",
+       "emoji": "⛅"
+      },
+      {
+       "title": "Schools",
+       "emoji": "🏫"
+      },
+      {
+       "title": "Market",
+       "emoji": "🛒"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Top",
+      "Civic",
+      "Crime",
+      "Sports",
+      "Business",
+      "Events"
+     ]
+    },
+    {
+     "type": "hero",
+     "title": "Godavari ghat cleanup begins Sunday",
+     "subtitle": "Panchavati · 2 hr ago",
+     "cta": "Read story",
+     "emoji": "🌊"
+    },
+    {
+     "type": "cards",
+     "title": "Trending wards",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "📍",
+       "title": "Panchavati",
+       "subtitle": "42 stories",
+       "meta": "Live"
+      },
+      {
+       "emoji": "📍",
+       "title": "Gangapur Road",
+       "subtitle": "31 stories",
+       "meta": "Live"
+      },
+      {
+       "emoji": "📍",
+       "title": "Dwarka",
+       "subtitle": "27 stories",
+       "meta": "Live"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Near you",
+     "items": [
+      {
+       "title": "Water cut in Gangapur Road",
+       "subtitle": "Civic · Thu 10-4",
+       "emoji": "💧",
+       "meta": "Alert"
+      },
+      {
+       "title": "New flyover opens in Dwarka",
+       "subtitle": "Traffic · today",
+       "emoji": "🚧",
+       "meta": "4 min"
+      },
+      {
+       "emoji": "🚌",
+       "title": "New bus route to Nashik Road",
+       "subtitle": "Transport · 2 hr",
+       "meta": "3 min"
+      },
+      {
+       "emoji": "🏏",
+       "title": "Nashik Premier League starts",
+       "subtitle": "Sports · 5 hr",
+       "meta": "2 min"
+      },
+      {
+       "emoji": "🎪",
+       "title": "Kumbh mela prep review",
+       "subtitle": "Civic · 6 hr",
+       "meta": "5 min"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Ad: Joshi Jewellers wedding sale",
+     "emoji": "📢",
+     "feature": "ads"
+    },
+    {
+     "type": "button",
+     "label": "Open Classifieds"
+    }
+   ]
+  },
+  {
+   "id": "classifieds",
+   "name": "Classifieds",
+   "icon": "📌",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Classifieds",
+     "subtitle": "240 live listings",
+     "avatar": "🏷️"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search rooms, jobs, shops"
+    },
+    {
+     "type": "swipe",
+     "title": "Rooms for rent nearby",
+     "items": [
+      {
+       "title": "1 BHK, Shivaji Nagar",
+       "subtitle": "Near bus stand",
+       "emoji": "🏠",
+       "meta": "₹6,500"
+      },
+      {
+       "title": "2 BHK, Gandhi Chowk",
+       "subtitle": "Family only",
+       "emoji": "🏡",
+       "meta": "₹11,000"
+      },
+      {
+       "title": "PG for girls",
+       "subtitle": "Meals included",
+       "emoji": "🛏️",
+       "meta": "₹5,200"
+      },
+      {
+       "title": "Shop, Main Road",
+       "subtitle": "220 sq ft",
+       "emoji": "🏪",
+       "meta": "₹14,000"
+      }
+     ],
+     "left": "Skip",
+     "right": "Save"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "All",
+      "Rooms",
+      "Jobs",
+      "Shops",
+      "Tuition"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Latest",
+     "items": [
+      {
+       "title": "2 BHK for rent · College Rd",
+       "subtitle": "₹14,000 · owner",
+       "emoji": "🏠",
+       "meta": "Today"
+      },
+      {
+       "title": "Sales girl wanted · Sharma Mart",
+       "subtitle": "₹12k · Panchavati",
+       "emoji": "💼",
+       "meta": "Today"
+      },
+      {
+       "title": "Tuition for class 10 maths",
+       "subtitle": "Evening · home",
+       "emoji": "📚",
+       "meta": "Yest."
+      },
+      {
+       "emoji": "🛵",
+       "title": "Activa 2019 for sale",
+       "subtitle": "₹48,000 · Cidco",
+       "meta": "Today"
+      },
+      {
+       "emoji": "🍰",
+       "title": "Home bakers wanted",
+       "subtitle": "₹15k+ · Satpur",
+       "meta": "Yest."
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Featured shops",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "🏪",
+       "title": "Sharma Mart",
+       "subtitle": "Grocery · College Rd",
+       "meta": "Open"
+      },
+      {
+       "emoji": "🍰",
+       "title": "Cake Walk",
+       "subtitle": "Bakery · Gangapur",
+       "meta": "Open"
+      },
+      {
+       "emoji": "🧵",
+       "title": "Joshi Tailors",
+       "subtitle": "Stitching · Panchavati",
+       "meta": "Open"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Free listings for the first 7 days",
+     "emoji": "🎁"
+    },
+    {
+     "type": "button",
+     "label": "Post classified"
+    }
+   ]
+  },
+  {
+   "id": "report",
+   "name": "Report",
+   "icon": "📸",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Send a report",
+     "subtitle": "Goes to the editor's desk"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Reports",
+       "value": "6"
+      },
+      {
+       "label": "Published",
+       "value": "4"
+      },
+      {
+       "label": "Reads",
+       "value": "2.1k"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Photo",
+      "What happened?",
+      "Location"
+     ],
+     "submit": "Send to editor"
+    },
+    {
+     "type": "record",
+     "label": "Report by voice",
+     "transcript": "Gandhi Chowk ke paas pipeline phat gayi hai, subah se paani sadak par beh raha hai. Kripya nagar nigam ko batayein."
+    },
+    {
+     "type": "map",
+     "label": "Pin the location on the map"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Civic",
+      "Crime",
+      "Event",
+      "Traffic"
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Reports with photos are verified first",
+     "emoji": "✅"
+    },
+    {
+     "type": "list",
+     "title": "Your reports",
+     "items": [
+      {
+       "title": "Pothole near Tidke Colony",
+       "subtitle": "Published",
+       "emoji": "✅",
+       "meta": "2 days"
+      },
+      {
+       "title": "Broken streetlight",
+       "subtitle": "In review",
+       "emoji": "⏳",
+       "meta": "Today"
+      },
+      {
+       "emoji": "🚰",
+       "title": "Leaking pipeline, Satpur",
+       "subtitle": "Published",
+       "meta": "4 days"
+      },
+      {
+       "emoji": "🐕",
+       "title": "Stray dogs near Tidke school",
+       "subtitle": "In review",
+       "meta": "Today"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Back to Home"
+    }
+   ]
+  },
+  {
+   "id": "desk",
+   "name": "Desk",
+   "icon": "✍️",
+   "role": "editor",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Editor desk",
+     "subtitle": "Nashik newsroom"
+    },
+    {
+     "type": "kanban",
+     "columns": [
+      {
+       "title": "Citizen tips",
+       "cards": [
+        "Pipeline leak Ward 5",
+        "Pothole on NH-48"
+       ]
+      },
+      {
+       "title": "Verifying",
+       "cards": [
+        "School fee hike"
+       ]
+      },
+      {
+       "title": "Editing",
+       "cards": [
+        "Mandi rates"
+       ]
+      },
+      {
+       "title": "Live",
+       "cards": [
+        "Water cut notice"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Published",
+       "value": "18"
+      },
+      {
+       "label": "In review",
+       "value": "6"
+      },
+      {
+       "label": "Citizen reports",
+       "value": "9"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Story",
+      "Ward",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Ghat cleanup Sunday",
+       "Panchavati",
+       "Live"
+      ],
+      [
+       "Flyover opening",
+       "Dwarka",
+       "Live"
+      ],
+      [
+       "Pothole report",
+       "Tidke",
+       "Review"
+      ],
+      [
+       "New bus route",
+       "Nashik Road",
+       "Live"
+      ],
+      [
+       "NPL starts",
+       "Satpur",
+       "Live"
+      ],
+      [
+       "Kumbh review",
+       "Panchavati",
+       "Review"
+      ]
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Stories per day",
+     "kind": "bar",
+     "values": [
+      12,
+      15,
+      14,
+      18,
+      22,
+      17,
+      19,
+      20
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Citizen report queue",
+     "items": [
+      {
+       "emoji": "📸",
+       "title": "Garbage near Tidke Colony",
+       "subtitle": "Photo attached",
+       "meta": "Verify"
+      },
+      {
+       "emoji": "📸",
+       "title": "Broken manhole, Dwarka",
+       "subtitle": "Photo attached",
+       "meta": "Verify"
+      },
+      {
+       "emoji": "📸",
+       "title": "Water leak, Satpur",
+       "subtitle": "No photo",
+       "meta": "Call"
+      },
+      {
+       "emoji": "📸",
+       "title": "Illegal parking, CBS",
+       "subtitle": "Photo attached",
+       "meta": "Verify"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Write new story"
+    }
+   ]
+  },
+  {
+   "id": "ads",
+   "name": "Ad slots",
+   "icon": "📢",
+   "role": "editor",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Ad bookings",
+     "subtitle": "This month"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Booked",
+       "value": "11 of 16"
+      },
+      {
+       "label": "Revenue",
+       "value": "₹64k"
+      },
+      {
+       "label": "Fill rate",
+       "value": "69%"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Slot",
+      "Advertiser",
+      "Rate"
+     ],
+     "rows": [
+      [
+       "Home banner",
+       "Joshi Jewellers",
+       "₹9,000"
+      ],
+      [
+       "Story footer",
+       "Open",
+       "₹3,500"
+      ],
+      [
+       "Sponsored story",
+       "Nova Gym",
+       "₹5,000"
+      ],
+      [
+       "Classifieds top",
+       "Sharma Mart",
+       "₹2,500"
+      ],
+      [
+       "Event banner",
+       "Open",
+       "₹4,000"
+      ],
+      [
+       "Newsletter",
+       "Cake Walk",
+       "₹1,500"
+      ]
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Ad revenue (₹k)",
+     "kind": "bar",
+     "values": [
+      38,
+      45,
+      52,
+      64,
+      58,
+      70,
+      74,
+      82
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Advertiser enquiries",
+     "items": [
+      {
+       "emoji": "📩",
+       "title": "Patil Motors",
+       "subtitle": "Home banner · 1 week",
+       "meta": "₹9,000"
+      },
+      {
+       "emoji": "📩",
+       "title": "Zen Spa",
+       "subtitle": "Sponsored story",
+       "meta": "₹5,000"
+      },
+      {
+       "emoji": "📩",
+       "title": "City Gym",
+       "subtitle": "Story footer · 1 month",
+       "meta": "₹3,500"
+      },
+      {
+       "emoji": "📩",
+       "title": "Kale Coaching",
+       "subtitle": "Classifieds top",
+       "meta": "₹2,500"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Wedding season: raise home banner to ₹12,000",
+     "emoji": "💡"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+  "id": "learnloop",
+  "name": "LearnLoop",
+  "tagline": "Online courses, bite-sized lessons and quizzes",
+  "description": "Learners work through short video lessons, test themselves with quizzes and earn certificates as they go. Teachers and coaching institutes publish courses, run live classes and spot who is falling behind.",
+  "category": "Education",
+  "platform": "mobile",
+  "icon": "🎓",
+  "tags": ["education", "courses", "learning", "quizzes", "lessons", "students", "elearning", "certificates"],
+  "keywords": ["coaching", "tuition", "school", "teacher", "tutor", "edtech", "lms", "online classes", "exam prep", "jee", "neet", "upsc", "skill course", "mock test", "video lectures", "language classes"],
+  "idealFor": ["Coaching institutes", "Teachers & tutors", "Course creators", "Schools"],
+  "complexity": "standard",
+  "launchTime": "Launch in ~5 days",
+  "theme": { "primary": "#4F46E5", "accent": "#FBBF24", "mode": "light", "font": "rounded", "radius": 20 },
+  "stack": ["React Native", "Firebase", "Mux"],
+  "sample": true,
+  "features": [
+    { "id": "courses", "name": "Course library", "icon": "📚", "description": "Video lessons organised into modules.", "core": true, "screen": "course" },
+    { "id": "quizzes", "name": "Quizzes", "icon": "📝", "description": "Auto-graded quizzes after every module.", "screen": "quiz" },
+    { "id": "live-classes", "name": "Live classes", "icon": "🔴", "description": "Scheduled live sessions with chat and polls." },
+    { "id": "certificates", "name": "Certificates", "icon": "🏅", "description": "Shareable certificates on completion." },
+    { "id": "leaderboard", "name": "Leaderboard", "icon": "🏆", "description": "Weekly XP rankings that keep learners hooked." },
+    { "id": "doubts", "name": "Doubt chat", "icon": "💬", "description": "Ask a mentor the moment you're stuck." }
+  ],
+  "screens": [
+    {
+      "id": "home",
+      "name": "Learn",
+      "icon": "🏠",
+      "blocks": [
+        { "type": "header", "title": "Hey Aditya 👋", "subtitle": "Day 9 of your streak", "avatar": "🧑‍🎓" },
+        { "type": "progress", "label": "Continue: Python basics", "value": 62 },
+        { "type": "banner", "feature": "live-classes", "text": "Live now: Algebra doubt session", "emoji": "🔴" },
+        { "type": "chips", "items": ["Coding", "Maths", "Design", "English", "Exam prep"] },
+        { "type": "cards", "title": "Recommended", "layout": "row", "items": [
+          { "title": "Python for beginners", "subtitle": "24 lessons · 6h", "emoji": "🐍", "meta": "★ 4.8" },
+          { "title": "UI design basics", "subtitle": "18 lessons · 4h", "emoji": "🎨", "meta": "★ 4.7" },
+          { "title": "Spoken English", "subtitle": "30 lessons · 5h", "emoji": "🗣️", "meta": "★ 4.6" },
+          { "title": "NEET Biology", "subtitle": "120 lessons · 40h", "emoji": "🧬", "meta": "★ 4.9" }
+        ] }
+      ]
+    },
+    {
+      "id": "course",
+      "name": "Course",
+      "icon": "📚",
+      "blocks": [
+        { "type": "header", "title": "Python for beginners", "subtitle": "Module 3 · Loops" },
+        { "type": "progress", "label": "15 of 24 lessons done", "value": 62 },
+        { "type": "list", "title": "Lessons", "items": [
+          { "title": "For loops", "subtitle": "8 min · Completed", "emoji": "✅", "meta": "✓" },
+          { "title": "While loops", "subtitle": "11 min · In progress", "emoji": "▶️", "meta": "4:12 left" },
+          { "title": "Break & continue", "subtitle": "7 min", "emoji": "🔒" },
+          { "title": "Module quiz", "subtitle": "10 questions", "emoji": "📝", "meta": "+50 XP" }
+        ] },
+        { "type": "chat", "feature": "doubts", "messages": [
+          { "from": "me", "text": "Why does my while loop never end?" },
+          { "from": "them", "text": "Check that i increases inside the loop 🙂" }
+        ] },
+        { "type": "button", "label": "Resume lesson" }
+      ]
+    },
+    {
+      "id": "quiz",
+      "name": "Quiz",
+      "icon": "📝",
+      "blocks": [
+        { "type": "header", "title": "Module 3 quiz", "subtitle": "Python · Loops" },
+        { "type": "progress", "label": "Question 4 of 10", "value": 40 },
+        { "type": "hero", "title": "What does range(3) give?", "subtitle": "Pick one answer", "emoji": "🤔" },
+        { "type": "list", "items": [
+          { "title": "A.  0, 1, 2", "emoji": "🔵", "meta": "Selected" },
+          { "title": "B.  1, 2, 3", "emoji": "⚪" },
+          { "title": "C.  0, 1, 2, 3", "emoji": "⚪" },
+          { "title": "D.  3, 3, 3", "emoji": "⚪" }
+        ] },
+        { "type": "button", "label": "Submit answer" }
+      ]
+    },
+    {
+      "id": "profile",
+      "name": "Me",
+      "icon": "👤",
+      "blocks": [
+        { "type": "profile", "name": "Aditya Menon", "subtitle": "Class 12 · Kochi", "emoji": "🧑‍🎓" },
+        { "type": "stats", "items": [ { "label": "XP", "value": "2,340" }, { "label": "Streak", "value": "9 days" }, { "label": "Courses", "value": "3" } ] },
+        { "type": "list", "title": "Certificates", "feature": "certificates", "items": [
+          { "title": "HTML & CSS", "subtitle": "Completed 2 Nov", "emoji": "🏅", "meta": "View" },
+          { "title": "Excel essentials", "subtitle": "Completed 14 Sep", "emoji": "🏅", "meta": "View" }
+        ] },
+        { "type": "list", "title": "This week's leaderboard", "feature": "leaderboard", "items": [
+          { "title": "Sana Qureshi", "subtitle": "3,120 XP", "emoji": "🥇", "meta": "#1" },
+          { "title": "Rohan Pillai", "subtitle": "2,980 XP", "emoji": "🥈", "meta": "#2" },
+          { "title": "Aditya (you)", "subtitle": "2,340 XP", "emoji": "🙋", "meta": "#6" }
+        ] }
+      ]
+    }
+  ]
+}

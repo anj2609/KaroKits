@@ -1,0 +1,921 @@
+{
+ "id": "live-class-platform",
+ "name": "Live Class Platform",
+ "tagline": "Schedule live classes, record them and track attendance",
+ "highlight": "Live class room with quick quiz and attendance QR",
+ "description": "A web classroom for scheduled live sessions with chat, hand-raise, automatic recordings and attendance. Students join from a link and rewatch later, teachers run the class and share notes, and the admin manages batches, timetables and reports.",
+ "category": "Education",
+ "platform": "web",
+ "icon": "📡",
+ "tags": [
+  "live classes",
+  "video class",
+  "recording",
+  "attendance",
+  "timetable",
+  "online classroom",
+  "teacher",
+  "batches"
+ ],
+ "keywords": [
+  "online class tool",
+  "online tuition platform",
+  "webinar classes",
+  "live coaching",
+  "class recording",
+  "raise hand",
+  "batch timetable",
+  "join link",
+  "whiteboard",
+  "student attendance report",
+  "school online class",
+  "yoga live classes",
+  "spoken english class",
+  "weekend batch"
+ ],
+ "inspiredBy": [
+  "Zoom",
+  "Classplus"
+ ],
+ "idealFor": [
+  "Coaching institutes going online",
+  "Schools and colleges",
+  "Yoga, music and language trainers",
+  "Corporate trainers"
+ ],
+ "channels": [
+  "Web"
+ ],
+ "pricing": {
+  "tier": "Pro",
+  "oneTime": 100000,
+  "monthly": 10000,
+  "yearOne": 220000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#0F766E",
+  "accent": "#F97316",
+  "mode": "light",
+  "font": "inter",
+  "radius": 10
+ },
+ "stack": [
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "WebRTC video",
+  "Amazon S3"
+ ],
+ "roles": [
+  {
+   "id": "student",
+   "name": "Student",
+   "icon": "🧑‍🎓",
+   "description": "Joins live, chats and rewatches recordings"
+  },
+  {
+   "id": "teacher",
+   "name": "Teacher",
+   "icon": "👩‍🏫",
+   "description": "Starts classes, shares notes and marks attendance"
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "icon": "🛠️",
+   "description": "Builds timetables and batches and views reports"
+  }
+ ],
+ "features": [
+  {
+   "id": "schedule",
+   "name": "Class schedule",
+   "icon": "🗓️",
+   "description": "Timetable by batch with join links.",
+   "core": true
+  },
+  {
+   "id": "live",
+   "name": "Live room",
+   "icon": "🎥",
+   "description": "HD video, screen share and chat.",
+   "core": true
+  },
+  {
+   "id": "recordings",
+   "name": "Recordings",
+   "icon": "⏺️",
+   "description": "Every class saved for rewatching.",
+   "screen": "recordings"
+  },
+  {
+   "id": "attendance",
+   "name": "Auto attendance",
+   "icon": "✅",
+   "description": "Join time and duration logged.",
+   "screen": "attendance"
+  },
+  {
+   "id": "handraise",
+   "name": "Hand raise & polls",
+   "icon": "✋",
+   "description": "Quick polls and questions in class."
+  },
+  {
+   "id": "notes",
+   "name": "Shared files",
+   "icon": "📎",
+   "description": "Notes and assignments in the room."
+  },
+  {
+   "id": "reminders",
+   "name": "Join reminders",
+   "icon": "🔔",
+   "description": "SMS and email before every class."
+  },
+  {
+   "id": "reports",
+   "name": "Batch reports",
+   "icon": "📊",
+   "description": "Attendance and engagement per batch.",
+   "screen": "reports"
+  }
+ ],
+ "screens": [
+  {
+   "id": "today",
+   "name": "Classes",
+   "icon": "📡",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Hi Karan",
+     "subtitle": "Today, 2 classes",
+     "avatar": "🧑‍🎓"
+    },
+    {
+     "title": "Maths: Trigonometry",
+     "viewers": 214,
+     "emoji": "📐",
+     "host": "Mr. Rao",
+     "feature": "live",
+     "type": "live"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Today",
+       "value": "2"
+      },
+      {
+       "label": "This week",
+       "value": "9"
+      },
+      {
+       "label": "Attendance",
+       "value": "91%"
+      },
+      {
+       "label": "Streak",
+       "value": "6"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Class",
+      "Teacher",
+      "Time",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Maths: Trigonometry",
+       "Prof. Rao",
+       "6:00 pm",
+       "Live soon"
+      ],
+      [
+       "Physics: Waves",
+       "Dr. Iyer",
+       "7:30 pm",
+       "Booked"
+      ],
+      [
+       "Chemistry: Bonding",
+       "Ms. Das",
+       "Tue 5 pm",
+       "Booked"
+      ],
+      [
+       "English: Essays",
+       "Mr. Khan",
+       "Wed 4 pm",
+       "Booked"
+      ],
+      [
+       "Maths: Circles",
+       "Prof. Rao",
+       "Thu 6 pm",
+       "Booked"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Upcoming",
+     "items": [
+      {
+       "title": "Physics: Waves",
+       "subtitle": "7:30 pm",
+       "emoji": "📡",
+       "meta": "Soon"
+      },
+      {
+       "title": "Chemistry: Bonding",
+       "subtitle": "Tomorrow 5 pm",
+       "emoji": "🗓️",
+       "meta": "Booked"
+      },
+      {
+       "title": "English: Essays",
+       "subtitle": "Wed 4 pm",
+       "emoji": "🗓️",
+       "meta": "Booked"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Reminder sent 15 minutes before",
+     "emoji": "🔔",
+     "feature": "reminders"
+    },
+    {
+     "type": "button",
+     "label": "Open Live room"
+    }
+   ]
+  },
+  {
+   "id": "room",
+   "name": "Live room",
+   "icon": "🎥",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Trigonometry",
+     "subtitle": "42 students · Prof. Rao",
+     "avatar": "🎥"
+    },
+    {
+     "type": "map",
+     "label": "Live video · Prof. Rao · 00:24:10"
+    },
+    {
+     "question": "What is sin 30°?",
+     "options": [
+      "1/2",
+      "√3/2",
+      "1",
+      "0"
+     ],
+     "answer": 0,
+     "explain": "sin 30° = 1/2, a standard angle value.",
+     "feature": "handraise",
+     "type": "quiz"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Students",
+       "value": "42"
+      },
+      {
+       "label": "Hands up",
+       "value": "3"
+      },
+      {
+       "label": "Polls",
+       "value": "1"
+      },
+      {
+       "label": "Quality",
+       "value": "HD"
+      }
+     ]
+    },
+    {
+     "type": "chat",
+     "messages": [
+      {
+       "from": "them",
+       "text": "Sir, repeat that step"
+      },
+      {
+       "from": "me",
+       "text": "Sure, one more time"
+      },
+      {
+       "from": "them",
+       "text": "Got it, thanks"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Student",
+      "Status",
+      "Joined",
+      "Mic"
+     ],
+     "rows": [
+      [
+       "Karan P",
+       "Present",
+       "5:58 pm",
+       "Off"
+      ],
+      [
+       "Isha M",
+       "Hand up",
+       "6:04 pm",
+       "Off"
+      ],
+      [
+       "Dev S",
+       "Present",
+       "6:01 pm",
+       "Off"
+      ],
+      [
+       "Anita R",
+       "Present",
+       "5:59 pm",
+       "Off"
+      ],
+      [
+       "Rohit K",
+       "Late",
+       "6:12 pm",
+       "Off"
+      ]
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Raise hand",
+      "Poll",
+      "Files",
+      "Whiteboard"
+     ],
+     "feature": "handraise"
+    },
+    {
+     "type": "button",
+     "label": "Go to Recordings"
+    }
+   ]
+  },
+  {
+   "id": "recordings",
+   "name": "Recordings",
+   "icon": "⏺️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Recordings",
+     "subtitle": "Available 24 hours later",
+     "avatar": "⏺️"
+    },
+    {
+     "title": "Trigonometry: ratios",
+     "subtitle": "Recorded Mon · Class 11",
+     "emoji": "📐",
+     "duration": "48:05",
+     "queue": [
+      {
+       "title": "Heights and distances",
+       "subtitle": "52 min",
+       "emoji": "🎥"
+      },
+      {
+       "title": "Identities",
+       "subtitle": "44 min",
+       "emoji": "🎥"
+      }
+     ],
+     "feature": "recordings",
+     "type": "player"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Recordings",
+       "value": "86"
+      },
+      {
+       "label": "Watch time",
+       "value": "14 h"
+      },
+      {
+       "label": "Saved",
+       "value": "12"
+      },
+      {
+       "label": "Storage",
+       "value": "90 days"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Recent",
+     "items": [
+      {
+       "title": "Trigonometry",
+       "subtitle": "1h 02m · Mon",
+       "emoji": "▶️",
+       "meta": "Watch"
+      },
+      {
+       "title": "Waves",
+       "subtitle": "58m · Sun",
+       "emoji": "▶️",
+       "meta": "Watch"
+      },
+      {
+       "title": "Bonding",
+       "subtitle": "1h 10m · Fri",
+       "emoji": "▶️",
+       "meta": "Watch"
+      },
+      {
+       "title": "Essays",
+       "subtitle": "45m · Thu",
+       "emoji": "▶️",
+       "meta": "Watch"
+      },
+      {
+       "title": "Circles",
+       "subtitle": "55m · Wed",
+       "emoji": "▶️",
+       "meta": "Watch"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Class",
+      "Date",
+      "Length",
+      "Views"
+     ],
+     "rows": [
+      [
+       "Trigonometry",
+       "3 Nov",
+       "1h 02m",
+       "38"
+      ],
+      [
+       "Waves",
+       "2 Nov",
+       "58m",
+       "41"
+      ],
+      [
+       "Bonding",
+       "31 Oct",
+       "1h 10m",
+       "36"
+      ],
+      [
+       "Essays",
+       "30 Oct",
+       "45m",
+       "29"
+      ],
+      [
+       "Circles",
+       "29 Oct",
+       "55m",
+       "33"
+      ]
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Recordings kept for 90 days",
+     "emoji": "⏺️"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "All",
+      "Maths",
+      "Physics",
+      "Chemistry",
+      "English"
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Download notes"
+    }
+   ]
+  },
+  {
+   "id": "run",
+   "name": "Teach",
+   "icon": "👩‍🏫",
+   "role": "teacher",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Class 11 Maths",
+     "subtitle": "Today 6 pm · 48 enrolled",
+     "avatar": "👩‍🏫"
+    },
+    {
+     "label": "Attendance QR",
+     "code": "CLASS11M-MON",
+     "sub": "Show it on screen for students",
+     "feature": "attendance",
+     "type": "qr"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Enrolled",
+       "value": "48"
+      },
+      {
+       "label": "Last class",
+       "value": "91%"
+      },
+      {
+       "label": "Notes",
+       "value": "12"
+      },
+      {
+       "label": "Polls",
+       "value": "4"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Before class",
+     "items": [
+      {
+       "title": "Start class",
+       "subtitle": "Opens the room",
+       "emoji": "🎥",
+       "meta": "Go"
+      },
+      {
+       "title": "Share notes",
+       "subtitle": "2 files",
+       "emoji": "📎",
+       "meta": "Add"
+      },
+      {
+       "title": "Create poll",
+       "subtitle": "3 questions",
+       "emoji": "📊",
+       "meta": "Add"
+      },
+      {
+       "title": "Reschedule",
+       "subtitle": "Notify students",
+       "emoji": "🗓️",
+       "meta": "Edit"
+      }
+     ],
+     "feature": "notes"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Class",
+      "Date",
+      "Time",
+      "Students"
+     ],
+     "rows": [
+      [
+       "Trigonometry",
+       "Mon 3 Nov",
+       "6:00 pm",
+       "48"
+      ],
+      [
+       "Circles",
+       "Thu 6 Nov",
+       "6:00 pm",
+       "48"
+      ],
+      [
+       "Statistics",
+       "Mon 10 Nov",
+       "6:00 pm",
+       "48"
+      ],
+      [
+       "Revision",
+       "Thu 13 Nov",
+       "6:00 pm",
+       "48"
+      ],
+      [
+       "Test",
+       "Sat 15 Nov",
+       "10:00 am",
+       "48"
+      ]
+     ]
+    },
+    {
+     "type": "calendar",
+     "title": "This week",
+     "slots": [
+      "Mon 6 pm",
+      "Thu 6 pm",
+      "Sat 10 am"
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Start live class"
+    }
+   ]
+  },
+  {
+   "id": "attendance",
+   "name": "Attendance",
+   "icon": "✅",
+   "role": "teacher",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Last class",
+     "subtitle": "Trigonometry · 3 Nov",
+     "avatar": "✅"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Present",
+       "value": "38"
+      },
+      {
+       "label": "Late",
+       "value": "4"
+      },
+      {
+       "label": "Absent",
+       "value": "6"
+      },
+      {
+       "label": "Avg time",
+       "value": "54 min"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Attendance last 8 classes",
+     "kind": "bar",
+     "values": [
+      41,
+      44,
+      40,
+      46,
+      42,
+      45,
+      43,
+      42
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Student",
+      "Joined",
+      "Time",
+      "Status"
+     ],
+     "rows": [
+      [
+       "Karan P",
+       "5:58 pm",
+       "62 min",
+       "Present"
+      ],
+      [
+       "Isha M",
+       "6:04 pm",
+       "56 min",
+       "Late"
+      ],
+      [
+       "Dev S",
+       "-",
+       "0 min",
+       "Absent"
+      ],
+      [
+       "Anita R",
+       "5:59 pm",
+       "60 min",
+       "Present"
+      ],
+      [
+       "Rohit K",
+       "6:12 pm",
+       "48 min",
+       "Late"
+      ],
+      [
+       "Sneha T",
+       "6:00 pm",
+       "61 min",
+       "Present"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Needs a nudge",
+     "items": [
+      {
+       "title": "Dev S",
+       "subtitle": "Missed 3 classes",
+       "emoji": "📲",
+       "meta": "Message"
+      },
+      {
+       "title": "Meera N",
+       "subtitle": "Missed 2 classes",
+       "emoji": "📲",
+       "meta": "Message"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Export attendance"
+    }
+   ]
+  },
+  {
+   "id": "reports",
+   "name": "Reports",
+   "icon": "📊",
+   "role": "admin",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Batch reports",
+     "subtitle": "November",
+     "avatar": "📊"
+    },
+    {
+     "items": [
+      {
+       "label": "Students live",
+       "value": 214,
+       "live": true
+      },
+      {
+       "label": "Avg attendance",
+       "value": 91,
+       "suffix": "%"
+      },
+      {
+       "label": "Classes this month",
+       "value": 48
+      }
+     ],
+     "type": "counter"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Batches",
+       "value": "8"
+      },
+      {
+       "label": "Classes",
+       "value": "94"
+      },
+      {
+       "label": "Avg attend",
+       "value": "87%"
+      },
+      {
+       "label": "Students",
+       "value": "412"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Attendance %",
+     "kind": "line",
+     "values": [
+      82,
+      88,
+      79,
+      91,
+      86,
+      90,
+      89,
+      92
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Batch",
+      "Classes",
+      "Avg attend",
+      "Teacher"
+     ],
+     "rows": [
+      [
+       "Class 11 Maths",
+       "24",
+       "86%",
+       "Prof. Rao"
+      ],
+      [
+       "Class 12 Physics",
+       "22",
+       "91%",
+       "Dr. Iyer"
+      ],
+      [
+       "Class 11 Chemistry",
+       "20",
+       "84%",
+       "Ms. Das"
+      ],
+      [
+       "Class 10 Science",
+       "18",
+       "89%",
+       "Mr. Khan"
+      ],
+      [
+       "Class 12 Maths",
+       "10",
+       "93%",
+       "Prof. Rao"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Teachers",
+     "items": [
+      {
+       "title": "Prof. Rao",
+       "subtitle": "34 classes",
+       "emoji": "👩‍🏫",
+       "meta": "4.9"
+      },
+      {
+       "title": "Dr. Iyer",
+       "subtitle": "22 classes",
+       "emoji": "👩‍🏫",
+       "meta": "4.8"
+      },
+      {
+       "title": "Mr. Khan",
+       "subtitle": "18 classes",
+       "emoji": "👨‍🏫",
+       "meta": "4.7"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Add batch"
+    }
+   ]
+  }
+ ]
+}

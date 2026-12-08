@@ -1,0 +1,706 @@
+{
+ "id": "clinic-appointment-booking",
+ "name": "Clinic Appointment Booking",
+ "tagline": "Doctor slot booking and a live token queue for your clinic",
+ "description": "Doctor slot booking and token queue (no medical records stored). Patients pick a doctor and a slot, get a token number and see how far the queue has moved, with no medical records stored. The front desk manages doctors’ timings, walk-ins and the live queue.",
+ "category": "Bookings & services",
+ "platform": "mobile",
+ "icon": "🩺",
+ "tags": [
+  "clinic",
+  "doctor",
+  "appointment",
+  "token queue",
+  "opd",
+  "slots",
+  "patient",
+  "walk-in"
+ ],
+ "keywords": [
+  "doctor appointment",
+  "opd booking",
+  "clinic token",
+  "dentist appointment",
+  "skin clinic",
+  "physio clinic",
+  "queue status",
+  "doctor timings",
+  "dispensary",
+  "polyclinic",
+  "nursing home",
+  "book consultation",
+  "online token",
+  "receptionist"
+ ],
+ "inspiredBy": [
+  "Practo",
+  "Zocdoc"
+ ],
+ "idealFor": [
+  "Single-doctor clinics",
+  "Dental and skin clinics",
+  "Polyclinics",
+  "Diagnostic centres"
+ ],
+ "channels": [
+  "Web",
+  "Android"
+ ],
+ "pricing": {
+  "tier": "Growth",
+  "oneTime": 50000,
+  "monthly": 7500,
+  "yearOne": 140000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#0891B2",
+  "accent": "#34D399",
+  "mode": "light",
+  "font": "inter",
+  "radius": 12
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "WhatsApp Cloud API",
+  "Razorpay"
+ ],
+ "roles": [
+  {
+   "id": "patient",
+   "name": "Patient",
+   "icon": "🙋",
+   "description": "Books a doctor slot and follows the token queue"
+  },
+  {
+   "id": "front-desk",
+   "name": "Front Desk",
+   "icon": "🧑‍💼",
+   "description": "Manages doctors, walk-ins and the live queue",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "doctor-slots",
+   "name": "Doctor slot booking",
+   "icon": "🗓️",
+   "description": "Choose a doctor, date and time from live availability.",
+   "core": true
+  },
+  {
+   "id": "token-queue",
+   "name": "Token queue",
+   "icon": "🎟️",
+   "description": "Token number with live position and waiting time.",
+   "core": true
+  },
+  {
+   "id": "queue-alerts",
+   "name": "Queue alerts",
+   "icon": "🔔",
+   "description": "Alert when 3 patients are ahead so nobody waits in the clinic."
+  },
+  {
+   "id": "doctor-profiles",
+   "name": "Doctor profiles",
+   "icon": "🩺",
+   "description": "Qualification, fee, languages and weekly timings."
+  },
+  {
+   "id": "walk-ins",
+   "name": "Walk-in tokens",
+   "icon": "🚶",
+   "description": "Desk adds walk-ins to the same queue.",
+   "screen": "queue"
+  },
+  {
+   "id": "fees",
+   "name": "Online fee payment",
+   "icon": "💸",
+   "description": "Pay consultation fee by UPI before arriving."
+  },
+  {
+   "id": "reschedule",
+   "name": "Reschedule & cancel",
+   "icon": "🔁",
+   "description": "Move or cancel without calling the clinic."
+  },
+  {
+   "id": "timings",
+   "name": "Doctor timings",
+   "icon": "⏰",
+   "description": "Desk sets session hours, breaks and leave.",
+   "screen": "doctors"
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Book",
+   "icon": "🩺",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Sunrise Clinic",
+     "subtitle": "Open 9am – 8pm · Nashik",
+     "avatar": "🩺"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search doctor or specialty"
+    },
+    {
+     "type": "carousel",
+     "items": [
+      {
+       "title": "Dr. Kulkarni, GP",
+       "subtitle": "Next slot 11:30 AM",
+       "emoji": "🩺",
+       "tag": "Available"
+      },
+      {
+       "title": "Free BP camp",
+       "subtitle": "Sat, 9 to 12",
+       "emoji": "❤️",
+       "tag": "Camp"
+      },
+      {
+       "title": "Dental check ₹300",
+       "subtitle": "Dr. Shah, evenings",
+       "emoji": "🦷",
+       "tag": "Offer"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Today",
+      "Tomorrow",
+      "This week"
+     ]
+    },
+    {
+     "type": "hero",
+     "title": "Skip the waiting room",
+     "subtitle": "Book a slot or take a token",
+     "cta": "Book a slot",
+     "emoji": "🩺"
+    },
+    {
+     "type": "cards",
+     "title": "Doctors",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Dr. Anil Kulkarni",
+       "subtitle": "General physician",
+       "emoji": "👨‍⚕️",
+       "meta": "₹400"
+      },
+      {
+       "title": "Dr. Shruti Patil",
+       "subtitle": "Dermatologist",
+       "emoji": "👩‍⚕️",
+       "meta": "₹600"
+      },
+      {
+       "title": "Dr. Vivek Joshi",
+       "subtitle": "Dentist",
+       "emoji": "🦷",
+       "meta": "₹500"
+      },
+      {
+       "emoji": "👩‍⚕️",
+       "title": "Dr. Meera Nair",
+       "subtitle": "Paediatrician",
+       "meta": "₹500"
+      }
+     ],
+     "feature": "doctor-profiles"
+    },
+    {
+     "type": "list",
+     "title": "Today's availability",
+     "items": [
+      {
+       "emoji": "👨‍⚕️",
+       "title": "Dr. Kulkarni",
+       "subtitle": "Next: 10:20 am",
+       "meta": "6 slots"
+      },
+      {
+       "emoji": "👩‍⚕️",
+       "title": "Dr. Patil",
+       "subtitle": "Next: 11:00 am",
+       "meta": "3 slots"
+      },
+      {
+       "emoji": "🦷",
+       "title": "Dr. Joshi",
+       "subtitle": "Next: 4:00 pm",
+       "meta": "8 slots"
+      },
+      {
+       "emoji": "👩‍⚕️",
+       "title": "Dr. Nair",
+       "subtitle": "Next: 5:20 pm",
+       "meta": "4 slots"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Open Slot to pick a time"
+    }
+   ]
+  },
+  {
+   "id": "slot",
+   "name": "Slot",
+   "icon": "🗓️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Dr. Shruti Patil",
+     "subtitle": "Dermatologist · ₹600"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Morning",
+      "Afternoon",
+      "Evening"
+     ]
+    },
+    {
+     "type": "calendar",
+     "title": "Tomorrow",
+     "slots": [
+      "10:00",
+      "10:20",
+      "10:40",
+      "11:20",
+      "4:00",
+      "4:20",
+      "4:40",
+      "5:00"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Visit details",
+     "items": [
+      {
+       "emoji": "🩺",
+       "title": "Dermatology consult",
+       "subtitle": "20 min",
+       "meta": "₹600"
+      },
+      {
+       "emoji": "📍",
+       "title": "Sunrise Clinic",
+       "subtitle": "College Road, Nashik",
+       "meta": "Map"
+      },
+      {
+       "emoji": "🪪",
+       "title": "Patient",
+       "subtitle": "Sneha Kulkarni",
+       "meta": "Edit"
+      },
+      {
+       "emoji": "📱",
+       "title": "WhatsApp confirmation",
+       "subtitle": "+91 98•••• 4521",
+       "meta": "On"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Patient name",
+      "Mobile number",
+      "Reason for visit"
+     ],
+     "submit": "Save details"
+    },
+    {
+     "type": "banner",
+     "text": "Free reschedule up to 2 hours before",
+     "emoji": "🔁",
+     "feature": "reschedule"
+    },
+    {
+     "type": "button",
+     "label": "Pay ₹600 by UPI",
+     "feature": "fees"
+    },
+    {
+     "type": "button",
+     "label": "Book and pay at clinic"
+    }
+   ]
+  },
+  {
+   "id": "token",
+   "name": "My token",
+   "icon": "🎟️",
+   "blocks": [
+    {
+     "type": "hero",
+     "title": "Token A-17",
+     "subtitle": "Now serving A-14",
+     "emoji": "🎟️"
+    },
+    {
+     "type": "countdown",
+     "label": "Estimated wait",
+     "minutes": 22,
+     "sub": "Token A-17, 4 patients ahead"
+    },
+    {
+     "type": "progress",
+     "label": "3 patients ahead · ~15 min",
+     "value": 65
+    },
+    {
+     "type": "tracker",
+     "title": "Your token A-17",
+     "steps": [
+      "Checked in",
+      "Waiting",
+      "Next in line",
+      "With doctor",
+      "Done"
+     ],
+     "current": 1,
+     "eta": "About 22 min",
+     "mover": "🧑‍⚕️"
+    },
+    {
+     "type": "banner",
+     "text": "We’ll alert you at token A-15",
+     "emoji": "🔔",
+     "feature": "queue-alerts"
+    },
+    {
+     "type": "cards",
+     "title": "While you wait",
+     "layout": "row",
+     "items": [
+      {
+       "emoji": "☕",
+       "title": "Waiting lounge",
+       "subtitle": "Tea and water",
+       "meta": "Free"
+      },
+      {
+       "emoji": "🧾",
+       "title": "Pay fees early",
+       "subtitle": "UPI at counter",
+       "meta": "₹600"
+      },
+      {
+       "emoji": "🧪",
+       "title": "Lab sample",
+       "subtitle": "Ground floor",
+       "meta": "Open"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Reschedule",
+      "Cancel"
+     ],
+     "feature": "reschedule"
+    },
+    {
+     "type": "button",
+     "label": "Back to Book"
+    }
+   ]
+  },
+  {
+   "id": "queue",
+   "name": "Queue",
+   "icon": "🚶",
+   "role": "front-desk",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Live queue",
+     "subtitle": "Dr. Patil · 12 waiting"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Now",
+       "value": "A-14"
+      },
+      {
+       "label": "Waiting",
+       "value": "12"
+      },
+      {
+       "label": "Avg wait",
+       "value": "11 min"
+      }
+     ]
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Waiting now",
+       "value": 12,
+       "live": true
+      },
+      {
+       "label": "Seen today",
+       "value": 64,
+       "live": true
+      },
+      {
+       "label": "Avg wait min",
+       "value": 18
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Patients per hour",
+     "kind": "bar",
+     "values": [
+      4,
+      9,
+      12,
+      10,
+      6,
+      3,
+      8,
+      11,
+      9
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Token",
+      "Patient",
+      "Type",
+      "Status"
+     ],
+     "rows": [
+      [
+       "A-14",
+       "Sneha K",
+       "Booked",
+       "In room"
+      ],
+      [
+       "A-15",
+       "Walk-in",
+       "Walk",
+       "Waiting"
+      ],
+      [
+       "A-16",
+       "Ravi T",
+       "Booked",
+       "Waiting"
+      ],
+      [
+       "A-17",
+       "Sneha K",
+       "Booked",
+       "Waiting"
+      ],
+      [
+       "A-18",
+       "Walk-in",
+       "Walk",
+       "Waiting"
+      ],
+      [
+       "A-19",
+       "Dinesh P",
+       "Booked",
+       "Waiting"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Alerts sent",
+     "items": [
+      {
+       "emoji": "🔔",
+       "title": "A-15 Imran K.",
+       "subtitle": "WhatsApp · 2 away",
+       "meta": "Sent"
+      },
+      {
+       "emoji": "🔔",
+       "title": "A-16 Ravi T.",
+       "subtitle": "WhatsApp · 2 away",
+       "meta": "Sent"
+      },
+      {
+       "emoji": "🔔",
+       "title": "A-17 Sneha K.",
+       "subtitle": "Queued",
+       "meta": "Queued"
+      },
+      {
+       "emoji": "📵",
+       "title": "A-12 Kavya R.",
+       "subtitle": "No-show",
+       "meta": "Skipped"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Add walk-in"
+    }
+   ]
+  },
+  {
+   "id": "doctors",
+   "name": "Doctors",
+   "icon": "⏰",
+   "role": "front-desk",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Doctor timings",
+     "subtitle": "This week"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "On duty",
+       "value": "2"
+      },
+      {
+       "label": "Slots/day",
+       "value": "96"
+      },
+      {
+       "label": "Booked",
+       "value": "61"
+      },
+      {
+       "label": "Walk-ins",
+       "value": "18"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Dr. Kulkarni",
+       "subtitle": "Mon–Sat · 9–1, 5–8",
+       "emoji": "👨‍⚕️",
+       "meta": "On"
+      },
+      {
+       "title": "Dr. Patil",
+       "subtitle": "Tue, Thu, Sat · 10–2",
+       "emoji": "👩‍⚕️",
+       "meta": "On"
+      },
+      {
+       "title": "Dr. Joshi",
+       "subtitle": "Mon–Fri · 4–8",
+       "emoji": "🦷",
+       "meta": "Leave Fri"
+      },
+      {
+       "emoji": "👩‍⚕️",
+       "title": "Dr. Nair",
+       "subtitle": "Mon, Wed, Fri · 4–8",
+       "meta": "On"
+      },
+      {
+       "emoji": "🩺",
+       "title": "Dr. Rao",
+       "subtitle": "Sat · 10–2",
+       "meta": "On"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Doctor",
+      "Slot length",
+      "Fee",
+      "Today"
+     ],
+     "rows": [
+      [
+       "Dr. Kulkarni",
+       "15 min",
+       "₹400",
+       "32"
+      ],
+      [
+       "Dr. Patil",
+       "20 min",
+       "₹600",
+       "18"
+      ],
+      [
+       "Dr. Joshi",
+       "30 min",
+       "₹500",
+       "12"
+      ],
+      [
+       "Dr. Nair",
+       "15 min",
+       "₹500",
+       "14"
+      ],
+      [
+       "Dr. Rao",
+       "20 min",
+       "₹450",
+       "9"
+      ]
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Appointments per day",
+     "kind": "bar",
+     "values": [
+      48,
+      55,
+      62,
+      58,
+      66,
+      72,
+      41
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Block a date"
+    }
+   ]
+  }
+ ],
+ "highlight": "Live token position and wait-time countdown"
+}

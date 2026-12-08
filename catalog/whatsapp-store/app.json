@@ -1,0 +1,739 @@
+{
+ "id": "whatsapp-store",
+ "name": "WhatsApp Store",
+ "tagline": "Catalogue, cart and UPI checkout, with orders sent to your WhatsApp",
+ "description": "Product catalogue, cart and UPI checkout, with orders sent to WhatsApp. A small online store link that shoppers open from WhatsApp or Instagram, with a catalogue, cart and UPI payment. Each order reaches the owner as a WhatsApp message with the address, so there is no separate app to learn.",
+ "category": "Commerce",
+ "platform": "mobile",
+ "icon": "💬",
+ "tags": [
+  "whatsapp store",
+  "catalogue",
+  "cart",
+  "upi checkout",
+  "order on whatsapp",
+  "dukaan",
+  "online shop",
+  "share link"
+ ],
+ "keywords": [
+  "whatsapp shop",
+  "instagram seller",
+  "home business store",
+  "store link",
+  "online dukaan",
+  "order via whatsapp",
+  "product catalogue",
+  "small seller",
+  "cod orders",
+  "ghar se business",
+  "cloud bakery orders",
+  "boutique",
+  "share catalogue",
+  "free delivery"
+ ],
+ "inspiredBy": [
+  "Dukaan",
+  "Shopify"
+ ],
+ "idealFor": [
+  "Home bakers and boutique owners",
+  "Instagram and WhatsApp sellers",
+  "Small shops going online",
+  "Handmade and craft sellers"
+ ],
+ "channels": [
+  "Web",
+  "Android"
+ ],
+ "pricing": {
+  "tier": "Growth",
+  "oneTime": 50000,
+  "monthly": 7500,
+  "yearOne": 140000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#25A18E",
+  "accent": "#FACC15",
+  "mode": "light",
+  "font": "rounded",
+  "radius": 16
+ },
+ "stack": [
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Razorpay",
+  "WhatsApp Cloud API"
+ ],
+ "roles": [
+  {
+   "id": "customer",
+   "name": "Customer",
+   "icon": "🙋",
+   "description": "Browses the catalogue and checks out by UPI"
+  },
+  {
+   "id": "owner",
+   "name": "Owner",
+   "icon": "🏪",
+   "description": "Gets orders on WhatsApp and manages products",
+   "platform": "web"
+  }
+ ],
+ "features": [
+  {
+   "id": "catalogue",
+   "name": "Product catalogue",
+   "icon": "🛍️",
+   "description": "Photos, price, variants and categories.",
+   "core": true
+  },
+  {
+   "id": "checkout",
+   "name": "Cart & UPI checkout",
+   "icon": "🛒",
+   "description": "Pay by UPI or choose cash on delivery.",
+   "core": true
+  },
+  {
+   "id": "wa-orders",
+   "name": "Order sent to WhatsApp",
+   "icon": "💬",
+   "description": "Each order lands in the owner's chat with all details.",
+   "screen": "orders"
+  },
+  {
+   "id": "coupons",
+   "name": "Coupon codes",
+   "icon": "🏷️",
+   "description": "Festival and first-order discounts."
+  },
+  {
+   "id": "delivery",
+   "name": "Delivery charge rules",
+   "icon": "🛵",
+   "description": "Free above a set amount, flat charge below."
+  },
+  {
+   "id": "share",
+   "name": "Share catalogue link",
+   "icon": "🔗",
+   "description": "One link and QR for status and bio.",
+   "screen": "share"
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Shop",
+   "icon": "🛍️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Mehta Home Bakes",
+     "subtitle": "Fresh cakes, Surat",
+     "avatar": "🧁"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search cakes, cookies"
+    },
+    {
+     "type": "stories",
+     "items": [
+      {
+       "title": "New stock",
+       "emoji": "🆕"
+      },
+      {
+       "title": "Offers",
+       "emoji": "🏷️"
+      },
+      {
+       "title": "Bestsellers",
+       "emoji": "⭐"
+      },
+      {
+       "title": "Gifting",
+       "emoji": "🎁"
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Cakes",
+      "Cookies",
+      "Brownies",
+      "Gifting",
+      "Eggless"
+     ]
+    },
+    {
+     "type": "hero",
+     "title": "Order for Diwali by 28 Oct",
+     "subtitle": "Gift boxes from ₹499, free card",
+     "cta": "Shop gifts",
+     "emoji": "🎁"
+    },
+    {
+     "type": "cards",
+     "layout": "grid",
+     "items": [
+      {
+       "title": "Chocolate Truffle Cake",
+       "subtitle": "500 g",
+       "emoji": "🎂",
+       "meta": "₹650"
+      },
+      {
+       "title": "Oats Cookies",
+       "subtitle": "Box of 12",
+       "emoji": "🍪",
+       "meta": "₹280"
+      },
+      {
+       "title": "Brownie Box",
+       "subtitle": "6 pcs",
+       "emoji": "🍫",
+       "meta": "₹360"
+      },
+      {
+       "title": "Red Velvet Cake",
+       "subtitle": "500 g",
+       "emoji": "🍰",
+       "meta": "₹720"
+      }
+     ],
+     "title": "Best sellers"
+    },
+    {
+     "type": "cards",
+     "title": "New this week",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Walnut Brownie",
+       "subtitle": "Box of 6",
+       "emoji": "🍫",
+       "meta": "₹420"
+      },
+      {
+       "title": "Almond Biscotti",
+       "subtitle": "200 g",
+       "emoji": "🥖",
+       "meta": "₹260"
+      },
+      {
+       "title": "Fruit Cake",
+       "subtitle": "Plum · 500 g",
+       "emoji": "🎂",
+       "meta": "₹580"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Free delivery above ₹799",
+     "emoji": "🛵",
+     "feature": "delivery"
+    },
+    {
+     "type": "button",
+     "label": "View Cart"
+    }
+   ]
+  },
+  {
+   "id": "cart",
+   "name": "Cart",
+   "icon": "🛒",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Your cart",
+     "subtitle": "2 items"
+    },
+    {
+     "type": "countdown",
+     "label": "Cart reserved for",
+     "minutes": 15,
+     "sub": "Pay by UPI to confirm order"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Chocolate Truffle Cake",
+       "subtitle": "500 g",
+       "emoji": "🎂",
+       "meta": "₹650"
+      },
+      {
+       "title": "Brownie Box",
+       "subtitle": "6 pcs",
+       "emoji": "🍫",
+       "meta": "₹360"
+      },
+      {
+       "title": "Oats Cookies",
+       "subtitle": "Box of 12",
+       "emoji": "🍪",
+       "meta": "₹280"
+      },
+      {
+       "title": "Almond Biscotti",
+       "subtitle": "200 g",
+       "emoji": "🥖",
+       "meta": "₹260"
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Coupon code",
+      "Delivery address"
+     ],
+     "submit": "Apply",
+     "feature": "coupons"
+    },
+    {
+     "type": "list",
+     "title": "Bill",
+     "items": [
+      {
+       "title": "Item total",
+       "subtitle": "3 items",
+       "emoji": "🧾",
+       "meta": "₹1,290"
+      },
+      {
+       "title": "Delivery",
+       "subtitle": "Free above ₹799",
+       "emoji": "🛵",
+       "meta": "₹0"
+      },
+      {
+       "title": "Coupon SWEET10",
+       "subtitle": "Applied",
+       "emoji": "🏷️",
+       "meta": "-₹129"
+      },
+      {
+       "title": "Packaging",
+       "subtitle": "Gift box",
+       "emoji": "🎁",
+       "meta": "₹40"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Orders go to Mehta Home Bakes on WhatsApp",
+     "emoji": "💬"
+    },
+    {
+     "type": "button",
+     "label": "Pay ₹1,161 by UPI, then Share"
+    }
+   ]
+  },
+  {
+   "id": "share",
+   "name": "Share",
+   "icon": "🔗",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Share your store"
+    },
+    {
+     "type": "qr",
+     "label": "Your store QR",
+     "code": "WA-STORE-JAIPUR-01",
+     "sub": "Print it for your shop counter"
+    },
+    {
+     "type": "banner",
+     "text": "mehta.karoshop.in",
+     "emoji": "🔗"
+    },
+    {
+     "type": "hero",
+     "title": "Your store is live",
+     "subtitle": "14 customers ordered this week",
+     "cta": "Copy link",
+     "emoji": "🛍️"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "WhatsApp",
+      "Instagram bio",
+      "Copy link"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Share a product",
+     "items": [
+      {
+       "title": "Chocolate Truffle Cake",
+       "subtitle": "Post to status",
+       "emoji": "🎂",
+       "meta": "Share"
+      },
+      {
+       "title": "Oats Cookies",
+       "subtitle": "Send to group",
+       "emoji": "🍪",
+       "meta": "Share"
+      },
+      {
+       "title": "Brownie Box",
+       "subtitle": "Send to contacts",
+       "emoji": "🍫",
+       "meta": "Share"
+      },
+      {
+       "title": "Red Velvet Cake",
+       "subtitle": "Send to group",
+       "emoji": "🍰",
+       "meta": "Share"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Store visits",
+       "value": "312"
+      },
+      {
+       "label": "Orders",
+       "value": "14"
+      },
+      {
+       "label": "Conversion",
+       "value": "4.5%"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Download QR and back to Shop"
+    }
+   ]
+  },
+  {
+   "id": "orders",
+   "name": "Orders",
+   "icon": "💬",
+   "role": "owner",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Order #118",
+     "subtitle": "New order",
+     "avatar": "🔔"
+    },
+    {
+     "type": "kanban",
+     "columns": [
+      {
+       "title": "New",
+       "cards": [
+        "Riya · 3 items",
+        "Mohan · Saree x1"
+       ]
+      },
+      {
+       "title": "Paid",
+       "cards": [
+        "Sana · ₹1,240"
+       ]
+      },
+      {
+       "title": "Shipped",
+       "cards": [
+        "Dev · Kurta set"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "items": [
+      "New",
+      "Packed",
+      "Out for delivery",
+      "Done"
+     ]
+    },
+    {
+     "type": "chat",
+     "messages": [
+      {
+       "from": "them",
+       "text": "New order from Priya: 1 truffle cake, 1 brownie box. Paid by UPI."
+      },
+      {
+       "from": "me",
+       "text": "Confirmed. Delivery tomorrow 5 pm."
+      },
+      {
+       "from": "them",
+       "text": "Thank you"
+      }
+     ]
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Today",
+       "value": "6"
+      },
+      {
+       "label": "Revenue",
+       "value": "₹3.8k"
+      },
+      {
+       "label": "Pending",
+       "value": "3"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Today's orders",
+     "items": [
+      {
+       "title": "#117 · Rohit S.",
+       "subtitle": "Cookies x2 · COD",
+       "emoji": "📦",
+       "meta": "₹560"
+      },
+      {
+       "title": "#116 · Meena J.",
+       "subtitle": "Brownie box · UPI",
+       "emoji": "📦",
+       "meta": "₹360"
+      },
+      {
+       "title": "#115 · Kiran P.",
+       "subtitle": "Fruit cake · UPI",
+       "emoji": "📦",
+       "meta": "₹580"
+      },
+      {
+       "title": "#114 · Neha D.",
+       "subtitle": "Truffle cake · UPI",
+       "emoji": "✅",
+       "meta": "₹650"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Order",
+      "Customer",
+      "Amount",
+      "Status"
+     ],
+     "rows": [
+      [
+       "#118",
+       "Priya S.",
+       "₹1,010",
+       "New"
+      ],
+      [
+       "#117",
+       "Rohit S.",
+       "₹560",
+       "Packed"
+      ],
+      [
+       "#116",
+       "Meena J.",
+       "₹360",
+       "Out"
+      ],
+      [
+       "#115",
+       "Kiran P.",
+       "₹580",
+       "Out"
+      ],
+      [
+       "#114",
+       "Neha D.",
+       "₹650",
+       "Done"
+      ]
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Mark packed"
+    }
+   ]
+  },
+  {
+   "id": "products",
+   "name": "Products",
+   "icon": "📦",
+   "role": "owner",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Catalogue",
+     "subtitle": "38 products"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Products",
+       "value": "38"
+      },
+      {
+       "label": "Low stock",
+       "value": "3"
+      },
+      {
+       "label": "Hidden",
+       "value": "4"
+      }
+     ]
+    },
+    {
+     "type": "search",
+     "placeholder": "Search products"
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Truffle Cake",
+       "subtitle": "In stock",
+       "emoji": "🎂",
+       "meta": "Edit"
+      },
+      {
+       "title": "Oats Cookies",
+       "subtitle": "Low stock · 4",
+       "emoji": "🍪",
+       "meta": "Edit"
+      },
+      {
+       "title": "Brownie Box",
+       "subtitle": "In stock",
+       "emoji": "🍫",
+       "meta": "Edit"
+      },
+      {
+       "title": "Red Velvet Cake",
+       "subtitle": "In stock",
+       "emoji": "🍰",
+       "meta": "Edit"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Truffle Cake",
+       "subtitle": "In stock",
+       "emoji": "🎂",
+       "meta": "Edit"
+      },
+      {
+       "title": "Oats Cookies",
+       "subtitle": "Low stock · 4",
+       "emoji": "🍪",
+       "meta": "Edit"
+      },
+      {
+       "title": "Brownie Box",
+       "subtitle": "In stock",
+       "emoji": "🍫",
+       "meta": "Edit"
+      },
+      {
+       "title": "Red Velvet Cake",
+       "subtitle": "In stock",
+       "emoji": "🍰",
+       "meta": "Edit"
+      },
+      {
+       "title": "Fruit Cake",
+       "subtitle": "Low stock · 2",
+       "emoji": "🎂",
+       "meta": "Edit"
+      },
+      {
+       "title": "Almond Biscotti",
+       "subtitle": "In stock",
+       "emoji": "🥖",
+       "meta": "Edit"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Product",
+      "Price",
+      "Stock",
+      "Sold"
+     ],
+     "rows": [
+      [
+       "Truffle Cake",
+       "₹650",
+       "12",
+       "48"
+      ],
+      [
+       "Oats Cookies",
+       "₹280",
+       "4",
+       "76"
+      ],
+      [
+       "Brownie Box",
+       "₹360",
+       "20",
+       "61"
+      ],
+      [
+       "Red Velvet Cake",
+       "₹720",
+       "8",
+       "29"
+      ],
+      [
+       "Fruit Cake",
+       "₹580",
+       "2",
+       "22"
+      ]
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Add product"
+    }
+   ]
+  }
+ ],
+ "highlight": "Shop on WhatsApp with UPI and a store QR"
+}

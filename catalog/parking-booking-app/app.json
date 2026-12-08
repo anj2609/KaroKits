@@ -1,0 +1,664 @@
+{
+ "id": "parking-booking-app",
+ "name": "Parking Booking App",
+ "tagline": "Reserve a parking slot, scan QR at the gate, pay by the hour",
+ "description": "Reserve parking slots with QR entry and hourly billing. For malls, offices and street-parking operators: drivers find and reserve a slot ahead, enter by QR and are billed hourly on exit. Gate attendants scan entries and see live occupancy, with no walk-in guessing.",
+ "category": "Mobility & delivery",
+ "platform": "mobile",
+ "icon": "🅿️",
+ "tags": [
+  "parking",
+  "slot booking",
+  "qr entry",
+  "hourly billing",
+  "car park",
+  "attendant",
+  "occupancy",
+  "reserve"
+ ],
+ "keywords": [
+  "parking app",
+  "find parking",
+  "mall parking",
+  "society parking",
+  "visitor parking",
+  "valet",
+  "monthly pass",
+  "parking lot",
+  "fastag style",
+  "two wheeler parking",
+  "airport parking",
+  "hourly rate",
+  "pay on exit",
+  "gate scan"
+ ],
+ "inspiredBy": [
+  "Park+",
+  "ParkMobile"
+ ],
+ "idealFor": [
+  "Mall and complex parking operators",
+  "Hospitals and offices with large lots",
+  "Housing societies with visitor parking",
+  "Municipal and street-parking contractors"
+ ],
+ "channels": [
+  "Android",
+  "iOS",
+  "Web admin"
+ ],
+ "pricing": {
+  "tier": "Mobile Lite",
+  "oneTime": 100000,
+  "monthly": 7500,
+  "yearOne": 190000,
+  "trial": "2 days"
+ },
+ "theme": {
+  "primary": "#0EA5E9",
+  "accent": "#F59E0B",
+  "mode": "light",
+  "font": "inter",
+  "radius": 12
+ },
+ "stack": [
+  "Flutter",
+  "Node.js",
+  "PostgreSQL",
+  "Google Maps",
+  "Razorpay",
+  "Firebase Cloud Messaging"
+ ],
+ "roles": [
+  {
+   "id": "driver",
+   "name": "Driver",
+   "icon": "🚗",
+   "description": "Finds a slot, reserves it and pays on exit"
+  },
+  {
+   "id": "attendant",
+   "name": "Attendant",
+   "icon": "🧑‍✈️",
+   "description": "Scans entry and exit, sees live occupancy"
+  }
+ ],
+ "features": [
+  {
+   "id": "search",
+   "name": "Parking finder",
+   "icon": "📍",
+   "description": "Lots nearby with live free-slot counts.",
+   "core": true
+  },
+  {
+   "id": "booking",
+   "name": "Slot reservation",
+   "icon": "🅿️",
+   "description": "Hold a numbered slot for a chosen time.",
+   "core": true
+  },
+  {
+   "id": "qr",
+   "name": "QR entry & exit",
+   "icon": "📷",
+   "description": "One scan at the gate starts and stops billing.",
+   "screen": "entry"
+  },
+  {
+   "id": "billing",
+   "name": "Hourly billing & UPI",
+   "icon": "💸",
+   "description": "Pay by hour, with a daily cap."
+  },
+  {
+   "id": "pass",
+   "name": "Monthly passes",
+   "icon": "🎫",
+   "description": "Regular users buy a month and skip the booking."
+  },
+  {
+   "id": "occupancy",
+   "name": "Live occupancy board",
+   "icon": "📊",
+   "description": "Attendants see full and free slots by level.",
+   "screen": "gate"
+  }
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "name": "Find",
+   "icon": "🅿️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Find parking",
+     "subtitle": "Near Phoenix Mall, Pune",
+     "avatar": "🚗"
+    },
+    {
+     "type": "search",
+     "placeholder": "Search area or mall"
+    },
+    {
+     "type": "seats",
+     "title": "Level 1 · pick a bay",
+     "rows": 6,
+     "cols": 8,
+     "taken": [
+      1,
+      2,
+      5,
+      9,
+      10,
+      14,
+      17,
+      18,
+      22,
+      25,
+      30,
+      33,
+      40
+     ],
+     "price": 40,
+     "unit": "hour"
+    },
+    {
+     "type": "map",
+     "label": "6 lots nearby"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Mall",
+      "Office",
+      "Airport",
+      "Hospital",
+      "Event"
+     ]
+    },
+    {
+     "type": "cards",
+     "layout": "row",
+     "items": [
+      {
+       "title": "Phoenix Basement 2",
+       "subtitle": "42 slots free",
+       "emoji": "🅿️",
+       "meta": "₹40/hr"
+      },
+      {
+       "title": "Viman Nagar Open Lot",
+       "subtitle": "12 free",
+       "emoji": "🚗",
+       "meta": "₹25/hr"
+      },
+      {
+       "title": "Seasons Mall",
+       "subtitle": "28 free",
+       "emoji": "🅿️",
+       "meta": "₹30/hr"
+      },
+      {
+       "title": "Magarpatta Tower",
+       "subtitle": "8 free",
+       "emoji": "🚗",
+       "meta": "₹35/hr"
+      }
+     ],
+     "title": "Closest lots"
+    },
+    {
+     "type": "list",
+     "title": "Monthly passes",
+     "items": [
+      {
+       "title": "Hinjewadi Phase 1",
+       "subtitle": "Covered · 24x7",
+       "emoji": "🎫",
+       "meta": "₹1,800"
+      },
+      {
+       "title": "Kothrud Metro",
+       "subtitle": "Open lot · day",
+       "emoji": "🎫",
+       "meta": "₹900"
+      },
+      {
+       "title": "Koregaon Park",
+       "subtitle": "Basement",
+       "emoji": "🎫",
+       "meta": "₹2,200"
+      },
+      {
+       "title": "Airport Road",
+       "subtitle": "Open lot · 24x7",
+       "emoji": "🎫",
+       "meta": "₹2,500"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "EV charging bays available at Phoenix B2",
+     "emoji": "🔌"
+    },
+    {
+     "type": "button",
+     "label": "Open Reserve"
+    }
+   ]
+  },
+  {
+   "id": "book",
+   "name": "Reserve",
+   "icon": "🗓️",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Reserve a slot",
+     "subtitle": "Phoenix Basement 2"
+    },
+    {
+     "type": "countdown",
+     "label": "Your bay is held for",
+     "minutes": 15,
+     "sub": "Arrive before the timer ends"
+    },
+    {
+     "type": "chips",
+     "items": [
+      "Car",
+      "Bike",
+      "SUV",
+      "EV"
+     ]
+    },
+    {
+     "type": "calendar",
+     "title": "Today",
+     "slots": [
+      "2 pm",
+      "3 pm",
+      "4 pm",
+      "5 pm"
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "Level B2, A-14",
+       "subtitle": "Near lift",
+       "emoji": "🅿️",
+       "meta": "₹40/hr"
+      },
+      {
+       "title": "Level B2, A-15",
+       "subtitle": "Near exit",
+       "emoji": "🅿️",
+       "meta": "₹40/hr"
+      },
+      {
+       "title": "Level B2, C-04",
+       "subtitle": "EV charger",
+       "emoji": "🔌",
+       "meta": "₹55/hr"
+      },
+      {
+       "title": "Level B1, B-09",
+       "subtitle": "Wide bay",
+       "emoji": "🅿️",
+       "meta": "₹40/hr"
+      }
+     ],
+     "title": "Your slot"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "2 hours",
+       "value": "₹80"
+      },
+      {
+       "label": "Booking fee",
+       "value": "₹10"
+      },
+      {
+       "label": "Total",
+       "value": "₹90"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Free cancellation up to 15 min before",
+     "emoji": "↩️"
+    },
+    {
+     "type": "button",
+     "label": "Reserve and show Entry"
+    }
+   ]
+  },
+  {
+   "id": "entry",
+   "name": "Entry",
+   "icon": "📷",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Entry pass",
+     "subtitle": "Booking #PK2210"
+    },
+    {
+     "type": "qr",
+     "label": "Entry pass",
+     "code": "PARK-BAY-B12-0412",
+     "sub": "Scan at the boom barrier"
+    },
+    {
+     "type": "profile",
+     "name": "MH12 AB 2210",
+     "subtitle": "Hyundai i20 · Level B2, A-14",
+     "emoji": "🚗"
+    },
+    {
+     "type": "banner",
+     "text": "Show this QR at the gate",
+     "emoji": "📷"
+    },
+    {
+     "type": "progress",
+     "label": "Parked for 1h 20m",
+     "value": 55
+    },
+    {
+     "type": "list",
+     "items": [
+      {
+       "title": "1h 20m",
+       "subtitle": "₹40/hr",
+       "emoji": "⏱️",
+       "meta": "₹54"
+      },
+      {
+       "title": "Reservation fee",
+       "subtitle": "Prepaid",
+       "emoji": "🧾",
+       "meta": "₹10"
+      },
+      {
+       "title": "Overstay",
+       "subtitle": "None yet",
+       "emoji": "⏰",
+       "meta": "₹0"
+      },
+      {
+       "title": "GST 18%",
+       "subtitle": "On parking",
+       "emoji": "🧾",
+       "meta": "₹10"
+      }
+     ],
+     "title": "Bill so far",
+     "feature": "billing"
+    },
+    {
+     "type": "list",
+     "title": "Payment",
+     "items": [
+      {
+       "title": "UPI",
+       "subtitle": "Google Pay",
+       "emoji": "📲",
+       "meta": "Default"
+      },
+      {
+       "title": "FASTag",
+       "subtitle": "Linked",
+       "emoji": "🏷️",
+       "meta": "Auto"
+      },
+      {
+       "title": "Wallet",
+       "subtitle": "₹180 balance",
+       "emoji": "👛",
+       "meta": "Wallet"
+      },
+      {
+       "title": "Card",
+       "subtitle": "HDFC ••4412",
+       "emoji": "💳",
+       "meta": "Saved"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "label": "Pay and exit, back to Find",
+     "feature": "billing"
+    }
+   ]
+  },
+  {
+   "id": "gate",
+   "name": "Gate",
+   "icon": "🧑‍✈️",
+   "role": "attendant",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Gate 2",
+     "subtitle": "Phoenix Basement 2",
+     "avatar": "🧑‍✈️"
+    },
+    {
+     "type": "counter",
+     "items": [
+      {
+       "label": "Vehicles inside",
+       "value": 142,
+       "live": true
+      },
+      {
+       "label": "Bays free",
+       "value": 58,
+       "live": true
+      },
+      {
+       "label": "Collection today",
+       "value": 18600,
+       "prefix": "₹",
+       "live": true
+      }
+     ]
+    },
+    {
+     "type": "form",
+     "fields": [
+      "Scan QR",
+      "Vehicle number"
+     ],
+     "submit": "Allow entry"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Free",
+       "value": "42"
+      },
+      {
+       "label": "Full",
+       "value": "118"
+      },
+      {
+       "label": "Reserved",
+       "value": "9"
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "title": "Entries per hour",
+     "kind": "bar",
+     "values": [
+      12,
+      18,
+      26,
+      34,
+      40,
+      38,
+      30,
+      24
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Just entered",
+     "items": [
+      {
+       "title": "MH12 AB 2210",
+       "subtitle": "Slot A-14",
+       "emoji": "🚗",
+       "meta": "2:05 pm"
+      },
+      {
+       "title": "MH14 KT 8841",
+       "subtitle": "Slot A-15",
+       "emoji": "🚗",
+       "meta": "2:40 pm"
+      },
+      {
+       "title": "MH12 RT 1102",
+       "subtitle": "Slot B-02",
+       "emoji": "🚗",
+       "meta": "2:52 pm"
+      },
+      {
+       "title": "MH09 CD 7731",
+       "subtitle": "Pre-booked",
+       "emoji": "🚗",
+       "meta": "3:10 pm"
+      }
+     ]
+    },
+    {
+     "type": "banner",
+     "text": "Gate barrier opens after QR scan",
+     "emoji": "🚧"
+    }
+   ]
+  },
+  {
+   "id": "board",
+   "name": "Occupancy",
+   "icon": "📊",
+   "role": "attendant",
+   "blocks": [
+    {
+     "type": "header",
+     "title": "Live occupancy",
+     "subtitle": "By level"
+    },
+    {
+     "type": "progress",
+     "label": "B1: 91% full",
+     "value": 91
+    },
+    {
+     "type": "progress",
+     "label": "B2: 74% full",
+     "value": 74
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Slot",
+      "Vehicle",
+      "In"
+     ],
+     "rows": [
+      [
+       "A-14",
+       "MH12 AB 2210",
+       "2:05 pm"
+      ],
+      [
+       "A-15",
+       "MH14 KT 8841",
+       "2:40 pm"
+      ],
+      [
+       "A-16",
+       "MH12 PQ 4410",
+       "3:12 pm"
+      ],
+      [
+       "B-03",
+       "MH14 ZZ 9021",
+       "3:30 pm"
+      ],
+      [
+       "B-09",
+       "MH12 CH 5566",
+       "3:41 pm"
+      ]
+     ],
+     "feature": "occupancy"
+    },
+    {
+     "type": "stats",
+     "items": [
+      {
+       "label": "Occupied",
+       "value": "118"
+      },
+      {
+       "label": "Free",
+       "value": "42"
+      },
+      {
+       "label": "Revenue",
+       "value": "₹9.4k"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Overstays",
+     "items": [
+      {
+       "title": "A-02",
+       "subtitle": "MH12 LM 3302 · 1h over",
+       "emoji": "⏰",
+       "meta": "₹60 fine"
+      },
+      {
+       "title": "C-11",
+       "subtitle": "MH09 RR 1180 · 40m over",
+       "emoji": "⏰",
+       "meta": "₹40 fine"
+      },
+      {
+       "title": "B-14",
+       "subtitle": "MH12 TT 5501 · 30m over",
+       "emoji": "⏰",
+       "meta": "₹30 fine"
+      },
+      {
+       "title": "A-09",
+       "subtitle": "MH14 BB 2210 · 25m over",
+       "emoji": "⏰",
+       "meta": "₹25 fine"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "highlight": "Pick your parking bay on a live map, QR entry"
+}
