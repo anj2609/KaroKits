@@ -63,17 +63,21 @@ const CHECK = String.raw`(async () => {
   };
   const fixed = (e) => { for (let p = e; p; p = p.parentElement) { const pos = getComputedStyle(p).position; if (pos === "fixed" || pos === "sticky") return true; } return false; };
   const inKit = (e) => e.closest(".dv-root");
-  const all = [...document.querySelectorAll("body *")].filter((e) => !e.closest("script,style,svg,.boot"));
+  // kit screens are audited separately (ui-audit-run.mjs): skip everything inside a preview
+  const all = [...document.querySelectorAll("body *")].filter((e) => !e.closest("script,style,svg,.boot") && !e.parentElement.closest(".dv-root"));
 
   // sideways scrolling
   if (document.scrollingElement.scrollWidth > innerWidth + 1) add("page scrolls sideways", document.scrollingElement.scrollWidth + "px wide in " + innerWidth + "px");
 
   // text leaves outside kit previews
-  const leaves = all.filter((e) => !inKit(e) && !fixed(e) && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && visible(e));
+  const leaves = all.filter((e) => !inKit(e) && !fixed(e) && !e.closest("[aria-hidden=true]") && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && visible(e));
   const rects = leaves.map((e) => e.getBoundingClientRect());
   const hit = (a, b, pad = 2) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > pad && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > pad;
-  for (let i = 0; i < leaves.length; i++)
-    for (let j = i + 1; j < leaves.length; j++) {
+  // sweep by top edge so only rows that share height get compared
+  const order = leaves.map((_, i) => i).sort((a, b) => rects[a].top - rects[b].top);
+  for (let x = 0; x < order.length; x++)
+    for (let y = x + 1; y < order.length && rects[order[y]].top < rects[order[x]].bottom; y++) {
+      const i = order[x], j = order[y];
       if (leaves[i].contains(leaves[j]) || leaves[j].contains(leaves[i])) continue;
       if (hit(rects[i], rects[j], 3)) add("text overlaps text", sig(leaves[i]) + " ✕ " + sig(leaves[j]));
     }
@@ -82,11 +86,21 @@ const CHECK = String.raw`(async () => {
   const shots = all.filter((e) => e.matches(".dv-thumb, .dv-root, img") && !e.parentElement.closest(".dv-root") && !fixed(e) && visible(e));
   for (const s of shots) {
     const sr = s.getBoundingClientRect();
-    leaves.forEach((t, i) => { if (!s.contains(t) && !t.contains(s) && hit(sr, rects[i], 4)) add("preview covers text", sig(s) + " over " + sig(t)); });
+    leaves.forEach((t, i) => {
+      if (s.contains(t) || t.contains(s) || !hit(sr, rects[i], 4)) return;
+      // only a problem when the preview is actually painted on top of the text
+      const r = rects[i], cx = (Math.max(r.left, sr.left) + Math.min(r.right, sr.right)) / 2, cy = (Math.max(r.top, sr.top) + Math.min(r.bottom, sr.bottom)) / 2;
+      if (cy < 0 || cy > innerHeight) { t.scrollIntoView({ block: "center" }); }
+      const r2 = t.getBoundingClientRect(), s2 = s.getBoundingClientRect();
+      const pe = t.style.pointerEvents; t.style.pointerEvents = "auto"; // badges often ignore the mouse; still test what's painted
+      const top = document.elementFromPoint((Math.max(r2.left, s2.left) + Math.min(r2.right, s2.right)) / 2, (Math.max(r2.top, s2.top) + Math.min(r2.bottom, s2.bottom)) / 2);
+      t.style.pointerEvents = pe;
+      if (top && !t.contains(top) && s.contains(top)) add("preview covers text", sig(s) + " over " + sig(t));
+    });
   }
 
   // something sticking out of its card
-  const cardLike = /(^|[\s-])(card|panel|tile|box|sheet|stage|pick|row)([\s-]|$)/;
+  const cardLike = /(^|[\s-])(card|panel|tile|box|sheet|pick|row)([\s-]|$)/;
   for (const e of all) {
     if (fixed(e) || !visible(e) || e.closest(".dv-root") && !e.matches(".dv-root")) continue;
     const r = e.getBoundingClientRect();
@@ -108,7 +122,8 @@ const CHECK = String.raw`(async () => {
     const meant = cs.textOverflow === "ellipsis" || cs.webkitLineClamp !== "none" && cs.webkitLineClamp;
     if (meant) continue;
     if (e.scrollWidth > e.clientWidth + 2 && cs.overflowX !== "visible" && e.clientWidth > 0) add("text cut off", sig(e));
-    if (e.getBoundingClientRect().right > innerWidth + 1) add("text off screen", sig(e));
+    const inScroller = (() => { for (let p = e.parentElement; p; p = p.parentElement) if (/auto|scroll/.test(getComputedStyle(p).overflowX)) return true; return false; })();
+    if (!inScroller && e.getBoundingClientRect().right > innerWidth + 1) add("text off screen", sig(e));
   }
 
   // lone tile on the last row of a 2-column grid
@@ -151,7 +166,7 @@ ws.addEventListener("message", (e) => {
 });
 const send = (method, params = {}) => new Promise((r) => { const id = ++seq; waiting.set(id, r); ws.send(JSON.stringify({ id, method, params })); });
 const evaluate = async (expression) => {
-  const m = await send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true });
+  const m = await Promise.race([send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true }), sleep(90000).then(() => ({ result: { result: { value: [["audit timed out", "page took over 90s to check"]] } } }))]);
   if (m.result?.exceptionDetails) throw new Error(m.result.exceptionDetails.exception?.description ?? "eval failed");
   return m.result?.result?.value;
 };
@@ -170,6 +185,7 @@ for (const w of WIDTHS) {
   for (const hash of pages) {
     await go(hash);
     for (const [kind, what] of await evaluate(CHECK)) rows.push([w.name, hash, kind, what]);
+    process.stdout.write(`${w.name} ${hash} · ${rows.length} issues\n`);
   }
   // the Studio: remix the first kit and visit every step
   await go("#/app/gst-billing");

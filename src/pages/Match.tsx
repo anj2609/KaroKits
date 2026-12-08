@@ -234,13 +234,17 @@ export function Match({ idea }: { idea: string }) {
                       <ul>
                         {top.matchedWords.length > 0 && (
                           <li>
-                            <span>🎯</span> Covers{" "}
-                            {top.matchedWords.map((w, i) => (
-                              <span key={w}>
-                                <mark>{w}</mark>
-                                {i < top.matchedWords.length - 1 ? ", " : ""}
-                              </span>
-                            ))}
+                            <span>🎯</span>
+                            {/* one text run, so the words wrap like a sentence instead of each being a flex item */}
+                            <span>
+                              Covers{" "}
+                              {top.matchedWords.map((w, i) => (
+                                <span key={w}>
+                                  <mark>{w}</mark>
+                                  {i < top.matchedWords.length - 1 ? ", " : ""}
+                                </span>
+                              ))}
+                            </span>
                           </li>
                         )}
                         {top.relatedWords.length > 0 && (

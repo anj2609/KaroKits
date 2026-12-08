@@ -229,7 +229,7 @@ export function Home() {
             viewport={{ once: true }}
             transition={{ delay: i * 0.08 }}
           >
-            <span className="step-num">{i + 1}</span>
+            <span className="step-num" aria-hidden="true">{i + 1}</span>
             <span className="step-icon">{icon}</span>
             <h3>{title}</h3>
             <p>{body}</p>

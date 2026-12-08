@@ -191,7 +191,7 @@ input, textarea { font: inherit; color: inherit; }
 
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 30px 0 60px; }
 .step-card { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); overflow: hidden; }
-.step-num { position: absolute; right: 18px; top: 6px; font-size: 64px; font-weight: 800; color: var(--soft); letter-spacing: -0.05em; }
+.step-num { position: absolute; pointer-events: none; z-index: 0; right: 18px; top: 6px; font-size: 64px; font-weight: 800; color: var(--soft); letter-spacing: -0.05em; }
 .step-icon { font-size: 30px; display: block; margin-bottom: 12px; position: relative; }
 .step-card h3 { font-size: 20px; margin-bottom: 6px; position: relative; }
 .step-card p { color: var(--muted); font-size: 14.5px; position: relative; }
@@ -411,7 +411,7 @@ input, textarea { font: inherit; color: inherit; }
 .swatch:hover { transform: scale(1.15); }
 .swatch.is-on { box-shadow: 0 0 0 2.5px var(--ink); transform: scale(1.1); }
 .swatch-custom { position: relative; display: grid; place-items: center; background: conic-gradient(red, yellow, lime, aqua, blue, magenta, red); font-size: 13px; cursor: pointer; overflow: hidden; }
-.swatch-custom input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.swatch-custom input { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; opacity: 0; cursor: pointer; }
 .mode-switch { position: relative; display: flex; width: 100%; border: 0; border-radius: 14px; padding: 4px; background: rgba(22, 19, 31, 0.06); }
 .mode-switch span { flex: 1; position: relative; z-index: 1; padding: 9px; font-weight: 800; font-size: 13.5px; text-align: center; transition: color 0.2s; }
 .mode-switch i { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 11px; background: #fff; box-shadow: var(--shadow); }
@@ -443,7 +443,7 @@ input, textarea { font: inherit; color: inherit; }
 .addon-card { position: relative; text-align: left; display: flex; flex-direction: column; gap: 2px; padding: 12px; border-radius: 16px; border: 1.5px dashed rgba(22, 19, 31, 0.18); background: #fff; transition: all 0.2s; }
 .addon-card:hover { border-color: var(--brand); }
 .addon-card.is-on { border-style: solid; border-color: var(--brand); background: color-mix(in srgb, var(--brand) 6%, #fff); }
-.addon-icon { font-size: 24px; margin-bottom: 4px; }
+.addon-icon { align-self: flex-start; font-size: 24px; margin-bottom: 4px; }
 .addon-card b { font-size: 13.5px; }
 .addon-card small { font-size: 11.5px; color: var(--muted); line-height: 1.35; }
 .addon-cta { margin-top: 8px; font-size: 12px; font-weight: 800; color: var(--brand); }
@@ -504,7 +504,8 @@ input, textarea { font: inherit; color: inherit; }
   .hero-stage { height: 440px; }
   .hero-stage .stage-0, .hero-stage .stage-2 { display: none; }
   .steps { grid-template-columns: 1fr; }
-  .top-match { grid-template-columns: 1fr; justify-items: center; padding: 24px; }
+  .top-match { grid-template-columns: minmax(0, 1fr); justify-items: center; padding: 24px; }
+  .top-match > .top-info { justify-self: stretch; min-width: 0; }
   .top-match::before { display: none; }
   .detail-grid { grid-template-columns: 1fr; }
   .detail-stage { position: static; }
@@ -563,7 +564,8 @@ input, textarea { font: inherit; color: inherit; }
 .top-info > .channels { margin-top: 8px; }
 .roles-badge { position: absolute; bottom: 10px; left: 50%; translate: -50% 0; background: rgba(22, 19, 31, 0.85); color: #fff; padding: 4px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 800; white-space: nowrap; backdrop-filter: blur(6px); }
 
-.role-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.role-cards { display: flex; flex-wrap: wrap; gap: 8px; }
+.role-cards > * { flex: 1 1 150px; min-width: 0; }
 .role-card { text-align: left; display: flex; flex-direction: column; gap: 2px; padding: 12px; border-radius: 16px; border: 1.5px solid var(--line); background: #fff; transition: all 0.15s; }
 .role-card:hover { border-color: rgba(22, 19, 31, 0.25); }
 .role-card.is-on { border-color: var(--brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 16%, transparent); }
@@ -612,7 +614,7 @@ input, textarea { font: inherit; color: inherit; }
 .app-card { animation: card-in 0.35s ease-out both; transition: transform 0.2s ease, box-shadow 0.2s ease; }
 .app-card:hover { transform: translateY(-4px); box-shadow: 0 16px 36px -18px rgba(40, 20, 120, 0.35); }
 .app-card-art { height: 250px; align-items: center; padding: 0; }
-.card-badges { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; flex-wrap: wrap; gap: 6px; pointer-events: none; }
+.card-badges { position: absolute; top: 10px; left: 10px; right: 10px; z-index: 2; display: flex; flex-wrap: wrap; gap: 6px; pointer-events: none; }
 .card-badges > span { position: static !important; translate: none !important; }
 .fit-badge, .works-badge, .roles-badge { font-size: 11px; padding: 3px 9px; }
 .roles-badge { background: rgba(255, 255, 255, 0.92); color: var(--ink); backdrop-filter: none; }
