@@ -13,6 +13,9 @@ import { autopilot } from "../lib/autopilot";
 import { sameTheme } from "../lib/theme";
 import { FeaturesStep, IdentityStep, LaunchStep, ScreensStep, StyleStep, WordsStep, type StepProps } from "./StudioSteps";
 
+/** The undo key as people know it on their computer: ⌘ on a Mac, Ctrl elsewhere */
+const MOD = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? "⌘" : "Ctrl+";
+
 const STEPS = [
   { id: "identity", icon: "🏷️", title: "Name & icon", hint: "What should people call it?" },
   { id: "style", icon: "🎨", title: "Look & feel", hint: "Pick a vibe in one tap, then fine-tune if you like." },
@@ -136,6 +139,10 @@ export function Studio({ projectId }: { projectId: string }) {
         e.preventDefault();
         if (e.shiftKey) redo();
         else undo();
+      } else if (e.ctrlKey && !e.metaKey && e.key.toLowerCase() === "y" && !typing) {
+        // Ctrl+Y: the usual redo on Windows and Linux
+        e.preventDefault();
+        redo();
       } else if (e.key === "/" && !typing) {
         e.preventDefault();
         magicRef.current?.focus();
@@ -182,10 +189,10 @@ export function Studio({ projectId }: { projectId: string }) {
         </span>
         <PromptPanel inputRef={magicRef} app={app} project={project} update={update} screenId={screen ?? visibleScreens[0]?.screen.id} role={role} />
         <div className="studio-actions">
-          <button className="icon-btn" onClick={undo} disabled={history.current.length === 0} title="Undo (⌘Z)">
+          <button className="icon-btn" onClick={undo} disabled={history.current.length === 0} title={`Undo (${MOD}Z)`}>
             ↩️
           </button>
-          <button className="icon-btn" onClick={redo} disabled={future.current.length === 0} title="Redo (⇧⌘Z)">
+          <button className="icon-btn" onClick={redo} disabled={future.current.length === 0} title={`Redo (${MOD === "⌘" ? "⇧⌘" : "Ctrl+Shift+"}Z)`}>
             ↪️
           </button>
           <span className="saved">✓ Saved</span>

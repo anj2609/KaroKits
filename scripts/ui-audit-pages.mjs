@@ -12,9 +12,10 @@ import { spawn } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { chromePath } from "./chrome-path.mjs";
 
 const BASE = process.env.PORTAL_URL ?? "http://localhost:5180/";
-const CHROME = process.env.CHROME ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const CHROME = chromePath();
 const PORT = 9334;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 

@@ -947,3 +947,5 @@ input, textarea { font: inherit; color: inherit; }
 @media (max-width: 1400px) { .prompt-sub { display: none; } }
 .prompt-connect { align-self: flex-start; border: 1.5px dashed #c4b5fd; background: #faf5ff; color: #6d28d9; font-weight: 800; font-size: 12.5px; border-radius: 99px; padding: 5px 12px; cursor: pointer; }
 .prompt-connect:hover { background: #f3e8ff; }
+.tool-note { margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; background: #fff7e6; border: 1px solid #f5d48a; font-size: 13px; line-height: 1.45; }
+.tool-note code { font-size: 12px; background: rgba(0, 0, 0, 0.06); padding: 1px 5px; border-radius: 5px; }

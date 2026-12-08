@@ -1,19 +1,19 @@
-import { execFileSync } from "node:child_process";
-import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
+import { createReadStream, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
-import { extname, resolve, sep } from "node:path";
+import { basename, dirname, extname, resolve, sep } from "node:path";
 import { AiError, aiSource, askClaude, forgetAiKey, saveAiKey, type PromptBody } from "./ai.ts";
 import { checkKeyShape, verifyAppStore, type AscKey } from "./appstore.ts";
-import { resolveSource } from "./build.ts";
+import { releaseIconFile, resolveSource } from "./build.ts";
+import { decodePng, encodePng, pngSize } from "./png.ts";
 import { db, newId, recoverInterrupted, save, type Connection, type Release, type StoreId } from "./db.ts";
 import { enqueue, newRun, secretsFor, startReviewWatcher } from "./jobs.ts";
 import { parseServiceAccount, verifyPlay } from "./play.ts";
 import { deleteSecret, putSecret } from "./vault.ts";
-import { APP_ID_RE, PORTAL_ROOT, StepError } from "./util.ts";
+import { APP_ID_RE, PORTAL_ROOT, StepError, hasCommand } from "./util.ts";
 
 /**
  * Karo Kits publishing server. Local only (127.0.0.1): it holds store credentials and runs
- * Flutter/Xcode builds on this Mac. The portal reaches it through the Vite proxy at /api.
+ * Flutter builds on this computer (iPhone builds need a Mac with Xcode). The portal reaches it through the Vite proxy at /api.
  */
 
 const PORT = Number(process.env.KK_PORT ?? 8787);
@@ -47,15 +47,11 @@ async function readJson<T>(req: IncomingMessage, limit = 5_000_000): Promise<T> 
   }
 }
 
-const has = (cmd: string) => {
-  try {
-    execFileSync("/usr/bin/which", [cmd], { stdio: "ignore" });
-    return true;
-  } catch {
-    return false;
-  }
+const TOOLS = {
+  flutter: hasCommand(process.env.KK_FLUTTER ?? "flutter"),
+  xcode: process.platform === "darwin" && hasCommand("xcodebuild"),
+  java: hasCommand("keytool") && hasCommand("jarsigner"),
 };
-const TOOLS = { flutter: has(process.env.KK_FLUTTER ?? "flutter"), xcode: has("xcodebuild"), java: has("keytool") && has("jarsigner") };
 
 const publicConn = (c: Connection) => c;
 const publicRelease = (r: Release) => ({
@@ -113,6 +109,8 @@ interface ReleaseBody {
   version?: string;
   blueprint?: { kit?: { id?: string; source?: string | null }; app?: { name?: string } };
   stores?: { store: StoreId; connectionId: string; track?: string }[];
+  /** The app icon the portal drew: a 1024×1024 PNG as a data URL */
+  icon?: string;
 }
 
 function pubspecVersion(source: string) {
@@ -138,7 +136,7 @@ function createRelease(body: ReleaseBody): Release {
     if (!c || c.store !== s.store) throw new HttpError(400, `Connect a ${s.store === "play" ? "Google Play" : "App Store"} account first`);
     if (s.store === "play" && s.track && !["internal", "alpha", "beta", "production"].includes(s.track)) throw new HttpError(400, "Unknown Play track");
   }
-  if (stores.some((s) => s.store === "appstore") && process.platform !== "darwin") throw new HttpError(422, "iPhone builds need this server to run on a Mac with Xcode");
+  if (stores.some((s) => s.store === "appstore") && process.platform !== "darwin") throw new HttpError(422, "iPhone (App Store) builds need this server to run on a Mac with Xcode. Google Play works on Windows, Linux and Mac.");
   const busy = db.releases.find((r) => r.projectId === body.projectId && r.runs.some((x) => x.state === "queued" || x.state === "running"));
   if (busy) throw new HttpError(409, "A release for this app is already running");
 
@@ -155,6 +153,14 @@ function createRelease(body: ReleaseBody): Release {
     updatedAt: Date.now(),
     runs: stores.map((s) => newRun(s.store, s.connectionId, s.track)),
   };
+  if (body.icon) {
+    const png = Buffer.from(body.icon.replace(/^data:image\/png;base64,/, ""), "base64");
+    const size = pngSize(png);
+    if (!size || size.width !== 1024 || size.height !== 1024) throw new HttpError(400, "The app icon must be a 1024×1024 PNG");
+    mkdirSync(dirname(releaseIconFile(release.id)), { recursive: true });
+    // browsers save PNGs with an alpha channel; the stored master is plain RGB (Apple rejects alpha)
+    writeFileSync(releaseIconFile(release.id), encodePng(decodePng(png)));
+  }
   db.releases.push(release);
   save(true);
   enqueue(release);
@@ -232,7 +238,7 @@ async function api(req: IncomingMessage, res: ServerResponse, path: string, url:
     const r = db.releases.find((x) => x.id === p![1]);
     const file = r?.runs.find((x) => x.store === p![2])?.artifact;
     if (!file || !existsSync(file)) throw new HttpError(404, "No build file for this release");
-    res.writeHead(200, { "content-type": "application/octet-stream", "content-length": statSync(file).size, "content-disposition": `attachment; filename="${file.split("/").pop()}"` });
+    res.writeHead(200, { "content-type": "application/octet-stream", "content-length": statSync(file).size, "content-disposition": `attachment; filename="${basename(file)}"` });
     createReadStream(file).pipe(res);
     return;
   }

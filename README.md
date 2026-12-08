@@ -4,10 +4,37 @@ A portal where a client describes an app idea in plain words, gets matched to on
 
 ## Run it
 
+Works the same on **Windows, macOS and Linux**. You need [Node.js](https://nodejs.org) **22.6 or newer** (LTS is fine) and Git.
+
 ```bash
+git clone https://github.com/anj2609/KaroKits.git
+cd KaroKits
 npm install
-npm run dev          # http://localhost:5180
+npm run dev          # the portal: http://localhost:5180
+npm run server       # in a second terminal: publishing + Claude (http://127.0.0.1:8787)
 ```
+
+On Windows, run these in PowerShell, Command Prompt or Windows Terminal. Setting an environment variable for one command looks different per shell:
+
+```bash
+ANTHROPIC_API_KEY=sk-ant-... npm run server          # macOS / Linux / Git Bash
+```
+
+```powershell
+$env:ANTHROPIC_API_KEY="sk-ant-..."; npm run server  # Windows PowerShell
+```
+
+You don't need the variable at all if you paste the key into the Studio instead (✨ **Connect Claude** in the "Ask for any change" panel).
+
+What needs which computer:
+
+| | Windows | Linux | macOS |
+|---|:-:|:-:|:-:|
+| Portal, Studio, previews, Claude edits | ✅ | ✅ | ✅ |
+| Google Play builds and uploads (needs Flutter + Java) | ✅ | ✅ | ✅ |
+| Apple App Store builds (needs Xcode) | ❌ | ❌ | ✅ |
+
+iPhone apps can only be built on a Mac because Apple's Xcode only runs on macOS. On Windows and Linux the App Store option says so; everything else works.
 
 `npm run build` makes a static site in `dist/` that you can host anywhere (Netlify, Vercel, S3, nginx).
 
@@ -23,7 +50,7 @@ npm run dev          # http://localhost:5180
    - **Screens & menu**: per role; arrows to reorder; bottom tabs, side menu or top tabs.
    - **Words**: tap any text in the preview and type over it.
    - **Launch**: the plan (price, hosting, free trial), a readiness checklist and a downloadable **blueprint JSON**.
-   - The **Magic bar** takes typed requests: "make it dark and purple, add chat, call it ZenFit". Undo/redo with ⌘Z / ⇧⌘Z.
+   - The **Magic bar** takes typed requests: "make it dark and purple, add chat, call it ZenFit". Undo/redo with Ctrl+Z / Ctrl+Y on Windows and Linux, ⌘Z / ⇧⌘Z on a Mac.
 5. **Plans.** Prices, hosting, tiers and trials come straight from the sheet. The home page shows the six plans, and Explore filters by plan and sorts by price.
 
 Projects are saved in the browser (localStorage) under **My apps**.
@@ -101,7 +128,7 @@ Prices live in `src/catalog/publishing.ts` (my assumptions; change freely):
 
 ### The publishing server
 
-Real publishing runs in `server/`, a small Node service (no extra npm packages) that builds on **this Mac** with Flutter, Gradle and Xcode.
+Real publishing runs in `server/`, a small Node service that builds on **the computer it runs on** with Flutter and Java (Google Play, on Windows, Linux or macOS) and Xcode (App Store, macOS only). Copying the app source, removing Flutter's debug signature, and making the launcher icons are all done in Node (`server/zip.ts`, `server/png.ts`), so no Mac- or Linux-only tools are needed. The icon is drawn in the browser from the client's choice and sent with the release.
 
 ```bash
 npm run server      # http://127.0.0.1:8787, alongside npm run dev
@@ -121,7 +148,7 @@ The portal reaches it at `/api` through the Vite proxy. In production, `npm run 
 
 Version codes and build numbers are always one above what the store already has. Every choice from the Studio reaches the app as Dart defines (`String.fromEnvironment("KK_APP_NAME")`, `KK_PRIMARY`, `KK_DARK`…, and `KK_BLUEPRINT` with the whole blueprint as JSON).
 
-**The store app: `../karokits_app`.** Every kit builds from one shared Flutter app unless its `app.json` names its own Flutter project in `"source"`. The publishing server writes the client's blueprint into `assets/karokits/blueprint.json` and generates the app icon from their emoji and colours (`server/icon.swift`). The app then renders the customer side exactly as finished in the Studio: screens in their order, their words, colours, light or dark mode, font, corner roundness and navigation (bottom tabs, side menu or top tabs). All block types are native Flutter widgets, and the interactive ones work on the phone: checklists, polls, quizzes, timers, seat maps, swipe decks, carousels and chat.
+**The store app: `../karokits_app`.** Every kit builds from one shared Flutter app unless its `app.json` names its own Flutter project in `"source"`. The publishing server writes the client's blueprint into `assets/karokits/blueprint.json` and makes the app icon from their emoji and colours (drawn by the portal, resized by `server/png.ts`). The app then renders the customer side exactly as finished in the Studio: screens in their order, their words, colours, light or dark mode, font, corner roundness and navigation (bottom tabs, side menu or top tabs). All block types are native Flutter widgets, and the interactive ones work on the phone: checklists, polls, quizzes, timers, seat maps, swipe decks, carousels and chat.
 
 ```bash
 npm run blueprint -- food-delivery-app --name TownEats --out ../karokits_app/assets/karokits/blueprint.json
@@ -142,11 +169,11 @@ What the shared app doesn't do yet: the sample content is the kit's demo data, n
 - **Google Play.** Create the app in Play Console, fill in the store listing, content rating, data safety and target audience, then upload the first release yourself. The release tracker offers the signed `.aab` as a download for this. Every later release is automatic.
 - **Apple.** Create the app record in App Store Connect → Apps → + (the bundle ID is already registered by the server). Fill in the privacy answers, age rating, screenshots and a reviewer demo login. Until then, Apple refuses the submission and the tracker says what's missing. After that, updates go through on their own.
 
-**Where secrets live:** `server/data/` (git-ignored) holds the release history, the store keys encrypted with AES-256-GCM, the per-app Android upload keystores and the signed builds. The encryption key is `server/data/master.key`, or set `KK_MASTER_KEY` (32 bytes, base64) to keep it elsewhere. **Back up `server/data/keystores` and the master key.** Google ties every update of an app to its upload key, and a lost key has to be reset through Play support.
+**Where secrets live:** `server/data/` (git-ignored) holds the release history, the store keys encrypted with AES-256-GCM, the per-app Android upload keystores and the signed builds. The encryption key is `server/data/master.key`, or set `KK_MASTER_KEY` (32 bytes, base64) to keep it elsewhere. On Windows, file permissions aren't set the Unix way, so keep `server/data/` inside your own user folder (the default when the project is there) or use `KK_MASTER_KEY`. **Back up `server/data/keystores` and the master key.** Google ties every update of an app to its upload key, and a lost key has to be reset through Play support.
 
 **Safety:** the server only listens on 127.0.0.1, refuses requests without its `X-Karo-Kits` header or from a non-localhost origin, never sends keys back to the browser, and only builds source folders inside the folder that holds app-portal (`KK_SOURCES_ROOT` to change).
 
-**Settings:** `KK_PORT` (8787), `KK_DATA_DIR`, `KK_MASTER_KEY`, `KK_SOURCES_ROOT`, `KK_FLUTTER` (path to `flutter`).
+**Settings:** `KK_PORT` (8787), `KK_DATA_DIR`, `KK_MASTER_KEY`, `KK_SOURCES_ROOT`, `KK_FLUTTER` (path to `flutter`, e.g. `C:\src\flutter\bin\flutter.bat` on Windows). The UI audits (`node scripts/ui-audit-pages.mjs`, `node scripts/ui-audit-run.mjs`) find Chrome, Chromium or Edge on any OS; set `CHROME` to use a specific one.
 
 **Not covered yet:** pushing the App Store listing text and screenshots (they're entered in App Store Connect for now), importing an existing Android upload key for apps already on Play, building on more than one machine, and user accounts for the server. It's single-operator and local, so don't expose it to the internet as is.
 

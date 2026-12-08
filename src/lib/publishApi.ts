@@ -77,7 +77,7 @@ export async function call<T>(method: string, path: string, body?: unknown): Pro
   return json as T;
 }
 
-export const OFFLINE = "The publishing server isn't running. Start it on this Mac with: npm run server";
+export const OFFLINE = "The publishing server isn't running. Start it on this computer with: npm run server";
 
 export const publishApi = {
   health: () => call<{ ok: boolean; tools: { flutter: boolean; xcode: boolean; java: boolean } }>("GET", "/health"),
@@ -86,7 +86,7 @@ export const publishApi = {
   connectAppStore: (k: { issuerId: string; keyId: string; teamId: string; privateKey: string }, appId?: string) =>
     call<{ connection: Connection; check: StoreCheck }>("POST", "/connections", { store: "appstore", ...k, appId }),
   checkApp: (connectionId: string, appId: string) => call<StoreCheck>("POST", `/connections/${connectionId}/check`, { appId }),
-  createRelease: (body: { projectId: string; appId: string; version?: string; blueprint: unknown; stores: { store: StoreId; connectionId: string; track?: string }[] }) =>
+  createRelease: (body: { projectId: string; appId: string; version?: string; blueprint: unknown; stores: { store: StoreId; connectionId: string; track?: string }[]; icon?: string }) =>
     call<Release>("POST", "/releases", body),
   releases: (projectId: string) => call<Release[]>("GET", `/releases?projectId=${encodeURIComponent(projectId)}`),
 

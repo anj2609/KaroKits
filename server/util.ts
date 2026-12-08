@@ -1,5 +1,6 @@
 import { spawn } from "node:child_process";
-import { dirname, resolve } from "node:path";
+import { statSync } from "node:fs";
+import { delimiter, dirname, extname, isAbsolute, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 /** app-portal/ */
@@ -10,6 +11,38 @@ export const DATA_DIR = resolve(process.env.KK_DATA_DIR ?? resolve(PORTAL_ROOT, 
 export const SOURCES_ROOT = resolve(process.env.KK_SOURCES_ROOT ?? resolve(PORTAL_ROOT, ".."));
 
 export type Log = (line: string) => void;
+
+const IS_WIN = process.platform === "win32";
+
+/**
+ * Find a command the way the shell would, on any OS: an absolute path, or a search of PATH
+ * (on Windows also trying PATHEXT, so "flutter" finds flutter.bat). Undefined when it isn't installed.
+ */
+export function findCommand(cmd: string): string | undefined {
+  const isFile = (p: string) => {
+    try {
+      return statSync(p).isFile();
+    } catch {
+      return false;
+    }
+  };
+  const exts = IS_WIN && !extname(cmd) ? (process.env.PATHEXT ?? ".COM;.EXE;.BAT;.CMD").split(";").filter(Boolean) : [""];
+  if (isAbsolute(cmd) || cmd.includes("/") || (IS_WIN && cmd.includes("\\"))) return exts.map((e) => cmd + e).find(isFile);
+  for (const dir of (process.env.PATH ?? process.env.Path ?? "").split(delimiter).filter(Boolean))
+    for (const e of exts) {
+      const p = resolve(dir, cmd + e);
+      if (isFile(p)) return p;
+    }
+  return undefined;
+}
+
+export const hasCommand = (cmd: string) => !!findCommand(cmd);
+
+/** Quote one argument for cmd.exe; refuses characters cmd.exe would still expand inside quotes */
+function cmdQuote(arg: string) {
+  if (/["%!\r\n]/.test(arg)) throw new StepError(`Can't pass ${JSON.stringify(arg.slice(0, 40))} to a .bat/.cmd tool on Windows (it contains " % ! or a line break)`);
+  return /[\s&|<>^()]/.test(arg) || arg === "" ? `"${arg}"` : arg;
+}
 
 export class StepError extends Error {
   /** true when a person has to do something (in a store console) before this can go on */
@@ -28,7 +61,18 @@ export function run(cmd: string, args: string[], opts: { cwd?: string; env?: Nod
   const mask = (s: string) => (opts.secrets ?? []).filter(Boolean).reduce((acc, sec) => acc.split(sec).join("•••"), s);
   opts.log?.(`$ ${mask([cmd, ...args].join(" "))}`);
   return new Promise((done, fail) => {
-    const child = spawn(cmd, args, { cwd: opts.cwd, env: { ...process.env, ...opts.env } });
+    const env = { ...process.env, ...opts.env };
+    // Windows can't start .bat/.cmd files (flutter.bat) without cmd.exe, so those go through it, quoted
+    const found = IS_WIN ? findCommand(cmd) : undefined;
+    const viaShell = !!found && /\.(bat|cmd)$/i.test(found);
+    let child;
+    try {
+      child = viaShell
+        ? spawn([cmdQuote(found!), ...args.map(cmdQuote)].join(" "), { cwd: opts.cwd, env, shell: true, windowsHide: true })
+        : spawn(found ?? cmd, args, { cwd: opts.cwd, env, windowsHide: true });
+    } catch (e) {
+      return fail(e instanceof StepError ? e : new StepError(`${cmd} could not start: ${(e as Error).message}`));
+    }
     let out = "";
     let tail: string[] = [];
     const onData = (buf: Buffer) => {

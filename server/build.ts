@@ -1,9 +1,11 @@
 import { randomBytes } from "node:crypto";
-import { chmodSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { copyFile } from "node:fs/promises";
-import { resolve, sep } from "node:path";
+import { basename, relative, resolve, sep } from "node:path";
 import type { AscKey } from "./appstore.ts";
 import { getSecret, putSecret } from "./vault.ts";
+import { removeZipEntries } from "./zip.ts";
+import { decodePng, encodePng, pngSize, resizeSquare } from "./png.ts";
 import { DATA_DIR, PORTAL_ROOT, SOURCES_ROOT, StepError, run, type Log } from "./util.ts";
 
 /**
@@ -40,7 +42,16 @@ async function workspace(i: BuildInput, store: string): Promise<string> {
   const dir = resolve(DATA_DIR, "work", i.releaseId, store);
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
-  await run("rsync", ["-a", "--exclude", "build/", "--exclude", ".dart_tool/", "--exclude", "ios/Pods/", "--exclude", ".git/", `${i.source}/`, `${dir}/`], { log: i.log });
+  // copy the source without build output and caches (plain Node, so it works on Windows too)
+  const SKIP = new Set(["build", ".dart_tool", ".git", ".symlinks"]);
+  cpSync(i.source, dir, {
+    recursive: true,
+    filter: (from) => {
+      const parts = relative(i.source, from).split(sep);
+      return !parts.some((x) => SKIP.has(x)) && !(parts[0] === "ios" && parts[1] === "Pods");
+    },
+  });
+  i.log(`Copied the app source to ${dir}`);
   writeFileSync(resolve(dir, "karokits.defines.json"), JSON.stringify(i.defines, null, 2));
   // Kit apps built on karokits_app read the whole blueprint as an asset
   const assets = resolve(dir, "assets/karokits");
@@ -52,31 +63,40 @@ async function workspace(i: BuildInput, store: string): Promise<string> {
   return dir;
 }
 
+/** Where the portal's drawn icon for a release is kept (written by POST /api/releases) */
+export const releaseIconFile = (releaseId: string) => resolve(DATA_DIR, "icons", `${releaseId}.png`);
+
 /**
- * The app icon from the client's emoji and colours (server/icon.swift, macOS only), resized
- * over every launcher icon the Flutter project has: Android mipmaps and the iOS AppIcon set.
+ * The app icon from the client's emoji and colours, resized over every launcher icon the Flutter
+ * project has: Android mipmaps and the iOS AppIcon set. The portal draws the 1024px icon in the
+ * browser and sends it with the release, so this works on Windows, Linux and macOS; resizing is
+ * plain JavaScript (server/png.ts). Releases made without one fall back to server/icon.swift on a Mac.
  */
 async function applyIcon(dir: string, i: BuildInput) {
   const app = i.blueprint.app as { icon?: string } | undefined;
   const theme = i.blueprint.theme as { primary?: string; accent?: string } | undefined;
-  if (!app?.icon) return;
-  if (process.platform !== "darwin") return i.log("App icon not generated (needs macOS); the kit's own icon is used");
-  const master = resolve(dir, "karokits-icon.png");
-  await run("xcrun", ["swift", resolve(PORTAL_ROOT, "server/icon.swift"), app.icon, theme?.primary ?? "#6D4AFF", theme?.accent ?? "#FF5FA2", master], { log: i.log });
+  let master = releaseIconFile(i.releaseId);
+  if (!existsSync(master)) {
+    if (!app?.icon) return;
+    if (process.platform !== "darwin") return i.log("App icon not generated (the portal didn't send one); the kit's own icon is used");
+    master = resolve(dir, "karokits-icon.png");
+    await run("xcrun", ["swift", resolve(PORTAL_ROOT, "server/icon.swift"), app.icon, theme?.primary ?? "#6D4AFF", theme?.accent ?? "#FF5FA2", master], { log: i.log });
+  }
+  const img = decodePng(readFileSync(master));
+  const iosSet = resolve(dir, "ios/Runner/Assets.xcassets/AppIcon.appiconset");
   const targets = [
     ...["mdpi", "hdpi", "xhdpi", "xxhdpi", "xxxhdpi"].map((d) => `android/app/src/main/res/mipmap-${d}/ic_launcher.png`),
-    ...(existsSync(resolve(dir, "ios/Runner/Assets.xcassets/AppIcon.appiconset"))
-      ? readdirSync(resolve(dir, "ios/Runner/Assets.xcassets/AppIcon.appiconset"))
-          .filter((f) => f.endsWith(".png"))
-          .map((f) => `ios/Runner/Assets.xcassets/AppIcon.appiconset/${f}`)
-      : []),
+    ...(existsSync(iosSet) ? readdirSync(iosSet).filter((f) => f.endsWith(".png")).map((f) => `ios/Runner/Assets.xcassets/AppIcon.appiconset/${f}`) : []),
   ].filter((f) => existsSync(resolve(dir, f)));
+  let done = 0;
   for (const f of targets) {
     const file = resolve(dir, f);
-    const px = (await run("sips", ["-g", "pixelWidth", file])).match(/pixelWidth:\s*(\d+)/)?.[1];
-    if (px) await run("sips", ["-z", px, px, master, "--out", file]);
+    const size = pngSize(readFileSync(file));
+    if (!size) continue;
+    writeFileSync(file, encodePng(resizeSquare(img, size.width)));
+    done++;
   }
-  i.log(`App icon ${app.icon} applied to ${targets.length} launcher icons`);
+  i.log(`App icon ${app?.icon ?? ""} applied to ${done} launcher icons`);
 }
 
 const flutterArgs = (i: BuildInput) => ["--release", "--build-name", i.version, "--build-number", String(i.buildNumber), "--dart-define-from-file", "karokits.defines.json"];
@@ -140,11 +160,11 @@ export async function signAndroid(aab: string, i: BuildInput): Promise<string> {
   const signed = resolve(out, `${i.appId}-${i.buildNumber}.aab`);
   await copyFile(aab, signed);
   // Flutter signs release bundles with the debug key; remove that signature before adding ours
-  await run("zip", ["-q", "-d", signed, "META-INF/*.SF", "META-INF/*.RSA", "META-INF/*.EC", "META-INF/*.DSA", "META-INF/MANIFEST.MF"]).catch(() => undefined);
+  removeZipEntries(signed, (name) => /^META-INF\/([^/]+\.(SF|RSA|EC|DSA)|MANIFEST\.MF)$/i.test(name));
   await run("jarsigner", ["-keystore", ks, "-storepass:env", "KK_KS_PASS", "-sigalg", "SHA256withRSA", "-digestalg", "SHA-256", signed, "upload"], { env: { KK_KS_PASS: pass }, log: i.log });
   const verify = await run("jarsigner", ["-verify", signed]);
   if (!/jar verified/i.test(verify)) throw new StepError("The signed bundle didn't verify");
-  i.log(`Signed ${signed.split("/").pop()}`);
+  i.log(`Signed ${basename(signed)}`);
   return signed;
 }
 

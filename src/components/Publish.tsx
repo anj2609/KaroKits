@@ -37,6 +37,11 @@ export function PublishStep({ app, project, update }: { app: CatalogApp; project
   const setAnswer = (id: keyof RatingAnswers, v: boolean) => set({ rating: { ...pub.rating, [id]: v } });
   const toggle = (id: StoreId) => set({ stores: pub.stores.includes(id) ? pub.stores.filter((s) => s !== id) : [...pub.stores, id] });
   const screenNames = app.screens.filter((s) => !s.role || s.role === app.roles?.[0]?.id).map((s) => `${s.icon} ${s.name}`);
+  // which build tools the publishing server's computer has (iPhone builds need a Mac with Xcode)
+  const [tools, setTools] = useState<{ flutter: boolean; xcode: boolean; java: boolean }>();
+  useEffect(() => {
+    publishApi.health().then((h) => setTools(h.tools), () => undefined);
+  }, []);
 
   return (
     <div className="step-body">
@@ -59,6 +64,12 @@ export function PublishStep({ app, project, update }: { app: CatalogApp; project
           );
         })}
       </div>
+      {tools && pub.stores.includes("appstore") && !tools.xcode && (
+        <p className="tool-note">🍎 iPhone builds need the publishing server to run on a Mac with Xcode. This computer can't build them, so run <code>npm run server</code> on a Mac for the App Store release. Google Play works from here.</p>
+      )}
+      {tools && pub.stores.includes("play") && (!tools.flutter || !tools.java) && (
+        <p className="tool-note">🤖 Google Play builds need {[!tools.flutter && "Flutter", !tools.java && "Java (keytool, jarsigner)"].filter(Boolean).join(" and ")} on the computer running <code>npm run server</code>. Install {!tools.flutter && !tools.java ? "them" : "it"} and restart the server.</p>
+      )}
 
       {pub.stores.length > 0 && (
         <>

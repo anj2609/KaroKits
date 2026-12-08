@@ -15,6 +15,7 @@ import { allScreens, importId, screenOffReason, stepDone, withAddons, withImport
 import { CATALOG } from "../catalog";
 import { analyzeIdea } from "../lib/match";
 import { ACCENTS, FONTS, RADII, SWATCHES, VIBES, onColor, sameTheme } from "../lib/theme";
+import { drawStoreIcon } from "../lib/storeIcon";
 
 export interface StepProps {
   app: CatalogApp;
@@ -607,10 +608,13 @@ export function LaunchStep({ app, project, update, onLaunch, score }: StepProps 
     const pub = publishOf(project);
     setStarting(true);
     try {
+      // the store icon is drawn here, so the server needs no OS-specific image tools
+      const icon = await drawStoreIcon(project.iconStyle, project.icon, project.theme).catch(() => undefined);
       const rel = await publishApi.createRelease({
         projectId: project.id,
         appId: appIdOf(project),
         blueprint: blueprint(),
+        icon,
         stores: pub.stores.map((s) => ({ store: s, connectionId: pub.connections![s]!, track: s === "play" ? (pub.track ?? "internal") : undefined })),
       });
       update((p) => ({ ...p, publish: { ...publishOf(p), appId: appIdOf(p), releaseId: rel.id } }));

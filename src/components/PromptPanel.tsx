@@ -203,7 +203,7 @@ export function PromptPanel({ app, project, update, inputRef, screenId, role }: 
               <div className="prompt-key">
                 {ai === "offline" ? (
                   <p className="small">
-                    Claude runs through the local server, which isn't running. Start it on this Mac with <code>npm run server</code>, then reopen this.
+                    Claude runs through the local server, which isn't running. Start it on this computer with <code>npm run server</code>, then reopen this.
                   </p>
                 ) : ai === "env" ? (
                   <p className="small">Claude is connected with the API key set on the server (ANTHROPIC_API_KEY).</p>
@@ -211,7 +211,7 @@ export function PromptPanel({ app, project, update, inputRef, screenId, role }: 
                   <>
                     <p className="small">
                       {ai === "vault" ? "Claude is connected. To use a different key, paste it here." : "Paste an Anthropic API key to let Claude handle any request."} It's kept encrypted on
-                      this Mac's server and never stored in the browser.{" "}
+                      this computer's server and never stored in the browser.{" "}
                       <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noreferrer">
                         Get a key
                       </a>

@@ -1,5 +1,6 @@
 import { createSign } from "node:crypto";
 import { readFile } from "node:fs/promises";
+import { basename } from "node:path";
 import { StepError, type Log } from "./util.ts";
 
 /**
@@ -128,7 +129,7 @@ export async function publishBundle(
   const edit = await call<{ id: string }>(sa, "POST", `${API}/${packageName}/edits`, {});
   const base = `${API}/${packageName}/edits/${edit.id}`;
   try {
-    log(`Uploading ${o.aab.split("/").pop()} to Google Play…`);
+    log(`Uploading ${basename(o.aab)} to Google Play…`);
     const bundle = await call<{ versionCode: number }>(sa, "POST", `${UPLOAD}/${packageName}/edits/${edit.id}/bundles?uploadType=media`, undefined, {
       data: await readFile(o.aab),
       type: "application/octet-stream",

@@ -1,0 +1,9 @@
+# Same line endings on Windows, macOS and Linux checkouts
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.png binary
+*.jpg binary
+*.webp binary
+*.pdf binary
+*.jks binary
