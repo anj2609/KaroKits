@@ -3,6 +3,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { rolePlatform } from "../catalog";
 import type { CatalogApp } from "../catalog/types";
 import { resolveScreens, type Project } from "../lib/project";
+import { dictionaryFor, isRtl, langInfo, languagesOf, translateLive } from "../lib/i18n";
 import { themeVars } from "../lib/theme";
 import { BlockView, EditContext, type EditState } from "./Blocks";
 import { AppIcon } from "./AppIcon";
@@ -29,9 +30,25 @@ interface DeviceProps {
   role?: string;
   /** Taps navigate, inputs work (default). Off for thumbnails. */
   interactive?: boolean;
+  /** Language to show (a code from the project's languages). Defaults to the app's main language. */
+  lang?: string;
+  /** The in-app language switch was used */
+  onLangChange?: (code: string) => void;
 }
 
-export function Device({ app, project, screenId, onScreenChange, autoplay, edit, demoUrl, bump, role, interactive = true }: DeviceProps) {
+export function Device({ app, project, screenId, onScreenChange, autoplay, edit, demoUrl, bump, role, interactive = true, lang: langProp, onLangChange }: DeviceProps) {
+  // ---- languages: the preview draws the English words and a translator swaps them as they appear
+  const langs = languagesOf(project).list;
+  const [langOwn, setLangOwn] = useState<string>();
+  const lang = langProp ?? (langOwn && langs.includes(langOwn) ? langOwn : langs[0]) ?? "en";
+  const dict = useMemo(() => (project && lang !== "en" ? dictionaryFor(app, project, lang) : new Map<string, string>()), [app, project, lang]);
+  const rootRef = useRef<HTMLDivElement>(null);
+  useEffect(() => (rootRef.current ? translateLive(rootRef.current, dict) : undefined), [dict, bump]);
+  const nextLang = () => {
+    const n = langs[(langs.indexOf(lang) + 1) % langs.length];
+    if (onLangChange) onLangChange(n);
+    else setLangOwn(n);
+  };
   const activeRole = role ?? app.roles?.[0]?.id;
   const screens = useMemo(() => resolveScreens(app, project, activeRole), [app, project, activeRole]);
   const [internal, setInternal] = useState<string | undefined>(undefined);
@@ -291,6 +308,11 @@ export function Device({ app, project, screenId, onScreenChange, autoplay, edit,
         <span className="dv-dot" style={{ background: "#FEBC2E" }} />
         <span className="dv-dot" style={{ background: "#28C840" }} />
         <span className="dv-url">🔒 {slug(name)}.app/{roleLabel ? `${activeRole}/` : ""}{active?.screen.id ?? ""}</span>
+        {langs.length > 1 && interactive && !demoUrl && (
+          <button className="dv-lang" data-no-translate onClick={nextLang} title={`Language: ${langInfo(lang).name}. Tap to switch`}>
+            🌐 {langInfo(lang).native}
+          </button>
+        )}
       </div>
       <div className={`dv-web ${nav === "top" ? "is-top" : ""}`}>
         {nav === "top" ? (
@@ -329,7 +351,14 @@ export function Device({ app, project, screenId, onScreenChange, autoplay, edit,
       <div className="dv-notch" />
       <div className="dv-status">
         <span>9:41</span>
-        <span>▂▄▆ 📶 🔋</span>
+        <span className="dv-status-r">
+          {langs.length > 1 && interactive && !demoUrl && (
+            <button className="dv-lang" data-no-translate onClick={nextLang} title={`Language: ${langInfo(lang).name}. Tap to switch`}>
+              🌐 {lang.split("-")[0].toUpperCase()}
+            </button>
+          )}
+          📶 🔋
+        </span>
       </div>
       {nav !== "tabs" && !demoUrl && (
         <div className="dv-appbar">
@@ -384,7 +413,11 @@ export function Device({ app, project, screenId, onScreenChange, autoplay, edit,
     <PlayContext.Provider value={play}>
     <EditContext.Provider value={edit ?? { editable: false, texts: project?.texts ?? {} }}>
       <motion.div
-        key={bump}
+        ref={rootRef}
+        // a new language redraws the app from its English words, so the translator starts clean
+        key={`${bump ?? 0}:${lang}`}
+        dir={isRtl(lang) ? "rtl" : "ltr"}
+        lang={lang}
         className={`dv-root ${isWeb ? "is-web" : "is-mobile"} ds-${project?.look?.design ?? designOf(app.id)} ic-${project?.look?.icons ?? "tiles"} isz-${project?.look?.iconSize ?? "normal"} tx-${project?.look?.text ?? "normal"} dn-${project?.look?.density ?? "normal"} ${edit?.editable ? "is-editing" : ""}`}
         style={themeVars(theme)}
         onPointerDown={() => !touched && setTouched(true)}

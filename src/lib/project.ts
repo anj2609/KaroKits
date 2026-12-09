@@ -47,6 +47,8 @@ export interface Project {
   look?: Look;
   /** Screens the client renamed or gave a new tab icon ("rename Menu to Services") */
   screenNames?: Record<string, { name?: string; icon?: string }>;
+  /** Languages the app speaks (Studio → Words & languages); leave out for English only */
+  languages?: import("./i18n").Languages;
   /** App store publishing choices (Studio → Go live) */
   publish?: {
     stores: ("play" | "appstore")[];
@@ -317,17 +319,19 @@ function setPath(obj: Record<string, unknown>, path: string, value: string) {
  * hidden and switched-off parts removed, power-up and borrowed screens included, and every
  * text the client typed over applied. This is what the store app (karokits_app) renders.
  */
-export function appScreensFor(app: CatalogApp, project: Project): { id: string; name: string; icon: string; blocks: Block[] }[] {
+export function appScreensFor(app: CatalogApp, project: Project, translations?: Record<string, string>): { id: string; name: string; icon: string; blocks: Block[] }[] {
   const role = app.roles?.[0]?.id;
   return resolveScreens(app, project, role).map(({ screen, blocks }) => ({
     id: screen.id,
-    name: screen.name,
+    name: translations?.[`screen:${screen.id}`] ?? screen.name,
     icon: screen.icon,
     blocks: blocks.map(({ block, index }) => {
       const copy = structuredClone(block) as unknown as Record<string, unknown>;
       delete copy.feature;
       const prefix = `${screen.id}:${index}:`;
-      for (const [key, value] of Object.entries(project.texts)) if (key.startsWith(prefix)) setPath(copy, key.slice(prefix.length), value);
+      // the client's own words, then (for another language) their translation
+      for (const words of [project.texts, translations ?? {}])
+        for (const [key, value] of Object.entries(words)) if (key.startsWith(prefix)) setPath(copy, key.slice(prefix.length), value);
       return copy as unknown as Block;
     }),
   }));

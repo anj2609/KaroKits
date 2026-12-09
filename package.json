@@ -12,7 +12,8 @@
     "check-catalog": "node scripts/check-catalog.mjs",
     "sync-demos": "node scripts/sync-demos.mjs",
     "server": "node --experimental-strip-types --disable-warning=ExperimentalWarning server/index.ts",
-    "blueprint": "node scripts/blueprint.mjs"
+    "blueprint": "node scripts/blueprint.mjs",
+    "ui-strings": "node scripts/extract-ui-strings.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",

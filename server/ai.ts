@@ -177,3 +177,95 @@ export async function askClaude(body: PromptBody): Promise<PromptAnswer> {
     throw new AiError(502, "Claude's answer couldn't be read. Try again.");
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Translating the app                                                 */
+/* ------------------------------------------------------------------ */
+
+const TRANSLATE_SYSTEM = `You translate the words of a small business's mobile app, made with Karo Kits, into another language. You get numbered English texts: button labels, headings, tab names, menu items, short descriptions, prompts and messages. Translate each one.
+
+Rules:
+- Write the way apps in that language really talk to customers: natural, short and friendly, not word for word. Buttons stay short enough to fit a button.
+- Use the language's own script (Hindi in Devanagari, Tamil in Tamil script, and so on) unless the language is usually written otherwise.
+- Keep exactly as they are: emoji, numbers, prices and currency (₹199), times, codes (SAVE10, fail@upi), email addresses, arrows and symbols (→ › · ▶), and placeholders like MM/YY.
+- Keep brand names, app names and people's names as they are. Translate food and product names only when that language normally does (for example, keep "Paneer Tikka").
+- Use words people actually say. Common English loanwords (app, online, order, UPI, OTP) can stay when that is what speakers use.
+- A fragment ("Checkout ·", "No results for “") is translated as a fragment, keeping its punctuation at the same end.
+- Return every number you were given, each exactly once.`;
+
+const TRANSLATE_SCHEMA = {
+  type: "object",
+  properties: {
+    items: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: { i: { type: "integer" }, t: { type: "string" } },
+        required: ["i", "t"],
+        additionalProperties: false,
+      },
+    },
+  },
+  required: ["items"],
+  additionalProperties: false,
+};
+
+export interface TranslateBody {
+  /** language name as the client chose it, e.g. "Hindi", "Bhojpuri" */
+  language?: string;
+  /** language code, e.g. "hi" */
+  code?: string;
+  texts?: string[];
+  /** what the app is, to pick the right words ("a salon booking app called Glow") */
+  context?: string;
+}
+
+/** Translate up to 150 short texts into one language; returns them in the same order */
+export async function translateTexts(body: TranslateBody): Promise<{ texts: string[] }> {
+  const language = (body.language ?? "").trim().slice(0, 60);
+  const texts = (body.texts ?? []).map((t) => String(t).slice(0, 600));
+  if (!language) throw new AiError(400, "Say which language");
+  if (!texts.length) return { texts: [] };
+  if (texts.length > 150) throw new AiError(400, "Send at most 150 texts at a time");
+
+  let res: Anthropic.Beta.BetaMessage;
+  try {
+    // streamed: a long list can take a while, and streaming keeps the connection alive
+    res = await client()
+      .beta.messages.stream({
+        model: MODEL,
+        max_tokens: 32000,
+        betas: ["server-side-fallback-2026-07-01"],
+        fallbacks: "default",
+        output_config: { effort: "low", format: { type: "json_schema", schema: TRANSLATE_SCHEMA } },
+        system: [{ type: "text", text: TRANSLATE_SYSTEM, cache_control: { type: "ephemeral" } }],
+        messages: [
+          {
+            role: "user",
+            content: `Translate into ${language}${body.code ? ` (${body.code})` : ""}.${body.context ? `\nThe app: ${body.context.slice(0, 300)}` : ""}\n\n${texts.map((t, i) => `${i}. ${JSON.stringify(t)}`).join("\n")}`,
+          },
+        ],
+      })
+      .finalMessage();
+  } catch (e) {
+    if (e instanceof Anthropic.AuthenticationError) throw new AiError(401, "Claude didn't accept the API key. Add a new key to translate.");
+    if (e instanceof Anthropic.PermissionDeniedError) throw new AiError(403, "This API key isn't allowed to use Claude.");
+    if (e instanceof Anthropic.RateLimitError) throw new AiError(429, "Claude is busy right now. Try again in a moment.");
+    if (e instanceof Anthropic.APIError) throw new AiError(502, `Claude couldn't translate (${e.status ?? "network"}).`);
+    if (/api ?key|auth/i.test((e as Error).message)) throw new AiError(401, "Connect Claude (add an Anthropic API key) to translate automatically.");
+    throw e;
+  }
+  if (res.stop_reason === "refusal") throw new AiError(422, "Claude declined to translate this text.");
+  if (res.stop_reason === "max_tokens") throw new AiError(502, "That was too much to translate at once. Try again.");
+  const text = res.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("");
+  let items: { i: number; t: string }[];
+  try {
+    items = (JSON.parse(text) as { items: { i: number; t: string }[] }).items;
+  } catch {
+    throw new AiError(502, "Claude's translation couldn't be read. Try again.");
+  }
+  // anything missing stays in English rather than shifting the rest
+  const out = texts.slice();
+  for (const it of items) if (Number.isInteger(it.i) && it.i >= 0 && it.i < out.length && typeof it.t === "string" && it.t.trim()) out[it.i] = it.t;
+  return { texts: out };
+}

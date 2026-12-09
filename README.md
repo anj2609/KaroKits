@@ -177,6 +177,18 @@ What the shared app doesn't do yet: the sample content is the kit's demo data, n
 
 **Not covered yet:** pushing the App Store listing text and screenshots (they're entered in App Store Connect for now), importing an existing Android upload key for apps already on Play, building on more than one machine, and user accounts for the server. It's single-operator and local, so don't expose it to the internet as is.
 
+## Languages
+
+Studio → **Words & languages** makes a client's app multilingual:
+
+- Add any language: quick picks for Indian languages, or type any name ("Bhojpuri", "Swahili"). The first one in the list is the language the app opens in.
+- **Translate** sends every word of the app to Claude through the local server (`POST /api/translate`, with batches of 120 and three running at once). That covers the client's words, tab names, the tagline and the app's built-in words like "View cart" and "Payment failed". After that, only new or changed words are translated again.
+- Without Claude, or to fix a word: choose a language over the preview and tap any text to type its translation.
+- Right-to-left languages (Arabic, Urdu, Persian, Hebrew) mirror the whole preview and the store app.
+- The preview has a 🌐 switch inside the app, and the blueprint carries a `languages` block with each language's screens. The store app opens in the phone's language when it has it, and offers a language menu.
+
+The built-in words come from `src/lib/uiStrings.json`. Run `npm run ui-strings` after changing text in the preview components.
+
 ## Not built yet
 
 - **More engine modules and kits.** 3 of 150 kits run today. The same three modules can cover many more with just an `engine.json` (cloud kitchen, restaurant brand, grocery, tiffin, clinic, turf, coach and tutor booking…). Other families (feeds and community, streaming, learning, AI) need their own modules.

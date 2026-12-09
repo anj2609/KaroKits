@@ -2,6 +2,7 @@ import { estimateRating, quote } from "../catalog/publishing";
 import type { CatalogApp } from "../catalog/types";
 import { listingFor, ratingFor } from "../components/Publish";
 import { appScreensFor, type Project } from "./project";
+import { isRtl, langInfo, languagesOf } from "./i18n";
 
 /**
  * Everything the client chose, as one JSON document. It goes to the build team (download),
@@ -28,8 +29,25 @@ export function buildBlueprint(app: CatalogApp, project: Project) {
     textChanges: project.texts,
     /** The finished customer app, ready to render (karokits_app reads this) */
     appScreens: appScreensFor(app, project),
+    /** Every language the app speaks: the first is the one it opens in (unless the phone's own language is one of them) */
+    languages: languagesBlock(app, project),
     idea: project.idea ?? null,
     createdAt: new Date(project.createdAt).toISOString(),
     launchedAt: project.launchedAt ? new Date(project.launchedAt).toISOString() : null,
+  };
+}
+
+/** The app in each of its languages, for the store app: its screens, tagline and built-in words */
+function languagesBlock(app: CatalogApp, project: Project) {
+  const L = languagesOf(project);
+  if (L.list.length === 1 && L.list[0] === "en") return null;
+  const byLang = (fn: (code: string, strings: Record<string, string>) => unknown) => Object.fromEntries(L.list.map((c) => [c, fn(c, c === "en" ? {} : (L.strings[c] ?? {}))]));
+  return {
+    default: L.list[0],
+    list: L.list.map((c) => ({ ...langInfo(c), rtl: isRtl(c) })),
+    screens: byLang((c, s) => (c === "en" ? appScreensFor(app, project) : appScreensFor(app, project, s))),
+    app: byLang((_c, s) => ({ tagline: s["app:tagline"] ?? project.tagline })),
+    /** English → translated, for the store app's own words ("Next", "Type a message…") */
+    ui: byLang((_c, s) => Object.fromEntries(Object.entries(s).filter(([k]) => k.startsWith("ui:")).map(([k, v]) => [k.slice(3), v]))),
   };
 }

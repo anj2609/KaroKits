@@ -1,7 +1,7 @@
 import { createReadStream, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { basename, dirname, extname, resolve, sep } from "node:path";
-import { AiError, aiSource, askClaude, forgetAiKey, saveAiKey, type PromptBody } from "./ai.ts";
+import { AiError, aiSource, askClaude, forgetAiKey, saveAiKey, translateTexts, type PromptBody, type TranslateBody } from "./ai.ts";
 import { checkKeyShape, verifyAppStore, type AscKey } from "./appstore.ts";
 import { releaseIconFile, resolveSource } from "./build.ts";
 import { decodePng, encodePng, pngSize } from "./png.ts";
@@ -200,6 +200,15 @@ async function api(req: IncomingMessage, res: ServerResponse, path: string, url:
   if (m === "POST" && path === "/api/prompt") {
     try {
       return send(res, 200, await askClaude(await readJson<PromptBody>(req, 2_000_000)));
+    } catch (e) {
+      if (e instanceof AiError) throw new HttpError(e.status, e.message);
+      throw e;
+    }
+  }
+
+  if (m === "POST" && path === "/api/translate") {
+    try {
+      return send(res, 200, await translateTexts(await readJson<TranslateBody>(req, 1_000_000)));
     } catch (e) {
       if (e instanceof AiError) throw new HttpError(e.status, e.message);
       throw e;

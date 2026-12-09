@@ -12,6 +12,8 @@ import { href } from "../lib/router";
 import { autopilot } from "../lib/autopilot";
 import { sameTheme } from "../lib/theme";
 import { FeaturesStep, IdentityStep, LaunchStep, ScreensStep, StyleStep, WordsStep, type StepProps } from "./StudioSteps";
+import { PreviewLangs } from "../components/Languages";
+import { languagesOf, putTranslations, sourceStrings } from "../lib/i18n";
 
 /** The undo key as people know it on their computer: ⌘ on a Mac, Ctrl elsewhere */
 const MOD = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? "⌘" : "Ctrl+";
@@ -21,7 +23,7 @@ const STEPS = [
   { id: "style", icon: "🎨", title: "Look & feel", hint: "Pick a vibe in one tap, then fine-tune if you like." },
   { id: "features", icon: "🧱", title: "Features", hint: "Switch things on and off. Add power-ups. Watch the preview change." },
   { id: "screens", icon: "🗂️", title: "Screens & menu", hint: "Choose what opens first and how people get around." },
-  { id: "words", icon: "✍️", title: "Words", hint: "Make every line sound like you." },
+  { id: "words", icon: "✍️", title: "Words & languages", hint: "Make every line sound like you, in every language your customers speak." },
   { id: "publish", icon: "📲", title: "Go live", hint: "Pick app stores. We publish it for you: listing, upload and review included." },
   { id: "launch", icon: "🚀", title: "Launch", hint: "One last look, then ship it." },
 ] as const;
@@ -53,6 +55,8 @@ export function Studio({ projectId }: { projectId: string }) {
   const [stepIndex, setStepIndex] = useState(0);
   const [screen, setScreenState] = useState<string | undefined>();
   const [role, setRole] = useState<string | undefined>(app?.roles?.[0]?.id);
+  // which language the preview shows (the app's main language unless the client picks another)
+  const [langPick, setPreviewLang] = useState<string>();
   /** Show a screen, switching to its side (Rider, Driver, Admin…) when needed */
   const setScreen = useCallback(
     (id: string) => {
@@ -168,7 +172,9 @@ export function Studio({ projectId }: { projectId: string }) {
   }
 
   const score = readiness(project, app);
-  const props: StepProps = { app, project, update, setScreen };
+  const langList = languagesOf(project).list;
+  const previewLang = langPick && langList.includes(langPick) ? langPick : langList[0] ?? "en";
+  const props: StepProps = { app, project, update, setScreen, previewLang, setPreviewLang };
 
   const launch = () => {
     update((p) => ({ ...p, launchedAt: Date.now(), done: [...new Set([...p.done, "words", "publish", "launch"])], badges: [...new Set([...p.badges, "launched"])] }), { bump: true });
@@ -307,6 +313,7 @@ export function Studio({ projectId }: { projectId: string }) {
         <section className="preview">
           <div className="preview-head">
             <RoleSwitcher app={app} role={role} onChange={switchRole} compact />
+            <PreviewLangs project={project} lang={previewLang} onChange={setPreviewLang} />
             <div className="screen-pills">
               {visibleScreens.map(({ screen: s }) => (
                 <button key={s.id} className={(screen ?? visibleScreens[0]?.screen.id) === s.id ? "is-on" : ""} onClick={() => setScreen(s.id)}>
@@ -329,11 +336,18 @@ export function Studio({ projectId }: { projectId: string }) {
               screenId={screen}
               onScreenChange={setScreen}
               bump={bump}
-              edit={{
-                editable,
-                texts: project.texts,
-                onEdit: (key, value) => update((p) => ({ ...p, texts: { ...p.texts, [key]: value } })),
-              }}
+              lang={previewLang}
+              onLangChange={setPreviewLang}
+              edit={
+                previewLang === "en"
+                  ? { editable, texts: project.texts, onEdit: (key, value) => update((p) => ({ ...p, texts: { ...p.texts, [key]: value } })) }
+                  : {
+                      // in another language, tapping text edits that language's words
+                      editable,
+                      texts: { ...project.texts, ...languagesOf(project).strings[previewLang] },
+                      onEdit: (key, value) => update((p) => putTranslations(p, previewLang, { [key]: value }, sourceStrings(app, p))),
+                    }
+              }
             />
           <button className="ask-change" onClick={() => magicRef.current?.focus()}>
             ✨ Ask for any change <kbd>/</kbd>

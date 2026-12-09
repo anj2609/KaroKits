@@ -1138,3 +1138,10 @@ small.fl-err { background: none; padding: 0; }
 
 /* odd number of counter tiles on a phone: the last one spans the row instead of leaving a hole */
 .is-mobile .rb-counter > div:last-child:nth-child(odd) { grid-column: 1 / -1; flex-direction: row; align-items: baseline; justify-content: space-between; }
+
+/* in-app language switch (only when the app has more than one language) */
+.dv-lang { border: 0; background: rgba(0, 0, 0, 0.07); color: inherit; font: inherit; font-size: 10px; font-weight: 700; padding: 1px 7px; border-radius: 99px; cursor: pointer; max-width: 92px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dv-browser-bar .dv-lang { margin-left: auto; font-size: 11px; }
+.dv-root[dir="rtl"] .dv-status, .dv-root[dir="rtl"] .dv-browser-bar { direction: ltr; }
+.dv-status-r { display: inline-flex; align-items: center; gap: 5px; }
+.dv-status .dv-lang { font-size: 9px; padding: 0 5px; letter-spacing: 0.02em; }

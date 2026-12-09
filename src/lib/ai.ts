@@ -18,6 +18,7 @@ export const aiApi = {
   saveKey: (key: string) => call<{ source: AiSource }>("POST", "/ai/key", { key }),
   forgetKey: () => call<{ source: AiSource }>("DELETE", "/ai/key"),
   ask: (body: { ask: string; app: unknown; history: { ask: string; reply: string }[] }) => call<AiAnswer>("POST", "/prompt", body),
+  translate: (body: { language: string; code: string; texts: string[]; context?: string }) => call<{ texts: string[] }>("POST", "/translate", body),
 };
 
 type Nullable<T> = { [K in keyof T]: T[K] | null };

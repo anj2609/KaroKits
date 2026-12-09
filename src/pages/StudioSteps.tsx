@@ -16,12 +16,16 @@ import { CATALOG } from "../catalog";
 import { analyzeIdea } from "../lib/match";
 import { ACCENTS, FONTS, RADII, SWATCHES, VIBES, onColor, sameTheme } from "../lib/theme";
 import { drawStoreIcon } from "../lib/storeIcon";
+import { LanguagesPanel } from "../components/Languages";
 
 export interface StepProps {
   app: CatalogApp;
   project: Project;
   update: (fn: (p: Project) => Project, meta?: { screen?: string; bump?: boolean; coalesce?: boolean }) => void;
   setScreen: (id: string) => void;
+  /** The language the preview is showing, and switching it */
+  previewLang?: string;
+  setPreviewLang?: (code: string) => void;
 }
 
 /* ------------------------------------------------------------------ */
@@ -506,11 +510,13 @@ export function ScreensStep({ app, project, update, setScreen }: StepProps) {
 /* 5. Words                                                            */
 /* ------------------------------------------------------------------ */
 
-export function WordsStep({ app, project, update, setScreen }: StepProps) {
+export function WordsStep({ app, project, update, setScreen, previewLang = "en", setPreviewLang = () => undefined }: StepProps) {
   const edits = Object.entries(project.texts);
   const screenName = (id: string) => allScreens(app, project).find((s) => s.screen.id === id)?.screen.name ?? id;
   return (
     <div className="step-body">
+      <LanguagesPanel app={app} project={project} update={update} previewLang={previewLang} setPreviewLang={setPreviewLang} />
+
       <div className="tap-hint">
         <span className="tap-finger">👆</span>
         <div>
