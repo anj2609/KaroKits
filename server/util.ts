@@ -39,7 +39,7 @@ export function findCommand(cmd: string): string | undefined {
 export const hasCommand = (cmd: string) => !!findCommand(cmd);
 
 /** Quote one argument for cmd.exe; refuses characters cmd.exe would still expand inside quotes */
-function cmdQuote(arg: string) {
+export function cmdQuote(arg: string) {
   if (/["%!\r\n]/.test(arg)) throw new StepError(`Can't pass ${JSON.stringify(arg.slice(0, 40))} to a .bat/.cmd tool on Windows (it contains " % ! or a line break)`);
   return /[\s&|<>^()]/.test(arg) || arg === "" ? `"${arg}"` : arg;
 }

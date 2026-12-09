@@ -11,7 +11,7 @@ import { call } from "./publishApi";
  * lives on the server only.
  */
 
-export type AiSource = "vault" | "env" | "none";
+export type AiSource = "vault" | "env" | "cli" | "none";
 
 export const aiApi = {
   status: () => call<{ source: AiSource }>("GET", "/ai"),
