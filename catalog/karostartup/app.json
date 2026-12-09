@@ -1,0 +1,2212 @@
+{
+  "id": "karostartup",
+  "name": "Karostartup",
+  "tagline": "India's startup news, funding rounds and founder stories in one app",
+  "highlight": "Breaking ticker, article reader with sign-up gate, Plus membership and brand directory",
+  "description": "The Karostartup newsroom as an app: Indian startup news, funding rounds, sector pulse and long reads, plus the Best Brands directory, 12 newsletters, Plus membership and podcasts. Founders can pitch their story, enquire about promotion or apply for internships, and the newsroom runs its desk, inbox, brand directory and readership insights from the web.",
+  "category": "Media & events",
+  "platform": "mobile",
+  "icon": "📰",
+  "tags": [
+    "startup news",
+    "funding",
+    "business news",
+    "newsletter",
+    "membership",
+    "brand directory",
+    "founders",
+    "newsroom"
+  ],
+  "keywords": [
+    "karostartup",
+    "karo startup",
+    "indian startup news",
+    "funding rounds",
+    "business analysis",
+    "inc42",
+    "yourstory",
+    "startup media",
+    "paywall",
+    "plus membership",
+    "share your story",
+    "press release",
+    "newsletters",
+    "podcasts",
+    "best brands"
+  ],
+  "inspiredBy": [
+    "Karostartup"
+  ],
+  "idealFor": [
+    "Startup and business news publishers",
+    "Digital newsrooms with a membership",
+    "Founder communities and media brands"
+  ],
+  "channels": [
+    "Android",
+    "iOS",
+    "Web",
+    "Web admin"
+  ],
+  "launchTime": "Launch in ~5 days",
+  "pricing": {
+    "tier": "Mobile Pro",
+    "oneTime": 150000,
+    "monthly": 10000,
+    "yearOne": 270000,
+    "trial": "2 days"
+  },
+  "theme": {
+    "primary": "#D10A11",
+    "accent": "#0A0A0A",
+    "mode": "light",
+    "font": "inter",
+    "radius": 6
+  },
+  "look": {
+    "design": "editorial"
+  },
+  "stack": [
+    "Flutter",
+    "Supabase",
+    "Vanilla JS CMS",
+    "Firebase Cloud Messaging"
+  ],
+  "roles": [
+    {
+      "id": "reader",
+      "name": "Reader",
+      "icon": "📖",
+      "description": "Reads the news, follows sectors, subscribes to newsletters and Plus"
+    },
+    {
+      "id": "newsroom",
+      "name": "Newsroom",
+      "icon": "🗞️",
+      "description": "Runs the desk, answers pitches and enquiries and tracks readership",
+      "platform": "web"
+    }
+  ],
+  "features": [
+    {
+      "id": "news",
+      "name": "News feed",
+      "icon": "📰",
+      "description": "Editor's picks, latest updates, top stories and most read.",
+      "core": true
+    },
+    {
+      "id": "articles",
+      "name": "Article reader",
+      "icon": "📖",
+      "description": "Summary, byline, bookmark, share and a free sign-up gate.",
+      "core": true
+    },
+    {
+      "id": "breaking",
+      "name": "Breaking ticker",
+      "icon": "🚨",
+      "description": "Breaking news banner and alerts."
+    },
+    {
+      "id": "sectors",
+      "name": "Sector pulse",
+      "icon": "🧭",
+      "description": "Fintech, D2C, SaaS and AI desks, long reads and founder profiles.",
+      "screen": "sectors"
+    },
+    {
+      "id": "brands",
+      "name": "Best Brands",
+      "icon": "🏆",
+      "description": "A directory of India's brands, filtered by sector and stage.",
+      "screen": "brands"
+    },
+    {
+      "id": "plus",
+      "name": "Plus membership",
+      "icon": "⭐",
+      "description": "₹499 a month or ₹4,999 a year for unlimited Plus stories and briefs.",
+      "screen": "plus"
+    },
+    {
+      "id": "newsletters",
+      "name": "Newsletters",
+      "icon": "✉️",
+      "description": "Twelve free newsletters, daily to quarterly.",
+      "screen": "newsletters"
+    },
+    {
+      "id": "podcasts",
+      "name": "Podcasts",
+      "icon": "🎙️",
+      "description": "Founder conversations on Spotify, Apple, YouTube and SoundCloud.",
+      "screen": "podcasts"
+    },
+    {
+      "id": "founders",
+      "name": "For founders",
+      "icon": "🚀",
+      "description": "Share your startup, get featured, partner, build your site.",
+      "screen": "founders"
+    },
+    {
+      "id": "internships",
+      "name": "Internships",
+      "icon": "🎓",
+      "description": "Paid, remote internships with applications and review.",
+      "screen": "talent"
+    },
+    {
+      "id": "contact",
+      "name": "Contact",
+      "icon": "💬",
+      "description": "Enquiry form, HQ map and social links.",
+      "screen": "contact"
+    },
+    {
+      "id": "polls",
+      "name": "Reader polls",
+      "icon": "🗳️",
+      "description": "Quick polls with live results."
+    },
+    {
+      "id": "streak",
+      "name": "Reading streak",
+      "icon": "🔥",
+      "description": "Daily reading streak to bring readers back."
+    },
+    {
+      "id": "bookmarks",
+      "name": "Bookmarks",
+      "icon": "🔖",
+      "description": "Save stories to read later."
+    },
+    {
+      "id": "inbox",
+      "name": "Newsroom inbox",
+      "icon": "📥",
+      "description": "Pitches, tips, ad and PR enquiries in one place.",
+      "screen": "inbox"
+    },
+    {
+      "id": "insights",
+      "name": "Insights",
+      "icon": "📊",
+      "description": "Readers, Plus members, open rates and most read.",
+      "screen": "insights"
+    }
+  ],
+  "screens": [
+    {
+      "id": "home",
+      "name": "Home",
+      "icon": "🏠",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Karostartup",
+          "subtitle": "India's business of business",
+          "avatar": "👤"
+        },
+        {
+          "type": "search",
+          "placeholder": "Search stories, startups, founders"
+        },
+        {
+          "type": "banner",
+          "text": "Breaking: Carlsberg set to start roadshow for $600 million India IPO",
+          "emoji": "🚨",
+          "feature": "breaking"
+        },
+        {
+          "type": "carousel",
+          "items": [
+            {
+              "emoji": "💳",
+              "tag": "Fintech",
+              "title": "POP partners with LazyPay to launch POPchop",
+              "subtitle": "Pay-in-3 for Gen Z ahead of the festive season · 5 Oct"
+            },
+            {
+              "emoji": "🏦",
+              "tag": "Banking",
+              "title": "Valmiki Leela Capital files five DRHPs in September",
+              "subtitle": "Aggregate issue size around ₹1,100 crore · 5 Oct"
+            },
+            {
+              "emoji": "🥜",
+              "tag": "D2C",
+              "title": "KisaanSay brings India's dry-fruit story this Diwali",
+              "subtitle": "From Kashmir to Konkan, with Baba Sehgal · 30 Sept"
+            },
+            {
+              "emoji": "📈",
+              "tag": "Fintech",
+              "title": "Groww begins US Stocks rollout",
+              "subtitle": "Live with select customers · 29 Sept"
+            },
+            {
+              "emoji": "🤝",
+              "tag": "Press releases",
+              "title": "Ten VC firms, 16 start-ups and one question",
+              "subtitle": "About building businesses in India · 29 Sept"
+            },
+            {
+              "emoji": "🎌",
+              "tag": "Press releases",
+              "title": "Canvas to launch India's first short-form anime series",
+              "subtitle": "Created by 30 Indian animators · 28 Sept"
+            }
+          ]
+        },
+        {
+          "type": "stories",
+          "items": [
+            {
+              "title": "Breaking",
+              "emoji": "🔥"
+            },
+            {
+              "title": "Funding",
+              "emoji": "💰"
+            },
+            {
+              "title": "AI",
+              "emoji": "🤖"
+            },
+            {
+              "title": "Fintech",
+              "emoji": "💳"
+            },
+            {
+              "title": "Startups",
+              "emoji": "🚀"
+            },
+            {
+              "title": "Markets",
+              "emoji": "📈"
+            },
+            {
+              "title": "Founders",
+              "emoji": "🧑‍💼"
+            },
+            {
+              "title": "Press",
+              "emoji": "📣"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Latest updates",
+          "items": [
+            {
+              "emoji": "🛡️",
+              "title": "Mangaluru's Zupple Labs wins DRDO's first-ever blockchain defence project",
+              "subtitle": "Startups · Today · 4 min read"
+            },
+            {
+              "emoji": "🚗",
+              "title": "Kia to invest $2 billion in second Andhra Pradesh plant",
+              "subtitle": "EV & Climate · Today · 3 min read"
+            },
+            {
+              "emoji": "🏪",
+              "title": "Trimy Tones expands across India with a franchise model",
+              "subtitle": "Press release · Today · 3 min read"
+            },
+            {
+              "emoji": "🏍️",
+              "title": "From rifle parts to road legend: the story behind the name Royal Enfield",
+              "subtitle": "Startups · Yesterday · 6 min read"
+            },
+            {
+              "emoji": "🤖",
+              "title": "AI concentration deepens as top deals take 72% of Indian startup funding",
+              "subtitle": "AI · Yesterday · 5 min read"
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "title": "Top stories",
+          "layout": "row",
+          "items": [
+            {
+              "emoji": "🛵",
+              "title": "Ola Electric narrows Q2 loss to Rs 362 crore as revenue drops 39%",
+              "subtitle": "EV & Climate · 3w ago · 4 min read",
+              "body": "Ola Electric's second-quarter net loss narrowed 13% to Rs 362 crore, but revenue fell 39% to Rs 421 crore as vehicle registrations slid. The company is closing its own stores and moving sales to about 700 dealer partners by March 2027.\n\nThe Bengaluru-based electric two-wheeler maker had reported a net loss of Rs 418 crore in the same quarter last year. Revenue from operations fell year-on-year as registrations declined through the quarter."
+            },
+            {
+              "emoji": "🖥️",
+              "title": "Jensen Huang resigns as Nvidia chief executive as Colette Kress takes interim control",
+              "subtitle": "Breaking · 3w ago · 3 min read"
+            },
+            {
+              "emoji": "🏅",
+              "title": "Burgundy Studio's first five months bring two national gold wins at the afaqs! Foxglove Awards",
+              "subtitle": "Press release · 3w ago · 3 min read"
+            },
+            {
+              "emoji": "🎮",
+              "title": "Moscow hosts international Counter-Strike 2 tournament; winners earn a PGL Major Singapore spot",
+              "subtitle": "Press release · 3w ago · 3 min read"
+            },
+            {
+              "emoji": "🎬",
+              "title": "Patri Sarkar 1942 trailer launched in Ishwarpur; Marathi historical film releases November 20",
+              "subtitle": "Press release · 3w ago · 2 min read"
+            }
+          ]
+        },
+        {
+          "type": "hero",
+          "title": "The 6-minute India business read",
+          "subtitle": "Free · weekdays at 8am IST · 80,000+ readers",
+          "cta": "Join the Morning Brief",
+          "emoji": "☀️",
+          "feature": "newsletters"
+        },
+        {
+          "type": "list",
+          "title": "Most read this week",
+          "items": [
+            {
+              "emoji": "🌀",
+              "title": "R.K. Pilot's 'Hand Rule' made it easier to understand cyclones and anticyclones",
+              "subtitle": "Press releases · 15.6K views · 4 min read"
+            },
+            {
+              "emoji": "🎵",
+              "title": "Keyur Sompura brings stories to life through lyrics and music with meaning",
+              "subtitle": "Press releases · 13.5K views · 4 min read"
+            },
+            {
+              "emoji": "💰",
+              "title": "Peak XV leads $42 million round in Simplismart as deep-tech investments accelerate",
+              "subtitle": "Funding · 11.4K views · 3 min read"
+            },
+            {
+              "emoji": "🦄",
+              "title": "Corma reaches $1 billion valuation in 98 days as Israeli cyber startups speed up",
+              "subtitle": "Startups · 11.3K views · 3 min read"
+            },
+            {
+              "emoji": "🔬",
+              "title": "Relsym Solutions raises seed round led by Ideaspring Capital for chip reliability software",
+              "subtitle": "Funding · 10.7K views · 3 min read"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "title": "More from Karostartup",
+          "items": [
+            {
+              "emoji": "🏆",
+              "title": "Best Brands",
+              "subtitle": "India's brands worth watching",
+              "link": "brands"
+            },
+            {
+              "emoji": "✉️",
+              "title": "Newsletters",
+              "subtitle": "12 free briefs, daily to quarterly",
+              "link": "newsletters"
+            },
+            {
+              "emoji": "🚀",
+              "title": "Share your story",
+              "subtitle": "Get your startup featured",
+              "link": "founders"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "latest",
+      "name": "Latest",
+      "icon": "⚡",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Latest news",
+          "subtitle": "Live · updated through the day",
+          "avatar": "👤"
+        },
+        {
+          "type": "search",
+          "placeholder": "Search the latest"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "All",
+            "Funding",
+            "Fintech",
+            "AI",
+            "Startups",
+            "Markets",
+            "Founders",
+            "Press releases",
+            "EV & Climate",
+            "D2C",
+            "SaaS",
+            "Policy",
+            "IPO"
+          ]
+        },
+        {
+          "type": "counter",
+          "items": [
+            {
+              "label": "Stories today",
+              "value": 48,
+              "live": true
+            },
+            {
+              "label": "Reading now",
+              "value": 3120,
+              "live": true
+            },
+            {
+              "label": "Deals this week",
+              "value": 37
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "title": "All latest",
+          "items": [
+            {
+              "emoji": "🎮",
+              "title": "Moscow International Game Week concludes its second edition",
+              "subtitle": "Press releases · 1h ago · 3 min read"
+            },
+            {
+              "emoji": "💰",
+              "title": "Indian consumer AI startups win VC funding as user retention becomes the primary test",
+              "subtitle": "Funding · 2h ago · 5 min read"
+            },
+            {
+              "emoji": "🎓",
+              "title": "Bengaluru Skill Summit 2026 ends with a focus on AI and future-ready skills",
+              "subtitle": "Press releases · 2h ago · 4 min read"
+            },
+            {
+              "emoji": "📊",
+              "title": "Ola Electric, HAL and Vodafone Idea headline a busy day of 369 Q2 earnings",
+              "subtitle": "Markets · 3h ago · 4 min read"
+            },
+            {
+              "emoji": "💳",
+              "title": "NPCI delays UPI MDR timeline as fintechs await fee clarity",
+              "subtitle": "Fintech · 3h ago · 4 min read"
+            },
+            {
+              "emoji": "📈",
+              "title": "MSCI November rejig set to bring $1.7 billion into Adani Green, LIC, Coforge and Meesho",
+              "subtitle": "Markets · 4h ago · 4 min read"
+            },
+            {
+              "emoji": "🧑‍💼",
+              "title": "Gaurav Munjal steps down as Unacademy CEO; Akhilendra Kumar takes charge",
+              "subtitle": "Founders · 5h ago · 3 min read"
+            },
+            {
+              "emoji": "🏋️",
+              "title": "From printed tees to India's gym floors: the story of Cult.fit",
+              "subtitle": "Startups · 6h ago · 7 min read"
+            },
+            {
+              "emoji": "₹",
+              "title": "The symbol you've typed a thousand times: the story of ₹",
+              "subtitle": "Fintech · 7h ago · 6 min read"
+            },
+            {
+              "emoji": "🚀",
+              "title": "Siggy launches out of stealth with $6 million pre-seed funding",
+              "subtitle": "Funding · 8h ago · 3 min read"
+            },
+            {
+              "emoji": "🚚",
+              "title": "Sennder secures €228 million in debt and equity to expand its platform and AI",
+              "subtitle": "Funding · 9h ago · 3 min read"
+            },
+            {
+              "emoji": "🔐",
+              "title": "TechD Cybersecurity reports 114% revenue growth in H1 FY27; order book crosses Rs 75 crore",
+              "subtitle": "Press releases · 10h ago · 4 min read"
+            },
+            {
+              "emoji": "🇮🇳",
+              "title": "India's startup ecosystem crosses 2.62 lakh startups and 25 lakh+ jobs",
+              "subtitle": "Startups · 11h ago · 4 min read"
+            },
+            {
+              "emoji": "🏦",
+              "title": "OnEMI Technology completes Rs 832 crore preferential issue for Kissht",
+              "subtitle": "Fintech · 12h ago · 3 min read"
+            },
+            {
+              "emoji": "⚖️",
+              "title": "Madras High Court issues notice on plea to cancel CULT trademark ahead of Cult.fit IPO",
+              "subtitle": "Press releases · Yesterday · 4 min read"
+            },
+            {
+              "emoji": "🧬",
+              "title": "The garage that believed before the banks did: the story of Biocon",
+              "subtitle": "Founders · Yesterday · 8 min read"
+            },
+            {
+              "emoji": "📉",
+              "title": "Qualcomm begins India layoffs as ex-employees share exit terms",
+              "subtitle": "Startups · Yesterday · 3 min read"
+            },
+            {
+              "emoji": "✈️",
+              "title": "OpenAI acquires AI travel startup Odessia to build direct booking",
+              "subtitle": "AI · Yesterday · 3 min read"
+            },
+            {
+              "emoji": "📈",
+              "title": "Nifty 500 beats Nasdaq and Nikkei with a 2.81% dollar return since June",
+              "subtitle": "Markets · 2d ago · 3 min read"
+            },
+            {
+              "emoji": "💹",
+              "title": "SoftBank gains $394 million on Lenskart and Meesho as Ola Electric drags returns",
+              "subtitle": "Startups · 2d ago · 4 min read"
+            },
+            {
+              "emoji": "🤖",
+              "title": "Nominal raises $240 million at a $3 billion valuation to scale hardware AI",
+              "subtitle": "Funding · 2d ago · 3 min read"
+            },
+            {
+              "emoji": "🚐",
+              "title": "Force Motors commits Rs 3,000 crore to scale van capacity and launch EVs",
+              "subtitle": "EV & Climate · 2d ago · 3 min read"
+            },
+            {
+              "emoji": "🔔",
+              "title": "Sebi approves IPOs for Razorpay, MakeMyTrip India and six others",
+              "subtitle": "Markets · 3d ago · 4 min read"
+            },
+            {
+              "emoji": "🏛️",
+              "title": "Australia plans a new AI regulator and criminal penalties after a security breach",
+              "subtitle": "Policy · 3d ago · 4 min read"
+            },
+            {
+              "emoji": "🔓",
+              "title": "Shares worth $35 billion set to unlock across 116 companies as IPO lock-ins expire",
+              "subtitle": "Markets · 3d ago · 4 min read"
+            }
+          ]
+        },
+        {
+          "type": "poll",
+          "question": "Which sector raises the most next quarter?",
+          "options": [
+            "AI",
+            "Fintech",
+            "D2C",
+            "EV & Climate"
+          ],
+          "votes": [
+            412,
+            288,
+            197,
+            143
+          ],
+          "feature": "polls"
+        }
+      ]
+    },
+    {
+      "id": "sectors",
+      "name": "Sectors",
+      "icon": "🧭",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Sector pulse",
+          "subtitle": "What's moving in each industry",
+          "avatar": "👤"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Fintech",
+            "D2C",
+            "SaaS",
+            "AI",
+            "EV & Climate",
+            "Markets",
+            "Funding",
+            "Policy"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "emoji": "🏆",
+              "title": "Best Brands directory",
+              "subtitle": "12 brands · $3.3B funding tracked",
+              "link": "brands"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Fintech",
+          "items": [
+            {
+              "emoji": "🏪",
+              "title": "NPCI to direct 5% of UPI merchant fees into a small-business expansion scheme",
+              "subtitle": "Fintech · Today · 3 min read"
+            },
+            {
+              "emoji": "💳",
+              "title": "NPCI delays UPI MDR timeline as fintechs await fee clarity",
+              "subtitle": "Fintech · 3h ago · 4 min read"
+            },
+            {
+              "emoji": "₹",
+              "title": "The symbol you've typed a thousand times: the story of ₹",
+              "subtitle": "Fintech · 7h ago · 6 min read"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "title": "D2C",
+          "items": [
+            {
+              "emoji": "🛏️",
+              "title": "Wakefit Q2 FY27 revenue grows 20% to Rs 452 crore as net profit stays flat",
+              "subtitle": "D2C · Today · 3 min read"
+            },
+            {
+              "emoji": "🛍️",
+              "title": "D2C startups scoop up every third Indian funding deal in October",
+              "subtitle": "D2C · Yesterday · 4 min read"
+            },
+            {
+              "emoji": "💍",
+              "title": "GIVA raises over $100 million in a round led by Multiples PE",
+              "subtitle": "D2C · 2d ago · 3 min read"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "title": "SaaS",
+          "items": [
+            {
+              "emoji": "🛒",
+              "title": "How Symple Ecom Solutions is helping 6,000+ sellers grow online",
+              "subtitle": "SaaS · Today · 5 min read"
+            },
+            {
+              "emoji": "🛡️",
+              "title": "JioShield launched: price, features, app and how it works",
+              "subtitle": "SaaS · Yesterday · 4 min read"
+            },
+            {
+              "emoji": "🎞️",
+              "title": "Geetanjali Om Parkash and Dr. Sehar Om Parkash make a historic Cannes debut",
+              "subtitle": "SaaS · 3d ago · 3 min read"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "title": "AI",
+          "items": [
+            {
+              "emoji": "🖥️",
+              "title": "Jensen Huang resigns as Nvidia chief executive as Colette Kress takes interim control",
+              "subtitle": "Breaking · 3w ago · 3 min read"
+            },
+            {
+              "emoji": "🤖",
+              "title": "AI concentration deepens as top deals take 72% of Indian startup funding",
+              "subtitle": "AI · Yesterday · 5 min read"
+            },
+            {
+              "emoji": "🔒",
+              "title": "OpenAI launches local API processing in India for enterprise data compliance",
+              "subtitle": "AI · 2d ago · 3 min read"
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "title": "The long read",
+          "layout": "row",
+          "items": [
+            {
+              "emoji": "⚖️",
+              "title": "ED attaches Rs 72 crore Parimatch assets as total seizures hit Rs 221 crore",
+              "subtitle": "Fintech · Long read · 7 min read",
+              "body": "The Enforcement Directorate has provisionally attached Rs 72 crore of assets linked to offshore betting platform Parimatch under the money laundering law, taking total attachments in the case to Rs 221 crore.\n\nThe investigation into the Curaçao-based entity has been running for months, with the agency tracing payments routed through mule accounts and payment intermediaries."
+            },
+            {
+              "emoji": "🧠",
+              "title": "Premji Invest's TK Kurien warns AI puts 20% of Indian tech jobs at risk by 2030",
+              "subtitle": "AI · Long read · 8 min read",
+              "body": "Premji Invest CEO TK Kurien warned that AI could put about a fifth of India's 6 million software jobs at risk by 2030, as software delivery models change fast.\n\nKurien also said he will step down from the $20 billion firm in March 2027, with CFO Ravi Kiran Vadapally set to take over."
+            },
+            {
+              "emoji": "🌀",
+              "title": "Atomberg sets Rs 120-127 IPO price band, targeting a $752 million valuation",
+              "subtitle": "IPO · Long read · 6 min read",
+              "body": "Atomberg Technologies fixed its IPO price band at Rs 120 to Rs 127 a share, valuing the company at about Rs 6,968.8 crore after the issue.\n\nThe Rs 1,329.4 crore issue opens on 11 December, joining a busy month of tech listings."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Founder profile",
+          "items": [
+            {
+              "emoji": "🌱",
+              "title": "India's 400+ incubators and what they really give founders",
+              "subtitle": "Founder profile · Featured · 6 min read",
+              "body": "India has more than 400 incubators supporting startups with mentorship, infrastructure and access to funding. They help early-stage companies get through the hard first years and scale."
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "title": "Read by the people building India",
+          "layout": "row",
+          "items": [
+            {
+              "emoji": "🇮🇳",
+              "title": "Narendra Modi",
+              "subtitle": "Prime Minister of India",
+              "action": "Follow"
+            },
+            {
+              "emoji": "📊",
+              "title": "Nithin Kamath",
+              "subtitle": "Founder & CEO, Zerodha",
+              "action": "Follow"
+            },
+            {
+              "emoji": "💄",
+              "title": "Falguni Nayar",
+              "subtitle": "Founder & CEO, Nykaa",
+              "action": "Follow"
+            },
+            {
+              "emoji": "💳",
+              "title": "Kunal Shah",
+              "subtitle": "Founder, Cred",
+              "action": "Follow"
+            },
+            {
+              "emoji": "🛵",
+              "title": "Bhavish Aggarwal",
+              "subtitle": "Co-founder, Ola",
+              "action": "Follow"
+            },
+            {
+              "emoji": "🏢",
+              "title": "Sridhar Vembu",
+              "subtitle": "Founder & CEO, Zoho",
+              "action": "Follow"
+            },
+            {
+              "emoji": "🌿",
+              "title": "Ghazal Alagh",
+              "subtitle": "Co-founder, Mamaearth",
+              "action": "Follow"
+            },
+            {
+              "emoji": "🎧",
+              "title": "Aman Gupta",
+              "subtitle": "Co-founder, boAt",
+              "action": "Follow"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plus",
+      "name": "Plus",
+      "icon": "⭐",
+      "blocks": [
+        {
+          "type": "hero",
+          "title": "Karostartup Plus",
+          "subtitle": "₹499/mo · ₹4,999/yr · GST inclusive",
+          "cta": "Get Plus membership",
+          "emoji": "⭐"
+        },
+        {
+          "type": "banner",
+          "text": "For the operators building India. The signal beneath the noise.",
+          "emoji": "📡"
+        },
+        {
+          "type": "list",
+          "title": "What's included",
+          "items": [
+            {
+              "emoji": "🔓",
+              "title": "Unlimited Plus stories",
+              "subtitle": "Every paywalled feature and deep-dive",
+              "body": "Every paywalled feature, investigation and deep-dive. No paywall, no limit, full archive access.",
+              "action": "Get Plus membership"
+            },
+            {
+              "emoji": "💰",
+              "title": "Weekly Funding Brief",
+              "subtitle": "Mondays at 7am IST",
+              "body": "The deals that mattered, the patterns we're watching and the names to know. Every Monday at 7am IST.",
+              "action": "Get Plus membership"
+            },
+            {
+              "emoji": "📝",
+              "title": "Founder Memo",
+              "subtitle": "Twice a month",
+              "body": "An operator-only newsletter. Off-the-record perspectives from founders, written for founders.",
+              "action": "Get Plus membership"
+            },
+            {
+              "emoji": "📊",
+              "title": "Research reports",
+              "subtitle": "Quarterly sector deep dives",
+              "body": "Proprietary data on fintech, SaaS, D2C, AI and climate: wherever the action is.",
+              "action": "Get Plus membership"
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "title": "Plans",
+          "layout": "grid",
+          "items": [
+            {
+              "emoji": "🗓️",
+              "title": "Yearly",
+              "subtitle": "Best value",
+              "meta": "₹4,999/yr",
+              "action": "Get Plus membership"
+            },
+            {
+              "emoji": "📅",
+              "title": "Monthly",
+              "subtitle": "Cancel anytime",
+              "meta": "₹499/mo",
+              "action": "Get Plus membership"
+            },
+            {
+              "emoji": "🎓",
+              "title": "Students",
+              "subtitle": "Verified student ID",
+              "meta": "50% off",
+              "action": "Request student discount"
+            },
+            {
+              "emoji": "👥",
+              "title": "Teams",
+              "subtitle": "5+ seats, one bill",
+              "meta": "Enterprise",
+              "action": "Contact sales"
+            }
+          ]
+        },
+        {
+          "type": "feed",
+          "posts": [
+            {
+              "author": "Ankur Shah",
+              "avatar": "🧑‍💼",
+              "time": "Founder, Loop Health",
+              "text": "The only India business publication I read end-to-end. The Funding Brief alone is worth the membership.",
+              "likes": 214,
+              "comments": 18
+            },
+            {
+              "author": "Riya Krishnan",
+              "avatar": "👩‍💼",
+              "time": "Partner, Stellaris VP",
+              "text": "Founder Memo is unusually honest. It reads like a peer wrote it, not a journalist trying to perform.",
+              "likes": 176,
+              "comments": 11
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Questions",
+          "items": [
+            {
+              "emoji": "?",
+              "title": "Can I cancel anytime?",
+              "body": "Yes. One click in your profile. No retention call, no win-back emails.",
+              "action": "Get Plus membership"
+            },
+            {
+              "emoji": "?",
+              "title": "Is there a team plan?",
+              "body": "Yes. For 5 or more seats there's enterprise pricing with one bill.",
+              "action": "Get Plus membership"
+            },
+            {
+              "emoji": "?",
+              "title": "Do you offer student discounts?",
+              "body": "50% off for verified students. Email us a photo of your student ID.",
+              "action": "Get Plus membership"
+            },
+            {
+              "emoji": "?",
+              "title": "What does Plus pay for?",
+              "body": "Our journalism, our reporters and the time it takes to do it right. No VC money, no native ads dressed as editorial.",
+              "action": "Get Plus membership"
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "label": "Already a member? Go to You"
+        }
+      ]
+    },
+    {
+      "id": "account",
+      "name": "You",
+      "icon": "👤",
+      "blocks": [
+        {
+          "type": "profile",
+          "name": "Welcome, reader",
+          "subtitle": "Sign in to save stories",
+          "emoji": "👤"
+        },
+        {
+          "type": "button",
+          "label": "Sign up with Google"
+        },
+        {
+          "type": "list",
+          "title": "Explore",
+          "items": [
+            {
+              "emoji": "🏆",
+              "title": "Best Brands",
+              "subtitle": "Directory of India's brands",
+              "link": "brands"
+            },
+            {
+              "emoji": "✉️",
+              "title": "Newsletters",
+              "subtitle": "Pick the briefs you want",
+              "link": "newsletters"
+            },
+            {
+              "emoji": "🎙️",
+              "title": "Podcasts",
+              "subtitle": "Conversations with founders",
+              "link": "podcasts"
+            },
+            {
+              "emoji": "🚀",
+              "title": "For founders",
+              "subtitle": "Share your story, get featured, internships",
+              "link": "founders"
+            },
+            {
+              "emoji": "💬",
+              "title": "Contact us",
+              "subtitle": "Promote, advertise, send a tip",
+              "link": "contact"
+            }
+          ]
+        },
+        {
+          "type": "streak",
+          "days": 6,
+          "label": "Day reading streak",
+          "feature": "streak"
+        },
+        {
+          "type": "list",
+          "title": "Saved stories",
+          "feature": "bookmarks",
+          "items": [
+            {
+              "emoji": "🛵",
+              "title": "Ola Electric narrows Q2 loss to Rs 362 crore as revenue drops 39%",
+              "subtitle": "EV & Climate · 3w ago · 4 min read",
+              "body": "Ola Electric's second-quarter net loss narrowed 13% to Rs 362 crore, but revenue fell 39% to Rs 421 crore as vehicle registrations slid. The company is closing its own stores and moving sales to about 700 dealer partners by March 2027.\n\nThe Bengaluru-based electric two-wheeler maker had reported a net loss of Rs 418 crore in the same quarter last year. Revenue from operations fell year-on-year as registrations declined through the quarter."
+            },
+            {
+              "emoji": "🧠",
+              "title": "Premji Invest's TK Kurien warns AI puts 20% of Indian tech jobs at risk by 2030",
+              "subtitle": "AI · Long read · 8 min read",
+              "body": "Premji Invest CEO TK Kurien warned that AI could put about a fifth of India's 6 million software jobs at risk by 2030, as software delivery models change fast.\n\nKurien also said he will step down from the $20 billion firm in March 2027, with CFO Ravi Kiran Vadapally set to take over."
+            },
+            {
+              "emoji": "🏋️",
+              "title": "From printed tees to India's gym floors: the story of Cult.fit",
+              "subtitle": "Startups · 6h ago · 7 min read"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "title": "My newsletters",
+          "items": [
+            {
+              "emoji": "☀️",
+              "title": "Morning Brief",
+              "subtitle": "Daily · 8am IST",
+              "meta": "On",
+              "action": "Update preferences"
+            },
+            {
+              "emoji": "💰",
+              "title": "Weekly Funding Brief",
+              "subtitle": "Mondays · 7am IST",
+              "meta": "On",
+              "action": "Update preferences"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "title": "About",
+          "items": [
+            {
+              "emoji": "📜",
+              "title": "Editorial policy",
+              "subtitle": "How we report and correct",
+              "action": "Done"
+            },
+            {
+              "emoji": "🔒",
+              "title": "Privacy",
+              "subtitle": "What we collect and why",
+              "action": "Done"
+            },
+            {
+              "emoji": "📄",
+              "title": "Terms",
+              "subtitle": "Using Karostartup",
+              "action": "Done"
+            },
+            {
+              "emoji": "🍪",
+              "title": "Cookies",
+              "subtitle": "Essential cookies only by default",
+              "action": "Done"
+            }
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Help shape Karostartup: take our 2-minute reader survey",
+          "emoji": "📝"
+        },
+        {
+          "type": "banner",
+          "text": "© 2026 Karostartup. Built and maintained by Hebrew Technologies.",
+          "emoji": "©️"
+        }
+      ]
+    },
+    {
+      "id": "brands",
+      "name": "Best Brands",
+      "icon": "🏆",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Brand directory",
+          "subtitle": "India's brands worth watching",
+          "avatar": "👤"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Brands listed",
+              "value": "12"
+            },
+            {
+              "label": "Funding tracked",
+              "value": "$3.3B"
+            },
+            {
+              "label": "Sectors",
+              "value": "6"
+            }
+          ]
+        },
+        {
+          "type": "search",
+          "placeholder": "Search brands"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "All sectors",
+            "AI",
+            "AI & Deeptech",
+            "D2C",
+            "EV & Climate",
+            "Fintech",
+            "SaaS"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Most funded first",
+          "items": [
+            {
+              "emoji": "⚡",
+              "title": "Zepto",
+              "subtitle": "D2C · Mumbai · Est. 2021 · Series D+",
+              "meta": "$1.3B raised",
+              "body": "10-minute delivery startup taking on Blinkit and Instamart in the quick-commerce wars.",
+              "action": "Follow brand"
+            },
+            {
+              "emoji": "💳",
+              "title": "Cred",
+              "subtitle": "Fintech · Bengaluru · Est. 2018 · Series D+",
+              "meta": "$800M raised",
+              "body": "Member-only credit card payment app for high-trust consumers, building a flywheel of premium financial products.",
+              "action": "Follow brand"
+            },
+            {
+              "emoji": "💸",
+              "title": "Razorpay",
+              "subtitle": "Fintech · Bengaluru · Est. 2014 · Late stage",
+              "meta": "$740M raised",
+              "body": "India's leading payments and business banking platform, processing a meaningful share of online commerce.",
+              "action": "Follow brand"
+            },
+            {
+              "emoji": "🔋",
+              "title": "Zarya Mobility",
+              "subtitle": "EV & Climate · Chennai · Est. 2018 · Series C",
+              "meta": "$210M raised",
+              "body": "Electric two-wheelers and battery-swap infrastructure for urban delivery riders.",
+              "action": "Follow brand"
+            },
+            {
+              "emoji": "🏦",
+              "title": "FinKart",
+              "subtitle": "Fintech · Bengaluru · Est. 2019 · Series C",
+              "meta": "$142M raised",
+              "body": "Digital lending for Tier-2 and Tier-3 India through neo-bank and NBFC partnerships.",
+              "action": "Follow brand"
+            },
+            {
+              "emoji": "🧾",
+              "title": "VyaparFlow",
+              "subtitle": "SaaS · Pune · Est. 2020 · Series B",
+              "meta": "$48M raised",
+              "body": "ERP and accounting software for India's 60 million MSMEs.",
+              "action": "Follow brand"
+            },
+            {
+              "emoji": "🗣️",
+              "title": "Sarvam AI",
+              "subtitle": "AI · Bengaluru · Est. 2023 · Series A",
+              "meta": "$41M raised",
+              "body": "India-focused foundation model startup building voice-first LLMs for Indian languages.",
+              "action": "Follow brand"
+            },
+            {
+              "emoji": "👩‍💼",
+              "title": "ShaktiPay",
+              "subtitle": "Fintech · Hyderabad · Est. 2022 · Series A",
+              "meta": "$22M raised",
+              "body": "Payments and credit infrastructure for women-led microbusinesses in semi-urban India.",
+              "action": "Follow brand"
+            },
+            {
+              "emoji": "🌾",
+              "title": "Karoda Foods",
+              "subtitle": "D2C · Mumbai · Est. 2021 · Series A",
+              "meta": "$19M raised",
+              "body": "Millet-based snacking and breakfast brand sold across modern trade and quick commerce.",
+              "action": "Follow brand"
+            },
+            {
+              "emoji": "🧠",
+              "title": "Pravaha AI",
+              "subtitle": "AI & Deeptech · Bengaluru · Est. 2023 · Seed",
+              "meta": "$9M raised",
+              "body": "Open-weight Indic language models and inference infrastructure for Indian enterprises.",
+              "action": "Follow brand"
+            },
+            {
+              "emoji": "📊",
+              "title": "Zerodha",
+              "subtitle": "Fintech · Bengaluru · Est. 2010 · Public",
+              "meta": "Undisclosed",
+              "body": "India's largest retail stockbroker. Bootstrapped, profitable and unusual.",
+              "action": "Follow brand"
+            },
+            {
+              "emoji": "🏢",
+              "title": "Zoho",
+              "subtitle": "SaaS · Chennai · Est. 1996 · Late stage",
+              "meta": "Undisclosed",
+              "body": "Chennai-headquartered SaaS major. Profitable, private and a quiet powerhouse of Indian software.",
+              "action": "Follow brand"
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "label": "Share your startup"
+        }
+      ]
+    },
+    {
+      "id": "newsletters",
+      "name": "Newsletters",
+      "icon": "✉️",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Newsletters",
+          "subtitle": "Pick the cadence that fits your inbox",
+          "avatar": "👤"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "All",
+            "Daily",
+            "Weekly",
+            "Monthly"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "All newsletters",
+          "items": [
+            {
+              "emoji": "☀️",
+              "title": "Morning Brief",
+              "subtitle": "Daily · The 6-minute India business read. Every weekday at 8am IST.",
+              "meta": "Free",
+              "body": "The 6-minute India business read. Every weekday at 8am IST.",
+              "action": "Sign up free"
+            },
+            {
+              "emoji": "🌙",
+              "title": "Markets Tonight",
+              "subtitle": "Daily · Public-market closing brief for Indian internet stocks.",
+              "meta": "Free",
+              "body": "Public-market closing brief for Indian internet stocks.",
+              "action": "Sign up free"
+            },
+            {
+              "emoji": "📝",
+              "title": "Founder Memo",
+              "subtitle": "Monthly · Operator-only insights for people building. Twice a month.",
+              "meta": "Free",
+              "body": "Operator-only insights for people building. Twice a month.",
+              "action": "Sign up free"
+            },
+            {
+              "emoji": "🔬",
+              "title": "Research Quarterly",
+              "subtitle": "Monthly · Sector deep-dives and proprietary data, four times a year.",
+              "meta": "Free",
+              "body": "Sector deep-dives and proprietary data, four times a year.",
+              "action": "Sign up free"
+            },
+            {
+              "emoji": "🎓",
+              "title": "Student Edition",
+              "subtitle": "Monthly · A free monthly digest for college students entering business.",
+              "meta": "Free",
+              "body": "A free monthly digest for college students entering business.",
+              "action": "Sign up free"
+            },
+            {
+              "emoji": "🛍️",
+              "title": "D2C Weekly",
+              "subtitle": "Weekly · Consumer brands, quick commerce and the new Indian retail.",
+              "meta": "Free",
+              "body": "Consumer brands, quick commerce and the new Indian retail.",
+              "action": "Sign up free"
+            },
+            {
+              "emoji": "☁️",
+              "title": "SaaS India",
+              "subtitle": "Weekly · Vertical SaaS, enterprise software and Indian software exports.",
+              "meta": "Free",
+              "body": "Vertical SaaS, enterprise software and Indian software exports.",
+              "action": "Sign up free"
+            },
+            {
+              "emoji": "🏛️",
+              "title": "Policy Pulse",
+              "subtitle": "Weekly · RBI, SEBI, the Ministry of Heavy Industries: what the regulator just did.",
+              "meta": "Free",
+              "body": "RBI, SEBI, the Ministry of Heavy Industries: what the regulator just did.",
+              "action": "Sign up free"
+            },
+            {
+              "emoji": "💰",
+              "title": "Weekly Funding Brief",
+              "subtitle": "Weekly · Every deal that mattered last week. Mondays at 7am IST.",
+              "meta": "Free",
+              "body": "Every deal that mattered last week. Mondays at 7am IST.",
+              "action": "Sign up free"
+            },
+            {
+              "emoji": "🤖",
+              "title": "AI India",
+              "subtitle": "Weekly · Foundation models, Indic language AI and applied AI in Indian enterprise.",
+              "meta": "Free",
+              "body": "Foundation models, Indic language AI and applied AI in Indian enterprise.",
+              "action": "Sign up free"
+            },
+            {
+              "emoji": "🌱",
+              "title": "Climate Brief",
+              "subtitle": "Weekly · EVs, energy, climate tech and the green industrial economy.",
+              "meta": "Free",
+              "body": "EVs, energy, climate tech and the green industrial economy.",
+              "action": "Sign up free"
+            },
+            {
+              "emoji": "📬",
+              "title": "Funding Weekly",
+              "subtitle": "Weekly · Every deal that closed in Indian startups this week, with our take.",
+              "meta": "Free",
+              "body": "Every deal that closed in Indian startups this week, with our take.",
+              "action": "Sign up free"
+            }
+          ]
+        },
+        {
+          "type": "banner",
+          "text": "Read by 80,000+ founders, investors and operators",
+          "emoji": "📬"
+        }
+      ]
+    },
+    {
+      "id": "podcasts",
+      "name": "Podcasts",
+      "icon": "🎙️",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Karostartup Podcasts",
+          "subtitle": "Conversations with the people building India",
+          "avatar": "👤"
+        },
+        {
+          "type": "hero",
+          "title": "Season 1 is being recorded",
+          "subtitle": "Free · founder interviews, coming soon",
+          "cta": "Join the launch list",
+          "emoji": "🎧"
+        },
+        {
+          "type": "list",
+          "title": "Listen wherever you like",
+          "items": [
+            {
+              "emoji": "🟢",
+              "title": "Spotify",
+              "subtitle": "Follow the show",
+              "action": "Follow"
+            },
+            {
+              "emoji": "🟣",
+              "title": "Apple Podcasts",
+              "subtitle": "Follow the show",
+              "action": "Follow"
+            },
+            {
+              "emoji": "🔴",
+              "title": "YouTube",
+              "subtitle": "Subscribe to the channel",
+              "action": "Follow"
+            },
+            {
+              "emoji": "🟠",
+              "title": "SoundCloud",
+              "subtitle": "Follow the show",
+              "action": "Follow"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "founders",
+      "name": "For founders",
+      "icon": "🚀",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Work with Karostartup",
+          "subtitle": "Get featured, partner or build",
+          "avatar": "👤"
+        },
+        {
+          "type": "cards",
+          "title": "Reach 80,000+ founders",
+          "layout": "grid",
+          "items": [
+            {
+              "emoji": "📣",
+              "title": "Get featured",
+              "subtitle": "Featured stories, paid promotion, newsletter ads",
+              "body": "Featured stories, paid promotion and newsletter ads that reach 80,000+ founders.",
+              "action": "Enquire now"
+            },
+            {
+              "emoji": "🤝",
+              "title": "Become a partner",
+              "subtitle": "Research, events, sponsorships",
+              "body": "Co-published research, event partnerships and content sponsorships.",
+              "action": "Enquire now"
+            },
+            {
+              "emoji": "🛠️",
+              "title": "Build your site",
+              "subtitle": "Karostartup Studio",
+              "body": "Website, brand, content and launch comms, shipped end-to-end by Karostartup Studio.",
+              "action": "Enquire now"
+            },
+            {
+              "emoji": "🕵️",
+              "title": "Send a tip",
+              "subtitle": "Tell the newsroom",
+              "body": "Know something the newsroom should? Tips are kept confidential.",
+              "action": "Send a tip"
+            }
+          ]
+        },
+        {
+          "type": "form",
+          "fields": [
+            "Your name",
+            "Email",
+            "Phone",
+            "Company name",
+            "Sector",
+            "Stage",
+            "Why is this story worth telling?"
+          ],
+          "submit": "Send to editorial"
+        },
+        {
+          "type": "banner",
+          "text": "We read every pitch. Most hear back within 24-48 hours.",
+          "emoji": "⏱️"
+        },
+        {
+          "type": "list",
+          "title": "What makes a story stand out",
+          "items": [
+            {
+              "emoji": "🎯",
+              "title": "Specific milestones",
+              "subtitle": "A launch, a round, a first customer, with dates"
+            },
+            {
+              "emoji": "📊",
+              "title": "Real numbers",
+              "subtitle": "Revenue, users or growth you can stand behind"
+            },
+            {
+              "emoji": "🔀",
+              "title": "Contrarian choices",
+              "subtitle": "What you did differently, and why"
+            },
+            {
+              "emoji": "🎙️",
+              "title": "On the record",
+              "subtitle": "Founders willing to be named and quoted"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Internships · remote, paid",
+          "feature": "internships",
+          "items": [
+            {
+              "emoji": "📰",
+              "title": "Newsroom intern",
+              "subtitle": "Editorial · 3-6 months · remote",
+              "meta": "₹15-25k/mo",
+              "body": "Pitch and write 2-3 stories a week across funding, founders and sectors. Closely mentored, with a real byline on every published piece.",
+              "action": "Apply now"
+            },
+            {
+              "emoji": "🎨",
+              "title": "Design intern",
+              "subtitle": "Design · 3-6 months · remote",
+              "meta": "₹15-25k/mo",
+              "body": "Visual stories, infographics and story-page layouts. Strong typography sense needed; motion or data-viz is a bonus.",
+              "action": "Apply now"
+            },
+            {
+              "emoji": "📈",
+              "title": "Growth intern",
+              "subtitle": "Growth · 3-6 months · remote",
+              "meta": "₹15-30k/mo",
+              "body": "Drive newsletter signups and Plus subscriptions. Run experiments and own a number.",
+              "action": "Apply now"
+            },
+            {
+              "emoji": "💻",
+              "title": "Engineering intern",
+              "subtitle": "Engineering · 3-6 months · remote",
+              "meta": "₹20-35k/mo",
+              "body": "Ship features on the editorial CMS and reader experience. Read code, write code, deploy on day one.",
+              "action": "Apply now"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "name": "Contact",
+      "icon": "💬",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Get in touch",
+          "subtitle": "Replies within 1-2 business days",
+          "avatar": "👤"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Promote your startup",
+            "Advertise",
+            "Send a tip",
+            "PR / Press",
+            "Partnership",
+            "Careers",
+            "General"
+          ]
+        },
+        {
+          "type": "form",
+          "fields": [
+            "Your name",
+            "Email",
+            "Phone",
+            "Company name (optional)",
+            "Subject",
+            "Message"
+          ],
+          "submit": "Send message"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "General reply",
+              "value": "1-2 days"
+            },
+            {
+              "label": "Business reply",
+              "value": "24 hrs"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Our office",
+          "items": [
+            {
+              "emoji": "📍",
+              "title": "Karostartup HQ",
+              "subtitle": "C-58, Sector 63, Noida, Uttar Pradesh",
+              "meta": "Mon-Fri",
+              "action": "Get directions",
+              "body": "Visits by appointment. Write to us first and we'll set a time."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Follow Karostartup",
+          "items": [
+            {
+              "emoji": "💬",
+              "title": "WhatsApp newsroom alerts",
+              "subtitle": "Breaking news on WhatsApp",
+              "action": "Join the WhatsApp alerts"
+            },
+            {
+              "emoji": "𝕏",
+              "title": "X (Twitter)",
+              "subtitle": "@karo_startup",
+              "action": "Follow"
+            },
+            {
+              "emoji": "💼",
+              "title": "LinkedIn",
+              "subtitle": "Karo Startup",
+              "action": "Follow"
+            },
+            {
+              "emoji": "▶️",
+              "title": "YouTube",
+              "subtitle": "@karostartup",
+              "action": "Follow"
+            },
+            {
+              "emoji": "📸",
+              "title": "Instagram",
+              "subtitle": "@karo_startup_",
+              "action": "Follow"
+            },
+            {
+              "emoji": "👍",
+              "title": "Facebook",
+              "subtitle": "karostartup",
+              "action": "Follow"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "desk",
+      "name": "Newsroom",
+      "icon": "🗞️",
+      "role": "newsroom",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Newsroom desk",
+          "subtitle": "KaroStartup News Engine · today",
+          "avatar": "🗞️"
+        },
+        {
+          "type": "counter",
+          "items": [
+            {
+              "label": "Reading now",
+              "value": 3120,
+              "live": true
+            },
+            {
+              "label": "Stories today",
+              "value": 48,
+              "live": true
+            },
+            {
+              "label": "Newsletter readers",
+              "value": 80400,
+              "suffix": "+"
+            }
+          ]
+        },
+        {
+          "type": "kanban",
+          "columns": [
+            {
+              "title": "Pitches",
+              "cards": [
+                "Simplismart follow-up",
+                "Zupple Labs founder interview"
+              ]
+            },
+            {
+              "title": "Writing",
+              "cards": [
+                "UPI MDR explainer",
+                "Atomberg IPO day-one"
+              ]
+            },
+            {
+              "title": "Editing",
+              "cards": [
+                "Story of Biocon",
+                "Q2 earnings wrap"
+              ]
+            },
+            {
+              "title": "Published",
+              "cards": [
+                "Ola Electric Q2",
+                "Sebi IPO approvals"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Headline",
+            "Section",
+            "Status",
+            "Views"
+          ],
+          "rows": [
+            [
+              "Ola Electric narrows Q2 loss",
+              "EV & Climate",
+              "Published",
+              "9.8K"
+            ],
+            [
+              "Sebi approves Razorpay IPO",
+              "Markets",
+              "Published",
+              "8.1K"
+            ],
+            [
+              "UPI MDR explainer",
+              "Fintech",
+              "Writing",
+              "–"
+            ],
+            [
+              "Atomberg IPO day-one",
+              "IPO",
+              "Scheduled 11 Dec",
+              "–"
+            ],
+            [
+              "Story of Biocon",
+              "Founders",
+              "Editing",
+              "–"
+            ]
+          ]
+        },
+        {
+          "type": "button",
+          "label": "Write a story"
+        }
+      ]
+    },
+    {
+      "id": "inbox",
+      "name": "Inbox",
+      "icon": "📥",
+      "role": "newsroom",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Inbox",
+          "subtitle": "Contact forms, pitches and tips",
+          "avatar": "📥"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "All",
+            "Promote",
+            "Advertise",
+            "Tip",
+            "PR / Press",
+            "Partnership",
+            "Careers",
+            "Pitches"
+          ]
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "New today",
+              "value": "23"
+            },
+            {
+              "label": "Avg first reply",
+              "value": "6 hrs"
+            },
+            {
+              "label": "Pitches this week",
+              "value": "64"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "From",
+            "Type",
+            "Subject",
+            "Received"
+          ],
+          "rows": [
+            [
+              "Ritika · Seedling Labs",
+              "Pitch",
+              "Seed round, agritech",
+              "10 min ago"
+            ],
+            [
+              "Arjun · BluePeak",
+              "Advertise",
+              "Newsletter ads in Morning Brief",
+              "35 min ago"
+            ],
+            [
+              "Anonymous",
+              "Tip",
+              "Layoffs at a Series C fintech",
+              "1 hr ago"
+            ],
+            [
+              "Meera · Brightline PR",
+              "PR / Press",
+              "Product launch embargo",
+              "2 hrs ago"
+            ],
+            [
+              "Kabir · NorthStar VC",
+              "Partnership",
+              "Co-published D2C report",
+              "3 hrs ago"
+            ],
+            [
+              "Sana",
+              "Careers",
+              "Newsroom intern application",
+              "5 hrs ago"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Karostartup Studio leads",
+          "items": [
+            {
+              "emoji": "🛠️",
+              "title": "Website + brand for a D2C launch",
+              "subtitle": "Build your site · Bengaluru",
+              "meta": "New",
+              "action": "Reply"
+            },
+            {
+              "emoji": "🛠️",
+              "title": "Launch comms for Series A",
+              "subtitle": "Build your site · Gurugram",
+              "meta": "Call booked",
+              "action": "Reply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "directory",
+      "name": "Brand directory",
+      "icon": "🏷️",
+      "role": "newsroom",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Brand directory",
+          "subtitle": "12 brands · $3.3B tracked",
+          "avatar": "👤"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Brand",
+            "Sector",
+            "Stage",
+            "Raised",
+            "HQ"
+          ],
+          "rows": [
+            [
+              "Zepto",
+              "D2C",
+              "Series D+",
+              "$1.3B",
+              "Mumbai"
+            ],
+            [
+              "Cred",
+              "Fintech",
+              "Series D+",
+              "$800M",
+              "Bengaluru"
+            ],
+            [
+              "Razorpay",
+              "Fintech",
+              "Late stage",
+              "$740M",
+              "Bengaluru"
+            ],
+            [
+              "Zarya Mobility",
+              "EV & Climate",
+              "Series C",
+              "$210M",
+              "Chennai"
+            ],
+            [
+              "FinKart",
+              "Fintech",
+              "Series C",
+              "$142M",
+              "Bengaluru"
+            ],
+            [
+              "VyaparFlow",
+              "SaaS",
+              "Series B",
+              "$48M",
+              "Pune"
+            ],
+            [
+              "Sarvam AI",
+              "AI",
+              "Series A",
+              "$41M",
+              "Bengaluru"
+            ],
+            [
+              "ShaktiPay",
+              "Fintech",
+              "Series A",
+              "$22M",
+              "Hyderabad"
+            ],
+            [
+              "Karoda Foods",
+              "D2C",
+              "Series A",
+              "$19M",
+              "Mumbai"
+            ],
+            [
+              "Pravaha AI",
+              "AI & Deeptech",
+              "Seed",
+              "$9M",
+              "Bengaluru"
+            ],
+            [
+              "Zerodha",
+              "Fintech",
+              "Public",
+              "Undisclosed",
+              "Bengaluru"
+            ],
+            [
+              "Zoho",
+              "SaaS",
+              "Late stage",
+              "Undisclosed",
+              "Chennai"
+            ]
+          ]
+        },
+        {
+          "type": "button",
+          "label": "Add a brand"
+        }
+      ]
+    },
+    {
+      "id": "talent",
+      "name": "Interns",
+      "icon": "🎓",
+      "role": "newsroom",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Internship applications",
+          "subtitle": "Newsroom · design · growth · engineering",
+          "avatar": "🎓"
+        },
+        {
+          "type": "swipe",
+          "title": "Review applicants",
+          "left": "Pass",
+          "right": "Shortlist",
+          "items": [
+            {
+              "emoji": "📰",
+              "title": "Sana Q.",
+              "subtitle": "Newsroom intern · Delhi University · 3 published clips",
+              "meta": "2027"
+            },
+            {
+              "emoji": "💻",
+              "title": "Rohan M.",
+              "subtitle": "Engineering intern · IIIT Hyderabad · GitHub linked",
+              "meta": "2026"
+            },
+            {
+              "emoji": "🎨",
+              "title": "Isha K.",
+              "subtitle": "Design intern · NID · data-viz portfolio",
+              "meta": "2027"
+            },
+            {
+              "emoji": "📈",
+              "title": "Aditya P.",
+              "subtitle": "Growth intern · NMIMS · ran a 20k newsletter",
+              "meta": "2026"
+            }
+          ]
+        },
+        {
+          "type": "kanban",
+          "columns": [
+            {
+              "title": "Applied",
+              "cards": [
+                "Sana Q.",
+                "Rohan M.",
+                "Isha K."
+              ]
+            },
+            {
+              "title": "Call",
+              "cards": [
+                "Aditya P."
+              ]
+            },
+            {
+              "title": "Offer",
+              "cards": [
+                "Neha S."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "insights",
+      "name": "Insights",
+      "icon": "📊",
+      "role": "newsroom",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Insights",
+          "subtitle": "Readers, members and newsletters",
+          "avatar": "📊"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "label": "Readers this week",
+              "value": "1.9L"
+            },
+            {
+              "label": "Plus members",
+              "value": "2,340"
+            },
+            {
+              "label": "Open rate",
+              "value": "48%"
+            },
+            {
+              "label": "Signups today",
+              "value": "312"
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "title": "Daily readers, last 14 days",
+          "kind": "line",
+          "values": [
+            21,
+            23,
+            22,
+            26,
+            25,
+            27,
+            31,
+            29,
+            30,
+            33,
+            32,
+            35,
+            38,
+            36
+          ]
+        },
+        {
+          "type": "chart",
+          "title": "Stories by section this week",
+          "kind": "bar",
+          "values": [
+            42,
+            35,
+            31,
+            28,
+            22,
+            18,
+            12
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Most read this week",
+            "Section",
+            "Views"
+          ],
+          "rows": [
+            [
+              "R.K. Pilot's 'Hand Rule'",
+              "Press releases",
+              "15.6K"
+            ],
+            [
+              "Keyur Sompura's music",
+              "Press releases",
+              "13.5K"
+            ],
+            [
+              "Peak XV leads $42M in Simplismart",
+              "Funding",
+              "11.4K"
+            ],
+            [
+              "Corma hits $1B in 98 days",
+              "Startups",
+              "11.3K"
+            ],
+            [
+              "Relsym Solutions seed round",
+              "Funding",
+              "10.7K"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

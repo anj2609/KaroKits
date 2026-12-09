@@ -57,7 +57,7 @@ const SCHEMA = {
             radius: nullable({ type: "integer", description: "corner roundness 0-28" }),
           }),
           obj("look", {
-            design: nullable({ enum: ["soft", "bold", "glass"] }),
+            design: nullable({ enum: ["soft", "bold", "glass", "editorial"] }),
             icons: nullable({ enum: ["tiles", "real", "brand"] }),
             iconSize: nullable({ enum: ["small", "normal", "large"] }),
             text: nullable({ enum: ["small", "normal", "large"] }),
@@ -87,7 +87,7 @@ const SYSTEM = `You edit a mobile app that a small-business owner is building in
 
 How the app is built, and so what you can change:
 - theme: brand colour (primary), accent colour, light or dark mode, font, corner roundness.
-- look: design style (soft = calm pastel, bold = vibrant, glass = premium), icon style (tiles = flat pastel tiles, real = realistic 3D emoji with no tile, brand = icons on brand-colour tiles), icon size, text size, spacing (density).
+- look: design style (soft = calm pastel, bold = vibrant, glass = premium, editorial = flat newspaper style with no emoji tiles, for news, finance and professional apps), icon style (tiles = flat pastel tiles, real = realistic 3D emoji with no tile, brand = icons on brand-colour tiles), icon size, text size, spacing (density).
 - app: the app's name, tagline and emoji icon.
 - text: every piece of wording on every screen has a key. Change wording only through these keys, using the exact key strings you were given. Keep the length close to the original so it fits the layout.
 - screen: rename a screen, change its tab emoji, or show / hide it. Hidden screens are listed with hidden: true.

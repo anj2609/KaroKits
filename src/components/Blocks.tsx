@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useId, useRef, useState } from "react";
 import type { Block, Item } from "../catalog/types";
-import { Tap, usePlay } from "./Play";
+import { Tap, usePlay, isArticle } from "./Play";
 import { RichBlock } from "./RichBlocks";
 import { useLive, chatKey, type ChatMsg } from "../runtime/live";
 import { useData } from "../engine/store";
@@ -73,7 +73,7 @@ function Txt({ field, value, className }: { field: string; value: string; classN
 
 function ItemRow({ item, i, base, onTap }: { item: Item; i: number; base: string; onTap: () => void }) {
   return (
-    <Tap className="dv-row" onTap={onTap}>
+    <Tap className={`dv-row${isArticle(item) ? " is-article" : ""}`} onTap={onTap}>
       {item.emoji && <div className="dv-row-icon" style={hueOf(item.title)}>{item.emoji}</div>}
       <div className="dv-row-text">
         <Txt field={`${base}.${i}.title`} value={item.title} className="dv-row-title" />
@@ -403,7 +403,7 @@ function BlockBody({ block }: { block: Block }) {
           {block.title && <SectionTitle title={block.title} count={block.items.length} />}
           <div className={block.layout === "grid" ? "dv-grid" : "dv-scroller"}>
             {block.items.map((it, i) => !matches(it, play.query) ? null : (
-              <Tap key={i} className="dv-card" onTap={() => play.open({ kind: "item", item: it, section: block.title, siblings: block.items })}>
+              <Tap key={i} className="dv-card" onTap={() => (it.link && play.go ? play.go(it.link) : play.open({ kind: "item", item: it, section: block.title, siblings: block.items }))}>
                 {it.emoji && <div className="dv-card-art" style={hueOf(it.title)}>{it.emoji}</div>}
                 <FavHeart item={it} />
                 <Txt field={`items.${i}.title`} value={it.title} className="dv-card-title" />
@@ -420,7 +420,7 @@ function BlockBody({ block }: { block: Block }) {
           {block.title && <SectionTitle title={block.title} count={block.items.length} />}
           <div className="dv-list">
             {block.items.map((it, i) =>
-              matches(it, play.query) ? <ItemRow key={i} item={it} i={i} base="items" onTap={() => play.open({ kind: "item", item: it, section: block.title, siblings: block.items })} /> : null,
+              matches(it, play.query) ? <ItemRow key={i} item={it} i={i} base="items" onTap={() => (it.link && play.go ? play.go(it.link) : play.open({ kind: "item", item: it, section: block.title, siblings: block.items }))} /> : null,
             )}
             {play.query && !block.items.some((it) => matches(it, play.query)) && <div className="dv-row dv-row-sub">No results for “{play.query}”</div>}
           </div>

@@ -81,7 +81,8 @@ function lookFrom(raw: string): { look: Look; said: string[] } {
     said.push("🖼️ Icons → realistic 3D", "💎 Design → premium glass");
     return { look, said };
   }
-  if (/\b(premium|luxury|luxurious|elegant|glass\w*|sleek|modern|classy|high end|expensive)\b/.test(c)) (look.design = "glass"), said.push("💎 Design → premium glass");
+  if (/\b(editorial|newspaper|news style|magazine|professional|serious|corporate|less cartoon\w*|not cartoon\w*|cartoonish|childish|too playful|grown up)\b/.test(c)) (look.design = "editorial"), said.push("📰 Design → clean editorial");
+  else if (/\b(premium|luxury|luxurious|elegant|glass\w*|sleek|modern|classy|high end|expensive)\b/.test(c)) (look.design = "glass"), said.push("💎 Design → premium glass");
   else if (/\b(vibrant|punchy|loud|energetic|bold design|bolder|eye catching|eye-catching)\b/.test(c)) (look.design = "bold"), said.push("⚡ Design → bold & vibrant");
   else if (/\b(minimal|minimalist|calm|subtle|clean|soft design|softer)\b/.test(c)) (look.design = "soft"), said.push("🍃 Design → soft & minimal");
   return { look, said };

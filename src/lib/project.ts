@@ -5,7 +5,7 @@ import type { AppTheme, Block, CatalogApp, Screen } from "../catalog/types";
 
 export type NavStyle = "tabs" | "drawer" | "top";
 export interface Look {
-  design?: "soft" | "bold" | "glass";
+  design?: import("../catalog/types").Design;
   /** tiles: pastel tiles · real: full-size 3D emoji, no tile · brand: tiles in the brand colour */
   icons?: "tiles" | "real" | "brand";
   iconSize?: "small" | "normal" | "large";

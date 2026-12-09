@@ -729,8 +729,10 @@ function ApplicationFlow({ req, live, close, goActivity, setTitle, back }: FlowP
 /* ---------- registration / join ---------- */
 function RegistrationFlow({ req, live, close, goActivity, setTitle, back }: FlowProps) {
   const paidPrice = amountOf(req.item?.meta) || 199;
+  // "Sign up free", a free newsletter: nothing to choose, go straight to the details
+  const freeOnly = /\bfree\b/i.test(`${req.label} ${req.item?.meta ?? ""} ${req.item?.subtitle ?? ""}`) && !amountOf(req.item?.meta);
   const [plan, setPlan] = useState<"free" | "paid">("free");
-  const [step, setStep] = useState(0);
+  const [step, setStep] = useState(freeOnly ? 1 : 0);
   const f = useForm([
     { key: "name", label: "Full name", required: true },
     { key: "phone", label: "Mobile", type: "phone", required: true },
@@ -739,8 +741,8 @@ function RegistrationFlow({ req, live, close, goActivity, setTitle, back }: Flow
   const [paid, setPaid] = useState("Free");
   const [ref, setRef] = useState("");
   useEffect(() => {
-    setTitle(step < 3 ? "Join" : "Welcome", step < 3 ? `Step ${step + 1} of ${plan === "paid" ? 3 : 2}` : undefined);
-    back(step > 0 && step < 3 ? () => setStep(step - 1) : null);
+    setTitle(step < 3 ? "Join" : "Welcome", step < 3 && !freeOnly ? `Step ${step + 1} of ${plan === "paid" ? 3 : 2}` : undefined);
+    back(step > (freeOnly ? 1 : 0) && step < 3 ? () => setStep(step - 1) : null);
   }, [step, plan]); // eslint-disable-line react-hooks/exhaustive-deps
   const finish = (m: string) => {
     setPaid(m);
@@ -778,12 +780,17 @@ function RegistrationFlow({ req, live, close, goActivity, setTitle, back }: Flow
 
 /* ---------- subscription ---------- */
 function SubscriptionFlow({ req, live, close, goActivity, setTitle, back }: FlowProps) {
-  const monthly = amountOf(req.item?.meta) || 299;
-  const [cycle, setCycle] = useState<"month" | "year">("year");
+  // "₹499/mo · ₹4,999/yr" sets both prices; a single price is the monthly one
+  const meta = (req.item?.meta ?? "").replace(/,/g, "");
+  const perMonth = meta.match(/₹\s?(\d+)\s*\/\s*(mo|month)/i);
+  const perYear = meta.match(/₹\s?(\d+)\s*\/\s*(yr|year)/i);
+  const monthly = perMonth ? Number(perMonth[1]) : perYear ? Math.round(Number(perYear[1]) / 10) : amountOf(req.item?.meta) || 299;
+  const yearly = perYear ? Number(perYear[1]) : monthly * 10;
+  const [cycle, setCycle] = useState<"month" | "year">(req.note === "plan:month" || (perMonth && !perYear) ? "month" : "year");
   const [step, setStep] = useState(0);
   const [ref, setRef] = useState("");
   const [paid, setPaid] = useState("");
-  const price = cycle === "year" ? monthly * 10 : monthly;
+  const price = cycle === "year" ? yearly : monthly;
   useEffect(() => {
     setTitle(step < 2 ? "Subscribe" : "You're subscribed", step < 2 ? `Step ${step + 1} of 2` : undefined);
     back(step === 1 ? () => setStep(0) : null);
@@ -797,7 +804,7 @@ function SubscriptionFlow({ req, live, close, goActivity, setTitle, back }: Flow
           <small>Cancel anytime</small>
         </button>
         <button className={`fl-choice ${cycle === "year" ? "is-on" : ""}`} onClick={() => setCycle("year")}>
-          <b>Yearly · {inr(monthly * 10)}/yr <em className="fl-save">2 months free</em></b>
+          <b>Yearly · {inr(yearly)}/yr {yearly < monthly * 12 && <em className="fl-save">{Math.round(12 - yearly / monthly)} months free</em>}</b>
           <small>Best value</small>
         </button>
         <ul className="fl-perks">

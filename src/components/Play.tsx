@@ -1,3 +1,4 @@
+import { LineIcon } from "./LineIcon";
 import { AnimatePresence, motion } from "motion/react";
 import { createContext, useContext, useState, type ReactNode } from "react";
 import type { Item, Screen } from "../catalog/types";
@@ -23,6 +24,8 @@ export interface PlayState {
   flash: (msg: string) => void;
   /** Save something without leaving the screen (swipe right, shortlist) */
   save?: (label: string, item: Item) => void;
+  /** Go to another screen (menu rows with a link) */
+  go?: (screenId: string) => void;
   /** Kit context for generating sensible labels */
   category: string;
   /** Main action for generated detail screens, taken from the kit's own screens */
@@ -70,6 +73,7 @@ const OUTCOMES: [RegExp, string, string][] = [
   [/\bbook|reserve|schedule/i, "📅", "Booked!"],
   [/\bconfirm/i, "✅", "Confirmed"],
   [/\bapply/i, "📨", "Application sent"],
+  [/\bfollow/i, "🔔", "Following"],
   [/\bsend|share|invite/i, "📤", "Sent"],
   [/\bjoin|rsvp|register|enrol|enroll|sign up/i, "🎉", "You're in!"],
   [/\bsubscribe|upgrade|buy|purchase|unlock/i, "⭐", "Subscribed"],
@@ -106,6 +110,8 @@ export function kitCta(screens: Screen[]): string | undefined {
 
 /** Main button label on a generated detail screen */
 export function ctaFor(item: Item, category: string, kit?: string): string {
+  if (item.action) return item.action;
+  if (isArticle(item)) return "Sign up free to read";
   if (kit) return kit;
   const priced = /₹|\d/.test(item.meta ?? "");
   switch (category) {
@@ -129,6 +135,83 @@ export function ctaFor(item: Item, category: string, kit?: string): string {
     default:
       return priced ? "Buy now" : "Open";
   }
+}
+
+/* ---------- news and blog stories ---------- */
+
+/** A story to read: it has "min read" in its meta */
+export const isArticle = (item: Item) => READ_TIME.test(`${item.meta ?? ""} ${item.subtitle ?? ""}`);
+const READ_TIME = /\b\d+\s*min(ute)?s? read\b/i;
+
+function ArticleView({ item, section, siblings, onBack, onOpen, onAct, cta }: { item: Item; section?: string; siblings: Item[]; onBack: () => void; onOpen: (d: Detail) => void; onAct: (label: string, item?: Item, note?: string) => void; cta: string }) {
+  const [saved, setSaved] = useState(false);
+  const parts = (item.subtitle ?? "").split(" · ").filter((x) => !READ_TIME.test(x));
+  const [kicker, when] = parts;
+  const readTime = `${item.meta ?? ""} ${item.subtitle ?? ""}`.match(READ_TIME)?.[0];
+  const paras = (item.body ?? "").split(/\n\s*\n/).filter(Boolean);
+  const [summary, ...rest] = paras;
+  const related = siblings.filter((s) => s.title !== item.title).slice(0, 3);
+  return (
+    <div className="pl-detail pl-article">
+      <BackBar title={section ?? kicker ?? "Story"} onBack={onBack} />
+      <div className="pl-art-kicker">
+        {kicker && <b>{kicker}</b>}
+        {readTime && <span>· {readTime}</span>}
+      </div>
+      <motion.h2 className="pl-art-title" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
+        {item.title}
+      </motion.h2>
+      <div className="pl-art-by">
+        <span className="pl-art-avatar">{item.emoji ?? "📰"}</span>
+        <div className="pl-grow">
+          <b>Newsroom</b>
+          {when && <small>{when}</small>}
+        </div>
+        <button className={`pl-heart ${saved ? "is-on" : ""}`} onClick={() => setSaved(!saved)} aria-label="Bookmark">
+          <LineIcon emoji="🔖" size={17} />
+        </button>
+        <button className="pl-heart" onClick={() => onAct("Share", item)} aria-label="Share">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 13v6.5h14V13" /></svg>
+        </button>
+      </div>
+      {summary && (
+        <div className="pl-art-summary">
+          <small>Summary</small>
+          <p>{summary}</p>
+        </div>
+      )}
+      {rest.slice(0, 1).map((p, i) => (
+        <p key={i} className="pl-art-body">
+          {p}
+        </p>
+      ))}
+      <div className="pl-art-gate">
+        <b>Free to read with an account.</b>
+        <button className="dv-button pl-btn" onClick={() => onAct(cta, { ...item, meta: undefined })}>
+          {cta}
+        </button>
+        <small>No card required · 30-second signup · you'll come right back here</small>
+      </div>
+      {related.length > 0 && (
+        <>
+          <div className="dv-section" style={{ marginTop: 10 }}>
+            Related stories
+          </div>
+          <div className="dv-list">
+            {related.map((s) => (
+              <button key={s.title} className="dv-row pl-tap is-article" onClick={() => onOpen({ kind: "item", item: s, section, siblings })}>
+                {s.emoji && <div className="dv-row-icon">{s.emoji}</div>}
+                <div className="dv-row-text">
+                  <div className="dv-row-title">{s.title}</div>
+                  {s.subtitle && <div className="dv-row-sub">{s.subtitle}</div>}
+                </div>
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
 }
 
 /* ---------- generated detail screen ---------- */
@@ -162,6 +245,7 @@ export function DetailView({ detail, onBack, onOpen, onAct, category, kitAction 
   }
 
   const { item, section, siblings } = detail;
+  if (isArticle(item)) return <ArticleView item={item} section={section} siblings={siblings} onBack={onBack} onOpen={onOpen} onAct={onAct} cta={ctaFor(item, category, kitAction)} />;
   const cta = ctaFor(item, category, kitAction);
   const priced = /₹/.test(item.meta ?? "");
   const showQty = priced && (cta === "Add to cart" || category === "Commerce" || category === "Food & hospitality");
@@ -183,14 +267,22 @@ export function DetailView({ detail, onBack, onOpen, onAct, category, kitAction 
       </div>
       {item.meta && <div className="pl-meta">{item.meta}</div>}
       <div className="pl-facts">
-        {category && <span>{category}</span>}
+        {category && <span className="pl-fact-cat">{category}</span>}
         {section && <span>{section}</span>}
-        <span>⭐ 4.{(item.title.length % 4) + 5}</span>
+        <span className="pl-fact-rating">⭐ 4.{(item.title.length % 4) + 5}</span>
       </div>
-      <p className="pl-copy">
-        {item.subtitle ? `${item.subtitle}. ` : ""}
-        Everything about {item.title.toLowerCase()} in one place. Tap below to continue, or go back to keep exploring.
-      </p>
+      {item.body ? (
+        item.body.split(/\n\s*\n/).map((para, i) => (
+          <p key={i} className="pl-copy">
+            {para}
+          </p>
+        ))
+      ) : (
+        <p className="pl-copy">
+          {item.subtitle ? `${item.subtitle}. ` : ""}
+          Everything about {item.title.toLowerCase()} in one place. Tap below to continue, or go back to keep exploring.
+        </p>
+      )}
       <div className="pl-actions">
         {showQty && (
           <div className="pl-qty">
@@ -227,7 +319,7 @@ export function DetailView({ detail, onBack, onOpen, onAct, category, kitAction 
   );
 }
 
-function BackBar({ title, onBack }: { title: string; onBack: () => void }) {
+export function BackBar({ title, onBack }: { title: string; onBack: () => void }) {
   return (
     <div className="pl-backbar">
       <button onClick={onBack} aria-label="Back">

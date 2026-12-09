@@ -8,6 +8,9 @@
 
 export type Platform = "mobile" | "web";
 
+/** Visual style of the app: soft = calm pastel, bold = vibrant, glass = premium, editorial = flat newspaper */
+export type Design = "soft" | "bold" | "glass" | "editorial";
+
 export type FontId = "jakarta" | "inter" | "serif" | "rounded" | "grotesk" | "mono";
 
 export interface AppTheme {
@@ -41,6 +44,12 @@ export interface Item {
   emoji?: string;
   /** Short right-aligned text: price, time, rating, status… */
   meta?: string;
+  /** The main button on this item's detail screen ("Subscribe free", "Apply now"). Picked from the kit's category when left out. */
+  action?: string;
+  /** Screen id to open when tapped (a menu row), instead of a detail screen */
+  link?: string;
+  /** Long text for the detail screen. With "min read" in meta, it opens as an article: the first paragraph is the summary. Paragraphs are separated by a blank line. */
+  body?: string;
 }
 
 /** Fields every block can have */
@@ -198,6 +207,8 @@ export interface AppManifest {
   source?: string;
   /** Live demo. `url` is shown in an iframe. `webBuild` is a folder copied by `npm run sync-demos`. */
   demo?: { url?: string; webBuild?: string };
+  /** The look the kit opens with (clients can change it). editorial: flat, newspaper-style, no emoji tiles */
+  look?: { design?: Design };
   /** true for the starter examples that ship with the portal; delete them once your apps are in */
   sample?: boolean;
 }

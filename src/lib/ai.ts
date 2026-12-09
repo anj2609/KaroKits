@@ -64,7 +64,7 @@ export function aiContext(app: CatalogApp, p: Project, screenId?: string) {
     tagline: p.tagline,
     icon: p.icon,
     theme: p.theme,
-    look: { design: p.look?.design ?? designOf(app.id), icons: p.look?.icons ?? "tiles", iconSize: p.look?.iconSize ?? "normal", text: p.look?.text ?? "normal", density: p.look?.density ?? "normal" },
+    look: { design: p.look?.design ?? app.look?.design ?? designOf(app.id), icons: p.look?.icons ?? "tiles", iconSize: p.look?.iconSize ?? "normal", text: p.look?.text ?? "normal", density: p.look?.density ?? "normal" },
     nav: p.nav,
     viewingScreen: screenId,
     features: app.features.map((f) => ({ id: f.id, name: f.name, on: !p.disabledFeatures.includes(f.id), core: !!f.core })),
@@ -126,13 +126,13 @@ export function applyAi(answer: AiAnswer, start: Project, app: CatalogApp) {
       }
       case "look": {
         const look: Look = { ...p.look };
-        const design = pick(a.design, ["soft", "bold", "glass"] as const);
+        const design = pick(a.design, ["soft", "bold", "glass", "editorial"] as const);
         const icons = pick(a.icons, ["tiles", "real", "brand"] as const);
         const iconSize = pick(a.iconSize, ["small", "normal", "large"] as const);
         const text = pick(a.text, ["small", "normal", "large"] as const);
         const density = pick(a.density, ["compact", "normal", "roomy"] as const);
         const was = { design: p.look?.design ?? designOf(app.id), icons: p.look?.icons ?? "tiles", iconSize: p.look?.iconSize ?? "normal", text: p.look?.text ?? "normal", density: p.look?.density ?? "normal" };
-        const label: Record<string, string> = { soft: "soft & minimal", bold: "bold & vibrant", glass: "premium glass", tiles: "pastel tiles", real: "realistic 3D", brand: "brand colour" };
+        const label: Record<string, string> = { soft: "soft & minimal", bold: "bold & vibrant", glass: "premium glass", editorial: "clean editorial", tiles: "pastel tiles", real: "realistic 3D", brand: "brand colour" };
         if (design && design !== was.design) (look.design = design), changes.push(`💎 Design → ${label[design]}`);
         if (icons && icons !== was.icons) (look.icons = icons), changes.push(`🖼️ Icons → ${label[icons]}`);
         if (iconSize && iconSize !== was.iconSize) (look.iconSize = iconSize), changes.push(`🔍 Icons → ${iconSize}`);

@@ -11,7 +11,8 @@ import { adapterFor, useData } from "../engine/store";
 import { Incoming, LiveCart, LiveContext, MyActivity, Overview, addToCart, cartLines, isActivityScreen, isAddToCart, isCartScreen, kindFor, record, userNameFor, type LiveState } from "../runtime/live";
 import type { Item } from "../catalog/types";
 import { FlowHost, flowKindFor, type FlowReq } from "../runtime/flows";
-import { DetailView, Flash, PlayContext, SuccessSheet, kitCta, outcomeFor, screenForLabel, type Detail, type PlayState } from "./Play";
+import { LineIcon } from "./LineIcon";
+import { BackBar, DetailView, Flash, PlayContext, SuccessSheet, kitCta, outcomeFor, screenForLabel, type Detail, type PlayState } from "./Play";
 
 interface DeviceProps {
   app: CatalogApp;
@@ -70,6 +71,8 @@ export function Device({ app, project, screenId, onScreenChange, autoplay, edit,
 
   // ---- clickable prototype state
   const [stack, setStack] = useState<Detail[]>([]);
+  // the screen a menu row was tapped on, for the back bar of screens that aren't tabs
+  const [cameFrom, setCameFrom] = useState<string>();
   const [query, setQuery] = useState("");
   const [sheet, setSheet] = useState<{ icon: string; title: string; label: string; next?: string; nextId?: string; live?: boolean } | null>(null);
   const [flashMsg, setFlashMsg] = useState<string | null>(null);
@@ -138,6 +141,12 @@ export function Device({ app, project, screenId, onScreenChange, autoplay, edit,
       setDir(1);
       setStack((st) => [...st, d]);
     },
+    go: (id) => {
+      if (!screens.some((x) => x.screen.id === id)) return flash("That screen is switched off");
+      setCameFrom(active?.screen.id);
+      setStack([]);
+      goScreen(id);
+    },
     save: (label, item) => {
       if (live) record(live, kindFor(label) ?? "Shortlist", label, item);
       flash(`♥ ${label === "Shortlist" ? "Shortlisted" : label} · ${item.title}`);
@@ -168,7 +177,15 @@ export function Device({ app, project, screenId, onScreenChange, autoplay, edit,
         // 4. a real action (order, book, pay, subscribe…) opens its full flow
         const fk = flowKindFor(label);
         if (fk && fk !== "Edit") {
-          setFlow({ kind: fk, label, item: item ?? heroItem(active?.screen), note });
+          const hero = heroItem(active?.screen);
+          // subscribing on a pricing screen charges the plan price in its hero ("₹499/mo · ₹4,999/yr")
+          const plan = fk === "Subscription" && /₹[\d,\s]+\/\s*(mo|month|yr|year)/i.test(hero?.subtitle ?? "") ? hero?.subtitle : undefined;
+          const base = item ?? hero;
+          // a "Monthly · ₹499/mo" card keeps its own price, gets the yearly one from the hero, and opens on its own plan
+          const own = base?.meta ?? "";
+          const it = base && plan ? { ...base, meta: /₹/.test(own) ? `${own} · ${plan}` : plan } : base;
+          const cycle = /\/\s*(mo|month)/i.test(own) && !/\/\s*(yr|year)/i.test(own) ? "plan:month" : undefined;
+          setFlow({ kind: fk, label, item: it, note: note ?? cycle });
           return;
         }
         // 5. "Change dates in Rooms": the label names a screen, so go there
@@ -209,6 +226,9 @@ export function Device({ app, project, screenId, onScreenChange, autoplay, edit,
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [autoplay, touched, screens, screenId, internal]);
 
+  // phone apps show up to 5 tabs; other screens are opened from menus and get a back bar
+  const offTab = playing && nav === "tabs" && !isWeb && !!active && !screens.slice(0, 5).some((x) => x.screen.id === active.screen.id);
+  const editorial = (project?.look?.design ?? app.look?.design ?? designOf(app.id)) === "editorial";
   const content = demoUrl ? (
     <iframe className="dv-iframe" src={demoUrl} title={`${name} live demo`} />
   ) : active ? (
@@ -248,6 +268,15 @@ export function Device({ app, project, screenId, onScreenChange, autoplay, edit,
             {live && roleId === mainRole && isCartScreen(active.screen) && <LiveCart onPlaced={(l) => setSheet({ ...outcomeFor(l), label: l, next: list0(screens, activityScreenId)?.name, nextId: activityScreenId, live: true })} />}
             {live && roleId === mainRole && active.screen.id === activityScreenId && <MyActivity />}
             {live && roleId !== mainRole && active.screen.id === screens[0]?.screen.id && (isAdminRole(app, roleId) ? <Overview /> : <Incoming />)}
+            {offTab && (
+              <BackBar
+                title={active.screen.name}
+                onBack={() => {
+                  setDir(-1);
+                  go(cameFrom && screens.some((x) => x.screen.id === cameFrom) ? cameFrom : screens[0].screen.id);
+                }}
+              />
+            )}
             {active.blocks.map(({ block, index }) => <BlockView key={index} block={block} index={index} screenId={active.screen.id} />)}
           </>
         )}
@@ -337,7 +366,7 @@ export function Device({ app, project, screenId, onScreenChange, autoplay, edit,
             </span>
             {tabs.map((s) => (
               <button key={s.screen.id} className={s.screen.id === active?.screen.id ? "is-on" : ""} onClick={() => { setStack([]); goScreen(s.screen.id); }}>
-                <span>{s.screen.icon}</span> {s.screen.name}
+                <span>{editorial ? <LineIcon emoji={s.screen.icon} size={17} /> : s.screen.icon}</span> {s.screen.name}
               </button>
             ))}
           </div>
@@ -378,14 +407,14 @@ export function Device({ app, project, screenId, onScreenChange, autoplay, edit,
           )}
         </div>
       )}
-      <div className="dv-viewport">{content}</div>
+      <div className={`dv-viewport${offTab ? " is-offtab" : ""}`}>{content}</div>
       {overlays}
       {nav === "tabs" && !demoUrl && (
         <div className="dv-tabbar">
           {tabs.map((s) => (
             <button key={s.screen.id} className={s.screen.id === active?.screen.id ? "is-on" : ""} onClick={() => { setStack([]); goScreen(s.screen.id); }}>
               <span className="dv-tab-icon">
-                {s.screen.icon}
+                {editorial ? <LineIcon emoji={s.screen.icon} /> : s.screen.icon}
                 {cartCount > 0 && isCartScreen(s.screen) && <i className="lv-dot">{cartCount}</i>}
               </span>
               <span className="dv-tab-label">{s.screen.name}</span>
@@ -418,7 +447,7 @@ export function Device({ app, project, screenId, onScreenChange, autoplay, edit,
         key={`${bump ?? 0}:${lang}`}
         dir={isRtl(lang) ? "rtl" : "ltr"}
         lang={lang}
-        className={`dv-root ${isWeb ? "is-web" : "is-mobile"} ds-${project?.look?.design ?? designOf(app.id)} ic-${project?.look?.icons ?? "tiles"} isz-${project?.look?.iconSize ?? "normal"} tx-${project?.look?.text ?? "normal"} dn-${project?.look?.density ?? "normal"} ${edit?.editable ? "is-editing" : ""}`}
+        className={`dv-root ${isWeb ? "is-web" : "is-mobile"} ds-${project?.look?.design ?? app.look?.design ?? designOf(app.id)} ic-${project?.look?.icons ?? "tiles"} isz-${project?.look?.iconSize ?? "normal"} tx-${project?.look?.text ?? "normal"} dn-${project?.look?.density ?? "normal"} ${edit?.editable ? "is-editing" : ""}`}
         style={themeVars(theme)}
         onPointerDown={() => !touched && setTouched(true)}
         initial={bump ? { scale: 0.97 } : false}

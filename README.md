@@ -177,6 +177,16 @@ What the shared app doesn't do yet: the sample content is the kit's demo data, n
 
 **Not covered yet:** pushing the App Store listing text and screenshots (they're entered in App Store Connect for now), importing an existing Android upload key for apps already on Play, building on more than one machine, and user accounts for the server. It's single-operator and local, so don't expose it to the internet as is.
 
+## Karostartup kit
+
+`catalog/karostartup` is the Karostartup newsroom (karostartup.com) as a kit. It isn't from the sheet, so `check-catalog` lists it as "not in the sheet".
+
+- **Reader app:** five tabs: Home, Latest, Sectors, Plus and You. Best Brands, Newsletters, Podcasts, For founders and Contact open from the You menu and from links on Home and Sectors, with a back bar. An item with `link: "<screen id>"` opens that screen when tapped.
+- **Look:** the kit opens in the **editorial** design (`look.design` in app.json): flat white, black rules, the brand red and no emoji tiles. Any project can switch to it in "Ask for any change", for example "make it look like a newspaper".
+- **Screens:** Home (breaking ticker, Editor's picks, latest updates, top stories, most read), Latest, Sectors (sector desks, long reads, founder profile, eminent readers), Best Brands, Plus (₹499/mo or ₹4,999/yr), Newsletters, Podcasts, For founders (share your startup, get featured, partner, build your site, internships), Contact and Account.
+- **Newsroom web dashboard:** desk, inbox, brand directory, intern applications and insights.
+- **Stories:** any item with "N min read" in its subtitle or meta opens in the article reader, which shows a summary, byline, bookmark, share and a free sign-up gate. An item's `body` holds the story text, and `action` sets its detail button.
+
 ## Languages
 
 Studio → **Words & languages** makes a client's app multilingual:
