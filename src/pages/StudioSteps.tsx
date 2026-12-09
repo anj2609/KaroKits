@@ -1,3 +1,4 @@
+import { PaymentsSetup } from "../components/PaymentsSetup";
 import { motion } from "motion/react";
 import { useMemo, useState } from "react";
 import { ADDONS } from "../catalog/addons";
@@ -302,6 +303,8 @@ export function FeaturesStep({ app, project, update }: StepProps) {
           );
         })}
       </div>
+
+      {project.addons.includes("addon-payments") && <PaymentsSetup app={app} project={project} update={(fn) => update(fn, { coalesce: true })} />}
 
       <TemplatePicker app={app} project={project} update={update} />
     </div>

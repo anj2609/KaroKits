@@ -5,6 +5,7 @@ import type { CatalogApp } from "../catalog/types";
 import { resolveScreens, type Project } from "../lib/project";
 import { dictionaryFor, isRtl, langInfo, languagesOf, translateLive } from "../lib/i18n";
 import { themeVars } from "../lib/theme";
+import { paySettingsFor } from "../lib/payments";
 import { BlockView, EditContext, type EditState } from "./Blocks";
 import { AppIcon } from "./AppIcon";
 import { adapterFor, useData } from "../engine/store";
@@ -84,7 +85,8 @@ export function Device({ app, project, screenId, onScreenChange, autoplay, edit,
   const roleId = activeRole ?? mainRole;
   const db = playing ? adapterFor(`live-${project?.id ?? app.id}`) : null;
   useData(db ?? NOOP_DB);
-  const live: LiveState | null = db ? { db, app, role: roleId, mainRole, userName: userNameFor(app, roleId), openFlow: (r) => setFlow(r as FlowReq) } : null;
+  const pay = project && paySettingsFor(project);
+  const live: LiveState | null = db ? { db, app, role: roleId, mainRole, userName: userNameFor(app, roleId), pay, openFlow: (r) => setFlow(r as FlowReq) } : null;
   const allMain = app.screens.filter((x) => (x.role ?? mainRole) === mainRole);
   const activityScreenId = (allMain.find((x) => isActivityScreen(x) && !isCartScreen(x)) ?? allMain[allMain.length - 1])?.id;
   const cartCount = db ? cartLines(db).reduce((a, l) => a + l.qty, 0) : 0;

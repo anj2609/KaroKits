@@ -189,10 +189,28 @@ Studio → **Words & languages** makes a client's app multilingual:
 
 The built-in words come from `src/lib/uiStrings.json`. Run `npm run ui-strings` after changing text in the preview components.
 
+## Payments
+
+Real payments through **Razorpay**, in every kit. The money always goes into the **client's own** Razorpay account (their business name, bank and KYC); Karo Kits never holds it.
+
+- **Turn it on:** Studio → Features → switch on the **Payments** power-up. A Payments panel appears with two choices that end the same way:
+  - **I'll add my own keys:** the client pastes their Razorpay Key ID and Key Secret.
+  - **Set it up for me:** the client sends their business name, phone and email. The request shows on the team page, **`#/team/payments`**, where the team creates the account in the client's name (ideally from the Razorpay Partner dashboard) and pastes its keys.
+- **Keys:** the secret is checked with Razorpay, then kept encrypted in the vault (`pay-<projectId>`). Only the public Key ID reaches the browser and the blueprint. `rzp_test_…` keys are test mode (no real money; UPI `success@razorpay`, card `4111 1111 1111 1111`); `rzp_live_…` keys take real money.
+- **In the app:** with Payments on and Razorpay connected, every checkout (orders, bookings, memberships, subscriptions, and the food delivery engine) opens Razorpay Checkout instead of the demo payment screen. Without it, the demo screen stays.
+- **One payment:** the app asks the server to create an order → Razorpay Checkout → the server checks the signature and asks Razorpay → the order is saved as paid with its payment id.
+- **Refunds:** cancelling or declining a paid order refunds it automatically.
+- **Splits (Razorpay Route):** for the food delivery kit, set a commission % and each restaurant's linked account (`acc_…`); each payment then sends the restaurant its share directly.
+- **Webhooks:** point Razorpay at `https://<server>/api/pay-webhook/<projectId>` for `payment.captured`, `payment.failed` and `refund.processed`, with the webhook secret saved in the panel. Optional; they need the server online.
+- **Code:** `server/payments.ts` (provider interface, Razorpay, records in `server/data/payments.json`), `src/lib/payments.ts` (API + checkout), `src/components/PaymentsSetup.tsx`, `src/pages/TeamPayments.tsx`. Another gateway (Cashfree, PhonePe, Stripe) is one more `PaymentProvider`.
+- **Store app:** the blueprint carries a `payments` block (provider, project id, public key, mode). `karokits_app` needs `razorpay_flutter` and the same order/verify calls to take payments on phones.
+
+**Before real money:** this server runs on one computer (127.0.0.1). Phone apps and webhooks need it hosted on the internet with HTTPS, plus user accounts for the team page. Apple and Google require their own in-app purchase for digital goods (courses, memberships, coins); Razorpay is for physical goods and real-world services.
+
 ## Not built yet
 
 - **More engine modules and kits.** 3 of 150 kits run today. The same three modules can cover many more with just an `engine.json` (cloud kitchen, restaurant brand, grocery, tiffin, clinic, turf, coach and tutor booking…). Other families (feeds and community, streaming, learning, AI) need their own modules.
 - **Live data in the store app.** `karokits_app` ships each client's screens with the kit's sample content. Real orders, bookings and accounts need the kit's backend wired in.
-- **A real backend for the apps themselves.** Their data stays in one browser. For real clients: a server adapter (e.g. Postgres + an API), real SMS OTP, Razorpay payments, push notifications and per-client deployment.
+- **A real backend for the apps themselves.** Their data stays in one browser. For real clients: a server adapter (e.g. Postgres + an API), real SMS OTP, push notifications and per-client deployment.
 - **Accounts for the portal itself.** Projects live in the user's browser. A backend is needed for sign-in, trials, billing and an admin view of launched kits.
 - **AI matching.** Matching is keyword-based with related concepts. `analyzeIdea()` is the single place to swap in an LLM ranker.
