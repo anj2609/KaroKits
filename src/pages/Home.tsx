@@ -215,6 +215,25 @@ export function Home() {
         </div>
       </section>
 
+      {CATALOG.filter((a) => a.featured).map((app) => (
+        <section key={app.id} className="section featured">
+          <a href={href(`/app/${app.id}`)} className="featured-card" style={{ ["--fc" as string]: app.theme.primary }}>
+            <div className="featured-text">
+              <span className="featured-badge">★ Featured kit</span>
+              <h2>
+                <span className="app-icon sm">{app.icon}</span> {app.name}
+              </h2>
+              <p>{app.tagline}</p>
+              {app.highlight && <p className="muted small">{app.highlight}</p>}
+              <span className="btn btn-dark">Open {app.name} →</span>
+            </div>
+            <div className="featured-art">
+              <DeviceThumb app={app} scale={0.6} />
+            </div>
+          </a>
+        </section>
+      ))}
+
       <section className="steps">
         {[
           ["💡", "Describe", "Write your idea like you'd text a friend. Hindi-English mix is fine."],

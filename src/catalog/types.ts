@@ -207,6 +207,8 @@ export interface AppManifest {
   source?: string;
   /** Live demo. `url` is shown in an iframe. `webBuild` is a folder copied by `npm run sync-demos`. */
   demo?: { url?: string; webBuild?: string };
+  /** Pinned first on the Kits page and shown on the home page (our own showcase apps) */
+  featured?: boolean;
   /** The look the kit opens with (clients can change it). editorial: flat, newspaper-style, no emoji tiles */
   look?: { design?: Design };
   /** true for the starter examples that ship with the portal; delete them once your apps are in */

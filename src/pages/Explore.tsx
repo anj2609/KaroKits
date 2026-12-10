@@ -16,6 +16,7 @@ export function AppCard({ app, percent, delay = 0 }: { app: CatalogApp; percent?
         <DeviceThumb app={app} scale={{ web: 0.42, phone: 0.34 }} />
         <span className="card-badges">
           {percent !== undefined && <span className="fit-badge">{percent}% fit</span>}
+          {app.featured && <span className="featured-badge">★ Featured</span>}
           {getEngine(app.id) && <span className="works-badge">⚡ Working app</span>}
           {app.roles && app.roles.length > 1 && (
             <span className="roles-badge" title={app.roles.map((r) => r.name).join(" + ")}>
@@ -77,6 +78,8 @@ export function Explore({ initialCategory, initialQuery, initialTier }: { initia
     let rows: { app: CatalogApp; percent?: number }[] = query.trim()
       ? analyzeIdea(query, filtered).results.map((r) => ({ app: r.app, percent: r.percent }))
       : filtered.map((app) => ({ app }));
+    // featured kits lead the default list
+    if (sort === "name" && !query.trim()) rows = [...rows.filter((r) => r.app.featured), ...rows.filter((r) => !r.app.featured)];
     if (sort !== "name") {
       const price = (a: CatalogApp) => a.pricing?.oneTime ?? 0;
       rows = [...rows].sort((x, y) => (sort === "price-low" ? price(x.app) - price(y.app) : price(y.app) - price(x.app)) || x.app.name.localeCompare(y.app.name));
