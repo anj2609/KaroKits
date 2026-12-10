@@ -57,6 +57,8 @@ export interface ViewContext<C extends EngineConfig = EngineConfig> {
   can: (capability: string) => boolean;
   user: EngineUser;
   appName: string;
+  /** Set when the app takes real payments (Payments power-up on and Razorpay connected) */
+  pay?: import("../lib/payments").PaySettings;
 }
 
 export interface EngineUser {

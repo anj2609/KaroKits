@@ -120,7 +120,7 @@ export function PromptPanel({ app, project, update, inputRef, screenId, role }: 
     setOpen(true);
     setThinking(true);
     const before = project;
-    if (ai !== "vault" && ai !== "env") return local(a, before);
+    if (ai !== "vault" && ai !== "env" && ai !== "cli") return local(a, before);
     try {
       const history = turns.filter((t) => t.by === "ai").slice(-6).map((t) => ({ ask: t.ask, reply: [t.reply ?? "", ...t.changes].join(" · ") }));
       const answer = await aiApi.ask({ ask: a, app: aiContext(app, before, screenId), history });
@@ -186,11 +186,11 @@ export function PromptPanel({ app, project, update, inputRef, screenId, role }: 
               <b>Change it by asking</b>
               <span className="muted small prompt-sub">Or keep picking. Both work together.</span>
               <button
-                className={`prompt-ai ${ai === "vault" || ai === "env" ? "is-on" : ""}`}
+                className={`prompt-ai ${ai === "vault" || ai === "env" || ai === "cli" ? "is-on" : ""}`}
                 onClick={() => ai !== "checking" && setKeyOpen((o) => !o)}
-                title={ai === "vault" || ai === "env" ? "Claude answers your requests" : "Connect Claude so any request works"}
+                title={ai === "vault" || ai === "env" || ai === "cli" ? "Claude answers your requests" : "Connect Claude so any request works"}
               >
-                {ai === "vault" || ai === "env" ? "✨ Claude" : ai === "checking" ? "…" : "Basic · Connect Claude"}
+                {ai === "vault" || ai === "env" || ai === "cli" ? "✨ Claude" : ai === "checking" ? "…" : "Basic · Connect Claude"}
               </button>
               {turns.length > 0 && (
                 <button className="prompt-clear" onClick={() => setTurns([])}>
@@ -210,7 +210,12 @@ export function PromptPanel({ app, project, update, inputRef, screenId, role }: 
                 ) : (
                   <>
                     <p className="small">
-                      {ai === "vault" ? "Claude is connected. To use a different key, paste it here." : "Paste an Anthropic API key to let Claude handle any request."} It's kept encrypted on
+                      {ai === "vault"
+                        ? "Claude is connected. To use a different key, paste it here."
+                        : ai === "cli"
+                          ? "Claude is connected through Claude Code signed in on this computer. To use an API key instead, paste it here."
+                          : "Paste an Anthropic API key to let Claude handle any request."}{" "}
+                      It's kept encrypted on
                       this computer's server and never stored in the browser.{" "}
                       <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noreferrer">
                         Get a key
@@ -293,7 +298,7 @@ export function PromptPanel({ app, project, update, inputRef, screenId, role }: 
                         ))}
                       </div>
                     )}
-                    {t.missed.length > 0 && t.by !== "ai" && ai !== "vault" && ai !== "env" && (
+                    {t.missed.length > 0 && t.by !== "ai" && ai !== "vault" && ai !== "env" && ai !== "cli" && (
                       <button className="prompt-connect" onClick={() => setKeyOpen(true)}>
                         ✨ Connect Claude so requests like this just work
                       </button>

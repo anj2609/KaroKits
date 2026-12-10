@@ -67,6 +67,9 @@ export interface Project {
     /** Content rating answers; left out until the client changes one */
     rating?: Partial<import("../catalog/publishing").RatingAnswers>;
   };
+  /** Real payments (Payments power-up). The secret stays on the server; this is the public part,
+   *  copied from the server so the app knows to open the real checkout. */
+  payments?: { setup: "own" | "managed"; status: "connected" | "requested"; keyId?: string; mode?: "test" | "live" };
   launchedAt?: number;
   createdAt: number;
   updatedAt: number;

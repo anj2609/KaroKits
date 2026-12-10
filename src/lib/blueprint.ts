@@ -25,6 +25,12 @@ export function buildBlueprint(app: CatalogApp, project: Project) {
     navigation: project.nav,
     features: features.map((f) => f.id),
     powerUps: project.addons,
+    /** Real payments for the store app: public settings only. The app asks the payments
+     *  server (paymentsServer + /api/payments/<projectId>/order and /verify) for every payment. */
+    payments:
+      project.addons.includes("addon-payments") && project.payments?.status === "connected"
+        ? { provider: "razorpay", projectId: project.id, keyId: project.payments.keyId, mode: project.payments.mode ?? "test", setup: project.payments.setup, methods: ["upi", "card", "wallet", "netbanking"] }
+        : null,
     screens: { order: project.screenOrder, hidden: project.hiddenScreens, borrowed: project.imports ?? [], renamed: project.screenNames ?? {} },
     textChanges: project.texts,
     /** The finished customer app, ready to render (karokits_app reads this) */

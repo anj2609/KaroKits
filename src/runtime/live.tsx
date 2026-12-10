@@ -2,6 +2,7 @@ import { motion } from "motion/react";
 import { createContext, useContext } from "react";
 import type { CatalogApp, Item, Screen } from "../catalog/types";
 import { useData, useNow, type LocalAdapter, type Row } from "../engine/store";
+import { payApi, paymentIdIn } from "../lib/payments";
 
 /**
  * Live runtime for every kit preview. Customer actions create real records
@@ -47,6 +48,8 @@ export interface LiveState {
   role: string;
   mainRole: string;
   userName: string;
+  /** Set when the app takes real payments (Payments power-up on and Razorpay connected) */
+  pay?: import("../lib/payments").PaySettings;
   /** Open a full flow (checkout, booking, record detail…) inside the device */
   openFlow?: (req: { kind: string; label: string; item?: Item; note?: string; recordId?: string; fromCart?: boolean }) => void;
 }
@@ -141,6 +144,26 @@ function Badge({ s }: { s: Status }) {
 
 function move(live: LiveState, a: Activity, status: Status) {
   live.db.update("activity", a.id, { status, history: [...a.history, { status, at: Date.now(), by: live.userName }] });
+  if (status === "rejected" || status === "cancelled") void refundActivity(live, a);
+}
+
+/**
+ * A cancelled or declined order that was paid for real gets its money back automatically.
+ * The note on the record says how it went. Demo payments have no payment id, so nothing happens.
+ */
+export async function refundActivity(live: LiveState, a: Activity) {
+  const paymentId = Object.values(a.details ?? {}).map(paymentIdIn).find(Boolean);
+  if (!live.pay || !paymentId) return;
+  const note = (text: string) => {
+    const now = (live.db.list("activity") as Activity[]).find((x) => x.id === a.id);
+    if (now) live.db.update("activity", a.id, { details: { ...now.details, Refund: text } });
+  };
+  try {
+    const r = await payApi.refund(live.pay.projectId, { paymentId });
+    note(r.refunded > 0 ? `₹${r.refunded} refunded to the original payment method (3–5 days)` : "Already refunded");
+  } catch (e) {
+    note(`Refund didn't go through: ${(e as Error).message} Refund it from the Razorpay dashboard.`);
+  }
 }
 
 function ago(ts: number, now: number) {

@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { rolePlatform } from "../catalog";
 import type { CatalogApp } from "../catalog/types";
 import type { Project } from "../lib/project";
+import { paySettingsFor } from "../lib/payments";
 import { themeVars } from "../lib/theme";
 import { MODULES } from "./modules";
 import type { Tab } from "./module";
@@ -52,8 +53,9 @@ export function EngineFrame({ app, project, config, db, namespace, roleId, solo 
   const disabled = new Set(project?.disabledFeatures ?? []);
   const can = (capability: string) => !Object.entries(config.capabilities ?? {}).some(([feature, cap]) => cap === capability && disabled.has(feature));
 
-  const ctx = user ? { config, can, user, appName } : null;
-  const tabs: Tab[] = useMemo(() => (ctx && moduleRole ? moduleRole.tabs(ctx) : []), [ctx?.user.id, moduleRole, project?.disabledFeatures.join()]); // eslint-disable-line react-hooks/exhaustive-deps
+  const pay = project && paySettingsFor(project);
+  const ctx = user ? { config, can, user, appName, pay } : null;
+  const tabs: Tab[] = useMemo(() => (ctx && moduleRole ? moduleRole.tabs(ctx) : []), [ctx?.user.id, moduleRole, project?.disabledFeatures.join(), pay?.keyId]); // eslint-disable-line react-hooks/exhaustive-deps
   const [tab, setTab] = useState<string | undefined>();
   const active = tabs.find((t) => t.id === tab) ?? tabs[0];
   useEffect(() => setTab(undefined), [user?.id]);

@@ -1,5 +1,10 @@
 import Anthropic from "@anthropic-ai/sdk";
+import { spawn } from "node:child_process";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { deleteSecret, getSecret, putSecret } from "./vault.ts";
+import { cmdQuote, findCommand } from "./util.ts";
 
 /**
  * "Ask for any change" in the Studio, answered by Claude. The portal sends the app as it is
@@ -11,12 +16,67 @@ import { deleteSecret, getSecret, putSecret } from "./vault.ts";
 const MODEL = "claude-opus-5-5";
 const SECRET = "anthropic-api-key";
 
-export type AiSource = "vault" | "env" | "none";
+/** vault/env: an API key. cli: no key, so the logged-in Claude Code CLI on this computer answers. */
+export type AiSource = "vault" | "env" | "cli" | "none";
+
+const CLAUDE_CLI = process.env.KK_CLAUDE ?? "claude";
 
 export function aiSource(): AiSource {
   if (getSecret(SECRET)) return "vault";
   if (process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN) return "env";
+  if (findCommand(CLAUDE_CLI)) return "cli";
   return "none";
+}
+
+/**
+ * Ask the Claude Code CLI (`claude -p`) with its own login. Used when no API key is set.
+ * No tools, no saved session, run from a temp folder so no project settings load. The system
+ * prompt goes in a file and the request on stdin, so nothing with quotes passes through cmd.exe.
+ * The JSON shape is described in the system prompt and the answer's JSON is parsed out.
+ */
+async function askCli(system: string, user: string, schema: object, timeoutMs = 240_000): Promise<unknown> {
+  const exe = findCommand(CLAUDE_CLI);
+  if (!exe) throw new AiError(401, "Add an Anthropic API key, or install and sign in to Claude Code, to use AI.");
+  const dir = mkdtempSync(join(tmpdir(), "kk-claude-"));
+  try {
+    const sysFile = join(dir, "system.txt");
+    writeFileSync(sysFile, `${system}\n\nAnswer with only one JSON object, no other text and no code fences, matching this JSON Schema:\n${JSON.stringify(schema)}`);
+    const args = ["-p", "--output-format", "json", "--model", MODEL, "--effort", "low", "--tools", "", "--no-session-persistence", "--system-prompt-file", sysFile];
+    const viaShell = process.platform === "win32" && /\.(bat|cmd)$/i.test(exe);
+    const out = await new Promise<string>((done, fail) => {
+      const child = viaShell
+        ? spawn([cmdQuote(exe), ...args.map(cmdQuote)].join(" "), { cwd: dir, shell: true, windowsHide: true })
+        : spawn(exe, args, { cwd: dir, windowsHide: true });
+      let stdout = "";
+      let stderr = "";
+      const timer = setTimeout(() => (child.kill(), fail(new AiError(504, "Claude Code took too long to answer. Try again."))), timeoutMs);
+      child.stdout.on("data", (b: Buffer) => (stdout += b));
+      child.stderr.on("data", (b: Buffer) => (stderr += b));
+      child.on("error", (e) => (clearTimeout(timer), fail(new AiError(502, `Claude Code could not start: ${e.message}`))));
+      child.on("close", (code) => {
+        clearTimeout(timer);
+        if (code === 0 || stdout.trim()) done(stdout);
+        else fail(new AiError(502, `Claude Code couldn't answer${/log ?in|auth/i.test(stderr) ? ": sign in with `claude` first" : ""}.`));
+      });
+      child.stdin.end(user);
+    });
+    let res: { is_error?: boolean; result?: string };
+    try {
+      res = JSON.parse(out);
+    } catch {
+      throw new AiError(502, "Claude Code's answer couldn't be read. Try again.");
+    }
+    const text = String(res.result ?? "");
+    if (res.is_error) throw new AiError(/log ?in|auth|credit|limit/i.test(text) ? 401 : 502, `Claude Code: ${text.slice(0, 200) || "no answer"}`);
+    const json = text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1);
+    try {
+      return JSON.parse(json);
+    } catch {
+      throw new AiError(502, "Claude's answer couldn't be read. Try again.");
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 }
 
 export function saveAiKey(key: string) {
@@ -145,6 +205,12 @@ export async function askClaude(body: PromptBody): Promise<PromptAnswer> {
     ],
   });
 
+  if (aiSource() === "cli") {
+    const history = (body.history ?? []).slice(-6).map((h) => `Earlier request: ${h.ask.slice(0, 2000)}\nYour reply: ${h.reply.slice(0, 1000) || "Done."}`).join("\n\n");
+    const out = (await askCli(SYSTEM, `${history ? history + "\n\n" : ""}<app>\n${JSON.stringify(body.app)}\n</app>\n\nRequest: ${ask}`, SCHEMA)) as Partial<PromptAnswer>;
+    return { reply: String(out.reply ?? ""), actions: Array.isArray(out.actions) ? out.actions : [] };
+  }
+
   let res: Anthropic.Beta.BetaMessage;
   try {
     res = await client().beta.messages.create({
@@ -228,6 +294,15 @@ export async function translateTexts(body: TranslateBody): Promise<{ texts: stri
   if (!texts.length) return { texts: [] };
   if (texts.length > 150) throw new AiError(400, "Send at most 150 texts at a time");
 
+  const prompt = `Translate into ${language}${body.code ? ` (${body.code})` : ""}.${body.context ? `\nThe app: ${body.context.slice(0, 300)}` : ""}\n\n${texts.map((t, i) => `${i}. ${JSON.stringify(t)}`).join("\n")}`;
+  const merge = (items: { i: number; t: string }[]) => {
+    // anything missing stays in English rather than shifting the rest
+    const out = texts.slice();
+    for (const it of items ?? []) if (Number.isInteger(it.i) && it.i >= 0 && it.i < out.length && typeof it.t === "string" && it.t.trim()) out[it.i] = it.t;
+    return { texts: out };
+  };
+  if (aiSource() === "cli") return merge(((await askCli(TRANSLATE_SYSTEM, prompt, TRANSLATE_SCHEMA, 480_000)) as { items: { i: number; t: string }[] }).items);
+
   let res: Anthropic.Beta.BetaMessage;
   try {
     // streamed: a long list can take a while, and streaming keeps the connection alive
@@ -239,12 +314,7 @@ export async function translateTexts(body: TranslateBody): Promise<{ texts: stri
         fallbacks: "default",
         output_config: { effort: "low", format: { type: "json_schema", schema: TRANSLATE_SCHEMA } },
         system: [{ type: "text", text: TRANSLATE_SYSTEM, cache_control: { type: "ephemeral" } }],
-        messages: [
-          {
-            role: "user",
-            content: `Translate into ${language}${body.code ? ` (${body.code})` : ""}.${body.context ? `\nThe app: ${body.context.slice(0, 300)}` : ""}\n\n${texts.map((t, i) => `${i}. ${JSON.stringify(t)}`).join("\n")}`,
-          },
-        ],
+        messages: [{ role: "user", content: prompt }],
       })
       .finalMessage();
   } catch (e) {
@@ -264,8 +334,5 @@ export async function translateTexts(body: TranslateBody): Promise<{ texts: stri
   } catch {
     throw new AiError(502, "Claude's translation couldn't be read. Try again.");
   }
-  // anything missing stays in English rather than shifting the rest
-  const out = texts.slice();
-  for (const it of items) if (Number.isInteger(it.i) && it.i >= 0 && it.i < out.length && typeof it.t === "string" && it.t.trim()) out[it.i] = it.t;
-  return { texts: out };
+  return merge(items);
 }

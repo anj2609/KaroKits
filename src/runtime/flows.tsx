@@ -2,7 +2,8 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import type { Item } from "../catalog/types";
 import { useData } from "../engine/store";
-import { amountOf, cartLines, useLive, type Activity, type LiveState, type Status } from "./live";
+import { PayCancelled, payNow } from "../lib/payments";
+import { amountOf, cartLines, refundActivity, useLive, type Activity, type LiveState, type Status } from "./live";
 
 /**
  * Complete in-app flows: every action button opens the real journey for it, with
@@ -219,7 +220,85 @@ function Address({ value, onChange }: { value: string; onChange: (v: string) => 
 
 /* ---------- payment ---------- */
 type PayState = "choose" | "processing" | "failed";
-function Payment({ amount, allowLater, laterLabel, onPaid }: { amount: number; allowLater?: boolean; laterLabel?: string; onPaid: (method: string) => void }) {
+type PayProps = { amount: number; allowLater?: boolean; laterLabel?: string; label?: string; onPaid: (method: string) => void };
+
+/** Real money through Razorpay: the app's owner connected their account in the Studio */
+function RealPayment({ amount, allowLater, laterLabel, label, onPaid }: PayProps) {
+  const live = useLive()!;
+  const pay = live.pay!;
+  const [method, setMethod] = useState<"online" | "later">("online");
+  const [state, setState] = useState<PayState>("choose");
+  const [why, setWhy] = useState("");
+  const [note, setNote] = useState("");
+
+  const go = async () => {
+    setNote("");
+    if (method === "later") return onPaid(laterLabel ?? "Pay later");
+    setState("processing");
+    try {
+      const r = await payNow(pay, amount, label ?? "Payment", { prefill: { name: live.userName } });
+      // the payment id rides along in the order's payment text, so a cancellation can refund it
+      onPaid(`${r.method} · ${r.paymentId}`);
+    } catch (e) {
+      if (e instanceof PayCancelled) {
+        setState("choose");
+        setNote("Payment cancelled. No money was taken.");
+      } else {
+        setWhy((e as Error).message);
+        setState("failed");
+      }
+    }
+  };
+
+  if (state === "processing")
+    return (
+      <div className="fl-center">
+        <div className="fl-spinner" />
+        <b>Waiting for payment…</b>
+        <small>Finish paying in the Razorpay window</small>
+        <b className="fl-amount">{inr(amount)}</b>
+      </div>
+    );
+  if (state === "failed")
+    return (
+      <div className="fl-center">
+        <span className="fl-big">⚠️</span>
+        <b>Payment failed</b>
+        <small>{why} No money was taken.</small>
+        <button className="fl-btn" onClick={() => setState("choose")}>Try again</button>
+      </div>
+    );
+  return (
+    <div className="fl-stack">
+      <div className="fl-total">
+        <span>To pay</span>
+        <b>{inr(amount)}</b>
+      </div>
+      {pay.mode === "test" && <small className="fl-hint">🧪 Test mode: no real money moves. Use Razorpay's test UPI success@razorpay or card 4111 1111 1111 1111.</small>}
+      <button className={`fl-choice ${method === "online" ? "is-on" : ""}`} onClick={() => setMethod("online")}>
+        <b>📲 Pay online</b>
+        <small>UPI, cards, wallets, net banking</small>
+      </button>
+      {allowLater && (
+        <button className={`fl-choice ${method === "later" ? "is-on" : ""}`} onClick={() => setMethod("later")}>
+          <b>💵 {laterLabel ?? "Pay later"}</b>
+          <small>No payment now</small>
+        </button>
+      )}
+      {note && <div className="fl-err">{note}</div>}
+      <button className="fl-btn" onClick={go}>{method === "later" ? "Confirm" : `Pay ${inr(amount)}`}</button>
+      <small className="fl-secure">🔒 Secured by Razorpay</small>
+    </div>
+  );
+}
+
+function Payment(props: PayProps) {
+  const live = useLive();
+  return live?.pay ? <RealPayment {...props} /> : <DemoPayment {...props} />;
+}
+
+/** The demo payment screen, used until the app's owner connects Razorpay */
+function DemoPayment({ amount, allowLater, laterLabel, onPaid }: PayProps) {
   const [method, setMethod] = useState<"upi" | "card" | "wallet" | "later">("upi");
   const [upi, setUpi] = useState("");
   const [card, setCard] = useState({ no: "", exp: "", cvv: "" });
@@ -561,6 +640,7 @@ function OrderFlow({ req, live, close, goActivity, activityName, setTitle, back 
     return (
       <Payment
         amount={total}
+        label={lines.length === 1 ? lines[0].title : `${lines[0].title} + ${lines.length - 1} more`}
         allowLater
         laterLabel="Cash on delivery"
         onPaid={(m) => {
@@ -645,7 +725,7 @@ function BookingFlow({ req, live, close, goActivity, activityName, setTitle, bac
     return (
       <div className="fl-stack">
         {!seats && <small className="fl-hint">Pay a {inr(deposit)} deposit now ({inr(price - deposit)} at the venue), or pay everything later.</small>}
-        <Payment amount={deposit} allowLater={!seats} laterLabel="Pay at venue" onPaid={finish} />
+        <Payment amount={deposit} label={`Booking · ${req.item?.title ?? req.label}`} allowLater={!seats} laterLabel="Pay at venue" onPaid={finish} />
       </div>
     );
   return (
@@ -774,7 +854,7 @@ function RegistrationFlow({ req, live, close, goActivity, setTitle, back }: Flow
         <button className="fl-btn" onClick={() => f.check() && (plan === "paid" ? setStep(2) : finish("Free"))}>{plan === "paid" ? "Continue to payment" : "Join now"}</button>
       </div>
     );
-  if (step === 2) return <Payment amount={paidPrice} onPaid={finish} />;
+  if (step === 2) return <Payment amount={paidPrice} label={`Membership · ${req.item?.title ?? req.label}`} onPaid={finish} />;
   return <Done icon="🎉" title={`Welcome, ${f.values.name.split(" ")[0]}!`} sub="You're in. Your member card is ready." refNo={ref} rows={[["Joined", req.item?.title ?? req.label], ["Plan", plan === "paid" ? "Member" : "Free"], ["Payment", paid]]} onClose={close} onTrack={goActivity} trackLabel="See my membership" />;
 }
 
@@ -819,6 +899,7 @@ function SubscriptionFlow({ req, live, close, goActivity, setTitle, back }: Flow
     return (
       <Payment
         amount={price}
+        label={`Subscription · ${req.item?.title ?? req.label}`}
         onPaid={(m) => {
           setPaid(m);
           setRef(save(live, "Subscription", req.item?.title ?? req.label, "⭐", price, { Plan: cycle === "year" ? "Yearly" : "Monthly", Renews: new Date(Date.now() + (cycle === "year" ? 365 : 30) * 864e5).toDateString().slice(4), Payment: m }));
@@ -1092,7 +1173,10 @@ function RecordFlow({ req, live, close, setTitle, back }: FlowProps) {
   }, [mode, a?.status]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!a) return <div className="fl-center"><span className="fl-big">🫥</span><b>This was removed</b><button className="fl-btn" onClick={close}>Close</button></div>;
   const mine = a.byRole === live!.role;
-  const move = (status: Status, extra: Partial<Activity> = {}) => live!.db.update("activity", a.id, { status, history: [...a.history, { status, at: Date.now(), by: live!.userName }], ...extra });
+  const move = (status: Status, extra: Partial<Activity> = {}) => {
+    live!.db.update("activity", a.id, { status, history: [...a.history, { status, at: Date.now(), by: live!.userName }], ...extra });
+    if (status === "cancelled" || status === "rejected") void refundActivity(live!, a);
+  };
   const open = ["new", "accepted", "in-progress"].includes(a.status);
 
   if (mode === "cancel")

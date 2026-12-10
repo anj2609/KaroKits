@@ -23,7 +23,7 @@ export function LanguagesPanel({ app, project, update, previewLang, setPreviewLa
   useEffect(() => {
     aiApi.status().then((s) => setAi(s.source), () => setAi("offline"));
   }, []);
-  const canTranslate = ai === "vault" || ai === "env";
+  const canTranslate = ai === "vault" || ai === "env" || ai === "cli";
 
   const progress = useMemo(() => Object.fromEntries(L.list.filter((c) => c !== "en").map((c) => [c, progressOf(app, project, c)])), [app, project, L.list]);
 

@@ -8,6 +8,7 @@ import { decodePng, encodePng, pngSize } from "./png.ts";
 import { db, newId, recoverInterrupted, save, type Connection, type Release, type StoreId } from "./db.ts";
 import { enqueue, newRun, secretsFor, startReviewWatcher } from "./jobs.ts";
 import { parseServiceAccount, verifyPlay } from "./play.ts";
+import * as pay from "./payments.ts";
 import { deleteSecret, putSecret } from "./vault.ts";
 import { APP_ID_RE, PORTAL_ROOT, StepError, hasCommand } from "./util.ts";
 
@@ -171,7 +172,53 @@ function createRelease(body: ReleaseBody): Release {
 /* Routing                                                              */
 /* ------------------------------------------------------------------ */
 
+/** Payment routes: /api/payments/<projectId>[/action] and the team's request list */
+async function payments(req: IncomingMessage, res: ServerResponse, m: string, path: string): Promise<boolean> {
+  if (m === "GET" && path === "/api/payments-requests") return send(res, 200, pay.setupRequests()), true;
+  const p = path.match(/^\/api\/payments\/([A-Za-z0-9_-]{2,64})(?:\/([a-z-]+))?$/);
+  if (!p) return false;
+  const [, projectId, action = ""] = p;
+  try {
+    if (m === "GET" && !action) return send(res, 200, pay.getAccount(projectId)), true;
+    if (m === "DELETE" && !action) return send(res, 200, { account: pay.disconnect(projectId) }), true;
+    if (m !== "POST") return false;
+    const body = await readJson<Record<string, unknown>>(req, 50_000);
+    const out =
+      action === "connect" ? { account: await pay.connect(projectId, body) }
+      : action === "request-setup" ? { account: pay.requestSetup(projectId, body) }
+      : action === "route" ? { account: pay.setRoute(projectId, body.off ? null : (body as { commissionPct?: number; accounts?: Record<string, string> })) }
+      : action === "order" ? await pay.createOrder(projectId, body)
+      : action === "verify" ? await pay.verify(projectId, body)
+      : action === "refund" ? await pay.refund(projectId, body)
+      : undefined;
+    if (!out) return false;
+    return send(res, 200, out), true;
+  } catch (e) {
+    if (e instanceof pay.PayError) throw new HttpError(e.status, e.message);
+    throw e;
+  }
+}
+
+/** Razorpay calls this from the internet, so it can't send the portal's header: the signature is the check */
+async function payWebhook(req: IncomingMessage, res: ServerResponse, projectId: string) {
+  const chunks: Buffer[] = [];
+  let size = 0;
+  for await (const c of req) {
+    size += (c as Buffer).length;
+    if (size > 1_000_000) throw new HttpError(413, "Request too large");
+    chunks.push(c as Buffer);
+  }
+  try {
+    send(res, 200, pay.webhook(projectId, Buffer.concat(chunks).toString("utf8"), String(req.headers["x-razorpay-signature"] ?? "")));
+  } catch (e) {
+    if (e instanceof pay.PayError) throw new HttpError(e.status, e.message);
+    throw e;
+  }
+}
+
 async function api(req: IncomingMessage, res: ServerResponse, path: string, url: URL) {
+  const hook = path.match(/^\/api\/pay-webhook\/([A-Za-z0-9_-]{2,64})$/);
+  if (hook && req.method === "POST") return payWebhook(req, res, hook[1]);
   // Browsers can't add a custom header cross-site without a CORS preflight, which we never allow:
   // so other websites open in the same browser can't drive this server.
   if (req.headers["x-karo-kits"] !== "1") throw new HttpError(403, "Missing X-Karo-Kits header");
@@ -182,6 +229,8 @@ async function api(req: IncomingMessage, res: ServerResponse, path: string, url:
   let p: RegExpMatchArray | null;
 
   if (m === "GET" && path === "/api/health") return send(res, 200, { ok: true, tools: TOOLS, platform: process.platform });
+
+  if (await payments(req, res, m, path)) return;
 
   if (m === "GET" && path === "/api/ai") return send(res, 200, { source: aiSource() });
   if (m === "POST" && path === "/api/ai/key") {

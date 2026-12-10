@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { ModuleDef, TabProps } from "../module";
 import { useNow, type LocalAdapter, type Row as DataRow } from "../store";
 import type { OrdersConfig } from "../types";
+import { PayCancelled, payApi, payNow } from "../../lib/payments";
 import { Badge, Btn, Card, Empty, Page, Row, Section, Seg, Stat, Stats, Stepper, Timeline, ago, money } from "../ui";
 
 type Status = "placed" | "accepted" | "ready" | "picked" | "delivered" | "rejected" | "cancelled";
@@ -19,6 +20,11 @@ interface Order extends DataRow {
   coupon?: string;
   address: string;
   payment: "upi" | "cash";
+  /** Real payments: the Razorpay payment id, the project whose account took it, and how a refund went */
+  paymentId?: string;
+  payProject?: string;
+  paidWith?: string;
+  refund?: string;
   status: Status;
   courierId?: string;
   courierName?: string;
@@ -51,8 +57,15 @@ const LABEL: Record<Status, string> = { placed: "New", accepted: "Preparing", re
 type P = TabProps<OrdersConfig>;
 const vendors = (db: LocalAdapter) => db.list("vendors") as Vendor[];
 const orders = (db: LocalAdapter) => (db.list("orders") as Order[]).slice().sort((a, b) => b.createdAt - a.createdAt);
-const setStatus = (db: LocalAdapter, o: Order, status: Status, extra: Partial<Order> = {}) =>
+const setStatus = (db: LocalAdapter, o: Order, status: Status, extra: Partial<Order> = {}) => {
   db.update("orders", o.id, { status, history: [...o.history, { status, at: Date.now() }], ...extra });
+  // a real payment comes back automatically when the order is rejected or cancelled
+  if ((status === "rejected" || status === "cancelled") && o.paymentId && o.payProject)
+    payApi.refund(o.payProject, { paymentId: o.paymentId }).then(
+      (r) => db.update("orders", o.id, { refund: r.refunded > 0 ? `${money(r.refunded)} refunded (3–5 days)` : "Already refunded" }),
+      (e: Error) => db.update("orders", o.id, { refund: `Refund didn't go through: ${e.message}` }),
+    );
+};
 
 /* ---------------- customer ---------------- */
 
@@ -135,13 +148,14 @@ function BuyerHome({ db, user, go }: P) {
   );
 }
 
-function BuyerCart({ db, user, config, can, go }: P) {
+function BuyerCart({ db, user, config, can, go, pay }: P) {
   const cart = cartOf(db, user.id);
   const [code, setCode] = useState("");
   const [applied, setApplied] = useState<string | null>(null);
   const [address, setAddress] = useState("Flat 302, Shanti Residency, Civil Lines");
   const [payment, setPayment] = useState<"upi" | "cash">("upi");
   const [paying, setPaying] = useState(false);
+  const [payErr, setPayErr] = useState("");
   const v = cart && vendors(db).find((x) => x.id === cart.vendorId);
   if (!cart || !v) return <Page title="Cart"><Empty icon="🛒" title="Your cart is empty" sub="Add a few dishes from a restaurant" /><Btn block onClick={() => go("home")}>Browse restaurants</Btn></Page>;
 
@@ -154,17 +168,30 @@ function BuyerCart({ db, user, config, can, go }: P) {
   const discount = coupon ? Math.min(coupon.max, Math.round((subtotal * coupon.percent) / 100)) : 0;
   const total = subtotal + config.deliveryFee - discount;
 
-  const place = () => {
+  const order = (extra: Partial<Order> = {}) => {
+    db.insert<Order>("orders", {
+      buyerId: user.id, buyerName: user.name, vendorId: v.id, vendorName: v.name, lines, subtotal, fee: config.deliveryFee, discount, total,
+      coupon: coupon?.code, address, payment, status: "placed", history: [{ status: "placed", at: Date.now() }], ...extra,
+    });
+    db.remove("carts", cart.id);
+    setPaying(false);
+    go("orders");
+  };
+  const place = async () => {
+    setPayErr("");
     setPaying(true);
-    setTimeout(() => {
-      db.insert<Order>("orders", {
-        buyerId: user.id, buyerName: user.name, vendorId: v.id, vendorName: v.name, lines, subtotal, fee: config.deliveryFee, discount, total,
-        coupon: coupon?.code, address, payment, status: "placed", history: [{ status: "placed", at: Date.now() }],
-      });
-      db.remove("carts", cart.id);
-      setPaying(false);
-      go("orders");
-    }, payment === "upi" ? 900 : 200);
+    if (payment === "upi" && pay) {
+      // real money: Razorpay checkout, split with the restaurant when Route is set up
+      try {
+        const r = await payNow(pay, total, `${v.name} · ${lines.length} item${lines.length > 1 ? "s" : ""}`, { partner: v.key, prefill: { name: user.name, contact: user.phone } });
+        order({ paymentId: r.paymentId, payProject: pay.projectId, paidWith: r.method });
+      } catch (e) {
+        setPaying(false);
+        setPayErr(e instanceof PayCancelled ? "Payment cancelled. No money was taken." : (e as Error).message);
+      }
+      return;
+    }
+    setTimeout(() => order(), payment === "upi" ? 900 : 200);
   };
 
   return (
@@ -188,7 +215,8 @@ function BuyerCart({ db, user, config, can, go }: P) {
         <textarea className="ek-textarea" rows={2} value={address} onChange={(e) => setAddress(e.target.value)} />
       </Section>
       <Section title="Pay with">
-        <Seg value={payment} onChange={setPayment} options={[{ id: "upi", label: "📲 UPI" }, { id: "cash", label: "💵 Cash" }]} />
+        <Seg value={payment} onChange={setPayment} options={[{ id: "upi", label: pay ? "📲 Pay online" : "📲 UPI" }, { id: "cash", label: "💵 Cash" }]} />
+        {pay?.mode === "test" && payment === "upi" && <div className="ek-note">🧪 Test mode: no real money moves. Use UPI success@razorpay or card 4111 1111 1111 1111.</div>}
       </Section>
       <div className="ek-card ek-bill">
         <div><span>Item total</span><span>{money(subtotal)}</span></div>
@@ -197,8 +225,9 @@ function BuyerCart({ db, user, config, can, go }: P) {
         <div className="ek-bill-total"><span>To pay</span><span>{money(total)}</span></div>
       </div>
       <Btn block onClick={place} disabled={paying || !address.trim()}>
-        {paying ? "Confirming payment…" : payment === "upi" ? `Pay ${money(total)} with UPI` : `Place order · ${money(total)}`}
+        {paying ? "Confirming payment…" : payment === "upi" ? `Pay ${money(total)}${pay ? "" : " with UPI"}` : `Place order · ${money(total)}`}
       </Btn>
+      {payErr && <div className="ek-error">{payErr}</div>}
     </Page>
   );
 }
@@ -217,7 +246,8 @@ function BuyerOrders({ db, user, can }: P) {
           <Row icon="🛵" title={o.vendorName} sub={o.lines.map((l) => `${l.qty}× ${l.name}`).join(", ")} right={<Badge tone={o.status}>{LABEL[o.status]}</Badge>} />
           {can("timeline") && !["rejected", "cancelled"].includes(o.status) && <Timeline steps={STEPS} current={o.status} />}
           {o.courierName && o.status === "picked" && <div className="ek-note">🛵 {o.courierName} is on the way · share OTP {o.id.slice(-4).toUpperCase()}</div>}
-          {o.status === "rejected" && <div className="ek-note">The restaurant couldn't take this order.{o.payment === "upi" ? " Your UPI payment will be refunded." : ""}</div>}
+          {o.status === "rejected" && <div className="ek-note">The restaurant couldn't take this order.{o.payment === "upi" ? ` ${o.refund ?? "Your UPI payment will be refunded."}` : ""}</div>}
+          {o.status === "cancelled" && o.refund && <div className="ek-note">{o.refund}</div>}
           {o.status === "placed" && <Btn kind="danger" small onClick={() => setStatus(db, o, "cancelled")}>Cancel order</Btn>}
         </Card>
       )}
