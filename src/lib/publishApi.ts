@@ -28,8 +28,20 @@ export interface ReleaseRun {
   buildNumber?: number;
   track?: string;
   review?: { state: string; label: string; live: boolean; checkedAt: number };
+  /** What's waiting on the client, and the one-time console steps that clear it */
+  blocker?: string;
+  checklist?: ChecklistItem[];
+  recheckedAt?: number;
   hasArtifact: boolean;
   log: string[];
+}
+
+export interface ChecklistItem {
+  id: string;
+  label: string;
+  detail?: string;
+  url?: string;
+  done: boolean;
 }
 
 export interface Release {
@@ -40,6 +52,7 @@ export interface Release {
   version: string;
   createdAt: number;
   updatedAt: number;
+  shotCount?: { iphone: number; play: number };
   runs: ReleaseRun[];
 }
 
@@ -86,8 +99,14 @@ export const publishApi = {
   connectAppStore: (k: { issuerId: string; keyId: string; teamId: string; privateKey: string }, appId?: string) =>
     call<{ connection: Connection; check: StoreCheck }>("POST", "/connections", { store: "appstore", ...k, appId }),
   checkApp: (connectionId: string, appId: string) => call<StoreCheck>("POST", `/connections/${connectionId}/check`, { appId }),
-  createRelease: (body: { projectId: string; appId: string; version?: string; blueprint: unknown; stores: { store: StoreId; connectionId: string; track?: string }[]; icon?: string }) =>
+  createRelease: (body: { projectId: string; appId: string; version?: string; blueprint: unknown; stores: { store: StoreId; connectionId: string; track?: string }[]; icon?: string; project?: unknown }) =>
     call<Release>("POST", "/releases", body),
+  /** Look now whether the store step a release waits on is done (the server also looks every 10–15 minutes) */
+  recheck: (releaseId: string, store: StoreId) => call<{ message: string; release: Release }>("POST", `/releases/${releaseId}/recheck/${store}`),
+  tick: (releaseId: string, store: StoreId, item: string, done: boolean) => call<Release>("POST", `/releases/${releaseId}/checklist/${store}`, { item, done }),
+  uploadKey: (appId: string) => call<{ exists: boolean; sha1?: string; sha256?: string }>("GET", `/keystores/${encodeURIComponent(appId)}`),
+  importUploadKey: (b: { appId: string; keystore: string; storePassword: string; alias?: string; keyPassword?: string; replace?: boolean }) =>
+    call<{ alias: string; sha1?: string; sha256?: string }>("POST", "/keystores", b),
   releases: (projectId: string) => call<Release[]>("GET", `/releases?projectId=${encodeURIComponent(projectId)}`),
 
   /** Download the signed build (the server needs the header, so a plain link won't do) */

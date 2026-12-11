@@ -54,7 +54,8 @@ function lookFrom(raw: string): { look: Look; said: string[] } {
   if (/\b(icons?|emojis?|images?|pictures?|photos?|graphics|illustrations?|visuals?|thumbnails?)\b/.test(c)) {
     if (/\b(realistic|real|3d|lifelike|life like|natural|detailed|rich|proper|actual)\b/.test(c)) (look.icons = "real"), said.push("🖼️ Icons → realistic 3D, no flat tiles");
     else if (/\b(brand|branded|coloured|colored|colourful|colorful|solid|bold)\b/.test(c)) (look.icons = "brand"), said.push("🎨 Icons → on your brand colour");
-    else if (/\b(flat|tiles?|pastel|simple|cute|soft)\b/.test(c)) (look.icons = "tiles"), said.push("🧩 Icons → soft pastel tiles");
+    else if (/\b(line|outline|minimal|clean|professional|sleek|less cartoonish|not cartoonish|cartoon\w*|childish|serious|modern)\b/.test(c)) (look.icons = "line"), said.push("✏️ Icons → clean line icons");
+    else if (/\b(emoji|emojis|flat|tiles?|pastel|cute|soft|fun|playful)\b/.test(c)) (look.icons = "tiles"), said.push("🧩 Icons → emoji on pastel tiles");
     if (/\b(bigger|larger|big|large|huge|more visible)\b/.test(c)) (look.iconSize = "large"), said.push("🔍 Icons → bigger");
     else if (/\b(smaller|small|tiny|subtle)\b/.test(c)) (look.iconSize = "small"), said.push("🔎 Icons → smaller");
   }
@@ -76,9 +77,9 @@ function lookFrom(raw: string): { look: Look; said: string[] } {
   }
   // vague "make it look better": the polish package
   if (!said.length && /\b(nicer|prettier|better|beautiful|attractive|polished|professional|good looking|better looking|real app|realistic|less basic|not basic)\b/.test(c) && !/\b(faster|speed|quick)\b/.test(c)) {
-    look.icons = "real";
+    look.icons = "line";
     look.design = "glass";
-    said.push("🖼️ Icons → realistic 3D", "💎 Design → premium glass");
+    said.push("✏️ Icons → clean line icons", "💎 Design → premium glass");
     return { look, said };
   }
   if (/\b(editorial|newspaper|news style|magazine|professional|serious|corporate|less cartoon\w*|not cartoon\w*|cartoonish|childish|too playful|grown up)\b/.test(c)) (look.design = "editorial"), said.push("📰 Design → clean editorial");

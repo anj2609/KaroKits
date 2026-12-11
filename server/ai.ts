@@ -118,7 +118,7 @@ const SCHEMA = {
           }),
           obj("look", {
             design: nullable({ enum: ["soft", "bold", "glass", "editorial"] }),
-            icons: nullable({ enum: ["tiles", "real", "brand"] }),
+            icons: nullable({ enum: ["line", "tiles", "real", "brand"], description: "line = thin line icons (default, grown-up); tiles = emoji on pastel tiles; real = realistic emoji; brand = emoji on brand colour" }),
             iconSize: nullable({ enum: ["small", "normal", "large"] }),
             text: nullable({ enum: ["small", "normal", "large"] }),
             density: nullable({ enum: ["compact", "normal", "roomy"] }),

@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { DevConnectCard } from "../components/DevConnect";
 import { useEffect, useState } from "react";
 import { getApp } from "../catalog";
 import { categoryIcon } from "../catalog/categories";
@@ -116,6 +117,9 @@ export function AppDetail({ id }: { id: string }) {
             <a className="btn btn-dark btn-lg" href={href(`/run/kit/${app.id}`)}>
               ▶ Try it working
             </a>
+          </div>
+          <div className="devc-inline">
+            <DevConnectCard appName={app.name} />
           </div>
 
           <Channels app={app} />

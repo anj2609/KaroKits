@@ -624,6 +624,8 @@ export function LaunchStep({ app, project, update, onLaunch, score }: StepProps 
         appId: appIdOf(project),
         blueprint: blueprint(),
         icon,
+        // the server's headless Chrome draws the store screenshots from it
+        project,
         stores: pub.stores.map((s) => ({ store: s, connectionId: pub.connections![s]!, track: s === "play" ? (pub.track ?? "internal") : undefined })),
       });
       update((p) => ({ ...p, publish: { ...publishOf(p), appId: appIdOf(p), releaseId: rel.id } }));

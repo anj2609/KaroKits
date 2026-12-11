@@ -8,6 +8,7 @@ tsconfig.tsbuildinfo
 *.mp4
 .env
 .env.*
+!.env.example
 *.p8
 *.jks
 *.keystore

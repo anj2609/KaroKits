@@ -164,10 +164,17 @@ What the shared app doesn't do yet: the sample content is the kit's demo data, n
 - **Google Play.** In Google Cloud, enable the Google Play Android Developer API, create a service account and download its JSON key. In Play Console → Users and permissions, invite the service account's email with permission to release apps.
 - **App Store.** In App Store Connect → Users and Access → Integrations, create a Team API key with the App Manager role. Enter the issuer ID, key ID and team ID, and upload the `.p8` file.
 
-**Done by hand once per app** (the stores don't allow it through their APIs):
+**Screenshots and listings.** Each release captures store screenshots of the client's app as finished in the Studio: a headless Chrome (the same one the UI audits use) opens the portal's `#/shot/<releaseId>` page, which draws each screen full size with no phone frame. App Store: 1290×2796 iPhone screenshots (the build is iPhone-only, so Apple asks for no iPad ones). Google Play: 1080×2160 phone screenshots and a 1024×500 feature graphic. The portal must be reachable (`npm run dev`, or `npm run build` so this server serves it; `KK_PORTAL_URL` to point elsewhere). If Chrome is missing the release still goes out and the checklist asks for screenshots.
 
-- **Google Play.** Create the app in Play Console, fill in the store listing, content rating, data safety and target audience, then upload the first release yourself. The release tracker offers the signed `.aab` as a download for this. Every later release is automatic.
-- **Apple.** Create the app record in App Store Connect → Apps → + (the bundle ID is already registered by the server). Fill in the privacy answers, age rating, screenshots and a reviewer demo login. Until then, Apple refuses the submission and the tracker says what's missing. After that, updates go through on their own.
+- **Google Play** gets the listing words, the screenshots, the feature graphic and the 512×512 icon in the same edit as the app bundle.
+- **App Store** gets the description, keywords, support URL, name, subtitle, privacy URL, category, the age rating (from the Go live answers) and the screenshots. Each part is tried on its own; anything Apple refuses goes on the checklist.
+
+**Done once per app in the store consoles** (the stores have no API for these). When a release stops on one, the tracker shows a checklist with links, and the server checks every 10–15 minutes (or on "I've done it, check now") and carries on by itself, without rebuilding:
+
+- **Google Play.** Create the app in Play Console and upload the first signed `.aab` there (the tracker offers it as a download); Google only lets a new app's first upload happen in the console. The server then sends the listing and graphics. Fill in Policy → App content (privacy policy, app access, ads, content rating, target audience, data safety). Until the app's first publish Google only accepts draft releases; the server rolls the saved draft out as soon as Google allows it. Every later release is automatic.
+- **Apple.** Create the app record in App Store Connect → Apps → + (the bundle ID is already registered by the server); the release then restarts by itself. After the build is processed and the listing filled in, fill in App Privacy, Pricing and Availability, and the App Review contact (plus a demo login if the app needs sign-in). The server keeps trying the submission and submits as soon as Apple accepts. After that, updates go through on their own.
+
+**Apps already on Google Play.** Go live → Android upload key → Import my key: upload the `.jks`/`.keystore` with its passwords. The key is copied into the server's keystore (new random password in the vault; the file and passwords aren't kept), and the panel shows its SHA-1 to compare with Play Console → App integrity → Upload key. Replacing a key keeps the old file as a backup.
 
 **Where secrets live:** `server/data/` (git-ignored) holds the release history, the store keys encrypted with AES-256-GCM, the per-app Android upload keystores and the signed builds. The encryption key is `server/data/master.key`, or set `KK_MASTER_KEY` (32 bytes, base64) to keep it elsewhere. On Windows, file permissions aren't set the Unix way, so keep `server/data/` inside your own user folder (the default when the project is there) or use `KK_MASTER_KEY`. **Back up `server/data/keystores` and the master key.** Google ties every update of an app to its upload key, and a lost key has to be reset through Play support.
 
@@ -175,17 +182,18 @@ What the shared app doesn't do yet: the sample content is the kit's demo data, n
 
 **Settings:** `KK_PORT` (8787), `KK_DATA_DIR`, `KK_MASTER_KEY`, `KK_SOURCES_ROOT`, `KK_FLUTTER` (path to `flutter`, e.g. `C:\src\flutter\bin\flutter.bat` on Windows). The UI audits (`node scripts/ui-audit-pages.mjs`, `node scripts/ui-audit-run.mjs`) find Chrome, Chromium or Edge on any OS; set `CHROME` to use a specific one.
 
-**Not covered yet:** pushing the App Store listing text and screenshots (they're entered in App Store Connect for now), importing an existing Android upload key for apps already on Play, building on more than one machine, and user accounts for the server. It's single-operator and local, so don't expose it to the internet as is.
+**Not covered yet:** App Privacy answers, Play's App content forms, and the App Review contact (no store API for them), listings in languages other than English, building on more than one machine, and user accounts for the server. It's single-operator and local, so don't expose it to the internet as is.
 
-## Karostartup kit
+## Reader-app building blocks
 
-`catalog/karostartup` is the Karostartup newsroom (karostartup.com) as a kit. It isn't from the sheet, so `check-catalog` lists it as "not in the sheet".
+These came from the Karostartup app, which now lives in its own project (`../karostartup`). Any kit can use them:
 
-- **Reader app:** five tabs: Home, Latest, Sectors, Plus and You. Best Brands, Newsletters, Podcasts, For founders and Contact open from the You menu and from links on Home and Sectors, with a back bar. An item with `link: "<screen id>"` opens that screen when tapped.
-- **Look:** the kit opens in the **editorial** design (`look.design` in app.json): flat white, black rules, the brand red and no emoji tiles. Any project can switch to it in "Ask for any change", for example "make it look like a newspaper".
-- **Screens:** Home (breaking ticker, Editor's picks, latest updates, top stories, most read), Latest, Sectors (sector desks, long reads, founder profile, eminent readers), Best Brands, Plus (₹499/mo or ₹4,999/yr), Newsletters, Podcasts, For founders (share your startup, get featured, partner, build your site, internships), Contact and Account.
-- **Newsroom web dashboard:** desk, inbox, brand directory, intern applications and insights.
-- **Stories:** any item with "N min read" in its subtitle or meta opens in the article reader, which shows a summary, byline, bookmark, share and a free sign-up gate. An item's `body` holds the story text, and `action` sets its detail button.
+- **Editorial design** (`look.design: "editorial"`): flat white, black rules, the brand colour and no emoji tiles. Any project can switch to it in "Ask for any change", for example "make it look like a newspaper".
+- **Links between screens:** an item with `link: "<screen id>"` opens that screen. A card row whose items all have links shows as compact shortcut tiles. Screens that aren't tabs open with a back bar.
+- **Articles:** an item with "N min read" in its subtitle or meta opens in the article reader (summary, byline, bookmark, share and a free sign-up gate that logged-in readers skip). Its `body` holds the story text.
+- **Photos:** `image` (an https URL) on items, heroes, reels, stories, carousels and the audio player.
+- **Accounts:** an `auth` block with `mode` `signup`, `login` or `account` (Google, LinkedIn, X or email). Each device signs up once, then only logs in. Name the screens `signup`, `login` and `account`; buttons like "Sign up", "Log in" and "Get Plus" go to the right one. A hero's `perks` list what its membership checkout includes.
+- **Live stories:** a block with `live: { source, feed, category?, limit? }` is filled from a news source through the server (`/api/feeds/...`, settings in `.env`, see `.env.example`), keeping its written items as the fallback. The only source today is karostartup.com.
 
 ## Languages
 

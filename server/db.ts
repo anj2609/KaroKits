@@ -27,6 +27,20 @@ export interface Step {
   endedAt?: number;
 }
 
+/** One thing the client does once in the store's own console; the tracker shows these as a checklist */
+export interface ChecklistItem {
+  id: string;
+  label: string;
+  detail?: string;
+  /** Where to do it */
+  url?: string;
+  /** Already handled (by us or by the client) */
+  done: boolean;
+}
+
+/** Why a run is waiting on the client; the follow-up watcher knows how to resume each one */
+export type Blocker = "play-app-missing" | "play-draft" | "apple-app-missing" | "apple-submit";
+
 export interface StoreRun {
   store: StoreId;
   connectionId: string;
@@ -44,6 +58,14 @@ export interface StoreRun {
   versionId?: string;
   /** Live review state from the store, refreshed in the background */
   review?: { state: string; label: string; live: boolean; checkedAt: number };
+  /** What's waiting on the client, and the one-time console steps that clear it */
+  blocker?: Blocker;
+  checklist?: ChecklistItem[];
+  /** When the watcher last looked whether the blocker is cleared */
+  recheckedAt?: number;
+  /** App Store: the app record and processed build, so a blocked submission can resume without rebuilding */
+  appleAppId?: string;
+  buildId?: string;
   log: string[];
 }
 
@@ -58,6 +80,10 @@ export interface Release {
   /** Marketing version, e.g. 1.0.0 */
   version: string;
   blueprint: Record<string, unknown>;
+  /** The portal project, so the screenshot page can draw the app exactly as the client finished it */
+  shotProject?: Record<string, unknown>;
+  /** Store screenshots captured for this release (absolute PNG paths) */
+  shots?: { iphone: string[]; play: string[]; graphic?: string };
   createdAt: number;
   updatedAt: number;
   runs: StoreRun[];

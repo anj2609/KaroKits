@@ -3,14 +3,19 @@ import { createServer, type IncomingMessage, type ServerResponse } from "node:ht
 import { basename, dirname, extname, resolve, sep } from "node:path";
 import { AiError, aiSource, askClaude, forgetAiKey, saveAiKey, translateTexts, type PromptBody, type TranslateBody } from "./ai.ts";
 import { checkKeyShape, verifyAppStore, type AscKey } from "./appstore.ts";
-import { releaseIconFile, resolveSource } from "./build.ts";
+import { importUploadKey, releaseIconFile, resolveSource, uploadKeyInfo } from "./build.ts";
 import { decodePng, encodePng, pngSize } from "./png.ts";
 import { db, newId, recoverInterrupted, save, type Connection, type Release, type StoreId } from "./db.ts";
-import { enqueue, newRun, secretsFor, startReviewWatcher } from "./jobs.ts";
+import { enqueue, followUp, newRun, secretsFor, startReviewWatcher } from "./jobs.ts";
 import { parseServiceAccount, verifyPlay } from "./play.ts";
 import * as pay from "./payments.ts";
+import * as dev from "./devRequests.ts";
+import { feedStatus, isFeed, readFeed } from "./feeds.ts";
 import { deleteSecret, putSecret } from "./vault.ts";
 import { APP_ID_RE, PORTAL_ROOT, StepError, hasCommand } from "./util.ts";
+
+// Local settings such as the live-stories address live in app-portal/.env (git-ignored)
+if (existsSync(resolve(PORTAL_ROOT, ".env"))) process.loadEnvFile(resolve(PORTAL_ROOT, ".env"));
 
 /**
  * Karo Kits publishing server. Local only (127.0.0.1): it holds store credentials and runs
@@ -59,6 +64,9 @@ const publicRelease = (r: Release) => ({
   ...r,
   blueprint: undefined,
   source: undefined,
+  shotProject: undefined,
+  shots: undefined,
+  shotCount: { iphone: r.shots?.iphone.length ?? 0, play: r.shots?.play.length ?? 0 },
   runs: r.runs.map((run) => ({ ...run, artifact: undefined, hasArtifact: !!run.artifact && existsSync(run.artifact), log: run.log.slice(-200) })),
 });
 
@@ -112,6 +120,8 @@ interface ReleaseBody {
   stores?: { store: StoreId; connectionId: string; track?: string }[];
   /** The app icon the portal drew: a 1024×1024 PNG as a data URL */
   icon?: string;
+  /** The portal project, for the store screenshots */
+  project?: Record<string, unknown>;
 }
 
 function pubspecVersion(source: string) {
@@ -150,6 +160,7 @@ function createRelease(body: ReleaseBody): Release {
     source,
     version,
     blueprint: bp as Record<string, unknown>,
+    shotProject: body.project && typeof body.project === "object" ? body.project : undefined,
     createdAt: Date.now(),
     updatedAt: Date.now(),
     runs: stores.map((s) => newRun(s.store, s.connectionId, s.track)),
@@ -231,7 +242,30 @@ async function api(req: IncomingMessage, res: ServerResponse, path: string, url:
   if (m === "GET" && path === "/api/health") return send(res, 200, { ok: true, tools: TOOLS, platform: process.platform });
 
   if (await payments(req, res, m, path)) return;
+  // "Talk to a developer" requests
+  if (path === "/api/dev-requests" || path.startsWith("/api/dev-requests/")) {
+    try {
+      if (m === "GET" && path === "/api/dev-requests") return send(res, 200, dev.allRequests());
+      if (m === "POST" && path === "/api/dev-requests") return send(res, 200, dev.addRequest(await readJson<Record<string, unknown>>(req, 20_000)));
+      const id = path.match(/^\/api\/dev-requests\/([A-Za-z0-9_]{3,40})$/)?.[1];
+      if (m === "POST" && id) return send(res, 200, dev.setStatus(id, (await readJson<{ status?: unknown }>(req, 2_000)).status));
+    } catch (e) {
+      if (e instanceof dev.DevError) throw new HttpError(e.status, e.message);
+      throw e;
+    }
+  }
 
+  // Live stories for blocks with "live" (read-only, published stories only)
+  if (m === "GET" && path === "/api/feeds/karostartup/status") return send(res, 200, feedStatus());
+  if (m === "GET" && (p = path.match(/^\/api\/feeds\/karostartup\/([a-z]+)$/))) {
+    if (!isFeed(p[1])) throw new HttpError(404, "Unknown feed");
+    if (!feedStatus().configured) throw new HttpError(503, "Live stories aren't set up: add KS_DATA_URL and KS_DATA_KEY to app-portal/.env");
+    try {
+      return send(res, 200, { items: await readFeed(p[1], url.searchParams.get("category"), Number(url.searchParams.get("limit") ?? 8)) });
+    } catch (e) {
+      throw new HttpError(502, `Couldn't load live stories: ${(e as Error).message}`);
+    }
+  }
   if (m === "GET" && path === "/api/ai") return send(res, 200, { source: aiSource() });
   if (m === "POST" && path === "/api/ai/key") {
     const { key } = await readJson<{ key?: string }>(req, 10_000);
@@ -292,6 +326,50 @@ async function api(req: IncomingMessage, res: ServerResponse, path: string, url:
     if (!r) throw new HttpError(404, "No such release");
     return send(res, 200, publicRelease(r));
   }
+  // The screenshot page (#/shot/<id>) draws the app from the project sent with the release
+  if (m === "GET" && (p = path.match(/^\/api\/releases\/([a-z0-9]+)\/shot-data$/))) {
+    const r = db.releases.find((x) => x.id === p![1]);
+    if (!r?.shotProject) throw new HttpError(404, "No app data for this release");
+    return send(res, 200, { project: r.shotProject, appName: r.appName });
+  }
+  // "Check again now": look whether the console step a run waits on is done, and carry on
+  if (m === "POST" && (p = path.match(/^\/api\/releases\/([a-z0-9]+)\/recheck\/(play|appstore)$/))) {
+    const r = db.releases.find((x) => x.id === p![1]);
+    const run = r?.runs.find((x) => x.store === p![2]);
+    if (!r || !run) throw new HttpError(404, "No such release");
+    const message = await followUp(r, run);
+    return send(res, 200, { message, release: publicRelease(r) });
+  }
+  // The client ticks a console step off themselves (things the store APIs can't tell us)
+  if (m === "POST" && (p = path.match(/^\/api\/releases\/([a-z0-9]+)\/checklist\/(play|appstore)$/))) {
+    const r = db.releases.find((x) => x.id === p![1]);
+    const run = r?.runs.find((x) => x.store === p![2]);
+    if (!r || !run?.checklist) throw new HttpError(404, "No checklist for this release");
+    const { item, done } = await readJson<{ item?: string; done?: boolean }>(req, 10_000);
+    const c = run.checklist.find((x) => x.id === item);
+    if (!c) throw new HttpError(404, "No such checklist item");
+    c.done = !!done;
+    r.updatedAt = Date.now();
+    save(true);
+    return send(res, 200, publicRelease(r));
+  }
+
+  // Android upload key for an app ID: its fingerprint, or import an existing key (apps already on Play)
+  if (m === "GET" && (p = path.match(/^\/api\/keystores\/([A-Za-z0-9_.]+)$/))) {
+    if (!APP_ID_RE.test(p[1])) throw new HttpError(400, "Give a valid app ID");
+    return send(res, 200, await uploadKeyInfo(p[1]));
+  }
+  if (m === "POST" && path === "/api/keystores") {
+    const b = await readJson<{ appId?: string; keystore?: string; storePassword?: string; alias?: string; keyPassword?: string; replace?: boolean }>(req, 2_000_000);
+    const appId = (b.appId ?? "").trim();
+    if (!APP_ID_RE.test(appId)) throw new HttpError(400, "Set the app ID first (the package name the app has on Google Play)");
+    const keystore = Buffer.from((b.keystore ?? "").replace(/^data:[^,]*,/, ""), "base64");
+    if (keystore.length < 100) throw new HttpError(400, "Choose the keystore file (.jks or .keystore)");
+    if (!hasCommand("keytool")) throw new HttpError(422, "Importing a key needs Java (keytool) on the publishing computer");
+    if (db.releases.some((r) => r.appId === appId && r.runs.some((x) => x.store === "play" && (x.state === "queued" || x.state === "running")))) throw new HttpError(409, "A Google Play release for this app is running; import the key when it's done");
+    return send(res, 200, await importUploadKey({ appId, keystore, storePassword: b.storePassword ?? "", alias: b.alias, keyPassword: b.keyPassword, replace: b.replace }));
+  }
+
   if (m === "GET" && (p = path.match(/^\/api\/releases\/([a-z0-9]+)\/artifact\/(play|appstore)$/))) {
     const r = db.releases.find((x) => x.id === p![1]);
     const file = r?.runs.find((x) => x.store === p![2])?.artifact;

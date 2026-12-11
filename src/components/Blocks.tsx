@@ -1,7 +1,11 @@
 import { createContext, useContext, useEffect, useId, useRef, useState } from "react";
+import { Pic, hasPic } from "./Pic";
+import { AvatarGlyph, Glyph } from "./Glyph";
+import { LangButton, LangRow } from "./LangSwitch";
 import type { Block, Item } from "../catalog/types";
 import { Tap, usePlay, isArticle } from "./Play";
 import { RichBlock } from "./RichBlocks";
+import { useLiveBlock } from "./liveFeed";
 import { useLive, chatKey, type ChatMsg } from "../runtime/live";
 import { useData } from "../engine/store";
 
@@ -74,7 +78,11 @@ function Txt({ field, value, className }: { field: string; value: string; classN
 function ItemRow({ item, i, base, onTap }: { item: Item; i: number; base: string; onTap: () => void }) {
   return (
     <Tap className={`dv-row${isArticle(item) ? " is-article" : ""}`} onTap={onTap}>
-      {item.emoji && <div className="dv-row-icon" style={hueOf(item.title)}>{item.emoji}</div>}
+      {hasPic(item) ? (
+        <div className="dv-row-img"><Pic src={item.image} /></div>
+      ) : (
+        item.emoji && <div className="dv-row-icon" style={hueOf(item.title)}><Glyph e={item.emoji} /></div>
+      )}
       <div className="dv-row-text">
         <Txt field={`${base}.${i}.title`} value={item.title} className="dv-row-title" />
         {item.subtitle && <Txt field={`${base}.${i}.subtitle`} value={item.subtitle} className="dv-row-sub" />}
@@ -351,18 +359,20 @@ function BlockBody({ block }: { block: Block }) {
       return (
         <div className="dv-header">
           <div>
-            <Txt field="title" value={block.title} className="dv-h1" />
+            {block.logo && <Pic src={block.logo} alt={block.title} className="dv-logo" />}
+            <Txt field="title" value={block.title} className={`dv-h1${block.logo ? " has-logo" : ""}`} />
             {block.subtitle && <Txt field="subtitle" value={block.subtitle} className="dv-sub" />}
           </div>
           <div className="dv-head-actions">
+            <LangButton />
             {block.avatar && (
               <Tap className="dv-bell" onTap={() => play.act("Notifications")}>
-                🔔<i>3</i>
+                <Glyph e="🔔" always /><i>3</i>
               </Tap>
             )}
             {block.avatar && (
               <Tap className="dv-avatar" onTap={() => play.act("Profile")}>
-                {block.avatar}
+                <AvatarGlyph e={block.avatar} />
               </Tap>
             )}
           </div>
@@ -371,7 +381,7 @@ function BlockBody({ block }: { block: Block }) {
     case "search":
       return (
         <div className="dv-search">
-          <span>🔍</span>
+          <span><Glyph e="🔍" always /></span>
           {play.interactive ? (
             <input className="pl-search" value={play.query} onChange={(e) => play.setQuery(e.target.value)} placeholder={block.placeholder} />
           ) : (
@@ -382,7 +392,8 @@ function BlockBody({ block }: { block: Block }) {
       );
     case "hero":
       return (
-        <div className="dv-hero">
+        <div className={`dv-hero${hasPic(block) ? " has-pic" : ""}`}>
+          {hasPic(block) && <Pic src={block.image} className="dv-hero-bg" />}
           <div className="dv-hero-text">
             <Txt field="title" value={block.title} className="dv-hero-title" />
             {block.subtitle && <Txt field="subtitle" value={block.subtitle} className="dv-hero-sub" />}
@@ -392,7 +403,7 @@ function BlockBody({ block }: { block: Block }) {
               </Tap>
             )}
           </div>
-          {block.emoji && <div className="dv-hero-emoji">{block.emoji}</div>}
+          {block.emoji && <div className="dv-hero-emoji"><Glyph e={block.emoji} /></div>}
         </div>
       );
     case "chips":
@@ -401,10 +412,14 @@ function BlockBody({ block }: { block: Block }) {
       return (
         <div>
           {block.title && <SectionTitle title={block.title} count={block.items.length} />}
-          <div className={block.layout === "grid" ? "dv-grid" : "dv-scroller"}>
+          <div className={`${block.layout === "grid" ? "dv-grid" : "dv-scroller"}${block.items.length && block.items.every((x) => x.link) ? " dv-shortcuts" : ""}`}>
             {block.items.map((it, i) => !matches(it, play.query) ? null : (
               <Tap key={i} className="dv-card" onTap={() => (it.link && play.go ? play.go(it.link) : play.open({ kind: "item", item: it, section: block.title, siblings: block.items }))}>
-                {it.emoji && <div className="dv-card-art" style={hueOf(it.title)}>{it.emoji}</div>}
+                {hasPic(it) ? (
+                  <div className="dv-card-art has-pic" style={hueOf(it.title)}><Pic src={it.image} /></div>
+                ) : (
+                  it.emoji && <div className="dv-card-art" style={hueOf(it.title)}><Glyph e={it.emoji} /></div>
+                )}
                 <FavHeart item={it} />
                 <Txt field={`items.${i}.title`} value={it.title} className="dv-card-title" />
                 {it.subtitle && <Txt field={`items.${i}.subtitle`} value={it.subtitle} className="dv-card-sub" />}
@@ -499,12 +514,13 @@ function BlockBody({ block }: { block: Block }) {
           <div className="dv-profile-avatar">{block.emoji ?? "🙂"}</div>
           <Txt field="name" value={block.name} className="dv-h1" />
           {block.subtitle && <Txt field="subtitle" value={block.subtitle} className="dv-sub" />}
+          <LangRow />
         </div>
       );
     case "banner":
       return (
         <Tap className="dv-banner" onTap={() => play.flash(`${block.emoji ?? "✨"} ${block.text}`)}>
-          {block.emoji && <span className="dv-banner-emoji">{block.emoji}</span>}
+          {block.emoji && <span className="dv-banner-emoji"><Glyph e={block.emoji} /></span>}
           <Txt field="text" value={block.text} />
         </Tap>
       );
@@ -516,6 +532,8 @@ function BlockBody({ block }: { block: Block }) {
       );
     case "table":
       return (
+        <div>
+        {block.title && <SectionTitle title={block.title} count={block.rows.length} />}
         <div className="dv-table-wrap">
           <table className="dv-table">
             <thead>
@@ -540,13 +558,15 @@ function BlockBody({ block }: { block: Block }) {
             </tbody>
           </table>
         </div>
+        </div>
       );
     default:
       return <RichBlock block={block} />;
   }
 }
 
-export function BlockView({ block, index, screenId }: { block: Block; index: number; screenId: string }) {
+export function BlockView({ block: written, index, screenId }: { block: Block; index: number; screenId: string }) {
+  const block = useLiveBlock(written);
   return (
     <ScreenContext.Provider value={{ screenId, index }}>
       <div className={`dv-block dv-block-${block.type}`}>

@@ -1,7 +1,11 @@
 import { LineIcon } from "./LineIcon";
+import { Pic, hasPic } from "./Pic";
+import { Glyph } from "./Glyph";
 import { AnimatePresence, motion } from "motion/react";
 import { createContext, useContext, useState, type ReactNode } from "react";
 import type { Item, Screen } from "../catalog/types";
+import { accountOf, sessionOf } from "../runtime/account";
+import { useLive } from "../runtime/live";
 
 /**
  * Makes every kit preview a clickable prototype without hand-written flows:
@@ -151,6 +155,10 @@ function ArticleView({ item, section, siblings, onBack, onOpen, onAct, cta }: { 
   const paras = (item.body ?? "").split(/\n\s*\n/).filter(Boolean);
   const [summary, ...rest] = paras;
   const related = siblings.filter((s) => s.title !== item.title).slice(0, 3);
+  // logged-in readers get the whole story; someone who already signed up is asked to log in, not sign up again
+  const db = useLive()?.db;
+  const reader = db ? sessionOf(db) : null;
+  const gateCta = db && !reader && accountOf(db) ? "Log in to read" : cta;
   return (
     <div className="pl-detail pl-article">
       <BackBar title={section ?? kicker ?? "Story"} onBack={onBack} />
@@ -161,6 +169,11 @@ function ArticleView({ item, section, siblings, onBack, onOpen, onAct, cta }: { 
       <motion.h2 className="pl-art-title" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
         {item.title}
       </motion.h2>
+      {hasPic(item) && (
+        <div className="pl-art-pic">
+          <Pic src={item.image} alt={item.title} />
+        </div>
+      )}
       <div className="pl-art-by">
         <span className="pl-art-avatar">{item.emoji ?? "📰"}</span>
         <div className="pl-grow">
@@ -180,18 +193,20 @@ function ArticleView({ item, section, siblings, onBack, onOpen, onAct, cta }: { 
           <p>{summary}</p>
         </div>
       )}
-      {rest.slice(0, 1).map((p, i) => (
+      {rest.slice(0, reader ? undefined : 1).map((p, i) => (
         <p key={i} className="pl-art-body">
           {p}
         </p>
       ))}
-      <div className="pl-art-gate">
-        <b>Free to read with an account.</b>
-        <button className="dv-button pl-btn" onClick={() => onAct(cta, { ...item, meta: undefined })}>
-          {cta}
-        </button>
-        <small>No card required · 30-second signup · you'll come right back here</small>
-      </div>
+      {!reader && (
+        <div className="pl-art-gate">
+          <b>Free to read with an account.</b>
+          <button className="dv-button pl-btn" onClick={() => onAct(gateCta, { ...item, meta: undefined })}>
+            {gateCta}
+          </button>
+          <small>{gateCta === cta ? "No card required · 30-second signup · you'll come right back here" : "You already have an account on this device"}</small>
+        </div>
+      )}
       {related.length > 0 && (
         <>
           <div className="dv-section" style={{ marginTop: 10 }}>
@@ -200,7 +215,7 @@ function ArticleView({ item, section, siblings, onBack, onOpen, onAct, cta }: { 
           <div className="dv-list">
             {related.map((s) => (
               <button key={s.title} className="dv-row pl-tap is-article" onClick={() => onOpen({ kind: "item", item: s, section, siblings })}>
-                {s.emoji && <div className="dv-row-icon">{s.emoji}</div>}
+                {hasPic(s) ? <div className="dv-row-img"><Pic src={s.image} /></div> : s.emoji && <div className="dv-row-icon"><Glyph e={s.emoji} /></div>}
                 <div className="dv-row-text">
                   <div className="dv-row-title">{s.title}</div>
                   {s.subtitle && <div className="dv-row-sub">{s.subtitle}</div>}
@@ -304,7 +319,7 @@ export function DetailView({ detail, onBack, onOpen, onAct, category, kitAction 
           <div className="dv-list">
             {more.map((s) => (
               <button key={s.title} className="dv-row pl-tap" onClick={() => onOpen({ kind: "item", item: s, section, siblings })}>
-                {s.emoji && <div className="dv-row-icon">{s.emoji}</div>}
+                {s.emoji && <div className="dv-row-icon"><Glyph e={s.emoji} /></div>}
                 <div className="dv-row-text">
                   <span className="dv-row-title">{s.title}</span>
                   {s.subtitle && <span className="dv-row-sub">{s.subtitle}</span>}

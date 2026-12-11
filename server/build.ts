@@ -1,5 +1,6 @@
 import { randomBytes } from "node:crypto";
-import { chmodSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { copyFile } from "node:fs/promises";
 import { basename, relative, resolve, sep } from "node:path";
 import type { AscKey } from "./appstore.ts";
@@ -182,6 +183,8 @@ function patchIos(dir: string, i: BuildInput, teamId: string) {
   p = p.split(`PRODUCT_BUNDLE_IDENTIFIER = ${old}.RunnerTests;`).join(`PRODUCT_BUNDLE_IDENTIFIER = ${i.appId}.RunnerTests;`);
   p = p.split(`PRODUCT_BUNDLE_IDENTIFIER = ${old};`).join(`PRODUCT_BUNDLE_IDENTIFIER = ${i.appId};`);
   p = p.replace(/DEVELOPMENT_TEAM = [^;]+;/g, `DEVELOPMENT_TEAM = ${teamId};`);
+  // iPhone only: an iPad build would make Apple require iPad screenshots too, and the kits are phone apps
+  p = p.replace(/TARGETED_DEVICE_FAMILY = "?1,2"?;/g, "TARGETED_DEVICE_FAMILY = 1;");
   writeFileSync(pbx, p);
   i.log(`iOS: bundle ID ${i.appId} (was ${old}), team ${teamId}`);
 }
@@ -234,4 +237,72 @@ export async function buildAndUploadIos(i: BuildInput, key: AscKey, onArchived: 
 /** Remove a release's build folders (artifacts are kept) */
 export function cleanWorkspace(releaseId: string) {
   rmSync(resolve(DATA_DIR, "work", releaseId), { recursive: true, force: true });
+}
+
+/* ------------------------------------------------------------------ */
+/* Android upload key: import an existing one (apps already on Play)    */
+/* ------------------------------------------------------------------ */
+
+const keystoreFile = (appId: string) => resolve(DATA_DIR, "keystores", `${appId}.jks`);
+
+/** SHA-1 and SHA-256 of the upload certificate, as Play Console shows them (App integrity → Upload key) */
+export async function uploadKeyInfo(appId: string): Promise<{ exists: boolean; sha1?: string; sha256?: string }> {
+  const ks = keystoreFile(appId);
+  const pass = getSecret(`keystore-${appId}`);
+  if (!existsSync(ks) || !pass) return { exists: false };
+  const out = await run("keytool", ["-list", "-v", "-keystore", ks, "-alias", "upload", "-storepass:env", "KK_KS_PASS"], { env: { KK_KS_PASS: pass } });
+  return { exists: true, sha1: /SHA1:\s*([0-9A-F:]+)/i.exec(out)?.[1], sha256: /SHA256:\s*([0-9A-F:]+)/i.exec(out)?.[1] };
+}
+
+/**
+ * Bring in the upload key of an app that's already on Google Play, so updates are signed with it
+ * (Google rejects updates signed with any other key). The key is copied into this server's own
+ * keystore under the alias "upload" with a new random password kept in the vault; the client's
+ * file and passwords aren't kept.
+ */
+export async function importUploadKey(o: { appId: string; keystore: Buffer; storePassword: string; alias?: string; keyPassword?: string; replace?: boolean }): Promise<{ sha1?: string; sha256?: string; alias: string }> {
+  const dir = resolve(DATA_DIR, "keystores");
+  mkdirSync(dir, { recursive: true, mode: 0o700 });
+  const ks = keystoreFile(o.appId);
+  if (existsSync(ks) && !o.replace) throw new StepError(`There's already an upload key for ${o.appId}. Replacing it means Google will refuse updates signed with the old one, so confirm the replacement to go ahead.`);
+  if (!o.storePassword) throw new StepError("Enter the keystore password");
+  const tmp = mkdtempSync(resolve(tmpdir(), "kk-key-"));
+  try {
+    const src = resolve(tmp, "in.keystore");
+    writeFileSync(src, o.keystore, { mode: 0o600 });
+    // Which aliases are in it (and is the password right?)
+    let listing: string;
+    try {
+      listing = await run("keytool", ["-list", "-keystore", src, "-storepass:env", "KK_SRC_PASS"], { env: { KK_SRC_PASS: o.storePassword } });
+    } catch (e) {
+      const msg = (e as Error).message;
+      throw new StepError(/password was incorrect|keystore password/i.test(msg) ? "The keystore password is wrong" : /Invalid keystore format|Unrecognized/i.test(msg) ? "That file isn't a Java keystore (.jks or .keystore)" : `Couldn't open the keystore: ${msg}`);
+    }
+    // "mykey, Dec 11, 2026, PrivateKeyEntry," (the date has its own commas)
+    const aliases = [...listing.matchAll(/^([^,\n]+),.*\bPrivateKeyEntry/gim)].map((m) => m[1].trim());
+    if (!aliases.length) throw new StepError("The keystore has no private key in it");
+    const alias = o.alias?.trim() || (aliases.length === 1 ? aliases[0] : "");
+    if (!alias) throw new StepError(`The keystore has several keys (${aliases.join(", ")}). Enter the alias of the upload key.`);
+    if (!aliases.some((a) => a.toLowerCase() === alias.toLowerCase())) throw new StepError(`No key called “${alias}” in that keystore. It has: ${aliases.join(", ")}`);
+
+    const pass = randomBytes(18).toString("base64url");
+    const dest = resolve(tmp, "out.jks");
+    try {
+      await run(
+        "keytool",
+        ["-importkeystore", "-noprompt", "-srckeystore", src, "-srcstorepass:env", "KK_SRC_PASS", "-srcalias", alias, "-srckeypass:env", "KK_SRC_KEYPASS", "-destkeystore", dest, "-deststoretype", "PKCS12", "-deststorepass:env", "KK_KS_PASS", "-destkeypass:env", "KK_KS_PASS", "-destalias", "upload"],
+        { env: { KK_SRC_PASS: o.storePassword, KK_SRC_KEYPASS: o.keyPassword || o.storePassword, KK_KS_PASS: pass } },
+      );
+    } catch (e) {
+      throw new StepError(/password|Cannot recover key/i.test((e as Error).message) ? "The key password is wrong (leave it empty if it's the same as the keystore password)" : `Couldn't copy the key: ${(e as Error).message}`);
+    }
+    if (existsSync(ks)) copyFileSync(ks, `${ks}.replaced-${Date.now()}`);
+    copyFileSync(dest, ks);
+    chmodSync(ks, 0o600);
+    putSecret(`keystore-${o.appId}`, pass);
+    const info = await uploadKeyInfo(o.appId);
+    return { alias, sha1: info.sha1, sha256: info.sha256 };
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
 }

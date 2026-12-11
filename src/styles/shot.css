@@ -1,0 +1,32 @@
+/* #/shot: store screenshots taken by the publishing server (see src/pages/Shot.tsx) */
+html.shot-mode, html.shot-mode body { margin: 0; padding: 0; overflow: hidden; background: #fff; }
+html.shot-mode .shell > .bg-blobs, html.shot-mode .topbar, html.shot-mode .toasts { display: none !important; }
+
+.shot-stage { width: 100vw; height: 100vh; overflow: hidden; }
+.shot-stage .dv-root { display: block; zoom: var(--shot-zoom); }
+.shot-stage .dv-phone,
+.shot-stage .dv-browser {
+  width: 280px;
+  height: var(--shot-h);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.shot-stage .dv-notch { display: none; }
+.shot-stage .dv-phone .fl-wrap, .shot-stage .dv-phone .pl-splash { border-radius: 0; }
+
+.shot-graphic {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  gap: 44px;
+  padding: 0 72px;
+  box-sizing: border-box;
+  color: #fff;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+.shot-graphic .app-icon-tile { flex-shrink: 0; box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.35); }
+.shot-graphic > div { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.shot-graphic > div > b { font-size: 58px; line-height: 1.05; letter-spacing: -0.02em; }
+.shot-graphic > div > span { font-size: 26px; line-height: 1.3; opacity: 0.92; }

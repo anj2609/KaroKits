@@ -1,7 +1,13 @@
 import { AnimatePresence, motion } from "motion/react";
+import { Pic, hasPic } from "./Pic";
+import { AuthBlock } from "./AuthBlock";
+import { Glyph } from "./Glyph";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Block, Item } from "../catalog/types";
 import { usePlay } from "./Play";
+
+/** a stable hue per title, for cover art */
+const hueOf = (t: string) => ({ "--h": [...t].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 17) }) as React.CSSProperties;
 
 /**
  * Rich, interactive blocks that make each kit feel like a real app.
@@ -55,7 +61,7 @@ function Stories({ b }: { b: Of<"stories"> }) {
         {b.items.map((it, i) => (
           <button key={i} className={`rb-story ${seen.has(i) ? "is-seen" : ""}`} onClick={() => play.interactive && setOpen(i)}>
             <span className="rb-story-ring">
-              <span>{it.emoji}</span>
+              <span>{hasPic(it) ? <Pic src={it.image} /> : <Glyph e={it.emoji} />}</span>
             </span>
             <small>{it.title}</small>
           </button>
@@ -71,12 +77,13 @@ function Stories({ b }: { b: Of<"stories"> }) {
                 </i>
               ))}
             </div>
+            {hasPic(cur) && <Pic src={cur.image} className="rb-story-bg" />}
             <button className="rb-x" onClick={(e) => { e.stopPropagation(); setOpen(null); }}>✕</button>
-            <motion.span className="rb-story-big" initial={{ scale: 0.6 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 200, damping: 12 }}>
+            {!hasPic(cur) && <motion.span className="rb-story-big" initial={{ scale: 0.6 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 200, damping: 12 }}>
               {cur.emoji}
-            </motion.span>
+            </motion.span>}
             <b>{cur.title}</b>
-            <small>Tap for next</small>
+            <small>{cur.subtitle ?? "Tap for next"}</small>
           </motion.div>
         )}
       </AnimatePresence>
@@ -108,7 +115,7 @@ function Post({ p }: { p: Of<"feed">["posts"][number] }) {
       <p>{p.text}</p>
       {p.emoji && (
         <div className="rb-post-media" onDoubleClick={like} title="Double-tap to like">
-          <span>{p.emoji}</span>
+          <span><Glyph e={p.emoji} /></span>
           <AnimatePresence>
             {burst > 0 && (
               <motion.i key={burst} className="rb-heart-burst" initial={{ scale: 0, opacity: 1 }} animate={{ scale: 1.4, opacity: 0 }} transition={{ duration: 0.8 }}>
@@ -161,10 +168,17 @@ function Reels({ b }: { b: Of<"reels"> }) {
   const it = b.items[i];
   const hues = [260, 330, 20, 190, 140];
   return (
-    <div className="rb-reel" style={{ background: `linear-gradient(160deg, hsl(${hues[i % 5]} 70% 45%), hsl(${(hues[i % 5] + 60) % 360} 70% 25%))` }} onClick={() => play.interactive && setPaused(!paused)}>
+    <div className="rb-reel" style={{ background: `linear-gradient(160deg, hsl(${hues[i % 5]} 70% 45%), hsl(${(hues[i % 5] + 60) % 360} 70% 25%))`, ...hueOf(it.title) }} onClick={() => play.interactive && setPaused(!paused)}>
+      {hasPic(it) && (
+        <>
+          {/* the whole photo, uncropped, on a blurred copy of itself that fills the tall frame */}
+          <Pic key={`bl${i}`} src={it.image} className="rb-reel-blur" />
+          <Pic key={`ph${i}`} src={it.image} alt={it.title} className="rb-reel-photo" />
+        </>
+      )}
       <AnimatePresence mode="wait">
-        <motion.span key={i} className="rb-reel-emoji" initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -40, opacity: 0 }}>
-          {it.emoji}
+        <motion.span key={i} className={`rb-reel-emoji${hasPic(it) ? " is-hidden" : ""}`} initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -40, opacity: 0 }}>
+          <Glyph e={it.emoji} stroke={1.25} />
         </motion.span>
       </AnimatePresence>
       {paused && <span className="rb-reel-pause">▶</span>}
@@ -174,12 +188,12 @@ function Reels({ b }: { b: Of<"reels"> }) {
       </div>
       <div className="rb-reel-side" onClick={(e) => e.stopPropagation()}>
         <button onClick={() => setLiked((s) => { const n = new Set(s); n.has(i) ? n.delete(i) : n.add(i); return n; })}>
-          {liked.has(i) ? "❤️" : "🤍"}
+          <span className={`rb-ic${liked.has(i) ? " is-liked" : ""}`}><Glyph e="❤️" /></span>
           <small>{it.likes}</small>
         </button>
-        <button onClick={() => play.flash("💬 128 comments")}>💬<small>128</small></button>
-        <button onClick={() => go(-1)}>⬆️</button>
-        <button onClick={() => go(1)}>⬇️</button>
+        <button onClick={() => play.flash("💬 128 comments")}><span className="rb-ic"><Glyph e="💬" /></span><small>128</small></button>
+        <button onClick={() => go(-1)}><span className="rb-ic"><Glyph e="⬆️" /></span></button>
+        <button onClick={() => go(1)}><span className="rb-ic"><Glyph e="⬇️" /></span></button>
       </div>
       <div className="rb-reel-bar"><i style={{ width: `${play.interactive ? prog : 35}%` }} /></div>
     </div>
@@ -189,7 +203,7 @@ function Reels({ b }: { b: Of<"reels"> }) {
 /* ---------------- player ---------------- */
 function Player({ b }: { b: Of<"player"> }) {
   const play = usePlay();
-  const tracks = useMemo(() => [{ title: b.title, subtitle: b.subtitle, emoji: b.emoji, meta: b.duration }, ...(b.queue ?? [])], [b]);
+  const tracks = useMemo(() => [{ title: b.title, subtitle: b.subtitle, emoji: b.emoji, image: b.image, meta: b.duration } as Item, ...(b.queue ?? [])], [b]);
   const [cur, setCur] = useState(0);
   const [on, setOn] = useState(false);
   const tick = useTick(1000, on && play.interactive);
@@ -204,9 +218,15 @@ function Player({ b }: { b: Of<"player"> }) {
   return (
     <div className="rb-player">
       <div className="rb-player-top">
-        <motion.span className="rb-art" animate={on ? { rotate: 360 } : { rotate: 0 }} transition={on ? { repeat: Infinity, duration: 8, ease: "linear" } : { duration: 0.3 }}>
-          {tracks[cur].emoji ?? "🎵"}
-        </motion.span>
+        {hasPic(tracks[cur]) ? (
+          <span className="rb-art has-pic">
+            <Pic key={cur} src={tracks[cur].image} />
+          </span>
+        ) : (
+          <motion.span className="rb-art" animate={on ? { rotate: 360 } : { rotate: 0 }} transition={on ? { repeat: Infinity, duration: 8, ease: "linear" } : { duration: 0.3 }}>
+            {tracks[cur].emoji ?? "🎵"}
+          </motion.span>
+        )}
         <div className="rb-grow">
           <b>{tracks[cur].title}</b>
           <small>{tracks[cur].subtitle}</small>
@@ -237,7 +257,7 @@ function Player({ b }: { b: Of<"player"> }) {
           {tracks.map((t, i) =>
             i === cur ? null : (
               <button key={i} onClick={() => pick(i)}>
-                <span>{t.emoji ?? "🎵"}</span>
+                {hasPic(t) ? <span className="rb-q-pic"><Pic src={t.image} /></span> : <span>{t.emoji ?? "🎵"}</span>}
                 <span className="rb-grow">
                   <b>{t.title}</b>
                   {t.subtitle && <small>{t.subtitle}</small>}
@@ -308,7 +328,7 @@ function Flashcards({ b }: { b: Of<"flashcards"> }) {
         <small>
           Card {(i % b.cards.length) + 1}/{b.cards.length}
         </small>
-        <small>✅ {known} known</small>
+        <small className="rb-ic-row"><Glyph e="✅" /> {known} known</small>
       </div>
       <div className="rb-card3d" onClick={() => play.interactive && setFlip(!flip)}>
         <motion.div className="rb-card-inner" animate={{ rotateY: flip ? 180 : 0 }} transition={{ duration: 0.45 }}>
@@ -323,10 +343,10 @@ function Flashcards({ b }: { b: Of<"flashcards"> }) {
       </div>
       <div className="rb-row2">
         <button className="rb-soft" onClick={() => next(false)}>
-          🔁 Again
+          <Glyph e="🔁" /> Again
         </button>
         <button className="rb-solid" onClick={() => next(true)}>
-          ✅ Got it
+          <Glyph e="✅" /> Got it
         </button>
       </div>
     </div>
@@ -420,7 +440,7 @@ function Tracker({ b }: { b: Of<"tracker"> }) {
       <div className="rb-road">
         <i style={{ width: `${pct}%` }} />
         <motion.span className="rb-mover" animate={{ left: `${pct}%` }} transition={{ type: "spring", stiffness: 60, damping: 14 }}>
-          {b.mover ?? "📦"}
+          <Glyph e={b.mover ?? "📦"} />
         </motion.span>
       </div>
       <div className="rb-steps">
@@ -502,6 +522,7 @@ function Swipe({ b }: { b: Of<"swipe"> }) {
             <motion.div
               key={i}
               className="rb-swcard"
+              style={hueOf(it.title)}
               drag={play.interactive ? "x" : false}
               dragConstraints={{ left: 0, right: 0 }}
               onDragEnd={(_, info) => Math.abs(info.offset.x) > 80 && decide(info.offset.x > 0 ? 1 : -1)}
@@ -510,7 +531,7 @@ function Swipe({ b }: { b: Of<"swipe"> }) {
               exit={{ x: dir * 300, rotate: dir * 20, opacity: 0 }}
               whileDrag={{ rotate: 4 }}
             >
-              <span className="rb-sw-emoji">{it.emoji ?? "✨"}</span>
+              {hasPic(it) ? <span className="rb-sw-pic"><Pic src={it.image} /></span> : <span className="rb-sw-emoji"><Glyph e={it.emoji ?? "✨"} stroke={1.25} /></span>}
               <b>{it.title}</b>
               {it.subtitle && <small>{it.subtitle}</small>}
               {it.meta && <em>{it.meta}</em>}
@@ -544,7 +565,7 @@ function Poll({ b }: { b: Of<"poll"> }) {
   const total = votes.reduce((a, x) => a + x, 0);
   return (
     <div className="rb-poll">
-      <b>📊 {b.question}</b>
+      <b className="rb-poll-q"><span className="rb-poll-ic"><Glyph e="📊" /></span> {b.question}</b>
       {b.options.map((o, i) => {
         const pct = Math.round((votes[i] / total) * 100);
         return (
@@ -582,19 +603,20 @@ function Carousel({ b }: { b: Of<"carousel"> }) {
         <AnimatePresence initial={false}>
           <motion.div
             key={i}
-            className="rb-slide"
-            style={{ background: SLIDE_BG[i % SLIDE_BG.length] }}
+            className={`rb-slide${hasPic(it) ? " has-pic" : ""}`}
+            style={{ background: SLIDE_BG[i % SLIDE_BG.length], ...hueOf(it.title) }}
             initial={{ x: "100%" }}
             animate={{ x: "0%" }}
             exit={{ x: "-100%" }}
             transition={{ type: "tween", ease: [0.32, 0.72, 0, 1], duration: 0.45 }}
           >
+            {hasPic(it) && <Pic src={it.image} className="rb-slide-bg" />}
             <div className="rb-grow">
               {it.tag && <span className="rb-tag">{it.tag}</span>}
               <b>{it.title}</b>
               {it.subtitle && <small>{it.subtitle}</small>}
             </div>
-            <span className="rb-slide-emoji">{it.emoji}</span>
+            {!hasPic(it) && <span className="rb-slide-emoji"><Glyph e={it.emoji} /></span>}
           </motion.div>
         </AnimatePresence>
       </div>
@@ -741,7 +763,7 @@ function Live({ b }: { b: Of<"live"> }) {
   }, [tick, play.interactive]);
   return (
     <div className="rb-live" onClick={() => play.interactive && setHearts((h) => [...h.slice(-6), Date.now()])}>
-      <span className="rb-live-emoji">{b.emoji}</span>
+      <span className="rb-live-emoji"><Glyph e={b.emoji} /></span>
       <span className="rb-live-badge">● LIVE</span>
       <span className="rb-viewers">👁 {viewers.toLocaleString("en-IN")}</span>
       <div className="rb-live-info">
@@ -925,6 +947,7 @@ export function RichBlock({ block }: { block: Block }) {
     case "swipe": return <Swipe b={block} />;
     case "poll": return <Poll b={block} />;
     case "carousel": return <Carousel b={block} />;
+    case "auth": return <AuthBlock b={block} />;
     case "compare": return <Compare b={block} />;
     case "qr": return <Qr b={block} />;
     case "streak": return <Streak b={block} />;

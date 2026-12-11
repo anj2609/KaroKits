@@ -50,19 +50,32 @@ export interface Item {
   link?: string;
   /** Long text for the detail screen. With "min read" in meta, it opens as an article: the first paragraph is the summary. Paragraphs are separated by a blank line. */
   body?: string;
+  /** A photo (https URL): story cover, product shot. Shown instead of the emoji where there's room. */
+  image?: string;
 }
 
 /** Fields every block can have */
 interface BlockBase {
   /** Feature id. When that feature is switched off, the block is hidden. */
   feature?: string;
+  /** Fill this block's items from a live news source when one is set up; the items written here are the offline fallback. */
+  live?: LiveFeed;
+}
+
+export interface LiveFeed {
+  /** Which news source: only karostartup.com today */
+  source: "karostartup";
+  feed: "latest" | "picks" | "featured" | "breaking" | "popular" | "shorts";
+  /** Section slug on the site (fintech, d2c, saas, ai, markets, funding, startups, founders, policy, banking) */
+  category?: string;
+  limit?: number;
 }
 
 export type Block = BlockBase &
   (
-    | { type: "header"; title: string; subtitle?: string; avatar?: string }
+    | { type: "header"; title: string; subtitle?: string; avatar?: string; /** brand logo image (https URL), shown above the title */ logo?: string }
     | { type: "search"; placeholder: string }
-    | { type: "hero"; title: string; subtitle?: string; cta?: string; emoji?: string }
+    | { type: "hero"; title: string; subtitle?: string; cta?: string; emoji?: string; image?: string; /** What the CTA's checkout lists as included (a membership's services) */ perks?: string[] }
     | { type: "chips"; items: string[] }
     | { type: "cards"; title?: string; layout?: "row" | "grid"; items: Item[] }
     | { type: "list"; title?: string; items: Item[] }
@@ -76,16 +89,16 @@ export type Block = BlockBase &
     | { type: "profile"; name: string; subtitle?: string; emoji?: string }
     | { type: "banner"; text: string; emoji?: string }
     | { type: "button"; label: string }
-    | { type: "table"; columns: string[]; rows: string[][] }
+    | { type: "table"; title?: string; columns: string[]; rows: string[][] }
     /* ---- rich, interactive blocks: what makes each app feel real ---- */
     /** Story circles; tap one to watch full-screen with progress bars */
-    | { type: "stories"; items: { title: string; emoji: string }[] }
+    | { type: "stories"; items: { title: string; emoji: string; image?: string; subtitle?: string }[] }
     /** Social posts with double-tap to like and live counts */
     | { type: "feed"; posts: { author: string; avatar: string; time?: string; text: string; emoji?: string; likes: number; comments: number }[] }
     /** Vertical short videos: tap to play, swipe to the next, like with a heart burst */
-    | { type: "reels"; items: { title: string; author: string; emoji: string; likes: string }[] }
+    | { type: "reels"; items: { title: string; author: string; emoji: string; likes: string; image?: string }[] }
     /** Audio/video player with play/pause, moving progress, equaliser and up-next */
-    | { type: "player"; title: string; subtitle?: string; emoji?: string; duration: string; queue?: Item[] }
+    | { type: "player"; title: string; subtitle?: string; emoji?: string; image?: string; duration: string; queue?: Item[] }
     /** One question; tapping an answer shows right/wrong and explains */
     | { type: "quiz"; question: string; options: string[]; answer: number; explain?: string }
     /** Flip cards (front/back), with next/again */
@@ -103,7 +116,8 @@ export type Block = BlockBase &
     /** Live poll: vote and watch the bars move */
     | { type: "poll"; question: string; options: string[]; votes?: number[] }
     /** Auto-rotating hero slides with dots */
-    | { type: "carousel"; items: { title: string; subtitle?: string; emoji: string; tag?: string }[] }
+    | { type: "auth"; mode: "signup" | "login" | "account"; title?: string; subtitle?: string; providers?: ("google" | "linkedin" | "x")[] }
+    | { type: "carousel"; items: { title: string; subtitle?: string; emoji: string; tag?: string; image?: string }[] }
     /** Before/after slider */
     | { type: "compare"; label?: string; before: string; after: string; beforeEmoji?: string; afterEmoji?: string }
     /** QR code (ticket, pass, payment, check-in) */

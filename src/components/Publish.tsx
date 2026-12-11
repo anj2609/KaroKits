@@ -297,6 +297,7 @@ function ConnectPanel({ app, project, set }: { app: CatalogApp; project: Project
           onAdded={reload}
         />
       ))}
+      {pub.stores.includes("play") && <UploadKeyPanel appId={appIdOf(project)} />}
       {pub.stores.includes("play") && (
         <div className="card-soft track-row">
           <span>Google Play release goes to</span>
@@ -308,6 +309,96 @@ function ConnectPanel({ app, project, set }: { app: CatalogApp; project: Project
               Production
             </button>
           </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Apps already on Google Play keep their upload key: import it so updates are signed with it */
+function UploadKeyPanel({ appId }: { appId: string }) {
+  const [info, setInfo] = useState<{ exists: boolean; sha1?: string; sha256?: string } | null>(null);
+  const [open, setOpen] = useState(false);
+  const [file, setFile] = useState<{ name: string; data: string } | null>(null);
+  const [f, setF] = useState({ storePassword: "", alias: "", keyPassword: "" });
+  const [replace, setReplace] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+
+  useEffect(() => {
+    if (!APP_ID_RE.test(appId)) return;
+    publishApi.uploadKey(appId).then(setInfo).catch(() => setInfo(null));
+  }, [appId]);
+
+  const pick = (fl?: File) => {
+    if (!fl) return;
+    const rd = new FileReader();
+    rd.onload = () => setFile({ name: fl.name, data: String(rd.result) });
+    rd.readAsDataURL(fl);
+  };
+  const submit = async () => {
+    if (!file) return setErr("Choose the keystore file");
+    setBusy(true);
+    setErr("");
+    try {
+      const r = await publishApi.importUploadKey({ appId, keystore: file.data, storePassword: f.storePassword, alias: f.alias || undefined, keyPassword: f.keyPassword || undefined, replace });
+      setInfo({ exists: true, sha1: r.sha1, sha256: r.sha256 });
+      setOpen(false);
+      setFile(null);
+      setF({ storePassword: "", alias: "", keyPassword: "" });
+      toast("🔑", "Upload key imported", `Key “${r.alias}” now signs ${appId}`);
+    } catch (e) {
+      setErr((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className="card-soft upload-key">
+      <div className="upload-key-head">
+        <span>
+          🔑 <b>Android upload key</b>
+          <small className="muted">
+            {info?.exists
+              ? `Set for ${appId}. Play Console → App integrity → Upload key should show SHA-1 ${info.sha1 ?? "…"}`
+              : "Made automatically on the first build. Already on Google Play? Import the key you upload with, or Google will refuse the update."}
+          </small>
+        </span>
+        <button className="btn btn-ghost btn-sm" onClick={() => setOpen(!open)}>
+          {open ? "Cancel" : info?.exists ? "Replace key" : "Import my key"}
+        </button>
+      </div>
+      {open && (
+        <div className="upload-key-form">
+          <label className="field">
+            <span>Keystore file (.jks or .keystore)</span>
+            <input type="file" accept=".jks,.keystore,.p12,.pfx" onChange={(e) => pick(e.target.files?.[0])} />
+            {file && <small className="muted">{file.name}</small>}
+          </label>
+          <label className="field">
+            <span>Keystore password</span>
+            <input type="password" autoComplete="off" value={f.storePassword} onChange={(e) => setF({ ...f, storePassword: e.target.value })} />
+          </label>
+          <label className="field">
+            <span>Key alias (if it has more than one key)</span>
+            <input value={f.alias} placeholder="upload" onChange={(e) => setF({ ...f, alias: e.target.value })} />
+          </label>
+          <label className="field">
+            <span>Key password (if different)</span>
+            <input type="password" autoComplete="off" value={f.keyPassword} onChange={(e) => setF({ ...f, keyPassword: e.target.value })} />
+          </label>
+          {info?.exists && (
+            <label className="check-row">
+              <input type="checkbox" checked={replace} onChange={(e) => setReplace(e.target.checked)} />
+              <span>Replace the current key. Google refuses updates signed with a different key than it has on file; the old key is kept as a backup.</span>
+            </label>
+          )}
+          <small className="muted">The key is copied into the publishing server's encrypted store on this computer; your file and passwords aren't kept.</small>
+          {err && <p className="small warn">{err}</p>}
+          <button className="btn btn-dark btn-sm" disabled={busy || (info?.exists && !replace)} onClick={() => void submit()}>
+            {busy ? "Importing…" : "Import key"}
+          </button>
         </div>
       )}
     </div>
@@ -512,7 +603,14 @@ export function ReleaseTracker({ project, onRetry }: { project: Project; onRetry
         Release {latest.version} · {latest.appId}
       </h4>
       {latest.runs.map((run) => (
-        <StoreRunCard key={run.store} release={latest} run={run} logOpen={openLog === run.store} toggleLog={() => setOpenLog(openLog === run.store ? null : run.store)} />
+        <StoreRunCard
+          key={run.store}
+          release={latest}
+          run={run}
+          logOpen={openLog === run.store}
+          toggleLog={() => setOpenLog(openLog === run.store ? null : run.store)}
+          onChange={(rel) => setReleases((all) => all?.map((x) => (x.id === rel.id ? rel : x)) ?? null)}
+        />
       ))}
       {ended && onRetry && (
         <button className="btn btn-ghost btn-sm" onClick={onRetry}>
@@ -523,7 +621,25 @@ export function ReleaseTracker({ project, onRetry }: { project: Project; onRetry
   );
 }
 
-function StoreRunCard({ release, run, logOpen, toggleLog }: { release: Release; run: ReleaseRun; logOpen: boolean; toggleLog: () => void }) {
+function StoreRunCard({ release, run, logOpen, toggleLog, onChange }: { release: Release; run: ReleaseRun; logOpen: boolean; toggleLog: () => void; onChange: (r: Release) => void }) {
+  const [checking, setChecking] = useState(false);
+  const recheck = async () => {
+    setChecking(true);
+    try {
+      const r = await publishApi.recheck(release.id, run.store);
+      onChange(r.release);
+      toast(r.release.runs.find((x) => x.store === run.store)?.blocker ? "⏳" : "✅", r.message);
+    } catch (e) {
+      toast("⚠️", (e as Error).message);
+    } finally {
+      setChecking(false);
+    }
+  };
+  const tick = (item: string, done: boolean) =>
+    publishApi
+      .tick(release.id, run.store, item, done)
+      .then(onChange)
+      .catch((e: Error) => toast("⚠️", e.message));
   const s = STORES[run.store];
   const live = run.review?.live;
   const now = run.steps.find((x) => x.state === "running");
@@ -545,6 +661,35 @@ function StoreRunCard({ release, run, logOpen, toggleLog }: { release: Release; 
         ))}
       </div>
       {run.message && (run.state === "failed" || run.state === "needs-action") && !run.steps.some((st) => st.detail === run.message) && <p className="small warn release-msg">{run.message}</p>}
+      {run.checklist && run.checklist.length > 0 && (
+        <div className="release-checklist">
+          <b>{run.blocker ? "To do once in the store console" : "Store setup"}</b>
+          {run.checklist.map((c) => (
+            <label key={c.id} className={c.done ? "is-done" : ""}>
+              <input type="checkbox" checked={c.done} onChange={(e) => void tick(c.id, e.target.checked)} />
+              <span>
+                <span className="rc-title">
+                  {c.label}
+                  {c.url && (
+                    <a href={c.url} target="_blank" rel="noreferrer">
+                      Open ↗
+                    </a>
+                  )}
+                </span>
+                {c.detail && <small>{c.detail}</small>}
+              </span>
+            </label>
+          ))}
+          {run.blocker && (
+            <div className="row-gap">
+              <button className="btn btn-brand btn-sm" disabled={checking} onClick={() => void recheck()}>
+                {checking ? "Checking…" : "↻ I've done it, check now"}
+              </button>
+              <span className="muted small">Karo Kits also checks by itself every {run.blocker === "apple-submit" ? 15 : 10} minutes{run.recheckedAt ? ` (last ${new Date(run.recheckedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })})` : ""}.</span>
+            </div>
+          )}
+        </div>
+      )}
       <div className="row-gap">
         {run.hasArtifact && (
           <button className="btn btn-dark btn-sm" onClick={() => publishApi.downloadArtifact(release.id, run.store).catch((e: Error) => toast("⚠️", e.message))}>

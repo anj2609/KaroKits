@@ -7,12 +7,14 @@ import { dictionaryFor, isRtl, langInfo, languagesOf, translateLive } from "../l
 import { themeVars } from "../lib/theme";
 import { paySettingsFor } from "../lib/payments";
 import { BlockView, EditContext, type EditState } from "./Blocks";
+import { authRoute } from "../runtime/account";
 import { AppIcon } from "./AppIcon";
 import { adapterFor, useData } from "../engine/store";
 import { Incoming, LiveCart, LiveContext, MyActivity, Overview, addToCart, cartLines, isActivityScreen, isAddToCart, isCartScreen, kindFor, record, userNameFor, type LiveState } from "../runtime/live";
 import type { Item } from "../catalog/types";
 import { FlowHost, flowKindFor, type FlowReq } from "../runtime/flows";
-import { LineIcon } from "./LineIcon";
+import { Glyph, GlyphModeCtx } from "./Glyph";
+import { LangCtx, LangSheet } from "./LangSwitch";
 import { BackBar, DetailView, Flash, PlayContext, SuccessSheet, kitCta, outcomeFor, screenForLabel, type Detail, type PlayState } from "./Play";
 
 interface DeviceProps {
@@ -46,11 +48,8 @@ export function Device({ app, project, screenId, onScreenChange, autoplay, edit,
   const dict = useMemo(() => (project && lang !== "en" ? dictionaryFor(app, project, lang) : new Map<string, string>()), [app, project, lang]);
   const rootRef = useRef<HTMLDivElement>(null);
   useEffect(() => (rootRef.current ? translateLive(rootRef.current, dict) : undefined), [dict, bump]);
-  const nextLang = () => {
-    const n = langs[(langs.indexOf(lang) + 1) % langs.length];
-    if (onLangChange) onLangChange(n);
-    else setLangOwn(n);
-  };
+  const setLang = (n: string) => (onLangChange ? onLangChange(n) : setLangOwn(n));
+  const [langSheet, setLangSheet] = useState<"pick" | "first" | null>(null);
   const activeRole = role ?? app.roles?.[0]?.id;
   const screens = useMemo(() => resolveScreens(app, project, activeRole), [app, project, activeRole]);
   const [internal, setInternal] = useState<string | undefined>(undefined);
@@ -104,6 +103,12 @@ export function Device({ app, project, screenId, onScreenChange, autoplay, edit,
   // ---- real-app feel: splash on open, shimmer between screens
   const splashKey = `${project?.id ?? app.id}:${activeRole}`;
   const [splash, setSplash] = useState(() => playing && !SPLASHED.has(splashKey));
+  // the first time someone opens a multi-language app, ask which language they want
+  useEffect(() => {
+    if (!playing || splash || langs.length < 2 || langProp || LANG_ASKED.has(splashKey)) return;
+    LANG_ASKED.add(splashKey);
+    setLangSheet("first");
+  }, [playing, splash, langs.length, langProp, splashKey]);
   useEffect(() => {
     if (!splash) return;
     SPLASHED.add(splashKey);
@@ -156,6 +161,13 @@ export function Device({ app, project, screenId, onScreenChange, autoplay, edit,
     act: (label, item, note) => {
       const list = screens.map((x) => x.screen);
       if (live) {
+        // 0. sign up once, then log in; Plus needs a free account first
+        const route = authRoute(live.db, label, list.map((x) => x.id));
+        if (route) {
+          if (route.note) flash(route.note);
+          goScreen(route.to);
+          return;
+        }
         // 1. add to cart when the app has a cart
         if (item && isAddToCart(label) && list.some(isCartScreen)) {
           const qty = Number(note?.match(/^qty:(\d+)/)?.[1] ?? 1);
@@ -185,7 +197,9 @@ export function Device({ app, project, screenId, onScreenChange, autoplay, edit,
           const base = item ?? hero;
           // a "Monthly · ₹499/mo" card keeps its own price, gets the yearly one from the hero, and opens on its own plan
           const own = base?.meta ?? "";
-          const it = base && plan ? { ...base, meta: /₹/.test(own) ? `${own} · ${plan}` : plan } : base;
+          const priced = base && plan ? { ...base, meta: /₹/.test(own) ? `${own} · ${plan}` : plan } : base;
+          // a plan card or benefit row on a membership screen checks out listing that membership's services
+          const it = fk === "Subscription" && priced && hero?.body ? { ...priced, body: hero.body } : priced;
           const cycle = /\/\s*(mo|month)/i.test(own) && !/\/\s*(yr|year)/i.test(own) ? "plan:month" : undefined;
           setFlow({ kind: fk, label, item: it, note: note ?? cycle });
           return;
@@ -230,7 +244,8 @@ export function Device({ app, project, screenId, onScreenChange, autoplay, edit,
 
   // phone apps show up to 5 tabs; other screens are opened from menus and get a back bar
   const offTab = playing && nav === "tabs" && !isWeb && !!active && !screens.slice(0, 5).some((x) => x.screen.id === active.screen.id);
-  const editorial = (project?.look?.design ?? app.look?.design ?? designOf(app.id)) === "editorial";
+  // icons: thin line icons unless the owner asked for emoji tiles or realistic emoji
+  const iconMode = project?.look?.icons ?? "line";
   const content = demoUrl ? (
     <iframe className="dv-iframe" src={demoUrl} title={`${name} live demo`} />
   ) : active ? (
@@ -340,7 +355,7 @@ export function Device({ app, project, screenId, onScreenChange, autoplay, edit,
         <span className="dv-dot" style={{ background: "#28C840" }} />
         <span className="dv-url">🔒 {slug(name)}.app/{roleLabel ? `${activeRole}/` : ""}{active?.screen.id ?? ""}</span>
         {langs.length > 1 && interactive && !demoUrl && (
-          <button className="dv-lang" data-no-translate onClick={nextLang} title={`Language: ${langInfo(lang).name}. Tap to switch`}>
+          <button className="dv-lang" data-no-translate onClick={() => setLangSheet("pick")} title={`Language: ${langInfo(lang).name}. Tap to switch`}>
             🌐 {langInfo(lang).native}
           </button>
         )}
@@ -368,13 +383,14 @@ export function Device({ app, project, screenId, onScreenChange, autoplay, edit,
             </span>
             {tabs.map((s) => (
               <button key={s.screen.id} className={s.screen.id === active?.screen.id ? "is-on" : ""} onClick={() => { setStack([]); goScreen(s.screen.id); }}>
-                <span>{editorial ? <LineIcon emoji={s.screen.icon} size={17} /> : s.screen.icon}</span> {s.screen.name}
+                <span><Glyph e={s.screen.icon} name={s.screen.name} always /></span> {s.screen.name}
               </button>
             ))}
           </div>
         )}
         <div className="dv-web-main">{content}</div>
         {overlays}
+        <LangSheet open={!!langSheet} first={langSheet === "first"} onClose={() => setLangSheet(null)} />
       </div>
     </div>
   ) : (
@@ -383,11 +399,6 @@ export function Device({ app, project, screenId, onScreenChange, autoplay, edit,
       <div className="dv-status">
         <span>9:41</span>
         <span className="dv-status-r">
-          {langs.length > 1 && interactive && !demoUrl && (
-            <button className="dv-lang" data-no-translate onClick={nextLang} title={`Language: ${langInfo(lang).name}. Tap to switch`}>
-              🌐 {lang.split("-")[0].toUpperCase()}
-            </button>
-          )}
           📶 🔋
         </span>
       </div>
@@ -411,12 +422,13 @@ export function Device({ app, project, screenId, onScreenChange, autoplay, edit,
       )}
       <div className={`dv-viewport${offTab ? " is-offtab" : ""}`}>{content}</div>
       {overlays}
+        <LangSheet open={!!langSheet} first={langSheet === "first"} onClose={() => setLangSheet(null)} />
       {nav === "tabs" && !demoUrl && (
         <div className="dv-tabbar">
           {tabs.map((s) => (
             <button key={s.screen.id} className={s.screen.id === active?.screen.id ? "is-on" : ""} onClick={() => { setStack([]); goScreen(s.screen.id); }}>
               <span className="dv-tab-icon">
-                {editorial ? <LineIcon emoji={s.screen.icon} /> : s.screen.icon}
+                <Glyph e={s.screen.icon} name={s.screen.name} always />
                 {cartCount > 0 && isCartScreen(s.screen) && <i className="lv-dot">{cartCount}</i>}
               </span>
               <span className="dv-tab-label">{s.screen.name}</span>
@@ -443,13 +455,15 @@ export function Device({ app, project, screenId, onScreenChange, autoplay, edit,
     <LiveContext.Provider value={live}>
     <PlayContext.Provider value={play}>
     <EditContext.Provider value={edit ?? { editable: false, texts: project?.texts ?? {} }}>
+    <GlyphModeCtx.Provider value={iconMode === "line" ? "line" : "emoji"}>
+    <LangCtx.Provider value={{ langs: interactive && !demoUrl ? langs : [], lang, set: setLang, open: () => setLangSheet("pick") }}>
       <motion.div
         ref={rootRef}
         // a new language redraws the app from its English words, so the translator starts clean
         key={`${bump ?? 0}:${lang}`}
         dir={isRtl(lang) ? "rtl" : "ltr"}
         lang={lang}
-        className={`dv-root ${isWeb ? "is-web" : "is-mobile"} ds-${project?.look?.design ?? app.look?.design ?? designOf(app.id)} ic-${project?.look?.icons ?? "tiles"} isz-${project?.look?.iconSize ?? "normal"} tx-${project?.look?.text ?? "normal"} dn-${project?.look?.density ?? "normal"} ${edit?.editable ? "is-editing" : ""}`}
+        className={`dv-root ${isWeb ? "is-web" : "is-mobile"} ds-${project?.look?.design ?? app.look?.design ?? designOf(app.id)} ic-${iconMode} isz-${project?.look?.iconSize ?? "normal"} tx-${project?.look?.text ?? "normal"} dn-${project?.look?.density ?? "normal"} ${edit?.editable ? "is-editing" : ""}`}
         style={themeVars(theme)}
         onPointerDown={() => !touched && setTouched(true)}
         initial={bump ? { scale: 0.97 } : false}
@@ -458,6 +472,8 @@ export function Device({ app, project, screenId, onScreenChange, autoplay, edit,
       >
         {frame}
       </motion.div>
+    </LangCtx.Provider>
+    </GlyphModeCtx.Provider>
     </EditContext.Provider>
     </PlayContext.Provider>
     </LiveContext.Provider>
@@ -566,13 +582,14 @@ function isAdminRole(app: CatalogApp, roleId: string) {
 /** What a screen-level button acts on: the screen's hero or header */
 function heroItem(screen?: { name: string; icon: string; blocks: { type: string }[] }): Item | undefined {
   if (!screen) return undefined;
-  const hero = screen.blocks.find((b) => b.type === "hero") as { title?: string; subtitle?: string; emoji?: string } | undefined;
+  const hero = screen.blocks.find((b) => b.type === "hero") as { title?: string; subtitle?: string; emoji?: string; perks?: string[] } | undefined;
   const header = screen.blocks.find((b) => b.type === "header") as { title?: string; subtitle?: string } | undefined;
-  return { title: hero?.title ?? header?.subtitle ?? screen.name, subtitle: hero?.subtitle, emoji: hero?.emoji ?? screen.icon };
+  return { title: hero?.title ?? header?.subtitle ?? screen.name, subtitle: hero?.subtitle, emoji: hero?.emoji ?? screen.icon, body: hero?.perks?.join("\n") };
 }
 
 /** Apps that already showed their splash this session (so it doesn't replay on every tab switch) */
 const SPLASHED = new Set<string>();
+const LANG_ASKED = new Set<string>();
 
 /** Each kit gets one of three visual styles so neighbouring templates don't look alike */
 const DESIGNS = ["soft", "bold", "glass"] as const;

@@ -1,4 +1,5 @@
 import { AnimatePresence, motion } from "motion/react";
+import { DevConnectCard } from "../components/DevConnect";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CATALOG } from "../catalog";
 import { categoryIcon } from "../catalog/categories";
@@ -233,6 +234,10 @@ export function Home() {
           </a>
         </section>
       ))}
+
+      <section className="section">
+        <DevConnectCard />
+      </section>
 
       <section className="steps">
         {[

@@ -1,4 +1,6 @@
-import { createPrivateKey, sign } from "node:crypto";
+import { createHash, createPrivateKey, sign } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { basename } from "node:path";
 import { StepError, sleep, type Log } from "./util.ts";
 
 /**
@@ -114,29 +116,199 @@ export async function waitForProcessing(k: AscKey, appId: string, buildNumber: n
 
 const EDITABLE = ["PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED", "INVALID_BINARY"];
 
-/**
- * Put the build on an App Store version and submit it for review.
- * Apple only accepts this once the version's metadata is complete (description, screenshots,
- * privacy answers, age rating…). For a first release those are filled in by hand once in
- * App Store Connect, so Apple's reason comes back as a needs-action message.
- */
-export async function submitForReview(k: AscKey, appId: string, buildId: string, versionString: string, log: Log): Promise<{ versionId: string }> {
+/** The editable App Store version for this release: reuses one that isn't submitted yet, or creates it */
+export async function ensureVersion(k: AscKey, appId: string, versionString: string, log: Log): Promise<string> {
   const versions = await call<{ data: Resource<{ versionString: string; appStoreState: string }>[] }>(
     k,
     "GET",
     `/apps/${appId}/appStoreVersions?filter[platform]=IOS&filter[appStoreState]=${EDITABLE.join(",")}&limit=5`,
   );
-  let version = versions.data[0];
+  const version = versions.data[0];
   if (!version) {
-    const r = await call<{ data: Resource<{ versionString: string; appStoreState: string }> }>(k, "POST", "/appStoreVersions", {
+    const r = await call<{ data: Resource<{ versionString: string }> }>(k, "POST", "/appStoreVersions", {
       data: { type: "appStoreVersions", attributes: { platform: "IOS", versionString }, relationships: { app: { data: { type: "apps", id: appId } } } },
     });
-    version = r.data;
     log(`Created App Store version ${versionString}`);
-  } else if (version.attributes.versionString !== versionString) {
+    return r.data.id;
+  }
+  if (version.attributes.versionString !== versionString) {
     await call(k, "PATCH", `/appStoreVersions/${version.id}`, { data: { type: "appStoreVersions", id: version.id, attributes: { versionString } } });
   }
-  await call(k, "PATCH", `/appStoreVersions/${version.id}/relationships/build`, { data: { type: "builds", id: buildId } });
+  return version.id;
+}
+
+/* ------------------------------------------------------------------ */
+/* Store listing: words, category, age rating, screenshots              */
+/* ------------------------------------------------------------------ */
+
+export interface AppleListing {
+  name: string;
+  subtitle: string;
+  description: string;
+  keywords: string;
+  supportUrl: string;
+  privacyUrl: string;
+  /** Apple category id, e.g. FOOD_AND_DRINK */
+  category?: string;
+  rating: { interact: boolean; alcohol: boolean; gambling: boolean; mature: boolean };
+}
+
+/** The portal's category names → Apple's category ids */
+export const APPLE_CATEGORY: Record<string, string> = {
+  Business: "BUSINESS",
+  Education: "EDUCATION",
+  Entertainment: "ENTERTAINMENT",
+  "Food & Drink": "FOOD_AND_DRINK",
+  "Health & Fitness": "HEALTH_AND_FITNESS",
+  Lifestyle: "LIFESTYLE",
+  Navigation: "NAVIGATION",
+  Productivity: "PRODUCTIVITY",
+  Shopping: "SHOPPING",
+  "Social Networking": "SOCIAL_NETWORKING",
+  Travel: "TRAVEL",
+  News: "NEWS",
+  Finance: "FINANCE",
+  Medical: "MEDICAL",
+  Music: "MUSIC",
+  Sports: "SPORTS",
+  Utilities: "UTILITIES",
+};
+
+const LOCALE = "en-US";
+type Loc = Resource<{ locale: string }>;
+
+/** What the listing step managed, and what Apple still needs from the client (for the checklist) */
+export interface ListingResult {
+  done: string[];
+  failed: { what: string; why: string }[];
+}
+
+/**
+ * Fill in everything Apple's API allows for the version: description, keywords, support URL,
+ * name, subtitle, privacy URL, category and age rating. Each part is tried on its own, so one
+ * refusal (say, a name already taken) doesn't stop the rest; refusals go on the checklist.
+ */
+export async function pushListing(k: AscKey, appId: string, versionId: string, l: AppleListing, log: Log): Promise<ListingResult> {
+  const out: ListingResult = { done: [], failed: [] };
+  const attempt = async (what: string, fn: () => Promise<unknown>) => {
+    try {
+      await fn();
+      out.done.push(what);
+    } catch (e) {
+      const why = (e as Error).message.replace(/^App Store Connect: /, "");
+      out.failed.push({ what, why });
+      log(`App Store listing: couldn't set ${what}: ${why}`);
+    }
+  };
+
+  // Version words: description, keywords, support URL
+  await attempt("description, keywords and support URL", async () => {
+    const vLocs = await call<{ data: Loc[] }>(k, "GET", `/appStoreVersions/${versionId}/appStoreVersionLocalizations?limit=50`);
+    const attributes = { description: l.description.slice(0, 4000), keywords: l.keywords.slice(0, 100), supportUrl: l.supportUrl };
+    const loc = vLocs.data.find((x) => x.attributes.locale === LOCALE) ?? vLocs.data[0];
+    if (loc) await call(k, "PATCH", `/appStoreVersionLocalizations/${loc.id}`, { data: { type: "appStoreVersionLocalizations", id: loc.id, attributes } });
+    else
+      await call(k, "POST", "/appStoreVersionLocalizations", {
+        data: { type: "appStoreVersionLocalizations", attributes: { locale: LOCALE, ...attributes }, relationships: { appStoreVersion: { data: { type: "appStoreVersions", id: versionId } } } },
+      });
+  });
+
+  // App info: name, subtitle, privacy URL, category, age rating (on the app info that's still editable)
+  const infos = await call<{ data: Resource<{ appStoreState?: string; state?: string }>[] }>(k, "GET", `/apps/${appId}/appInfos?limit=10`).catch(() => ({ data: [] }));
+  const live = ["READY_FOR_SALE", "READY_FOR_DISTRIBUTION", "ACCEPTED"];
+  const info = infos.data.find((x) => !live.includes(x.attributes.appStoreState ?? x.attributes.state ?? "")) ?? infos.data[0];
+  if (!info) {
+    out.failed.push({ what: "name, subtitle, privacy URL, category and age rating", why: "Apple didn't return the app's info record" });
+    return out;
+  }
+  await attempt("name, subtitle and privacy URL", async () => {
+    const iLocs = await call<{ data: Loc[] }>(k, "GET", `/appInfos/${info.id}/appInfoLocalizations?limit=50`);
+    const attributes = { name: l.name.slice(0, 30), subtitle: l.subtitle.slice(0, 30), privacyPolicyUrl: l.privacyUrl };
+    const loc = iLocs.data.find((x) => x.attributes.locale === LOCALE) ?? iLocs.data[0];
+    if (loc) await call(k, "PATCH", `/appInfoLocalizations/${loc.id}`, { data: { type: "appInfoLocalizations", id: loc.id, attributes } });
+    else
+      await call(k, "POST", "/appInfoLocalizations", {
+        data: { type: "appInfoLocalizations", attributes: { locale: LOCALE, ...attributes }, relationships: { appInfo: { data: { type: "appInfos", id: info.id } } } },
+      });
+  });
+  if (l.category)
+    await attempt("category", () =>
+      call(k, "PATCH", `/appInfos/${info.id}`, { data: { type: "appInfos", id: info.id, relationships: { primaryCategory: { data: { type: "appCategories", id: l.category } } } } }),
+    );
+  await attempt("age rating", async () => {
+    const decl = await call<{ data: Resource<Record<string, unknown>> }>(k, "GET", `/appInfos/${info.id}/ageRatingDeclaration`);
+    const level = (on: boolean) => (on ? "INFREQUENT_OR_MILD" : "NONE");
+    // Only answers Apple has asked for years; Apple keeps newer questions as they are
+    const attributes: Record<string, unknown> = {
+      alcoholTobaccoOrDrugUseOrReferences: level(l.rating.alcohol),
+      gamblingSimulated: "NONE",
+      horrorOrFearThemes: level(l.rating.mature),
+      matureOrSuggestiveThemes: level(l.rating.mature),
+      medicalOrTreatmentInformation: "NONE",
+      profanityOrCrudeHumor: "NONE",
+      sexualContentGraphicAndNudity: "NONE",
+      sexualContentOrNudity: "NONE",
+      violenceCartoonOrFantasy: level(l.rating.mature),
+      violenceRealistic: "NONE",
+      violenceRealisticProlongedGraphicOrSadistic: "NONE",
+      gambling: l.rating.gambling,
+      contests: "NONE",
+      unrestrictedWebAccess: false,
+    };
+    // keep only fields this declaration actually has, so a changed questionnaire doesn't fail the call
+    const known = Object.fromEntries(Object.entries(attributes).filter(([key]) => key in decl.data.attributes));
+    await call(k, "PATCH", `/ageRatingDeclarations/${decl.data.id}`, { data: { type: "ageRatingDeclarations", id: decl.data.id, attributes: known } });
+  });
+  log(`App Store listing filled in: ${out.done.join("; ") || "nothing"}`);
+  return out;
+}
+
+/** iPhone 6.7"/6.9" screenshots (1290×2796): replaces the set on the version's en-US listing */
+export async function uploadScreenshots(k: AscKey, versionId: string, files: string[], log: Log) {
+  const vLocs = await call<{ data: Loc[] }>(k, "GET", `/appStoreVersions/${versionId}/appStoreVersionLocalizations?limit=50`);
+  const loc = vLocs.data.find((x) => x.attributes.locale === LOCALE) ?? vLocs.data[0];
+  if (!loc) throw new StepError("The App Store version has no listing language to attach screenshots to");
+  const TYPE = "APP_IPHONE_67";
+  const sets = await call<{ data: Resource<{ screenshotDisplayType: string }>[] }>(k, "GET", `/appStoreVersionLocalizations/${loc.id}/appScreenshotSets?limit=50`);
+  let set = sets.data.find((x) => x.attributes.screenshotDisplayType === TYPE);
+  if (set) {
+    const old = await call<{ data: Resource<unknown>[] }>(k, "GET", `/appScreenshotSets/${set.id}/appScreenshots?limit=50`);
+    for (const o of old.data) await call(k, "DELETE", `/appScreenshots/${o.id}`);
+  } else {
+    set = (
+      await call<{ data: Resource<{ screenshotDisplayType: string }> }>(k, "POST", "/appScreenshotSets", {
+        data: { type: "appScreenshotSets", attributes: { screenshotDisplayType: TYPE }, relationships: { appStoreVersionLocalization: { data: { type: "appStoreVersionLocalizations", id: loc.id } } } },
+      })
+    ).data;
+  }
+  for (const file of files) {
+    const bytes = readFileSync(file);
+    // 1. reserve, 2. upload the parts Apple asks for, 3. commit with the file's MD5
+    const res = await call<{ data: Resource<{ uploadOperations: { method: string; url: string; length: number; offset: number; requestHeaders: { name: string; value: string }[] }[] }> }>(k, "POST", "/appScreenshots", {
+      data: { type: "appScreenshots", attributes: { fileName: basename(file), fileSize: bytes.length }, relationships: { appScreenshotSet: { data: { type: "appScreenshotSets", id: set.id } } } },
+    });
+    for (const op of res.data.attributes.uploadOperations ?? []) {
+      const put = await fetch(op.url, {
+        method: op.method,
+        headers: Object.fromEntries(op.requestHeaders.map((h) => [h.name, h.value])),
+        body: new Uint8Array(bytes.subarray(op.offset, op.offset + op.length)),
+      });
+      if (!put.ok) throw new StepError(`Uploading ${basename(file)} to Apple failed (HTTP ${put.status})`);
+    }
+    await call(k, "PATCH", `/appScreenshots/${res.data.id}`, {
+      data: { type: "appScreenshots", id: res.data.id, attributes: { uploaded: true, sourceFileChecksum: createHash("md5").update(bytes).digest("hex") } },
+    });
+  }
+  log(`Uploaded ${files.length} iPhone screenshots to App Store Connect`);
+}
+
+/**
+ * Put the build on the version and submit it for review. Apple only accepts this once
+ * everything it needs is filled in; whatever is still missing comes back as a needs-action
+ * message (the release tracker's checklist shows what to do).
+ */
+export async function submitForReview(k: AscKey, appId: string, versionId: string, buildId: string, versionString: string, log: Log): Promise<{ versionId: string }> {
+  await call(k, "PATCH", `/appStoreVersions/${versionId}/relationships/build`, { data: { type: "builds", id: buildId } });
   log(`Build attached to version ${versionString}`);
 
   try {
@@ -146,18 +318,18 @@ export async function submitForReview(k: AscKey, appId: string, buildId: string,
     await call(k, "POST", "/reviewSubmissionItems", {
       data: {
         type: "reviewSubmissionItems",
-        relationships: { reviewSubmission: { data: { type: "reviewSubmissions", id: sub.data.id } }, appStoreVersion: { data: { type: "appStoreVersions", id: version.id } } },
+        relationships: { reviewSubmission: { data: { type: "reviewSubmissions", id: sub.data.id } }, appStoreVersion: { data: { type: "appStoreVersions", id: versionId } } },
       },
     });
     await call(k, "PATCH", `/reviewSubmissions/${sub.data.id}`, { data: { type: "reviewSubmissions", id: sub.data.id, attributes: { submitted: true } } });
   } catch (e) {
     throw new StepError(
-      `The build is in TestFlight and attached to version ${versionString}, but Apple wouldn't take the review submission yet: ${(e as Error).message.replace(/^App Store Connect: /, "")}. Fill in what's missing in App Store Connect → the app → iOS App ${versionString}, then press Submit for Review there (later releases go through automatically).`,
+      `The build is in TestFlight and attached to version ${versionString}, but Apple won't take the review submission yet: ${(e as Error).message.replace(/^App Store Connect: /, "")}. Finish the steps below in App Store Connect; this release then submits itself.`,
       true,
     );
   }
   log("Submitted for App Review");
-  return { versionId: version.id };
+  return { versionId };
 }
 
 /** Where a submitted version is now: WAITING_FOR_REVIEW, IN_REVIEW, READY_FOR_SALE, REJECTED… */

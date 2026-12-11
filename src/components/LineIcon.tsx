@@ -30,6 +30,7 @@ const P: Record<string, string> = {
   book: "M4 5.5C6.5 4 9.5 4 12 5.5v14c-2.5-1.5-5.5-1.5-8 0v-14zM12 5.5c2.5-1.5 5.5-1.5 8 0v14c-2.5-1.5-5.5-1.5-8 0",
   play: "M7 4.5v15l12-7.5-12-7.5z",
   pin: "M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
+  sparkle: "M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9L12 3.5zM18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z",
   dot: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
 };
 
@@ -38,7 +39,7 @@ const BY_EMOJI: Record<string, keyof typeof P> = {
   "📰": "news", "🗞️": "news", "🚨": "news", "🏆": "trophy", "✉️": "mail", "📧": "mail", "📬": "mail", "🎙️": "mic", "🎧": "mic",
   "🚀": "rocket", "💬": "chat", "📊": "chart", "📈": "chart", "🔖": "bookmark", "📥": "inbox", "🔍": "search", "🛒": "cart",
   "🛍️": "cart", "❤️": "heart", "♥️": "heart", "📅": "calendar", "🗓️": "calendar", "🎓": "grad", "🗳️": "vote", "🔥": "flame",
-  "🔔": "bell", "⚙️": "gear", "👥": "people", "🧑‍🤝‍🧑": "people", "📖": "book", "📚": "book", "▶️": "play", "🎬": "play", "📍": "pin", "🗺️": "pin",
+  "🔔": "bell", "⚙️": "gear", "👥": "people", "🧑‍🤝‍🧑": "people", "📖": "book", "📚": "book", "▶️": "play", "🎬": "play", "📍": "pin", "🗺️": "pin", "✨": "sparkle", "🤖": "sparkle", "🪄": "sparkle",
 };
 
 export function LineIcon({ emoji, size = 22 }: { emoji?: string; size?: number }) {

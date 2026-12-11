@@ -1,4 +1,5 @@
 import { AnimatePresence, motion } from "motion/react";
+import { DevConnectButton } from "../components/DevConnect";
 import { PromptPanel } from "../components/PromptPanel";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { getApp } from "../catalog";
@@ -202,6 +203,7 @@ export function Studio({ projectId }: { projectId: string }) {
             ↪️
           </button>
           <span className="saved">✓ Saved</span>
+          <DevConnectButton appName={project.name} projectId={project.id} label="🧑‍💻 Get a developer" />
           {(
             <a className="btn btn-dark btn-sm" href={href(`/run/${project.id}`)} title="Run your app for real, every side live">
               ▶ Run

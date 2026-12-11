@@ -111,6 +111,26 @@ export async function nextVersionCode(sa: ServiceAccount, packageName: string): 
   }
 }
 
+/** Listing graphics: phone screenshots (1080×2160), the 1024×500 feature graphic and the 512×512 icon */
+export interface PlayImages {
+  phone: string[];
+  graphic?: string;
+  icon?: Buffer;
+}
+
+/** Replace each image type on the listing (delete the old ones, upload the new) inside the open edit */
+async function putImages(sa: ServiceAccount, upload: string, listing: string, img: PlayImages, log: Log) {
+  const put = async (type: string, files: Buffer[]) => {
+    if (!files.length) return;
+    await call(sa, "DELETE", `${listing}/${type}`);
+    for (const data of files) await call(sa, "POST", `${upload}/${type}?uploadType=media`, undefined, { data, type: "image/png" });
+  };
+  await put("phoneScreenshots", await Promise.all(img.phone.map((f) => readFile(f))));
+  if (img.graphic) await put("featureGraphic", [await readFile(img.graphic)]);
+  if (img.icon) await put("icon", [img.icon]);
+  log(`Listing graphics updated: ${img.phone.length} screenshots${img.graphic ? ", feature graphic" : ""}${img.icon ? ", icon" : ""}`);
+}
+
 export interface PlayListing {
   title: string;
   shortDescription: string;
@@ -123,7 +143,7 @@ export interface PlayListing {
  */
 export async function publishBundle(
   sa: ServiceAccount,
-  o: { packageName: string; aab: string; track: string; releaseName: string; listing?: PlayListing; log: Log },
+  o: { packageName: string; aab: string; track: string; releaseName: string; listing?: PlayListing; images?: PlayImages; log: Log },
 ): Promise<{ versionCode: number; status: string }> {
   const { packageName, log } = o;
   const edit = await call<{ id: string }>(sa, "POST", `${API}/${packageName}/edits`, {});
@@ -140,6 +160,7 @@ export async function publishBundle(
       await call(sa, "PUT", `${base}/listings/en-US`, { language: "en-US", title: o.listing.title.slice(0, 30), shortDescription: o.listing.shortDescription.slice(0, 80), fullDescription: o.listing.fullDescription.slice(0, 4000) });
       log("Store listing (en-US) updated");
     }
+    if (o.images) await putImages(sa, `${UPLOAD}/${packageName}/edits/${edit.id}/listings/en-US`, `${base}/listings/en-US`, o.images, log);
 
     const setTrack = (status: string) =>
       call(sa, "PUT", `${base}/tracks/${o.track}`, { track: o.track, releases: [{ name: o.releaseName, versionCodes: [String(bundle.versionCode)], status }] });
@@ -157,6 +178,49 @@ export async function publishBundle(
     return { versionCode: bundle.versionCode, status };
   } catch (e) {
     await call(sa, "DELETE", base).catch(() => undefined);
+    throw e;
+  }
+}
+
+/** Listing words and graphics only (no new build), for an app whose first release was uploaded by hand */
+export async function publishListing(sa: ServiceAccount, o: { packageName: string; listing?: PlayListing; images?: PlayImages; log: Log }) {
+  const edit = await call<{ id: string }>(sa, "POST", `${API}/${o.packageName}/edits`, {});
+  const base = `${API}/${o.packageName}/edits/${edit.id}`;
+  try {
+    if (o.listing)
+      await call(sa, "PUT", `${base}/listings/en-US`, { language: "en-US", title: o.listing.title.slice(0, 30), shortDescription: o.listing.shortDescription.slice(0, 80), fullDescription: o.listing.fullDescription.slice(0, 4000) });
+    if (o.images) await putImages(sa, `${UPLOAD}/${o.packageName}/edits/${edit.id}/listings/en-US`, `${base}/listings/en-US`, o.images, o.log);
+    await call(sa, "POST", `${base}:commit`);
+    o.log("Store listing and graphics sent to Google Play");
+  } catch (e) {
+    await call(sa, "DELETE", base).catch(() => undefined);
+    throw e;
+  }
+}
+
+/**
+ * Roll out a release that was saved as a draft (Google only allows drafts until the app's
+ * first publish in Play Console). "still-draft" means Google still refuses; "gone" means
+ * there's no draft with that versionCode any more (the client rolled it out themselves).
+ */
+export async function promoteDraft(sa: ServiceAccount, packageName: string, versionCode: number, log: Log): Promise<"rolled-out" | "still-draft" | "gone"> {
+  const edit = await call<{ id: string }>(sa, "POST", `${API}/${packageName}/edits`, {});
+  const base = `${API}/${packageName}/edits/${edit.id}`;
+  try {
+    const { tracks = [] } = await call<{ tracks?: { track: string; releases?: { name?: string; versionCodes?: string[]; status: string }[] }[] }>(sa, "GET", `${base}/tracks`);
+    const t = tracks.find((x) => x.releases?.some((rel) => rel.status === "draft" && rel.versionCodes?.includes(String(versionCode))));
+    if (!t) {
+      await call(sa, "DELETE", base);
+      return "gone";
+    }
+    const releases = t.releases!.map((rel) => (rel.status === "draft" && rel.versionCodes?.includes(String(versionCode)) ? { ...rel, status: "completed" } : rel));
+    await call(sa, "PUT", `${base}/tracks/${t.track}`, { track: t.track, releases });
+    await call(sa, "POST", `${base}:commit`);
+    log(`Rolled out versionCode ${versionCode} on the ${t.track} track`);
+    return "rolled-out";
+  } catch (e) {
+    await call(sa, "DELETE", base).catch(() => undefined);
+    if (/draft/i.test((e as { apiMessage?: string }).apiMessage ?? "")) return "still-draft";
     throw e;
   }
 }

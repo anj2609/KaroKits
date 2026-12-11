@@ -871,6 +871,9 @@ function SubscriptionFlow({ req, live, close, goActivity, setTitle, back }: Flow
   const [ref, setRef] = useState("");
   const [paid, setPaid] = useState("");
   const price = cycle === "year" ? yearly : monthly;
+  // a membership's own services when the screen lists them (short lines), else the usual three
+  const lines = (req.item?.body ?? "").split("\n").map((l) => l.trim()).filter(Boolean);
+  const perks = lines.length >= 2 && lines.every((l) => l.length <= 48) ? lines.slice(0, 6) : ["Everything unlocked", "No ads", "Download for offline"];
   useEffect(() => {
     setTitle(step < 2 ? "Subscribe" : "You're subscribed", step < 2 ? `Step ${step + 1} of 2` : undefined);
     back(step === 1 ? () => setStep(0) : null);
@@ -888,9 +891,9 @@ function SubscriptionFlow({ req, live, close, goActivity, setTitle, back }: Flow
           <small>Best value</small>
         </button>
         <ul className="fl-perks">
-          <li>✓ Everything unlocked</li>
-          <li>✓ No ads</li>
-          <li>✓ Download for offline</li>
+          {perks.map((p) => (
+            <li key={p}>✓ {p}</li>
+          ))}
         </ul>
         <button className="fl-btn" onClick={() => setStep(1)}>Continue · {inr(price)}</button>
       </div>

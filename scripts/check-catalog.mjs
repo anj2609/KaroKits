@@ -10,7 +10,7 @@ const BLOCK_FIELDS = {
   header: ["title"], search: ["placeholder"], hero: ["title"], chips: ["items"], cards: ["items"],
   list: ["items"], stats: ["items"], progress: ["label", "value"], chart: ["values"], calendar: ["slots"],
   map: ["label"], chat: ["messages"], form: ["fields", "submit"], profile: ["name"], banner: ["text"],
-  button: ["label"], table: ["columns", "rows"],
+  button: ["label"], table: ["columns", "rows"], auth: ["mode"],
   stories: ["items"], feed: ["posts"], reels: ["items"], player: ["title", "duration"], quiz: ["question", "options", "answer"],
   flashcards: ["cards"], timer: ["label", "seconds"], countdown: ["label", "minutes"], tracker: ["steps", "current"],
   seats: ["rows", "cols", "price"], swipe: ["items"], poll: ["question", "options"], carousel: ["items"], compare: ["before", "after"],

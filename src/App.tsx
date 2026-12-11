@@ -1,4 +1,5 @@
 import { CATALOG } from "./catalog";
+import { TeamDevelopers } from "./pages/TeamDevelopers";
 import { Toasts } from "./components/ui";
 import { href, useRoute } from "./lib/router";
 import { useProjects } from "./lib/project";
@@ -12,6 +13,7 @@ const Match = lazy(() => import("./pages/Match").then((m) => ({ default: m.Match
 const MyApps = lazy(() => import("./pages/MyApps").then((m) => ({ default: m.MyApps })));
 const Studio = lazy(() => import("./pages/Studio").then((m) => ({ default: m.Studio })));
 const TeamPayments = lazy(() => import("./pages/TeamPayments").then((m) => ({ default: m.TeamPayments })));
+const Shot = lazy(() => import("./pages/Shot").then((m) => ({ default: m.Shot })));
 const RunPage = lazy(() => import("./engine/RunPage").then((m) => ({ default: m.RunPage })));
 
 // start fetching the likely next pages once the browser is idle
@@ -30,6 +32,14 @@ export function App() {
   const [first, second] = route.segments;
   const inStudio = first === "studio" || first === "run";
 
+  // Store screenshots for the publishing server: just the app, no portal around it
+  if (first === "shot" && second)
+    return (
+      <Suspense fallback={null}>
+        <Shot releaseId={second} kind={route.query.get("kind") ?? "phone"} screen={route.query.get("screen") ?? undefined} />
+      </Suspense>
+    );
+
   let page;
   if (!first) page = <Home />;
   else if (first === "match") page = <Match idea={route.query.get("idea") ?? ""} />;
@@ -38,6 +48,7 @@ export function App() {
   else if (first === "studio" && second) page = <Studio projectId={second} />;
   else if (first === "my-apps") page = <MyApps />;
   else if (first === "team" && second === "payments") page = <TeamPayments />;
+  else if (first === "team" && second === "developers") page = <TeamDevelopers />;
   else if (first === "run" && second === "kit" && route.segments[2])
     page = <RunPage target={route.segments[2]} kitMode role={route.query.get("role") ?? undefined} solo={route.query.get("solo") === "1"} />;
   else if (first === "run" && second) page = <RunPage target={second} kitMode={false} role={route.query.get("role") ?? undefined} solo={route.query.get("solo") === "1"} />;
