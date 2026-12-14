@@ -271,13 +271,27 @@ function useServer() {
       .catch((e: ApiError) => setError(e.message));
   }, []);
   useEffect(reload, [reload]);
+  // while the server is off, look again every 5 seconds so the panel recovers on its own
+  useEffect(() => {
+    if (!error) return;
+    const t = setInterval(reload, 5000);
+    return () => clearInterval(t);
+  }, [error, reload]);
   return { conns, error, reload };
 }
 
 function ConnectPanel({ app, project, set }: { app: CatalogApp; project: Project; set: SetPub }) {
   const pub = publishOf(project);
   const { conns, error, reload } = useServer();
-  if (error) return <div className="card-soft server-off">⚠️ {error}</div>;
+  if (error)
+    return (
+      <div className="card-soft server-off">
+        ⚠️ {error}{" "}
+        <button className="btn btn-ghost btn-sm" onClick={reload}>
+          ↻ Try again
+        </button>
+      </div>
+    );
   if (!conns) return <div className="card-soft muted small">Checking the publishing server…</div>;
   return (
     <div className="connect-list">

@@ -407,6 +407,11 @@ const server = createServer(async (req, res) => {
 
 recoverInterrupted();
 startReviewWatcher();
+server.on("error", (e: NodeJS.ErrnoException) => {
+  if (e.code !== "EADDRINUSE") throw e;
+  console.log(`The publishing server is already running on port ${PORT}.`);
+  process.exit(0);
+});
 server.listen(PORT, HOST, () => {
   console.log(`Karo Kits publishing server on http://${HOST}:${PORT}  (flutter ${TOOLS.flutter ? "✓" : "✗"}, xcode ${TOOLS.xcode ? "✓" : "✗"}, java ${TOOLS.java ? "✓" : "✗"})`);
 });

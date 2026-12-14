@@ -86,11 +86,13 @@ export async function call<T>(method: string, path: string, body?: unknown): Pro
     // the Vite proxy answers 500/502 with plain text when the server is down
     throw new ApiError(res.status, OFFLINE, true);
   }
+  // the dev proxy answers 502–504 with an empty body when the publishing server is off
+  if (!res.ok && !json.error && res.status >= 502) throw new ApiError(res.status, OFFLINE, true);
   if (!res.ok) throw new ApiError(res.status, json.error ?? `Error ${res.status}`, res.status >= 502);
   return json as T;
 }
 
-export const OFFLINE = "The publishing server isn't running. Start it on this computer with: npm run server";
+export const OFFLINE = "The publishing server isn't running on this computer, so nothing can be uploaded yet. Restart the portal with npm run dev (it starts the server too), or run npm run server.";
 
 export const publishApi = {
   health: () => call<{ ok: boolean; tools: { flutter: boolean; xcode: boolean; java: boolean } }>("GET", "/health"),
